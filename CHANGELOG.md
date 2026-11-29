@@ -2,6 +2,19 @@
 
 Every HushTelegram release, newest first.
 
+## 0.1.0 (2026-11-29)
+
+### Added
+
+* **Telegram:** **Double tap to switch accounts** is a new switch in HushTelegram settings > Chat list, off by default. A double tap on the Profile tab at the bottom of the main screen switches to your next signed-in account and comes back to the tab you were on. With Hide accounts on, the accounts it hides are skipped. A single tap works as before.
+* **Telegram:** **Preview private channels** is a new switch in HushTelegram settings > Privacy, off by default. A private channel's invite link opens the channel to read instead of asking you to join: it joins quietly, a Join bar at the bottom keeps the channel, and going back leaves it again. A channel left joined because the app was closed mid-preview is left on the next start. The channel's admins can see you join and leave. Groups, links that need approval and paid channels ask as before.
+* **Telegram:** Hide accounts can keep hidden accounts quiet: a hidden account posts no notifications while it isn't the one in use. It's on by default.
+
+### Changed
+
+* **Telegram:** This is wbydc's fork of HushTelegram, published from wbydc/TelegramPatches. It patches only the Google Play build of Telegram 13.3.1 (`org.telegram.messenger`, version code 73461); telegram.org's build and Plus Messenger are no longer offered.
+* **Telegram:** The bundle is signed with the fork's own key, `bda1 ab5c b5e7 8ed0`. It's a separate source from HushTelegram's in Morphe Manager.
+
 ## 0.0.27 (2026-11-25)
 
 ### Added

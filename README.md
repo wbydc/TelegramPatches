@@ -1,7 +1,7 @@
 ![HushTelegram. Keep the chat. Cut the noise.](assets/readme-hero.png)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.0.27-7CE6C4" alt="Version 0.0.27">
+  <img src="https://img.shields.io/badge/version-0.1.0-7CE6C4" alt="Version 0.1.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
   <img src="https://img.shields.io/badge/Telegram-13.3.1%20Play-2AABEE" alt="Telegram 13.3.1 from Google Play">
@@ -52,7 +52,7 @@ Tap a section to open its switches in place. The **Pause** button at the top tur
 
 ## Patches
 
-The current release has 81 patches. Each description is the one Morphe Manager shows, and it says which page of HushTelegram settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
+The current release has 83 patches. Each description is the one Morphe Manager shows, and it says which page of HushTelegram settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
 
 A few descriptions are behind the app. Since 0.0.20, `Save downloaded files` has a second switch under it, **Also save from chats that don't allow saving**, which starts off. With both on, files and songs from those chats get a copy too, and so does each photo and video you open or auto-download there, so only use it where the owner is fine with that. Secret chats always stay in Telegram, and so does self-destructing media unless **Also save view-once and timed media** is on as well. In ordinary chats, photos and videos still go through Save to Gallery. The **What to copy** row right under the main switch narrows the copies down to the kinds you tick: documents, music, photos, videos and voice messages. Below them, the **Gallery folder** row picks where Save to Gallery puts photos and videos on Android 10 and newer. Telegram's Pictures/Telegram and Movies/Telegram are the default, and you can switch to DCIM/Telegram or to DCIM/Telegram/Photos and DCIM/Telegram/Videos. Under **Keep Telegram's files in internal storage**, the **Folder in internal storage** row names the folder those files go in, like Internal storage/Plus. It's Telegram until you change it, and a new name takes a restart. `Keep videos muted on volume keys` has a **Start videos without sound** switch, off to start, that plays each video you open muted until you press a volume key. `Hide Premium, gifts and Stars` also takes Send a Gift out of the three-dot menu on profiles and channels. `Add Repeat to the message menu` has more switches than its four items now, one of them **Allow screenshots in chats that don't allow saving**, off to start.
 
@@ -206,7 +206,7 @@ play   e4366691e20e143324c7dad6cc03b5d2126197aa97feb799976e9c4ad2dd459e
 
 On Windows, check yours with `Get-FileHash -Algorithm SHA256 .\Telegram.apk`. Each [release](https://github.com/wbydc/TelegramPatches/releases) also ships `SHA256SUMS.txt` for its `.mpp` bundle, which is a patch bundle and not a Telegram APK.
 
-Releases after v0.0.24 are signed. Morphe Manager shows the signer when you add or update the source, and it should read `d7d6 bd99 8faf 7bcc`. Manager remembers that key from then on and refuses an update signed by any other, or by none. The full public key is in [`morphe-signing.pub`](morphe-signing.pub).
+This fork's releases are signed with its own key, starting with v0.1.0. Morphe Manager shows the signer when you add or update the source, and it should read `bda1 ab5c b5e7 8ed0`. Manager remembers that key from then on and refuses an update signed by any other, or by none. The full public key is in [`morphe-signing.pub`](morphe-signing.pub).
 
 ## Building from source
 
