@@ -2859,3 +2859,6 @@ Keep the search field showing	Полето за търсене остава ви
 The search field at the top of the chat list stays in place while you scroll, and so do the folder tabs under it. The story bar still folds away as you scroll.	Полето за търсене най-горе в списъка с чатове остава на мястото си, докато превъртате, както и разделите на папките под него. Лентата с истории пак се прибира при превъртане.
 # context: Lowercase-start noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the chat list's search field showing while the list scrolls
 keeping the search field showing	задържането на полето за търсене видимо
+Double tap to switch accounts	Двойно докосване за смяна на акаунта
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойно докосване на раздела „Профил“ превключва към следващия ви акаунт и ви връща в раздела, в който бяхте. При включено „Скриване на акаунти“ скритите акаунти се пропускат.
+No other account to switch to.	Няма друг акаунт, към който да превключите.

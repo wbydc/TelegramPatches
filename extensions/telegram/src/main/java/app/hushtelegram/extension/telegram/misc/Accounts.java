@@ -116,6 +116,26 @@ public final class Accounts {
         return found;
     }
 
+    /** The user id of each account slot, 0 for a slot nobody is signed in to. Empty when Telegram's tables can't be read. */
+    public static long[] users() {
+        try {
+            Class<?> config = Class.forName(USER_CONFIG);
+            Method instance = HostNames.method(config, "getInstance", int.class);
+            Method id = HostNames.method(config, "getClientUserId");
+            Method activated = HostNames.method(config, "isClientActivated");
+            long[] users = new long[Math.min(MAX, slots(config))];
+            for (int index = 0; index < users.length; index++) {
+                Object each = instance.invoke(null, index);
+                if (each != null && Boolean.TRUE.equals(activated.invoke(each))) users[index] = (Long) id.invoke(each);
+            }
+
+            return users;
+        } catch (ReflectiveOperationException | RuntimeException failure) {
+            Logger.printException(() -> "Accounts: the signed-in users can't be read", failure);
+            return new long[0];
+        }
+    }
+
     /** The account the app is showing now, or -1. */
     public static int selected() {
         try {

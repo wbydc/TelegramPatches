@@ -2863,3 +2863,6 @@ Keep the search field showing	Suchfeld sichtbar lassen
 The search field at the top of the chat list stays in place while you scroll, and so do the folder tabs under it. The story bar still folds away as you scroll.	Das Suchfeld oben in der Chatliste bleibt beim Scrollen stehen, genauso die Ordner-Tabs darunter. Die Story-Leiste klappt beim Scrollen weiterhin weg.
 # context: Lowercase-start noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the chat list's search field showing while the list scrolls
 keeping the search field showing	das Sichtbarlassen des Suchfelds
+Double tap to switch accounts	Doppeltippen zum Kontowechsel
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Doppeltippen auf den Profil-Tab wechselt zu deinem nächsten Konto und kehrt zu dem Tab zurück, auf dem du warst. Mit „Konten ausblenden“ werden ausgeblendete Konten übersprungen.
+No other account to switch to.	Kein anderes Konto zum Wechseln.

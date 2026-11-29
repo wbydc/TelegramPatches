@@ -218,6 +218,7 @@ public class HushTelegramPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.TEXT_DIRECTION, "Text direction");
         ROW_TITLES.put(PatchFamily.LYRICS, "Lyrics in the music player");
         ROW_TITLES.put(PatchFamily.CHAT_PREVIEW_BUTTONS, "Buttons in chat previews");
+        ROW_TITLES.put(PatchFamily.PROFILE_TAB_SWITCH, "Double tap to switch accounts");
     }
 
     /** The sections every build has, in the order they're drawn. */

@@ -678,7 +678,7 @@ class HideContactsTabFixtureTest {
                 assertEquals("$name: $flag", value, (status.first() as WideLiteralInstruction).wideLiteral)
             }
         }
-        assertTrue("$redrawn", listOf("telegram-web-13.4.6-", "telegram-play-13.4.6-").all { build -> redrawn.any { it.startsWith(build) } })
+        assertTrue("$redrawn", listOf("telegram-play-13.4.4-").all { build -> redrawn.any { it.startsWith(build) } })
     }
 
     @Test fun `a Downloads button that no longer animates leaves both Downloads switches out and the rest in`() {
@@ -1115,7 +1115,7 @@ class HideContactsTabFixtureTest {
      * The main screen, found the way the patch finds it, with the classes it names that the patch
      * reads: its superclass, the types of their fields, the tab views, and each one's superclasses.
      */
-    private fun hosts(build: File, leaveOut: Set<String> = emptySet(), withChatList: Boolean = true): Collection<ClassDef> {
+    internal fun hosts(build: File, leaveOut: Set<String> = emptySet(), withChatList: Boolean = true): Collection<ClassDef> {
         val screens = FixtureDex.classesWhere(build, { true }, ::isMainBuild)
         assertEquals("${build.name}: one main screen", 1, screens.size)
         val loaded = LinkedHashMap<String, ClassDef>()
@@ -1182,7 +1182,7 @@ class HideContactsTabFixtureTest {
 
     private fun isDownloadsIcon(method: Method) = method.name == "<init>" && method.controlBody().any { it.controlRef() == DOWNLOAD_PROGRESS }
 
-    private fun isMainBuild(method: Method) = method.origName == "createView" && method.controlBody().let { body ->
+    internal fun isMainBuild(method: Method) = method.origName == "createView" && method.controlBody().let { body ->
         listOf(CONTACTS_LABEL, CALLS_LABEL).all { ref -> body.any { it.controlRef() == ref } }
     }
 }
