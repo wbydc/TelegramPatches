@@ -388,4 +388,5 @@ public final class SettingsStatus {
     public static boolean songDates() { return false; }
     public static boolean sleepTimer() { return false; }
     public static boolean profileTabSwitch() { return false; }
+    public static boolean channelPreview() { return false; }
 }
