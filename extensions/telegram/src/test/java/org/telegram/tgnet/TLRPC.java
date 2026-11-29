@@ -24,6 +24,21 @@ public final class TLRPC {
     /** A channel that banned you: Telegram sends its ID and title, and no public name. */
     public static class TL_channelForbidden extends Chat { }
 
+    /** What a request that changes chats answers with. */
+    public static class Updates {
+        public java.util.ArrayList<Chat> chats = new java.util.ArrayList<>();
+    }
+
+    public static class TL_updates extends Updates { }
+
+    /** importChatInvite's answer on newer layers when the join went through. */
+    public static class TL_chatInviteJoinResultOk {
+        public Updates updates;
+    }
+
+    /** importChatInvite's answer when a bot has to check the join first. */
+    public static class TL_chatInviteJoinResultWebView { }
+
     public static class TL_boolTrue { }
 
     public static class TL_boolFalse { }
