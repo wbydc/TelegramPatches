@@ -299,6 +299,19 @@ public final class ChannelPreview {
         return text.toString();
     }
 
+    /**
+     * The updates in importChatInvite's answer: newer layers wrap them in TL_chatInviteJoinResultOk,
+     * older ones answer with them. Null for anything else, like a bot check the join waits on.
+     */
+    @Nullable
+    static Object updatesOf(Object response) throws ReflectiveOperationException {
+        String tlrpc = "org.telegram.tgnet.TLRPC$";
+        if (Class.forName(tlrpc + "Updates").isInstance(response)) return response;
+        if (!response.getClass().getName().equals(tlrpc + "TL_chatInviteJoinResultOk")) return null;
+
+        return HostNames.field(response.getClass(), "updates").get(response);
+    }
+
     private static List<Preview> load() {
         return parse(telegram.stored());
     }
@@ -329,8 +342,11 @@ public final class ChannelPreview {
                 long[] chat = null;
                 if (response != null) {
                     try {
-                        processUpdates(account, response);
-                        chat = firstChat(response);
+                        Object updates = updatesOf(response);
+                        if (updates != null) {
+                            processUpdates(account, updates);
+                            chat = firstChat(updates);
+                        }
                     } catch (ReflectiveOperationException | RuntimeException failure) {
                         HookStatus.threw(FamilyNames.CHANNEL_PREVIEW, "join answer", failure);
                     }

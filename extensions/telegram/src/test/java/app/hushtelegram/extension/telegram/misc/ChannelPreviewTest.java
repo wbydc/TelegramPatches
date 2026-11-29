@@ -24,6 +24,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.telegram.tgnet.TLRPC;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
@@ -242,6 +243,29 @@ public class ChannelPreviewTest {
         List<ChannelPreview.Preview> parsed = ChannelPreview.parse("0:777:4242,junk,1:x:2,2:999:-5");
 
         assertEquals("0:777:4242,2:999:-5", ChannelPreview.format(parsed));
+    }
+
+    @Test public void theJoinsUpdatesComeOutOfTheNewerLayersResult() throws Exception {
+        TLRPC.TL_chatInviteJoinResultOk result = new TLRPC.TL_chatInviteJoinResultOk();
+        result.updates = new TLRPC.TL_updates();
+
+        Object updates = ChannelPreview.updatesOf(result);
+
+        assertSame(result.updates, updates);
+    }
+
+    @Test public void anOlderLayersUpdatesAreTheirOwn() throws Exception {
+        TLRPC.TL_updates plain = new TLRPC.TL_updates();
+
+        Object updates = ChannelPreview.updatesOf(plain);
+
+        assertSame(plain, updates);
+    }
+
+    @Test public void aJoinWaitingOnABotHasNoUpdates() throws Exception {
+        Object updates = ChannelPreview.updatesOf(new TLRPC.TL_chatInviteJoinResultWebView());
+
+        assertNull(updates);
     }
 
     @Test public void aSwitchThatCantBeReadLeavesTheLinkToTelegram() {

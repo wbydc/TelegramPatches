@@ -114,6 +114,21 @@ public final class TLRPC {
 
     public static class TL_userFull extends UserFull { }
 
+    /** What a request that changes chats answers with. */
+    public static class Updates {
+        public java.util.ArrayList<Chat> chats = new java.util.ArrayList<>();
+    }
+
+    public static class TL_updates extends Updates { }
+
+    /** importChatInvite's answer on newer layers when the join went through. */
+    public static class TL_chatInviteJoinResultOk {
+        public Updates updates;
+    }
+
+    /** importChatInvite's answer when a bot has to check the join first. */
+    public static class TL_chatInviteJoinResultWebView { }
+
     public static class TL_boolTrue { }
 
     public static class TL_boolFalse { }
@@ -247,9 +262,6 @@ public final class TLRPC {
 
     public static class TL_inputDocument extends InputDocument { }
 
-    public static class Updates { }
-
-    public static class TL_updates extends Updates { }
 
     public static class TL_inputEncryptedChat {
         public int chat_id;
