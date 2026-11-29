@@ -2,6 +2,12 @@
 
 Every HushTelegram release, newest first.
 
+## 0.1.1 (2026-11-30)
+
+### Fixed
+
+* **Telegram:** **Preview private channels** works on Telegram 13.3.1. A channel link used to join the channel, say it couldn't be opened for a preview and leave you joined; it now opens the channel with its Join bar, and going back leaves it.
+
 ## 0.1.0 (2026-11-29)
 
 ### Added
