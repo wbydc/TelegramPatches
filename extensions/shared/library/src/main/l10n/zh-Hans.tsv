@@ -2580,3 +2580,8 @@ muting hidden accounts	隐藏账号静音
 Double tap to switch accounts	双击切换账号
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	双击“个人资料”标签页会切换到你的下一个账号，并回到你之前所在的标签页。开启“隐藏账号”时，会跳过隐藏的账号。
 No other account to switch to.	没有其他可切换的账号。
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	预览私密频道
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	私密频道的邀请链接会直接打开频道供你阅读，而不是要求你加入。点底部的“加入”会保留频道；返回则会再次退出。频道管理员可以看到你加入和退出。群组和需要审核的链接仍像以前一样询问。
+Join channel	加入频道
+The channel couldn't be opened for a preview.	无法打开频道进行预览。

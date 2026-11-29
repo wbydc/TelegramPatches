@@ -2579,3 +2579,8 @@ sticker size in the sticker panel	ukuran stiker di panel stiker
 Double tap to switch accounts	Ketuk dua kali untuk ganti akun
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Ketuk dua kali tab Profil untuk beralih ke akun berikutnya dan kembali ke tab tempat kamu tadi. Jika Sembunyikan akun aktif, akun yang disembunyikan dilewati.
 No other account to switch to.	Tidak ada akun lain untuk dipilih.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Lihat channel privat
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Tautan undangan channel privat membuka channel untuk dibaca alih-alih memintamu bergabung. Gabung di bawah menyimpannya; kembali akan keluar lagi. Admin channel bisa melihat kamu bergabung dan keluar. Grup dan tautan yang perlu persetujuan bertanya seperti biasa.
+Join channel	Gabung channel
+The channel couldn't be opened for a preview.	Channel tidak bisa dibuka untuk dilihat.

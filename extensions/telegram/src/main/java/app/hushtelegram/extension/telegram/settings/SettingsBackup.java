@@ -322,7 +322,7 @@ public final class SettingsBackup {
             Settings.MY_MESSAGES,
             Settings.ADMIN_TOOLS,
             Settings.TEXT_DIRECTION,
-            Settings.PROFILE_TAB_SWITCH));
+            Settings.PROFILE_TAB_SWITCH, Settings.CHANNEL_PREVIEW));
 
     /**
      * The text a file carries besides the switches: the message filters, each list as a JSON array

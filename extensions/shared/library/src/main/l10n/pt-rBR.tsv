@@ -2576,3 +2576,8 @@ sticker size in the sticker panel	tamanho das figurinhas no painel de figurinhas
 Double tap to switch accounts	Toque duplo para trocar de conta
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Um toque duplo na aba Perfil troca para a sua próxima conta e volta para a aba em que você estava. Com Ocultar contas ativado, as contas ocultas são puladas.
 No other account to switch to.	Não há outra conta para trocar.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Ver canais privados
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	O link de convite de um canal privado abre o canal para ler em vez de pedir que você entre. Entrar embaixo mantém o canal; voltar sai dele de novo. Os administradores do canal podem ver você entrar e sair. Grupos e links que precisam de aprovação perguntam como antes.
+Join channel	Entrar no canal
+The channel couldn't be opened for a preview.	Não foi possível abrir o canal para ver.

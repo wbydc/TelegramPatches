@@ -2579,3 +2579,8 @@ muting hidden accounts	silenziamento degli account nascosti
 Double tap to switch accounts	Doppio tocco per cambiare account
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Un doppio tocco sulla scheda Profilo passa al tuo account successivo e torna alla scheda in cui eri. Con Nascondi account attivo, gli account nascosti vengono saltati.
 No other account to switch to.	Non c'è un altro account a cui passare.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Anteprima dei canali privati
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Il link d'invito di un canale privato apre il canale da leggere invece di chiederti di unirti. Unisciti in basso lo mantiene; tornando indietro lo lasci di nuovo. Gli amministratori del canale possono vedere che entri ed esci. I gruppi e i link che richiedono approvazione chiedono come prima.
+Join channel	Unisciti al canale
+The channel couldn't be opened for a preview.	Non è stato possibile aprire il canale in anteprima.

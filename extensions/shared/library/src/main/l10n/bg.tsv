@@ -2575,3 +2575,8 @@ sticker size in the sticker panel	размер на стикерите в пан
 Double tap to switch accounts	Двойно докосване за смяна на акаунта
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойно докосване на раздела „Профил“ превключва към следващия ви акаунт и ви връща в раздела, в който бяхте. При включено „Скриване на акаунти“ скритите акаунти се пропускат.
 No other account to switch to.	Няма друг акаунт, към който да превключите.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Преглед на частни канали
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Връзката за покана към частен канал отваря канала за четене, вместо да ви кара да се присъедините. „Присъединяване“ долу го запазва; връщането назад ви изважда от него. Администраторите на канала виждат, че се присъединявате и излизате. Групите и връзките, които изискват одобрение, питат както преди.
+Join channel	Присъединяване към канала
+The channel couldn't be opened for a preview.	Каналът не можа да бъде отворен за преглед.

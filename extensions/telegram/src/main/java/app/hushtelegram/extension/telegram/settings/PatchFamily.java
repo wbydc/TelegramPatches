@@ -168,7 +168,8 @@ public enum PatchFamily {
     TEXT_DIRECTION(FamilyNames.TEXT_DIRECTION, "textDirection", null, Settings.TEXT_DIRECTION),
     LYRICS(FamilyNames.LYRICS, "lyrics", null, Settings.LYRICS, Settings.SONG_DATES),
     CHAT_PREVIEW_BUTTONS(FamilyNames.CHAT_PREVIEW_BUTTONS, "chatPreviewButtons", null, Settings.CHAT_PREVIEW_BUTTONS),
-    PROFILE_TAB_SWITCH(FamilyNames.PROFILE_TAB_SWITCH, "profileTabSwitch", null, Settings.PROFILE_TAB_SWITCH);
+    PROFILE_TAB_SWITCH(FamilyNames.PROFILE_TAB_SWITCH, "profileTabSwitch", null, Settings.PROFILE_TAB_SWITCH),
+    CHANNEL_PREVIEW(FamilyNames.CHANNEL_PREVIEW, "channelPreview", null, Settings.CHANNEL_PREVIEW);
 
     /** The patch's name in Morphe Manager. */
     public final String patchName;
@@ -239,7 +240,7 @@ public enum PatchFamily {
                 HIDE_CHANNEL_BUTTONS, HIDE_SEND_AS),
         PRIVACY("Privacy", DISABLE_ANALYTICS, DISABLE_CALL_DEBUG, DISABLE_DRAFT_PREVIEWS, GALLERY_CAMERA_ON_TAP,
                 HIDE_PHONE_NUMBER, SUPPRESS_SCREENSHOT_NOTIFICATION,
-                BYPASS_CHANNEL_RESTRICTIONS, BYPASS_INTEGRITY_CHECK, AUTO_FORWARDING);
+                BYPASS_CHANNEL_RESTRICTIONS, BYPASS_INTEGRITY_CHECK, AUTO_FORWARDING, CHANNEL_PREVIEW);
 
         /** The English title, which is also the page's route and its translation key. */
         final String title;

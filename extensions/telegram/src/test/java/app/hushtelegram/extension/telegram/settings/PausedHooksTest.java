@@ -527,6 +527,8 @@ public class PausedHooksTest {
                 app.hushtelegram.extension.telegram.misc.V2RayProxies::wanted));
         probes.put(PatchFamily.MY_MESSAGES, Collections.singletonList(
                 () -> app.hushtelegram.extension.telegram.misc.MyMessagesForTests.active()));
+        probes.put(PatchFamily.CHANNEL_PREVIEW, Collections.singletonList(
+                () -> app.hushtelegram.extension.telegram.misc.ChannelPreviewForTests.active()));
         probes.put(PatchFamily.PROFILE_TAB_SWITCH, Collections.singletonList(
                 () -> app.hushtelegram.extension.telegram.misc.ProfileTabSwitchForTests.active()));
         probes.put(PatchFamily.TEXT_DIRECTION, Collections.singletonList(

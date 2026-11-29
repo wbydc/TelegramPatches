@@ -2579,3 +2579,8 @@ sticker size in the sticker panel	Stickergröße im Sticker-Panel
 Double tap to switch accounts	Doppeltippen zum Kontowechsel
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Doppeltippen auf den Profil-Tab wechselt zu deinem nächsten Konto und kehrt zu dem Tab zurück, auf dem du warst. Mit „Konten ausblenden“ werden ausgeblendete Konten übersprungen.
 No other account to switch to.	Kein anderes Konto zum Wechseln.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Private Kanäle ansehen
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Der Einladungslink eines privaten Kanals öffnet den Kanal zum Lesen, statt dich zum Beitreten aufzufordern. Beitreten unten behält ihn; zurück verlässt ihn wieder. Die Admins des Kanals sehen, dass du beitrittst und gehst. Gruppen und Links, die eine Freigabe brauchen, fragen wie bisher.
+Join channel	Kanal beitreten
+The channel couldn't be opened for a preview.	Der Kanal konnte nicht zum Ansehen geöffnet werden.

@@ -2579,3 +2579,8 @@ sticker size in the sticker panel	çıkartma panelindeki çıkartma boyutu
 Double tap to switch accounts	Hesap değiştirmek için çift dokun
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Profil sekmesine çift dokunmak sonraki hesabına geçer ve bulunduğun sekmeye geri döner. Hesapları gizle açıkken gizli hesaplar atlanır.
 No other account to switch to.	Geçilecek başka hesap yok.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Özel kanalları önizle
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Özel bir kanalın davet bağlantısı, katılmanı istemek yerine kanalı okuman için açar. Alttaki Katıl kanalı tutar; geri dönmek kanaldan yeniden ayrılır. Kanalın yöneticileri katılıp ayrıldığını görebilir. Gruplar ve onay gerektiren bağlantılar eskisi gibi sorar.
+Join channel	Kanala katıl
+The channel couldn't be opened for a preview.	Kanal önizleme için açılamadı.

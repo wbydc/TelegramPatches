@@ -852,6 +852,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtelegram_profile_tab_switch", FALSE);
 
     /**
+     * A private channel's invite link joins quietly and opens the channel instead of Telegram's
+     * Join dialog; backing out without Join leaves it again. Groups, links that need an admin's
+     * approval and paid ones keep Telegram's dialog. Off by default.
+     */
+    public static final BooleanSetting CHANNEL_PREVIEW =
+            new BooleanSetting("hushtelegram_channel_preview", FALSE);
+
+    /**
      * The phone number screen always shows Telegram's proxy button, which it otherwise keeps for
      * countries where Telegram is blocked, so a proxy can be set before signing in (#66). On by
      * default.

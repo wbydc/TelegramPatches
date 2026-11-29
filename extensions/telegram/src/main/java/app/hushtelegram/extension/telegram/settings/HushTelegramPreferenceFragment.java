@@ -1987,6 +1987,13 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                         L10n.t("Open restricted channels"), String.join(" ", summary)));
             }
         }
+        if (build.contains(PatchFamily.CHANNEL_PREVIEW)) {
+            on(pages, PatchFamily.CHANNEL_PREVIEW).addPreference(toggle(context, Settings.CHANNEL_PREVIEW,
+                    L10n.t("Preview private channels"),
+                    PatchFamily.CHANNEL_PREVIEW.coverageSummary(L10n.t("A private channel's invite link opens the channel "
+                            + "to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. "
+                            + "The channel's admins can see you join and leave. Groups and links that need approval ask as before."))));
+        }
         if (build.contains(PatchFamily.BYPASS_INTEGRITY_CHECK)) {
             on(pages, PatchFamily.BYPASS_INTEGRITY_CHECK).addPreference(toggle(context,
                     Settings.BYPASS_INTEGRITY_CHECK, L10n.t("Bypass integrity check"),
