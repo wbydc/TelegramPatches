@@ -1958,7 +1958,7 @@ public class SettingsNavigationTest {
         assertTrue((started.getFlags() & android.content.Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
         assertNull(started.getComponent());
         String url = started.getDataString();
-        assertTrue(url, url.startsWith("https://github.com/SysAdminDoc/HushTelegram/issues/new?template=bug_report.yml&"));
+        assertTrue(url, url.startsWith("https://github.com/wbydc/TelegramPatches/issues/new?template=bug_report.yml&"));
         assertTrue(url, url.length() <= app.hushtelegram.extension.shared.settings.preference.ReportProblem.MAX_LENGTH);
         String decoded = java.net.URLDecoder.decode(url, "UTF-8");
         assertTrue(decoded, decoded.contains("&versions=HushTelegram "));
@@ -1978,7 +1978,7 @@ public class SettingsNavigationTest {
         application.checkActivities(true);
         try {
             tap(SettingsNavigation.REPORT);
-            assertEquals("Can't open the link. Go to " + L10n.isolate("github.com/SysAdminDoc/HushTelegram") + ".",
+            assertEquals("Can't open the link. Go to " + L10n.isolate("github.com/wbydc/TelegramPatches") + ".",
                     ShadowToast.getTextOfLatestToast());
             assertFalse(controller.get().isFinishing());
         } finally {

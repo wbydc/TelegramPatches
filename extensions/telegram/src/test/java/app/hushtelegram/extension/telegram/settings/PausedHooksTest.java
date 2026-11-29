@@ -300,6 +300,9 @@ public class PausedHooksTest {
         // Any phone may blur chats.
         probes.put(PatchFamily.ALLOW_CHAT_BLUR, Collections.singletonList(
                 () -> app.hushtelegram.extension.telegram.misc.ChatBlur.allowed()));
+        // Restricted channels open.
+        probes.put(PatchFamily.SHOW_RESTRICTED, Collections.singletonList(
+                () -> app.hushtelegram.extension.telegram.misc.Restrictions.ignore()));
         // The next voice message doesn't start on its own.
         probes.put(PatchFamily.VOICE_ONE_AT_A_TIME, Collections.singletonList(
                 () -> app.hushtelegram.extension.telegram.misc.VoicePlaylist.queue(new java.util.ArrayList<>(Collections.singletonList("next"))) == null));

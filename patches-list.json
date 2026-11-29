@@ -1,8 +1,7 @@
 {
   "version": "v0.0.24",
   "appNames": {
-    "org.telegram.messenger": "Telegram",
-    "org.telegram.messenger.web": "Telegram (telegram.org)"
+    "org.telegram.messenger": "Telegram"
   },
   "patches": [
     {
@@ -17,9 +16,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -37,24 +33,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -74,9 +52,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -94,24 +69,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -131,9 +88,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -151,24 +105,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -188,9 +124,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -208,24 +141,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -244,9 +159,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -264,24 +176,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -301,9 +195,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -321,24 +212,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -358,9 +231,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -378,24 +248,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -415,9 +267,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -435,24 +284,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -472,9 +303,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -492,24 +320,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -529,9 +339,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -549,24 +356,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -586,9 +375,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -606,24 +392,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -643,9 +411,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -663,24 +428,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -700,9 +447,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -720,24 +464,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -757,9 +483,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -777,24 +500,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -814,9 +519,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -834,24 +536,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -871,9 +555,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -891,24 +572,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -928,9 +591,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -948,24 +608,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -985,9 +627,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1005,24 +644,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1042,9 +663,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1062,24 +680,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1099,9 +699,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1119,24 +716,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1156,9 +735,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1176,24 +752,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1213,9 +771,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1233,24 +788,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1270,9 +807,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1290,24 +824,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1327,9 +843,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1347,24 +860,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1384,9 +879,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1404,24 +896,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1441,9 +915,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1461,24 +932,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1498,9 +951,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1518,24 +968,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1555,9 +987,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1575,24 +1004,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1612,9 +1023,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1632,24 +1040,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1669,9 +1059,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1689,24 +1076,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1726,9 +1095,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1746,24 +1112,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1783,9 +1131,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1803,24 +1148,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1840,9 +1167,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1860,24 +1184,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1897,9 +1203,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1917,24 +1220,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -1954,9 +1239,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -1974,24 +1256,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2011,9 +1275,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2031,24 +1292,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2068,9 +1311,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2088,24 +1328,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2125,9 +1347,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2145,24 +1364,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2182,9 +1383,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2202,24 +1400,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2239,9 +1419,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2259,24 +1436,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2296,9 +1455,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2316,24 +1472,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2353,9 +1491,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2373,24 +1508,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2407,9 +1524,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2427,24 +1541,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2488,9 +1584,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2508,24 +1601,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2545,9 +1620,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2565,24 +1637,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2602,9 +1656,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2622,24 +1673,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2659,9 +1692,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2679,24 +1709,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2716,9 +1728,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2736,24 +1745,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2774,9 +1765,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2794,24 +1782,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2831,9 +1801,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2851,24 +1818,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2888,9 +1837,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2908,24 +1854,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -2945,9 +1873,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -2965,24 +1890,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3002,9 +1909,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3022,24 +1926,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3060,9 +1946,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3083,10 +1966,28 @@
               }
             }
           ]
-        },
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show restricted channels",
+      "description": "Opens channels, groups, bots and posts that Telegram's Android app blocks with a notice like \"This channel can't be displayed\", when the server still sends them. Telegram's 18+ filter and what the server itself withholds stay as they are. Starts off and applies after a restart. Turn it on in HushTelegram settings > Chat list.",
+      "category": "Chats",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTelegram settings"
+      ],
+      "compatiblePackages": {
+        "org.telegram.messenger": [
+          "13.2.1"
+        ]
+      },
+      "compatibility": [
         {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
+          "name": "Telegram",
+          "packageName": "org.telegram.messenger",
           "description": null,
           "appIconColor": 2796526,
           "signatures": [
@@ -3094,10 +1995,10 @@
           ],
           "targets": [
             {
-              "version": "13.2.0",
+              "version": "13.2.1",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 72809
+                "ARM64_V8A": 72911
               }
             }
           ]
@@ -3117,9 +2018,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3137,24 +2035,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3174,9 +2054,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3194,24 +2071,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3231,9 +2090,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3251,24 +2107,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3288,9 +2126,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3308,24 +2143,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3345,9 +2162,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3365,24 +2179,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3402,9 +2198,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3422,24 +2215,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3459,9 +2234,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3479,24 +2251,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3516,9 +2270,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3536,24 +2287,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3573,9 +2306,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3593,24 +2323,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3631,9 +2343,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3651,24 +2360,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3688,9 +2379,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3708,24 +2396,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3742,9 +2412,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3762,24 +2429,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3806,9 +2455,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3826,24 +2472,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3882,9 +2510,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3902,24 +2527,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]
@@ -3939,9 +2546,6 @@
       "compatiblePackages": {
         "org.telegram.messenger": [
           "13.2.1"
-        ],
-        "org.telegram.messenger.web": [
-          "13.2.0"
         ]
       },
       "compatibility": [
@@ -3959,24 +2563,6 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 72911
-              }
-            }
-          ]
-        },
-        {
-          "name": "Telegram (telegram.org)",
-          "packageName": "org.telegram.messenger.web",
-          "description": null,
-          "appIconColor": 2796526,
-          "signatures": [
-            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
-          ],
-          "targets": [
-            {
-              "version": "13.2.0",
-              "experimental": false,
-              "versionCodes": {
-                "ARM64_V8A": 72809
               }
             }
           ]

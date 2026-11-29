@@ -288,6 +288,13 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtelegram_allow_chat_blur", FALSE);
 
     /**
+     * Channels, groups, bots and posts Telegram restricts on Android open like any other, when the
+     * server still sends them. Off by default; Telegram decides when it loads a chat, so it takes a restart.
+     */
+    public static final BooleanSetting SHOW_RESTRICTED =
+            new BooleanSetting("hushtelegram_show_restricted", FALSE, true);
+
+    /**
      * A voice or video message stops when it ends instead of playing the next one.
      */
     public static final BooleanSetting VOICE_ONE_AT_A_TIME =
@@ -381,6 +388,10 @@ public class Settings extends BaseSettings {
     /** The list of hidden accounts and the switch that hides them ask for Telegram's app passcode first. */
     public static final BooleanSetting HIDDEN_ACCOUNTS_LOCK =
             new BooleanSetting("hushtelegram_hidden_accounts_lock", FALSE);
+
+    /** A hidden account posts no notifications while it isn't the one in use. On by default, since hiding is the point. */
+    public static final BooleanSetting HIDDEN_ACCOUNTS_MUTE =
+            new BooleanSetting("hushtelegram_hidden_accounts_mute", TRUE);
 
     /** With the date order on, the chat with the oldest last message comes first instead of the newest. */
     public static final BooleanSetting SORT_OLDEST_FIRST =

@@ -67,7 +67,7 @@ public class SettingsL10nTest {
 
     /** Text that stays as it is in every language: the product's name and its source's address. */
     private static final Set<String> AS_IS = new LinkedHashSet<>(Arrays.asList(
-            "HushTelegram", "github.com/SysAdminDoc/HushTelegram"));
+            "HushTelegram", "github.com/wbydc/TelegramPatches"));
 
     @Before
     public void everyPatchIn() {

@@ -1260,7 +1260,6 @@ the Administrators filter	Yöneticiler filtresi
 # context: Switch title on the Chat list page under Hide folder tab counters, off by default. It hides signed-in accounts from Telegram's account lists
 Hide accounts	Hesapları gizle
 # context: Summary of the Hide accounts switch. It must say plainly that this only hides accounts from the account lists: they stay signed in and notifications follow Telegram's own settings. Nothing is signed out or deleted
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.	Aşağıda seçtiğin hesaplar Telegram'ın hesap listelerinden çıkar, ama yalnızca oralardan. Her biri oturum açık kalır, eşitlenmeye devam eder ve bildirimleri Telegram'ın kendi ayarlarını izler. Hiçbir şeyden çıkış yapılmaz ya da silinmez, kullandığın hesap da her zaman görünür.
 # context: Settings row title and the title of its list. The list shows every signed-in account with a tick box; ticked accounts are left out of Telegram's account lists
 Accounts to hide	Gizlenecek hesaplar
 # context: Switch title under Hide accounts. With it on, the hidden accounts list and the switches need Telegram's own app passcode
@@ -1511,3 +1510,12 @@ That bot token was revoked.	Bu bot jetonu iptal edilmiş.
 Wait %1$s seconds, then try again.	%1$s saniye bekleyin, sonra tekrar deneyin.
 # context: short message when Telegram refuses the sign-in with an error code of its own. %1$s is that code, in capitals, as Telegram sends it.
 Telegram refused it: %1$s	Telegram reddetti: %1$s
+Show restricted channels	Kısıtlanmış kanalları göster
+Channels, groups, bots and posts that Telegram blocks on Android with a notice like This channel can't be displayed open normally, when the server still sends them. Telegram's 18+ filter stays as it is.	Telegram'ın Android'de "Bu kanal görüntülenemiyor" gibi bir uyarıyla engellediği kanallar, gruplar, botlar ve gönderiler, sunucu yine de gönderdiğinde normal şekilde açılır. Telegram'ın 18+ filtresi olduğu gibi kalır.
+At least one account has to stay shown.	En az bir hesap görünür kalmalı.
+%1$s is hidden.	%1$s gizlendi.
+%1$s shows again.	%1$s yeniden gösteriliyor.
+Mute hidden accounts	Gizli hesapları sessize al
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Gizli bir hesap, kullandığınız hesap olmadıkça bildirim göstermez. Bunu kapatırsanız bildirimleri Telegram'ın kendi ayarlarına uyar.
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Aşağıda seçtiğiniz hesaplar Telegram'ın hesap listelerinden çıkar, ama yalnızca oradan. Her biri oturumu açık kalır ve eşitlenmeye devam eder. Hiçbir şeyden çıkış yapılmaz ya da silinmez ve kullandığınız hesap her zaman görünür. Hesap değiştiricide bir hesabı gizlemek ya da göstermek için basılı tutun, gizli olanları kapanana kadar görmek için listede yukarı kaydırın.
+muting hidden accounts	gizli hesapları sessize alma

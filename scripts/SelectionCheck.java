@@ -442,6 +442,7 @@ public final class SelectionCheck {
         require(calls.getOrDefault(OWN + "telegram/misc/MessageTime;->shown", 0) > 0
                 == (Boolean.TRUE.equals(flags.get("messageSeconds")) || Boolean.TRUE.equals(flags.get("keepDeleted"))));
         hook(calls, flags, "allowChatBlur", "misc/ChatBlur", "allowed");
+        hook(calls, flags, "showRestricted", "misc/Restrictions", "ignore");
         hook(calls, flags, "voiceOneAtATime", "misc/VoicePlaylist", "queue");
         hook(calls, flags, "lockedVoice", "misc/LockedVoice", "refuse");
         hook(calls, flags, "noHaptics", "misc/Haptics", "tap");

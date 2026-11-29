@@ -9,12 +9,17 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 import java.util.Arrays;
@@ -78,6 +83,7 @@ public class HiddenAccountsTest {
 
     @After public void tearDown() {
         HiddenAccounts.hide(new HashSet<>());
+        HiddenAccounts.revealed = false;
         HiddenAccounts.telegram = original;
         PatchFamilyForTests.reset();
         PatchFamilyForTests.resetCapabilities();
@@ -86,6 +92,74 @@ public class HiddenAccountsTest {
 
     private Set<Long> ids(Long... ids) {
         return new HashSet<>(Arrays.asList(ids));
+    }
+
+    /** A switcher row for [slot], as Telegram's switcher hands it over. */
+    private View row(int slot) {
+        View row = new View(RuntimeEnvironment.getApplication());
+        HiddenAccounts.switcherRow(row, slot, new Object());
+        return row;
+    }
+
+    private static void swipe(View row, float from, float to) {
+        long now = SystemClock.uptimeMillis();
+        row.dispatchTouchEvent(MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, 10, from, 0));
+        row.dispatchTouchEvent(MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_MOVE, 10, to, 0));
+    }
+
+    @Test public void aLongPressInTheSwitcherHidesAnAccountAndAnotherShowsItAgain() {
+        Settings.HIDE_ACCOUNTS.save(true);
+        HiddenAccounts.switcherOpened(new Object(), new View(RuntimeEnvironment.getApplication()));
+        assertTrue(row(0).performLongClick());
+        assertEquals(ids(1000L), HiddenAccounts.hidden());
+        assertFalse(HiddenAccounts.activated(0));
+        row(0).performLongClick();
+        assertEquals(ids(), HiddenAccounts.hidden());
+        assertTrue(HiddenAccounts.activated(0));
+    }
+
+    @Test public void theSwitcherWontHideTheLastAccount() {
+        Settings.HIDE_ACCOUNTS.save(true);
+        HiddenAccounts.hide(ids(1000L, 3000L));
+        row(1).performLongClick();
+        assertEquals("the toast says so instead", ids(1000L, 3000L), HiddenAccounts.hidden());
+    }
+
+    @Test public void swipingUpShowsTheHiddenAccountsUntilTheSwitcherOpensAfresh() {
+        Settings.HIDE_ACCOUNTS.save(true);
+        HiddenAccounts.hide(ids(1000L));
+        HiddenAccounts.switcherOpened(new Object(), new View(RuntimeEnvironment.getApplication()));
+        View row = row(1);
+        swipe(row, 500, 480);
+        assertFalse("a short move isn't a swipe", HiddenAccounts.activated(0));
+        swipe(row, 500, 300);
+        assertTrue(HiddenAccounts.activated(0));
+        HiddenAccounts.switcherOpened(new Object(), new View(RuntimeEnvironment.getApplication()));
+        assertFalse("hidden again", HiddenAccounts.activated(0));
+    }
+
+    @Test public void aHiddenAccountStaysQuietUnlessItsInUseOrMutingIsOff() {
+        Settings.HIDE_ACCOUNTS.save(true);
+        HiddenAccounts.hide(ids(1000L, 2000L));
+        assertFalse(HiddenAccounts.notifies(0));
+        assertTrue("the account in use still notifies", HiddenAccounts.notifies(1));
+        assertTrue("one not hidden notifies", HiddenAccounts.notifies(2));
+        assertFalse("an empty slot is still signed out", HiddenAccounts.notifies(3));
+        Settings.HIDDEN_ACCOUNTS_MUTE.save(false);
+        try {
+            assertTrue(HiddenAccounts.notifies(0));
+        } finally {
+            Settings.HIDDEN_ACCOUNTS_MUTE.resetToDefault();
+        }
+        Settings.HIDE_ACCOUNTS.save(false);
+        assertTrue("with Hide accounts off nothing is muted", HiddenAccounts.notifies(0));
+    }
+
+    @Test public void theSwitcherRowsAreLeftAloneWhileTheSwitchIsOff() {
+        HiddenAccounts.hide(ids(1000L));
+        View row = row(0);
+        assertFalse(row.isLongClickable());
+        assertEquals(1f, row.getAlpha(), 0f);
     }
 
     @Test public void withTheSwitchOffEveryAccountShows() {

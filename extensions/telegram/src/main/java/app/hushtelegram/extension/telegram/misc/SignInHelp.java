@@ -41,7 +41,7 @@ import java.util.List;
  * what decides it is the install's signature, which Pause doesn't change.
  */
 public final class SignInHelp {
-    static final String GUIDE_URL = "https://github.com/SysAdminDoc/HushTelegram#your-telegram-account";
+    static final String GUIDE_URL = "https://github.com/wbydc/TelegramPatches#your-telegram-account";
     /** Where to go by hand, without the section, so the toast stays inside two lines. */
     static final String GUIDE_ADDRESS = GUIDE_URL.substring(GUIDE_URL.indexOf("://") + 3, GUIDE_URL.indexOf('#'));
     static final String SEND_CODE = "org.telegram.tgnet.TLRPC$TL_auth_sendCode";

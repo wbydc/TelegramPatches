@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/version-0.0.24-7CE6C4" alt="Version 0.0.24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
-  <img src="https://img.shields.io/badge/Telegram-13.2.1%20Play%20%7C%2013.2.0%20telegram.org-2AABEE" alt="Telegram 13.2.1 from Google Play and 13.2.0 from telegram.org">
+  <img src="https://img.shields.io/badge/Telegram-13.2.1%20Play-2AABEE" alt="Telegram 13.2.1 from Google Play">
   <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.5.0%2B-8A2BE2" alt="For Morphe Manager 2.5.0 or newer">
 </p>
 
@@ -24,7 +24,7 @@ HushTelegram is a set of [Morphe](https://morphe.software) patches for Telegram 
 
 The latest release is [v0.0.24](https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.24), with 69 patches for Telegram 13.2.1 from Google Play and Telegram 13.2.0 from telegram.org. It needs Morphe Manager 2.5.0 or newer. The version badge follows the source on main, which can be ahead of the release. What changed in each version is in the [changelog](CHANGELOG.md).
 
-**[Add HushTelegram to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushTelegram)** | [Download a release](https://github.com/SysAdminDoc/HushTelegram/releases/latest) | [Browse the patches](#patches)
+**[Add HushTelegram to Morphe Manager](https://morphe.software/add-source?github=wbydc%2FTelegramPatches)** | [Download a release](https://github.com/wbydc/TelegramPatches/releases/latest) | [Browse the patches](#patches)
 
 > [!IMPORTANT]
 > Back up your signing key right after your first patch. Android only installs an update over your patched Telegram when it carries the same key, and with that key your chats and settings survive every update. In Morphe Manager open **Settings > System > Import & export > Signing key** and tap **Export**. Keep `Morphe.keystore` private, since anyone who has it can sign an APK your phone will accept. On a new phone, import it before you patch anything.
@@ -32,8 +32,8 @@ The latest release is [v0.0.24](https://github.com/SysAdminDoc/HushTelegram/rele
 ## Install
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.5.0 or newer.
-2. Open the [add-source link](https://morphe.software/add-source?github=SysAdminDoc%2FHushTelegram) on your phone to add HushTelegram as a patch source.
-3. Get Telegram 13.2.1 from [Google Play](https://play.google.com/store/apps/details?id=org.telegram.messenger) (version code 72911), or Telegram 13.2.0 from telegram.org (version code 72809) from its [Download button](https://telegram.org/android) or a mirror such as [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/). telegram.org hands out whatever is newest, so check the [checksum](#supported-telegram-builds) before you patch.
+2. Open the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches) on your phone to add HushTelegram as a patch source.
+3. Get Telegram 13.2.1 from [Google Play](https://play.google.com/store/apps/details?id=org.telegram.messenger) (version code 72911), or the same build from a mirror such as [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/). Check the [checksum](#supported-telegram-builds) before you patch.
 4. Pick the file in Morphe Manager, keep the default selection and patch. It has every patch that comes with a switch.
 5. Four patches start unselected: Use registered Telegram API credentials, Use registered Maps API key, HushTelegram icon and name, and Black and white launch logo. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
 
@@ -85,6 +85,7 @@ A few descriptions are behind the app. Since 0.0.20, `Save downloaded files` has
 | `Hide blocked users in groups` | Leaves messages from people you've blocked out of groups and supergroups you open, and keeps them from notifying you. Nothing is deleted. Starts off. Turn it on in HushTelegram settings > Conversations. |
 | `Add Repeat to the message menu` | Adds Repeat, Copy photo, Message details and Quick forward to a message's press-and-hold menu, for resending, copying and forwarding faster. All four start off. Turn them on in HushTelegram settings > Conversations. |
 | `Keep deleted messages` | Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. Your own deletes still work normally. Starts off. Turn it on in HushTelegram settings > Conversations. |
+| `Show restricted channels` | Opens channels, groups, bots and posts that Telegram's Android app blocks with a notice like "This channel can't be displayed", when the server still sends them. Telegram's 18+ filter and what the server itself withholds stay as they are. Starts off and applies after a restart. Turn it on in HushTelegram settings > Chat list. |
 | `Ask before sending a sticker` | Asks you to confirm before a sticker, GIF, voice or video message, or call goes out, so a stray tap doesn't send it. All four start off. Turn them on in HushTelegram settings > Conversations. |
 | `Translate with an outside service` | Adds Translate here to a message's menu and Translate this chat to a chat's menu. Text you turn on goes to Google's web translate, or to an AI service with your own key if you set one, one message at a time, and nothing is sent before that. With an AI service, a How to translate box lets you say how you want it done. Telegram's own translation and its Premium checks stay as they are. Starts off. Turn it on in HushTelegram settings > Conversations. |
 | `Hide messages by keyword` | Leaves messages that match your own words or regular expressions out of the groups and channels you open, with one list for groups and one for channels. Private chats and your own messages stay. Nothing is deleted, and the filters stay on the phone. Starts off. Turn it on in HushTelegram settings > Conversations. |
@@ -176,16 +177,15 @@ The About and Licenses screens link to `github.com`, `gitlab.com` and `www.gnu.o
 
 ## Supported Telegram builds
 
-The current release patches two Telegram builds, and the patched app needs Android 9 or newer. telegram.org's build is Telegram 13.2.0, `org.telegram.messenger.web` with version code 72809, and its APK carries every phone architecture. The Google Play build is Telegram 13.2.1, `org.telegram.messenger` with version code 72911, the one most people already have on their phone. The two don't always share a version, since telegram.org updates its download on its own schedule. Morphe Manager warns about any other build, the public beta included.
+This fork patches one Telegram build, and the patched app needs Android 9 or newer: the Google Play build, Telegram 13.2.1, `org.telegram.messenger` with version code 72911. telegram.org's build isn't supported. Morphe Manager warns about any other build, the public beta included.
 
 SHA-256 of the stock APKs the release was checked against:
 
 ```text
-web    2d1fe6650578aa4e3437c9e775a7e849837f604a7294c6bd66f971d6ba13470e
 play   1d444a7ee2579257b4a86530e5014ee066c5690c4ff505e3a43b3658af2aea22
 ```
 
-On Windows, check yours with `Get-FileHash -Algorithm SHA256 .\Telegram.apk`. Each [release](https://github.com/SysAdminDoc/HushTelegram/releases) also ships `SHA256SUMS.txt` for its `.mpp` bundle, which is a patch bundle and not a Telegram APK.
+On Windows, check yours with `Get-FileHash -Algorithm SHA256 .\Telegram.apk`. Each [release](https://github.com/wbydc/TelegramPatches/releases) also ships `SHA256SUMS.txt` for its `.mpp` bundle, which is a patch bundle and not a Telegram APK.
 
 ## Building from source
 

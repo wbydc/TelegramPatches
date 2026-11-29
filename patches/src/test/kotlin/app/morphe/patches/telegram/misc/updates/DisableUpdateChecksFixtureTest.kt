@@ -44,8 +44,7 @@ class DisableUpdateChecksFixtureTest {
     @Test
     fun `the web build's update check is hooked, and the Play build has none to hook`() {
         val builds = Fixtures.declaredBuilds()
-        assertTrue("both distributions are declared", builds.any { it.name.startsWith("telegram-web-") } &&
-            builds.any { it.name.startsWith("telegram-play-") })
+        assertTrue("the Play build is declared", builds.any { it.name.startsWith("telegram-play-") })
         for (build in builds) {
             val where = build.name
             val classes = FixtureDex.classes(build, setOf(MAIN_ACTIVITY, sharedConfig))

@@ -136,7 +136,7 @@ val hideFolderCountersPatch = bytecodePatch(
         val accounts = if (unhidden == null) resolveHiddenAccounts() else null
         val noAccounts = accounts?.let {
             it.missing ?: try {
-                writeHiddenAccountsStubs()
+                writeHiddenAccountsStubs(it.plan)
                 null
             } catch (failed: Exception) {
                 "the account hider's stubs don't build (${failed.javaClass.simpleName}: ${failed.message})"
@@ -181,6 +181,13 @@ val hideFolderCountersPatch = bytecodePatch(
             if (noAccounts == null) {
                 accounts?.plan?.let { applyHiddenAccounts(it) }
                 if (accounts != null) enableCapability("hiddenAccounts")
+                if (accounts?.plan?.mute != null) enableCapability("hiddenMute")
+                accounts?.plan?.muteGap?.let {
+                    patchLog.warning("Hide folder tab counters: $it. Hide accounts goes on without muting hidden accounts.")
+                }
+                accounts?.plan?.switcherGap?.let {
+                    patchLog.warning("Hide folder tab counters: $it. Hide accounts goes on without long press and swipe up in the account switcher.")
+                }
             } else {
                 patchLog.warning("Hide folder tab counters: $noAccounts. Hidden chats go on without Hide accounts.")
             }

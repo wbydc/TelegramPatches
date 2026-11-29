@@ -136,7 +136,7 @@ public class SignInHelpTest {
         Intent started = Shadows.shadowOf(activity).getNextStartedActivity();
         assertNotNull(started);
         assertEquals(Intent.ACTION_VIEW, started.getAction());
-        assertEquals("https://github.com/SysAdminDoc/HushTelegram#your-telegram-account", started.getDataString());
+        assertEquals("https://github.com/wbydc/TelegramPatches#your-telegram-account", started.getDataString());
     }
 
     @After

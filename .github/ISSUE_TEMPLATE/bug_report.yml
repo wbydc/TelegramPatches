@@ -10,9 +10,9 @@ body:
 
         Thanks for taking the time to report this. Before you start:
 
-        - **Check whether it's already reported.** Search the [open and closed bug reports](https://github.com/SysAdminDoc/HushTelegram/issues?q=is%3Aissue%20label%3Abug). If yours was closed and it still happens, comment on it and we'll reopen it. GitHub doesn't let the person who reported something reopen it.
+        - **Check whether it's already reported.** Search the [open and closed bug reports](https://github.com/wbydc/TelegramPatches/issues?q=is%3Aissue%20label%3Abug). If yours was closed and it still happens, comment on it and we'll reopen it. GitHub doesn't let the person who reported something reopen it.
         - **Patching stopped with an error?** Say which Telegram version you picked. The desktop scripts write a public patch summary you can attach below. Keep raw patching reports and configured APKs private because they can contain credentials.
-        - **Stuck right after typing your phone number?** Telegram's server doesn't accept a sign-in from a patched app that still has the built-in API ID. The README's [Your Telegram account](https://github.com/SysAdminDoc/HushTelegram#your-telegram-account) section shows how to patch with your own, which fixes it.
+        - **Stuck right after typing your phone number?** Telegram's server doesn't accept a sign-in from a patched app that still has the built-in API ID. The README's [Your Telegram account](https://github.com/wbydc/TelegramPatches#your-telegram-account) section shows how to patch with your own, which fixes it.
   - type: input
     id: versions
     attributes:

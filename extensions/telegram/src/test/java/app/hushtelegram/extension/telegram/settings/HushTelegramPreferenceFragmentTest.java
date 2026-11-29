@@ -155,6 +155,7 @@ public class HushTelegramPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.HIDE_PHONE_NUMBER, "Hide phone number");
         ROW_TITLES.put(PatchFamily.MESSAGE_SECONDS, "Message times with seconds");
         ROW_TITLES.put(PatchFamily.ALLOW_CHAT_BLUR, "Allow chat blur on slower phones");
+        ROW_TITLES.put(PatchFamily.SHOW_RESTRICTED, "Show restricted channels");
         ROW_TITLES.put(PatchFamily.VOICE_ONE_AT_A_TIME, "Play voice messages one at a time");
         ROW_TITLES.put(PatchFamily.NO_HAPTICS, "Stop vibrations on taps");
         ROW_TITLES.put(PatchFamily.REACTION_EFFECTS_OFF, "Turn off reaction effects");
@@ -1708,7 +1709,7 @@ public class HushTelegramPreferenceFragmentTest {
             assertEquals("Hide accounts", String.valueOf(hide.getTitle()));
             String summary = String.valueOf(hide.getSummary());
             assertTrue(summary, summary.contains("stays signed in"));
-            assertTrue(summary, summary.contains("notifications follow Telegram's own settings"));
+            assertTrue(summary, summary.contains("long press an account to hide or show it"));
             Preference row = page.findPreference(HushTelegramPreferenceFragment.HIDDEN_ACCOUNTS_ROW);
             assertEquals("No accounts hidden yet.", String.valueOf(row.getSummary()));
 

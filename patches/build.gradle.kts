@@ -696,10 +696,10 @@ patches {
     about {
         name = "HushTelegram"
         description = "HushTelegram patches for Telegram, built for Morphe. No sponsored messages, search ads or video ads, no read time or Premium screen reports, and no update prompts that a patched build can't install."
-        source = "https://github.com/SysAdminDoc/HushTelegram"
-        author = "SysAdminDoc"
-        contact = "https://github.com/SysAdminDoc/HushTelegram/issues"
-        website = "https://github.com/SysAdminDoc/HushTelegram"
+        source = "https://github.com/wbydc/TelegramPatches"
+        author = "SysAdminDoc, wbydc"
+        contact = "https://github.com/wbydc/TelegramPatches/issues"
+        website = "https://github.com/wbydc/TelegramPatches"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }

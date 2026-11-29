@@ -1257,7 +1257,6 @@ the Administrators filter	o filtro de administradores
 # context: Switch title on the Chat list page under Hide folder tab counters, off by default. It hides signed-in accounts from Telegram's account lists
 Hide accounts	Ocultar contas
 # context: Summary of the Hide accounts switch. It must say plainly that this only hides accounts from the account lists: they stay signed in and notifications follow Telegram's own settings. Nothing is signed out or deleted
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.	As contas que você escolher abaixo saem das listas de contas do Telegram, mas só de lá. Cada uma continua conectada, continua sincronizando e suas notificações seguem as configurações do próprio Telegram. Nada é desconectado ou apagado, e a conta que você está usando sempre aparece.
 # context: Settings row title and the title of its list. The list shows every signed-in account with a tick box; ticked accounts are left out of Telegram's account lists
 Accounts to hide	Contas para ocultar
 # context: Switch title under Hide accounts. With it on, the hidden accounts list and the switches need Telegram's own app passcode
@@ -1508,3 +1507,12 @@ That bot token was revoked.	Esse token de bot foi revogado.
 Wait %1$s seconds, then try again.	Aguarde %1$s segundos e tente de novo.
 # context: short message when Telegram refuses the sign-in with an error code of its own. %1$s is that code, in capitals, as Telegram sends it.
 Telegram refused it: %1$s	O Telegram recusou: %1$s
+Show restricted channels	Mostrar canais restritos
+Channels, groups, bots and posts that Telegram blocks on Android with a notice like This channel can't be displayed open normally, when the server still sends them. Telegram's 18+ filter stays as it is.	Canais, grupos, bots e publicações que o Telegram bloqueia no Android com um aviso como "Este canal não pode ser exibido" abrem normalmente quando o servidor ainda os envia. O filtro +18 do Telegram continua como está.
+At least one account has to stay shown.	Pelo menos uma conta precisa continuar visível.
+%1$s is hidden.	%1$s está oculta.
+%1$s shows again.	%1$s aparece de novo.
+Mute hidden accounts	Silenciar contas ocultas
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Uma conta oculta não mostra notificações, a menos que seja a que você está usando. Desligue isto e as notificações dela seguem as configurações do próprio Telegram.
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	As contas que você escolher abaixo saem das listas de contas do Telegram, mas só delas. Cada uma continua conectada e sincronizando. Nada é desconectado ou apagado, e a conta que você está usando sempre aparece. No seletor de contas, toque e segure uma conta para ocultá-la ou mostrá-la, e deslize para cima na lista para ver as ocultas até ela fechar.
+muting hidden accounts	silenciar contas ocultas

@@ -374,7 +374,8 @@ internal fun launchFolderHosts(build: File): List<ClassDef> = LAUNCH_FOLDER_HOST
     val wanted = mutableSetOf(list, MESSAGES_CONTROLLER, LOCAL_FILTER, USER_CONFIG, "Lorg/telegram/tgnet/TLRPC\$Dialog;",
         "Lorg/telegram/messenger/NotificationCenter;", "Lorg/telegram/messenger/MessagesStorage;",
         "Lorg/telegram/messenger/DispatchQueue;", ARCHIVE_ROW, SHARED_CONFIG, TL_CHAT,
-        "Lorg/telegram/messenger/R\$string;", "Lorg/telegram/messenger/LocaleController;")
+        "Lorg/telegram/messenger/R\$string;", "Lorg/telegram/messenger/LocaleController;",
+        "Lorg/telegram/messenger/NotificationsController;")
     for (instruction in tabs.body()) {
         val field = (instruction as? ReferenceInstruction)?.reference as? com.android.tools.smali.dexlib2.iface.reference.FieldReference ?: continue
         if (field.origDefiningClass == list || field.origDefiningClass.startsWith("Lorg/telegram/ui/")) {

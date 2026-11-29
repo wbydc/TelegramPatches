@@ -118,7 +118,7 @@ import app.hushtelegram.extension.telegram.misc.UnifiedPush;
 public final class HushTelegramPreferenceFragment extends AbstractPreferenceFragment
         implements ReleaseCheck.Listener {
     /** The repository as a link, and as a person reads it. ExtensionHostsTest reads the link. */
-    static final String SOURCE_URL = "https://github.com/SysAdminDoc/HushTelegram";
+    static final String SOURCE_URL = "https://github.com/wbydc/TelegramPatches";
     static final String SOURCE_ADDRESS = SOURCE_URL.substring(SOURCE_URL.indexOf("://") + 3);
     /** Where Support HushTelegram goes: the maintainer's Ko-fi page. */
     static final String SUPPORT_URL = "https://ko-fi.com/X8K126YVER";
@@ -548,8 +548,9 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             if (PatchFamily.Capability.HIDDEN_ACCOUNTS.installed()) {
                 SwitchPreference hideAccounts = toggle(context, Settings.HIDE_ACCOUNTS, L10n.t("Hide accounts"),
                         L10n.t("The accounts you pick below leave Telegram's account lists, but only there. Each one stays "
-                                + "signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is "
-                                + "signed out or deleted, and the account you're using always shows."));
+                                + "signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using "
+                                + "always shows. In the account switcher, long press an account to hide or show it, and swipe "
+                                + "up on the list to see the hidden ones until it closes."));
                 hideAccounts.setOnPreferenceChangeListener((row, value) -> {
                     if (Boolean.FALSE.equals(value) && accountsLockOn()) {
                         // Showing the hidden accounts again takes the passcode, or the switch would be the way round it.
@@ -560,6 +561,11 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                 });
                 folderTabs.addPreference(hideAccounts);
                 folderTabs.addPreference(hiddenAccountsRow(context));
+                if (PatchFamily.Capability.HIDDEN_MUTE.installed()) {
+                    folderTabs.addPreference(toggle(context, Settings.HIDDEN_ACCOUNTS_MUTE, L10n.t("Mute hidden accounts"),
+                            L10n.t("A hidden account shows no notifications unless it's the one you're using. Turn this off "
+                                    + "and its notifications follow Telegram's own settings.")));
+                }
                 if (PatchFamily.Capability.HIDDEN_PASSCODE.installed()) {
                     SwitchPreference lock = toggle(context, Settings.HIDDEN_ACCOUNTS_LOCK, L10n.t("Passcode for hidden accounts"),
                             L10n.t("Opening the list of hidden accounts, and turning off Hide accounts or this switch, asks for "
@@ -726,6 +732,12 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             on(pages, PatchFamily.REVEAL_SPOILERS).addPreference(toggle(context, Settings.REVEAL_SPOILERS, L10n.t("Reveal spoilers"),
                     PatchFamily.REVEAL_SPOILERS.coverageSummary(L10n.t("Spoiler text, photos and videos show right away without a tap. View-once media, "
                             + "sensitive content and login codes stay covered."))));
+        }
+        if (build.contains(PatchFamily.SHOW_RESTRICTED)) {
+            on(pages, PatchFamily.SHOW_RESTRICTED).addPreference(toggle(context, Settings.SHOW_RESTRICTED, L10n.t("Show restricted channels"),
+                    PatchFamily.SHOW_RESTRICTED.coverageSummary(L10n.t("Channels, groups, bots and posts that Telegram blocks on Android with a notice "
+                            + "like This channel can't be displayed open normally, when the server still sends them. Telegram's 18+ filter stays "
+                            + "as it is."))));
         }
         if (build.contains(PatchFamily.FORWARD_HIDE_SENDER)) {
             on(pages, PatchFamily.FORWARD_HIDE_SENDER).addPreference(toggle(context, Settings.FORWARD_HIDE_SENDER, L10n.t("Hide sender names when forwarding"),

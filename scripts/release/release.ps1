@@ -68,7 +68,7 @@ param(
     [string[]]$Walk,
     # index: a file holding the text Morphe Manager shows for the bundle.
     [string]$Description,
-    [string]$Repository = 'SysAdminDoc/HushTelegram',
+    [string]$Repository = 'wbydc/TelegramPatches',
     # The checkout to release. This script's own by default; the stage order tests point it at a
     # scratch repository.
     [string]$Root

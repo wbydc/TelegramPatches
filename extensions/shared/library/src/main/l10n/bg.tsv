@@ -1256,7 +1256,6 @@ the Administrators filter	филтърът „Администратори“
 # context: Switch title on the Chat list page under Hide folder tab counters, off by default. It hides signed-in accounts from Telegram's account lists
 Hide accounts	Скриване на акаунти
 # context: Summary of the Hide accounts switch. It must say plainly that this only hides accounts from the account lists: they stay signed in and notifications follow Telegram's own settings. Nothing is signed out or deleted
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.	Акаунтите, които избереш по-долу, изчезват от списъците с акаунти в Telegram, но само от тях. Всеки остава влязъл, продължава да се синхронизира, а известията му следват собствените настройки на Telegram. Нищо не се излиза и не се изтрива, а акаунтът, който използваш, винаги се показва.
 # context: Settings row title and the title of its list. The list shows every signed-in account with a tick box; ticked accounts are left out of Telegram's account lists
 Accounts to hide	Акаунти за скриване
 # context: Switch title under Hide accounts. With it on, the hidden accounts list and the switches need Telegram's own app passcode
@@ -1507,3 +1506,12 @@ That bot token was revoked.	Този токен на бот е отменен.
 Wait %1$s seconds, then try again.	Изчакайте %1$s секунди и опитайте пак.
 # context: short message when Telegram refuses the sign-in with an error code of its own. %1$s is that code, in capitals, as Telegram sends it.
 Telegram refused it: %1$s	Telegram отказа: %1$s
+Show restricted channels	Показване на ограничени канали
+Channels, groups, bots and posts that Telegram blocks on Android with a notice like This channel can't be displayed open normally, when the server still sends them. Telegram's 18+ filter stays as it is.	Канали, групи, ботове и публикации, които Telegram блокира в Android с известие като „Този канал не може да бъде показан“, се отварят нормално, когато сървърът все пак ги изпраща. Филтърът 18+ на Telegram остава какъвто е.
+At least one account has to stay shown.	Поне един профил трябва да остане видим.
+%1$s is hidden.	%1$s е скрит.
+%1$s shows again.	%1$s се показва отново.
+Mute hidden accounts	Заглушаване на скритите профили
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Скритият профил не показва известия, освен ако не е този, който използвате. Изключете това и известията му ще следват собствените настройки на Telegram.
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Профилите, които изберете по-долу, изчезват от списъците с профили на Telegram, но само оттам. Всеки остава влязъл и продължава да се синхронизира. Нищо не се излиза и не се изтрива, а профилът, който използвате, винаги се показва. В превключвателя на профили задръжте профил, за да го скриете или покажете, и плъзнете нагоре по списъка, за да видите скритите, докато се затвори.
+muting hidden accounts	заглушаване на скритите профили

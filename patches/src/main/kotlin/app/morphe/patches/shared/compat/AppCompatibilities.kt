@@ -79,19 +79,5 @@ internal object AppCompatibilities {
                 ),
             ),
         ),
-        Compatibility(
-            name = "Telegram (telegram.org)",
-            packageName = TELEGRAM_WEB_PACKAGE,
-            apkFileType = ApkFileType.APK,
-            appIconColor = TELEGRAM_COLOR,
-            signatures = setOf(TELEGRAM_SIGNER_SHA256),
-            targets = listOf(
-                AppTarget(
-                    version = TELEGRAM_TARGET_VERSION,
-                    versionCodes = mapOf(SupportedAbi.ARM64_V8A to TELEGRAM_TARGET_VERSION_CODE),
-                    minSdk = TELEGRAM_TARGET_MIN_SDK,
-                ),
-            ),
-        ),
     )
 }

@@ -426,7 +426,7 @@ public class ReleaseCheckTest {
         ReleaseCheck.run(NOW);
 
         assertEquals(1, github.asked.size());
-        assertEquals("https://api.github.com/repos/SysAdminDoc/HushTelegram/releases/latest",
+        assertEquals("https://api.github.com/repos/wbydc/TelegramPatches/releases/latest",
                 github.asked.get(0).toExternalForm());
         Map<String, String> expected = new LinkedHashMap<>();
         expected.put("Accept", "application/vnd.github+json");
@@ -468,7 +468,7 @@ public class ReleaseCheckTest {
         assertEquals(Result.HTTP_ERROR, ReleaseCheck.fetch(nowhere, "0.1.8").result);
 
         FakeGitHub loop = new FakeGitHub().always(
-                Reply.status(307).header("Location", "https://api.github.com/repos/SysAdminDoc/HushTelegram/releases/latest"));
+                Reply.status(307).header("Location", "https://api.github.com/repos/wbydc/TelegramPatches/releases/latest"));
         assertEquals(Result.HTTP_ERROR, ReleaseCheck.fetch(loop, "0.1.8").result);
         assertEquals(ReleaseCheck.MAX_REDIRECTS + 1, loop.asked.size());
 
