@@ -321,7 +321,8 @@ public final class SettingsBackup {
             Settings.SIGN_IN_PROXY,
             Settings.MY_MESSAGES,
             Settings.ADMIN_TOOLS,
-            Settings.TEXT_DIRECTION));
+            Settings.TEXT_DIRECTION,
+            Settings.PROFILE_TAB_SWITCH));
 
     /**
      * The text a file carries besides the switches: the message filters, each list as a JSON array

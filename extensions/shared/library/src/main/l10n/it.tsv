@@ -2575,3 +2575,7 @@ At least one account has to stay shown.	Almeno un account deve restare visibile.
 Mute hidden accounts	Silenzia gli account nascosti
 A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Un account nascosto non mostra notifiche, a meno che non sia quello che stai usando. Disattiva questa opzione e le sue notifiche seguiranno le impostazioni di Telegram.
 muting hidden accounts	silenziamento degli account nascosti
+# context: Double tap to switch accounts, a switch on Chat list (off by default), its summary, and the short message when no other account can be switched to. Profile is the main screen's bottom tab; Hide accounts is the switch of that name.
+Double tap to switch accounts	Doppio tocco per cambiare account
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Un doppio tocco sulla scheda Profilo passa al tuo account successivo e torna alla scheda in cui eri. Con Nascondi account attivo, gli account nascosti vengono saltati.
+No other account to switch to.	Non c'è un altro account a cui passare.

@@ -2575,3 +2575,7 @@ Larger	Daha büyük
 %1$s. A bigger size shows fewer, bigger stickers in the sticker panel and its search. A chat picks this up the next time you open it.	%1$s. Daha büyük bir boyut, çıkartma panelinde ve aramasında daha az ama daha büyük çıkartma gösterir. Bir sohbet bunu bir sonraki açışınızda uygular.
 # context: Lowercase noun phrase in a status line. It names the part of Change sticker size that sets how big stickers show in the sticker panel.
 sticker size in the sticker panel	çıkartma panelindeki çıkartma boyutu
+# context: Double tap to switch accounts, a switch on Chat list (off by default), its summary, and the short message when no other account can be switched to. Profile is the main screen's bottom tab; Hide accounts is the switch of that name.
+Double tap to switch accounts	Hesap değiştirmek için çift dokun
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Profil sekmesine çift dokunmak sonraki hesabına geçer ve bulunduğun sekmeye geri döner. Hesapları gizle açıkken gizli hesaplar atlanır.
+No other account to switch to.	Geçilecek başka hesap yok.

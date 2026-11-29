@@ -688,6 +688,42 @@
       "options": []
     },
     {
+      "name": "Double tap to switch accounts",
+      "description": "A double tap on the Profile tab at the bottom of the main screen switches to your next signed-in account and comes back to the tab you were on. With Hide accounts on, the accounts it hides are skipped. A single tap works as before. Starts off. Turn it on in HushTelegram settings > Chat list.",
+      "category": "Chats",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTelegram settings"
+      ],
+      "compatiblePackages": {
+        "org.telegram.messenger": [
+          "13.3.1"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Telegram",
+          "packageName": "org.telegram.messenger",
+          "description": null,
+          "appIconColor": 2796526,
+          "signatures": [
+            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
+          ],
+          "targets": [
+            {
+              "version": "13.3.1",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 73461
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Exact numbers",
       "description": "Shows member, subscriber, view, reply and reaction counts in full, like 12,345 instead of 12.3K. Starts off. Turn it on in HushTelegram settings > Look and feel.",
       "category": "Interface",

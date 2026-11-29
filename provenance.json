@@ -465,6 +465,7 @@
         "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/misc/AdminTools.java",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/mymessages/**",
         "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/misc/TextDirection.java",
+        "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/misc/ProfileTabSwitch.java",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/textdirection/**",
         "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/misc/ChatPreview.java",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/chatpreview/**",

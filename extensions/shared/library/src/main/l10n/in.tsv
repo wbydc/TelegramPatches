@@ -2575,3 +2575,7 @@ Larger	Lebih besar
 %1$s. A bigger size shows fewer, bigger stickers in the sticker panel and its search. A chat picks this up the next time you open it.	%1$s. Ukuran yang lebih besar menampilkan lebih sedikit stiker, tetapi lebih besar, di panel stiker dan pencariannya. Obrolan menerapkannya saat Anda membukanya lagi.
 # context: Lowercase noun phrase in a status line. It names the part of Change sticker size that sets how big stickers show in the sticker panel.
 sticker size in the sticker panel	ukuran stiker di panel stiker
+# context: Double tap to switch accounts, a switch on Chat list (off by default), its summary, and the short message when no other account can be switched to. Profile is the main screen's bottom tab; Hide accounts is the switch of that name.
+Double tap to switch accounts	Ketuk dua kali untuk ganti akun
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Ketuk dua kali tab Profil untuk beralih ke akun berikutnya dan kembali ke tab tempat kamu tadi. Jika Sembunyikan akun aktif, akun yang disembunyikan dilewati.
+No other account to switch to.	Tidak ada akun lain untuk dipilih.

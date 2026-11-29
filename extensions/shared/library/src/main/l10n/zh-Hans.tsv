@@ -2576,3 +2576,7 @@ At least one account has to stay shown.	至少要保留一个账号可见。
 Mute hidden accounts	将隐藏账号静音
 A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	隐藏的账号不会显示通知，除非你正在使用它。关闭此项后，它的通知将遵循 Telegram 自身的设置。
 muting hidden accounts	隐藏账号静音
+# context: Double tap to switch accounts, a switch on Chat list (off by default), its summary, and the short message when no other account can be switched to. Profile is the main screen's bottom tab; Hide accounts is the switch of that name.
+Double tap to switch accounts	双击切换账号
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	双击“个人资料”标签页会切换到你的下一个账号，并回到你之前所在的标签页。开启“隐藏账号”时，会跳过隐藏的账号。
+No other account to switch to.	没有其他可切换的账号。

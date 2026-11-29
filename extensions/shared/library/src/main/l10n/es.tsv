@@ -2575,3 +2575,7 @@ Larger	Más grande
 %1$s. A bigger size shows fewer, bigger stickers in the sticker panel and its search. A chat picks this up the next time you open it.	%1$s. Un tamaño mayor muestra menos stickers, pero más grandes, en el panel de stickers y en su búsqueda. Un chat lo aplica la próxima vez que lo abras.
 # context: Lowercase noun phrase in a status line. It names the part of Change sticker size that sets how big stickers show in the sticker panel.
 sticker size in the sticker panel	tamaño de los stickers en el panel de stickers
+# context: Double tap to switch accounts, a switch on Chat list (off by default), its summary, and the short message when no other account can be switched to. Profile is the main screen's bottom tab; Hide accounts is the switch of that name.
+Double tap to switch accounts	Doble toque para cambiar de cuenta
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Un doble toque en la pestaña Perfil cambia a tu siguiente cuenta y vuelve a la pestaña en la que estabas. Con Ocultar cuentas activado, se saltan las cuentas ocultas.
+No other account to switch to.	No hay otra cuenta a la que cambiar.

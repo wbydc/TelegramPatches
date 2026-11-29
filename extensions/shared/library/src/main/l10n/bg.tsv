@@ -2571,3 +2571,7 @@ Larger	По-голям
 %1$s. A bigger size shows fewer, bigger stickers in the sticker panel and its search. A chat picks this up the next time you open it.	%1$s. По-големият размер показва по-малко, но по-големи стикери в панела със стикери и в търсенето му. Чатът го отчита при следващото отваряне.
 # context: Lowercase noun phrase in a status line. It names the part of Change sticker size that sets how big stickers show in the sticker panel.
 sticker size in the sticker panel	размер на стикерите в панела със стикери
+# context: Double tap to switch accounts, a switch on Chat list (off by default), its summary, and the short message when no other account can be switched to. Profile is the main screen's bottom tab; Hide accounts is the switch of that name.
+Double tap to switch accounts	Двойно докосване за смяна на акаунта
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойно докосване на раздела „Профил“ превключва към следващия ви акаунт и ви връща в раздела, в който бяхте. При включено „Скриване на акаунти“ скритите акаунти се пропускат.
+No other account to switch to.	Няма друг акаунт, към който да превключите.

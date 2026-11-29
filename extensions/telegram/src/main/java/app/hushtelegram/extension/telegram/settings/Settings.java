@@ -845,6 +845,13 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtelegram_text_direction", FALSE);
 
     /**
+     * A double tap on the Profile tab switches to the next signed-in account, skipping the ones
+     * Hide accounts hides while it's on, and comes back to the tab the first tap left. Off by default.
+     */
+    public static final BooleanSetting PROFILE_TAB_SWITCH =
+            new BooleanSetting("hushtelegram_profile_tab_switch", FALSE);
+
+    /**
      * The phone number screen always shows Telegram's proxy button, which it otherwise keeps for
      * countries where Telegram is blocked, so a proxy can be set before signing in (#66). On by
      * default.

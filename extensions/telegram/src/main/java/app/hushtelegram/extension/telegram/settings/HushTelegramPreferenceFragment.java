@@ -858,6 +858,12 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                                 + "downloading, so your downloads are one tap away. Hide Downloads button wins.")));
             }
         }
+        if (build.contains(PatchFamily.PROFILE_TAB_SWITCH)) {
+            on(pages, PatchFamily.PROFILE_TAB_SWITCH).addPreference(toggle(context, Settings.PROFILE_TAB_SWITCH,
+                    L10n.t("Double tap to switch accounts"),
+                    PatchFamily.PROFILE_TAB_SWITCH.coverageSummary(L10n.t("A double tap on the Profile tab switches to your next "
+                            + "account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped."))));
+        }
         if (build.contains(PatchFamily.PROXY_MENU)) {
             on(pages, PatchFamily.PROXY_MENU).addPreference(toggle(context, Settings.PROXY_MENU, L10n.t("Proxy in the chat list menu"),
                     PatchFamily.PROXY_MENU.coverageSummary(L10n.t("The menu at the top of the chat list always has Proxy, so your "
