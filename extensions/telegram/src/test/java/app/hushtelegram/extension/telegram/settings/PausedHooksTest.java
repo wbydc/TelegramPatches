@@ -587,6 +587,8 @@ public class PausedHooksTest {
         probes.put(PatchFamily.MY_MESSAGES, Arrays.asList(
                 () -> app.hushtelegram.extension.telegram.misc.MyMessagesForTests.active(),
                 PausedHooksTest::deleteMineOffered));
+        probes.put(PatchFamily.PROFILE_TAB_SWITCH, Collections.singletonList(
+                () -> app.hushtelegram.extension.telegram.misc.ProfileTabSwitchForTests.active()));
         probes.put(PatchFamily.TEXT_DIRECTION, Collections.singletonList(
                 () -> app.hushtelegram.extension.telegram.misc.TextDirectionForTests.active()));
         probes.put(PatchFamily.LYRICS, Arrays.asList(
