@@ -191,6 +191,12 @@ Every HushTelegram release, newest first.
 * **Telegram:** Importing settings now does what flipping each switch by hand does. The chat list sorts and counts again, folder tabs and chat pictures redraw, Do Not Disturb starts off, and the VPN proxy switch, Keep-Alive Service, powered off accounts, home screen shortcut and IPv4 or IPv6 choice take effect right away. Some of them waited for a restart before. The Chats to hide and Accounts to hide rows also show as locked as soon as a file turns their passcode on.
 * **Telegram:** The key for your **Ask assistant** service is stored encrypted with a key in Android's Keystore now, like the AI translation key. A key saved by an older build gets encrypted the first time Telegram reads it.
 
+## 0.1.1 (2026-11-30)
+
+### Fixed
+
+* **Telegram:** **Preview private channels** works on Telegram 13.3.1. A channel link used to join the channel, say it couldn't be opened for a preview and leave you joined; it now opens the channel with its Join bar, and going back leaves it.
+
 ## 0.1.0 (2026-11-29)
 
 ### Added
