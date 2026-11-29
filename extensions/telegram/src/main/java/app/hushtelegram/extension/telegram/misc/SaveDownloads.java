@@ -32,11 +32,11 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
@@ -69,8 +69,9 @@ import app.hushtelegram.extension.telegram.settings.Settings;
  * second switch, off until turned on, lets that last kind through (#29), and with it photos and
  * videos from such a chat too, since Save to gallery is gone there. A third, also off until turned
  * on, lets view-once and self-destructing photos, videos, voice and round videos through (#9).
- * Telegram keeps those encrypted, so their copy is decrypted on the way, see {@link #open}. No
- * switch lets anything out of a secret chat. On Android 9 and 10 with storage access, Telegram's
+ * Telegram keeps those encrypted, so their copy is decrypted on the way, see {@link #open}. A
+ * fourth, off until turned on, lets a secret chat's through as well, on top of the second (#82).
+ * On Android 9 and 10 with storage access, Telegram's
  * folder is already shared, so there's nothing to copy. What to copy narrows all of it to the kinds
  * ticked there, read from the copy's name (#57), see {@link #kind}.
  *
@@ -83,9 +84,12 @@ import app.hushtelegram.extension.telegram.settings.Settings;
  *
  * <p>Telegram keeps a document under its own name in Telegram Files, and a document it has no
  * saved path for counts as downloaded when a file of that name and size is already there. Another
- * document of the same name and size then opens the earlier one's file without downloading. The
- * patch reports that at FileLoadOperation.onFinishLoadingFile, see {@link #finishing}, and such a
- * file isn't copied, since it may not be this document's.
+ * document of the same name and size then opens the earlier one's file without downloading, and
+ * Telegram saves that file as its path, so the document's next load finds it there too. The patch
+ * reports every finish that downloaded nothing at FileLoadOperation.onFinishLoadingFile, see
+ * {@link #finishing}, and unless it carries the downloader's own name such a file isn't copied,
+ * since it may not be this document's. That holds back a document Telegram already had at the
+ * path it saved, too, while one it really downloads is still copied.
  */
 public final class SaveDownloads {
     /** Where the copies go, as MediaStore writes it: the shared Download folder's Telegram folder. */
@@ -119,10 +123,10 @@ public final class SaveDownloads {
         /** Whether the message is a photo or a video, not a GIF, round video or self-destructing media. */
         boolean photoOrVideo(Object message);
 
-        /** The photo size a chat shows and Save to Gallery saves, or null. */
+        /** The photo size a chat shows and Save to Gallery saves, or null, as for anything that isn't a message. */
         Object photo(Object message);
 
-        /** Whether the message is view-once or self-destructing media, in any chat. */
+        /** Whether the message is view-once or self-destructing media, in any chat. False for anything that isn't a message. */
         boolean timedMedia(Object message);
     }
 
@@ -197,10 +201,9 @@ public final class SaveDownloads {
     public static void fileLoaded(int account, String name, File file, Object parent) {
         HookStatus.invoked(FamilyNames.SAVE_DOWNLOADS);
         try {
-            boolean found = file != null && FOUND.remove(file.getPath());
+            boolean found = name != null && file != null && takeFound(account, name, file);
             if (name == null || file == null || !Utils.settingsReady() || !Settings.SAVE_DOWNLOADS.get()) return;
-            // Under the downloader's own name it can only be this document's file.
-            if (found && !file.getName().equals(name)) {
+            if (found) {
                 HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, NOT_ITS_OWN);
                 return;
             }
@@ -222,34 +225,76 @@ public final class SaveDownloads {
         }
     }
 
-    static final String NOT_ITS_OWN = "file Telegram took by name and size without downloading, not copied";
+    static final String NOT_ITS_OWN = "file Telegram already had and didn't download, not copied";
 
-    /** More files than this waiting for their finished download means some never came, so the list starts over. */
+    /** Past this many found files waiting for their fileLoaded, the oldest goes, in case one never comes. */
     static final int MAX_FOUND = 64;
 
-    /** Files Telegram took by name and size instead of downloading, until their finished download comes. */
-    private static final Set<String> FOUND = ConcurrentHashMap.newKeySet();
+    /**
+     * Files Telegram found already there instead of downloading, under a name other than the
+     * downloader's, keyed by the account, the downloader's name for the document and the file's path,
+     * each with how many of its fileLoaded calls are still to come. Keyed by all three, since the next download starts before the last one's fileLoaded, a
+     * twin of one name and size may be downloading into the very file another twin found, and another
+     * account loading the same document may find the file this account just downloaded.
+     */
+    private static final Map<String, Integer> FOUND = new LinkedHashMap<String, Integer>() {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
+            return size() > MAX_FOUND;
+        }
+    };
 
     /**
      * Injected at the start of FileLoadOperation.onFinishLoadingFile, on Telegram's queues, ahead of
      * {@link #fileLoaded} for the same file.
      *
-     * @param pathSaveData set when Telegram stores the document under its own name and has no path saved for it
-     * @param temp         the file it downloaded into, null when it found the finished file already there
-     * @param file         the finished file
+     * @param account the account FileLoader made the operation for, the one {@link #fileLoaded} gets
+     * @param name the downloader's name for the file, the one {@link #fileLoaded} gets
+     * @param temp the file it downloaded into, null when it found the finished file already there.
+     *             An operation started again after a video preload keeps the preload's.
+     * @param file the finished file
+     * @param preload nonzero for a video preload, which Telegram finishes without a fileLoaded
      */
-    public static void finishing(Object pathSaveData, File temp, File file) {
-        if (pathSaveData == null || temp != null || file == null) return;
+    public static void finishing(int account, String name, File temp, File file, int preload) {
+        // Under the downloader's own name it can only be this document's file, and encrypted media is kept
+        // under that name plus ".enc", so neither was found by name and size. Leaving them off the list
+        // keeps the many cached files Telegram finds from pushing a waiting twin off it.
+        if (preload != 0 || name == null || file == null) return;
+        if (file.getName().equals(name) || file.getName().equals(name + ENCRYPTED)) return;
         try {
-            if (FOUND.size() >= MAX_FOUND) FOUND.clear();
-            FOUND.add(file.getPath());
+            // A download is moved into its finished file after this, so a file already there was found.
+            if (temp != null && !file.exists()) return;
+            String key = foundKey(account, name, file);
+            synchronized (FOUND) {
+                // Put back at the end, so the oldest to go is never one still waiting.
+                Integer count = FOUND.remove(key);
+                FOUND.put(key, count == null ? 1 : count + 1);
+            }
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.SAVE_DOWNLOADS, "found file", failure);
         }
     }
 
+    /** Whether [account]'s finish of [name] at [file] found it already there, taking that finish off the list. */
+    private static boolean takeFound(int account, String name, File file) {
+        String key = foundKey(account, name, file);
+        synchronized (FOUND) {
+            Integer count = FOUND.get(key);
+            if (count == null) return false;
+            if (count > 1) FOUND.put(key, count - 1);
+            else FOUND.remove(key);
+            return true;
+        }
+    }
+
+    private static String foundKey(int account, String name, File file) {
+        return account + "\n" + name + '\n' + file.getPath();
+    }
+
     static void forgetFound() {
-        FOUND.clear();
+        synchronized (FOUND) {
+            FOUND.clear();
+        }
     }
 
     /** Telegram's MessageObject.TYPE_FILE, TYPE_MUSIC, TYPE_PHOTO, TYPE_VIDEO, TYPE_VOICE and TYPE_ROUND_VIDEO, which the patch checks are still these. */
@@ -400,15 +445,16 @@ public final class SaveDownloads {
             return restrictedMedia(name, file, message, document);
         }
         boolean restricted = telegram.savingForbidden(message);
-        if (restricted && (!Settings.SAVE_RESTRICTED_DOWNLOADS.get() || telegram.secretChat(message))) {
+        boolean secret = restricted && Settings.SAVE_RESTRICTED_DOWNLOADS.get() && telegram.secretChat(message);
+        if (restricted && (!Settings.SAVE_RESTRICTED_DOWNLOADS.get() || secret && !Settings.SAVE_SECRET_CHATS.get())) {
             HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, KEPT);
             return null;
         }
         String display = displayName(telegram.documentName(document), file.getName());
         Kind kind = kind(display, false);
         if (!ticked(kind)) return null;
-        if (restricted) HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, RESTRICTED);
-        return () -> save(file, display, name, restricted, false, kind);
+        if (restricted) HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, secret ? SECRET : RESTRICTED);
+        return () -> save(file, display, name, restricted, secret, false, kind);
     }
 
     /**
@@ -424,7 +470,8 @@ public final class SaveDownloads {
             HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, OTHER_MEDIA);
             return null;
         }
-        if (telegram.secretChat(message)) {
+        boolean secret = telegram.secretChat(message);
+        if (secret && !Settings.SAVE_SECRET_CHATS.get()) {
             HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, KEPT);
             return null;
         }
@@ -432,14 +479,14 @@ public final class SaveDownloads {
         // A photo has no document, only the size the chat shows.
         Kind kind = document == null ? Kind.PHOTOS : kind(display, false);
         if (!ticked(kind)) return null;
-        HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, RESTRICTED_MEDIA);
-        return () -> save(file, display, name, true, false, kind);
+        HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, secret ? SECRET : RESTRICTED_MEDIA);
+        return () -> save(file, display, name, true, secret, false, kind);
     }
 
     /**
      * A view-once or self-destructing photo, video, voice or round video, copied with the third
-     * switch on (#9). Never from a secret chat, and from a chat that doesn't allow saving only with
-     * the second switch on too.
+     * switch on (#9). From a chat that doesn't allow saving only with the second switch on too, and
+     * from a secret chat only with the fourth on as well (#82).
      */
     private static Runnable timed(String name, File file, Object message) {
         Object document = telegram.document(message);
@@ -450,8 +497,10 @@ public final class SaveDownloads {
             HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, OTHER_MEDIA);
             return null;
         }
-        boolean restricted = telegram.savingForbidden(message);
-        if (telegram.secretChat(message) || restricted && !Settings.SAVE_RESTRICTED_DOWNLOADS.get()) {
+        boolean secret = telegram.secretChat(message);
+        // A secret chat never allows saving, so it needs the second switch whatever its message says.
+        boolean restricted = secret || telegram.savingForbidden(message);
+        if (secret && !Settings.SAVE_SECRET_CHATS.get() || restricted && !Settings.SAVE_RESTRICTED_DOWNLOADS.get()) {
             HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, KEPT);
             return null;
         }
@@ -459,14 +508,14 @@ public final class SaveDownloads {
         Kind kind = document == null ? Kind.PHOTOS : kind(display, true);
         if (!ticked(kind)) return null;
         HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, TIMED);
-        return () -> save(file, display, name, restricted, true, kind);
+        return () -> save(file, display, name, restricted, secret, true, kind);
     }
 
     /** What Telegram adds to the name of a file it keeps encrypted. */
     static final String ENCRYPTED = ".enc";
 
     /** [fileName] without {@link #ENCRYPTED}, so the copy keeps the media's own extension. */
-    private static String plain(String fileName) {
+    static String plain(String fileName) {
         return fileName.endsWith(ENCRYPTED) ? fileName.substring(0, fileName.length() - ENCRYPTED.length()) : fileName;
     }
 
@@ -510,6 +559,7 @@ public final class SaveDownloads {
     static final String RESTRICTED = "file from a chat that doesn't allow saving, copied as switched on";
     static final String RESTRICTED_MEDIA = "photo or video from a chat that doesn't allow saving, copied as switched on";
     static final String TIMED = "view-once or timed media copied as switched on";
+    static final String SECRET = "file, photo or video from a secret chat, copied as switched on";
 
     /** The private list of copies: the downloader's name for a document, to the Downloads entry holding it. */
     static final String RECEIPTS = "hushtelegram_saved_downloads";
@@ -532,21 +582,22 @@ public final class SaveDownloads {
      * the write. Returns what happened ({@link #SAVED}, {@link #ALREADY_SAVED}) or null when nothing was copied.
      */
     static String saveByHand(File file, String name, String document) {
-        return save(file, name, document, true, false, null);
+        return save(file, name, document, true, false, false, null);
     }
 
     /**
      * @param name       the name the copy shows in Downloads
      * @param document   the downloader's name for the document, which no other document has
      * @param restricted whether its chat doesn't allow saving, so the second switch has to stay on too
+     * @param secret     whether it's a secret chat's, so the fourth switch has to stay on too
      * @param timed      whether it's view-once or timed media, so the third switch has to stay on too
      * @param kind       what it counts as in What to copy, which has to stay ticked; null for Save to Downloads
      */
-    private static String save(File file, String name, String document, boolean restricted, boolean timed, Kind kind) {
+    private static String save(File file, String name, String document, boolean restricted, boolean secret, boolean timed, Kind kind) {
         boolean manual = kind == null;
         try {
             // Turned off or paused while it waited behind other copies.
-            if (!wanted(restricted, timed, kind)) {
+            if (!wanted(restricted, secret, timed, kind)) {
                 HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, DROPPED);
                 return null;
             }
@@ -560,7 +611,7 @@ public final class SaveDownloads {
                 HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, "file already in shared storage");
                 return manual ? ALREADY_SAVED : null;
             }
-            String result = copy(context, file, name, document, restricted, timed, kind);
+            String result = copy(context, file, name, document, restricted, secret, timed, kind);
             HookStatus.counted(FamilyNames.SAVE_DOWNLOADS, result);
             return result;
         } catch (Throwable failure) {
@@ -570,10 +621,11 @@ public final class SaveDownloads {
     }
 
     /** @param kind null for Save to Downloads, which only its own switch decides */
-    private static boolean wanted(boolean restricted, boolean timed, Kind kind) {
+    private static boolean wanted(boolean restricted, boolean secret, boolean timed, Kind kind) {
         if (kind == null) return Utils.settingsReady() && Settings.MESSAGE_MENU_SAVE_PROTECTED.get();
         return Utils.settingsReady() && Settings.SAVE_DOWNLOADS.get() && on(kind)
                 && (!restricted || Settings.SAVE_RESTRICTED_DOWNLOADS.get())
+                && (!secret || Settings.SAVE_SECRET_CHATS.get())
                 && (!timed || Settings.SAVE_TIMED_MEDIA.get());
     }
 
@@ -600,7 +652,7 @@ public final class SaveDownloads {
      * name and size. One added before it is taken once by name and size, see {@link #OLDER_COPY}.
      */
     @RequiresApi(Build.VERSION_CODES.Q)
-    private static String copy(Context context, File file, String name, String document, boolean restricted, boolean timed,
+    private static String copy(Context context, File file, String name, String document, boolean restricted, boolean secret, boolean timed,
             Kind kind) throws IOException {
         ContentResolver resolver = context.getContentResolver();
         Uri downloads = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
@@ -626,13 +678,13 @@ public final class SaveDownloads {
         Uri pending = resolver.insert(downloads, values);
         if (pending == null) throw new IOException("MediaStore didn't take the file");
         try {
-            try (InputStream in = open(context, file); OutputStream out = resolver.openOutputStream(pending, "w")) {
+            try (InputStream in = open(context, file, document); OutputStream out = resolver.openOutputStream(pending, "w")) {
                 if (out == null) throw new IOException("MediaStore gave no stream");
                 byte[] buffer = new byte[64 * 1024];
                 for (int read; (read = in.read(buffer)) != -1; ) out.write(buffer, 0, read);
             }
             // Turned off or paused while it was written: the hidden entry goes and nothing shows up.
-            if (!wanted(restricted, timed, kind)) {
+            if (!wanted(restricted, secret, timed, kind)) {
                 resolver.delete(pending, null, null);
                 return DROPPED;
             }
@@ -652,15 +704,18 @@ public final class SaveDownloads {
     }
 
     /**
-     * The file's bytes, decrypted when Telegram keeps it encrypted ({@link #ENCRYPTED}, as it does
-     * view-once and timed media). FileLoadOperation encrypts those with AES-256 in CTR mode. The key
+     * The file's bytes, decrypted when Telegram keeps it encrypted, as it does view-once and timed
+     * media. FileLoadOperation encrypts those with AES-256 in CTR mode. The key
      * and IV sit in Telegram's internal cache as {@code <file>.key}, 32 bytes of key then 16 of IV,
      * and it writes the block number from the start of the file into the IV's last four bytes, which
      * is CTR counting from that IV with those four bytes zeroed.
+     *
+     * <p>Such a file is [document], the downloader's name, plus {@link #ENCRYPTED}. A document that's
+     * really named something.enc isn't, and is copied as it is.
      */
-    static InputStream open(Context context, File file) throws IOException {
+    static InputStream open(Context context, File file, String document) throws IOException {
         InputStream in = new FileInputStream(file);
-        if (!file.getName().endsWith(ENCRYPTED)) return in;
+        if (!file.getName().equals(document + ENCRYPTED)) return in;
         try {
             byte[] key = new byte[48];
             try (DataInputStream keyFile = new DataInputStream(

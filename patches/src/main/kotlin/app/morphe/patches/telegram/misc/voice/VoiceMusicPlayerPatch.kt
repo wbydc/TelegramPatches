@@ -37,6 +37,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -66,7 +67,8 @@ private val VIRTUAL = setOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_VIRTUAL_RANGE)
 val voiceMusicPlayerPatch = bytecodePatch(
     name = "Voice messages in the music player",
     description = "Makes tapping the bar above a chat, while a voice message plays, open Telegram's full music player " +
-        "with a seek bar. Starts off. Turn it on in HushTelegram settings > Playback.",
+        "with a seek bar. A second switch gives voice messages next and previous in the notification, on the lock screen " +
+        "and on headphones. Both start off. Turn them on in HushTelegram settings > Playback.",
     default = true,
 ) {
     category("Playback")
@@ -75,10 +77,12 @@ val voiceMusicPlayerPatch = bytecodePatch(
     execute {
         val site = resolveVoiceMusicPlayer()
         val position = resolvePlaybackPosition()
+        val skip = resolveVoiceSkip()
         // Assembled on copies first, so a refusal leaves the app untouched.
         site.calls.forEach { (method, indices) -> replaceMusicChecks(MutableMethod(ImmutableMethod.of(method)), indices) }
         askBeforeProfileButtons(MutableMethod(ImmutableMethod.of(site.profile.first)), site.profile.second)
         if (position.missing == null) position.rehearse(this)
+        if (skip.missing == null) skip.rehearse()
         for ((name, check) in listOf("isMusic" to "isMusic()Z", "isVoice" to "isVoice()Z", "once" to "isVoiceOnce()Z")) {
             writeStub(VOICE_PLAYER, name, 2, """
                 check-cast p0, $MESSAGE
@@ -101,6 +105,12 @@ val voiceMusicPlayerPatch = bytecodePatch(
             enableCapability("playbackPosition")
         } else {
             patchLog.warning("Voice messages in the music player: ${position.missing}. The patch goes on without the playback position switch.")
+        }
+        if (skip.missing == null) {
+            skip.apply(this)
+            enableCapability("voiceSkip")
+        } else {
+            patchLog.warning("Voice messages in the music player: ${skip.missing}. The patch goes on without the voice skip switch.")
         }
     }
 }
@@ -165,9 +175,15 @@ internal fun BytecodePatchContext.resolveVoiceMusicPlayer(): VoiceMusicPlayerSit
         if (cls.origType != FRAGMENT_CONTEXT_VIEW && cls.fields.none { it.origType == FRAGMENT_CONTEXT_VIEW && !AccessFlags.STATIC.isSet(it.accessFlags) }) return@forEachClassMentioning
         cls.methods.forEach { m ->
             val body = m.controlBody()
+            val refuse: (String) -> Nothing = { why -> controlShape(false, "the player bar's music check: $why"); error(why) }
             for (i in body.indices) {
                 if (body[i].opcode !in VIRTUAL || body[i].controlRef() != IS_MUSIC) continue
-                val created = (i + 1 until minOf(body.size, i + 14)).map { body[it] }
+                // Plus Messenger jumps to the music path on a yes, so the player is built at the jump's target.
+                val jumps = i + 2 < body.size && body[i + 1].opcode == Opcode.MOVE_RESULT &&
+                    body[i + 2].opcode == Opcode.IF_NEZ &&
+                    (body[i + 2] as OneRegisterInstruction).registerA == (body[i + 1] as OneRegisterInstruction).registerA
+                val starts = listOfNotNull(i + 1, if (jumps) body.branchTarget(i + 2, refuse) else null)
+                val created = starts.flatMap { from -> (from until minOf(body.size, from + 14)).map { body[it] } }
                     .filter { it.opcode == Opcode.NEW_INSTANCE }
                     .map { ((it as ReferenceInstruction).reference as TypeReference).type }
                     .filter { isPlayer(tgClassDefByOrNull(it)) }
@@ -210,7 +226,7 @@ internal fun BytecodePatchContext.resolveVoiceMusicPlayer(): VoiceMusicPlayerSit
  * The read of the message MediaController plays, from the controller in v0 into v0: its getter, or
  * where the build inlines the getter everywhere (13.2), the field it read, which the build makes public.
  */
-private fun BytecodePatchContext.resolvePlayingRead(): String {
+internal fun BytecodePatchContext.resolvePlayingRead(): String {
     val controller = tgClassDefByOrNull(MEDIA_CONTROLLER)
     controlShape(controller != null && controller.methods.any { it.origName == "getInstance" && it.parameterTypes.isEmpty() &&
         it.origReturnType == MEDIA_CONTROLLER && AccessFlags.STATIC.isSet(it.accessFlags) && AccessFlags.PUBLIC.isSet(it.accessFlags) },
@@ -252,14 +268,26 @@ private fun BytecodePatchContext.resolveProfileButtons(player: String): Pair<Str
 }
 
 /** AudioPlayerAlert keeps its listener interfaces and its saved-music field through R8. */
-private fun isPlayer(cls: ClassDef?) = cls != null && PLAYER_TRAITS.all { it in cls.origInterfaces } &&
+internal fun isPlayer(cls: ClassDef?) = cls != null && PLAYER_TRAITS.all { it in cls.origInterfaces } &&
     cls.fields.any { it.origType == SAVED_MUSIC && !AccessFlags.STATIC.isSet(it.accessFlags) }
 
-/** Whether the music check at [index] leads within a few instructions into a cast to [player]. */
-private fun BytecodePatchContext.castsToPlayer(body: List<Instruction>, index: Int, player: String) =
-    (index + 1 until minOf(body.size, index + 8)).any { at ->
-        body[at].opcode == Opcode.CHECK_CAST &&
-            tgClassDefByOrNull(((body[at] as ReferenceInstruction).reference as TypeReference).type)?.origType == player
+/**
+ * Whether the music check at [index] leads within a few instructions into a cast to [player]. Plus
+ * Messenger jumps there on a yes, letting a second check into the same branch, so the jump's target
+ * counts as a start too.
+ */
+private fun BytecodePatchContext.castsToPlayer(body: List<Instruction>, index: Int, player: String): Boolean {
+    val jumps = index + 2 < body.size && body[index + 1].opcode == Opcode.MOVE_RESULT &&
+        body[index + 2].opcode == Opcode.IF_NEZ &&
+        (body[index + 2] as OneRegisterInstruction).registerA == (body[index + 1] as OneRegisterInstruction).registerA
+    val refuse: (String) -> Nothing = { why -> controlShape(false, "the player's music check: $why"); error(why) }
+    val starts = listOfNotNull(index + 1, if (jumps) body.branchTarget(index + 2, refuse) else null)
+    return starts.any { from ->
+        (from until minOf(body.size, from + 7)).any { at ->
+            body[at].opcode == Opcode.CHECK_CAST &&
+                tgClassDefByOrNull(((body[at] as ReferenceInstruction).reference as TypeReference).type)?.origType == player
+        }
     }
+}
 
 private fun signature(method: Method) = "${method.origName}${method.origDescriptor}"

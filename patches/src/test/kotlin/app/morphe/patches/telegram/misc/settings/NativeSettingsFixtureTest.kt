@@ -81,6 +81,7 @@ class NativeSettingsFixtureTest {
             val context = context(build)
             val plan = context.resolveNativeSettings()!!
             val originals = methods(context).associate { it.toString() to operations(it) }
+            val observers = context.resolveSettingsObserverFix(plan.builder.definingClass)!!.method.toString()
             val stock = plan.builder.body()
             val account = plan.rowIndex
             assertEquals(label("Account"), stock[account].ref())
@@ -90,7 +91,10 @@ class NativeSettingsFixtureTest {
             val hoisted = stock[account - 1].opcode == Opcode.CONST
             val landing = if (hoisted) account - 1 else account
             val skips = stock.indices.filter { landing in stockFlow.normal[it] && it != landing - 1 }
-            assertEquals("$build: the new Wallet row's time and availability skips", 2, skips.size)
+            // Plus Messenger puts its own rows and a second divider between the Wallet row and Account, so
+            // the Wallet skips land in that block and only the divider reaches Account.
+            assertEquals("$build: the new Wallet row's time and availability skips", if (build.name.startsWith("plus-")) 0 else 2,
+                skips.size)
             val divider = (landing - 1 downTo 0).first { stock[it].opcode !in setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32) }
             assertEquals(APPEND, stock[divider].ref())
             assertTrue("$build: the divider reaches Account", account in stockFlow.normal[landing - 1])
@@ -136,10 +140,13 @@ class NativeSettingsFixtureTest {
             assertEquals(setOf(start + 2, start + 6), flow.normal[start + 1].toSet())
             assertEquals(Opcode.IF_NE, body[start + 1].opcode)
             assertEquals(Opcode.RETURN_VOID, body[start + 5].opcode)
+            // Every other ID goes on to the stock dispatch: Telegram's loads "settings" first, Plus
+            // Messenger's tests the ID right away.
+            val dispatch = if (build.name.startsWith("plus-")) Opcode.IF_EQ else Opcode.CONST_STRING
             for (id in (1..27).toList() + listOf(-1, 0, NATIVE_ROW_ID)) {
                 val next = if (id == NATIVE_ROW_ID) start + 2 else start + 6
                 assertTrue(next in flow.normal[start + 1])
-                assertEquals(if (id == NATIVE_ROW_ID) Opcode.INVOKE_VIRTUAL else Opcode.CONST_STRING, body[next].opcode)
+                assertEquals(if (id == NATIVE_ROW_ID) Opcode.INVOKE_VIRTUAL else dispatch, body[next].opcode)
             }
             for (method in listOf(row, builder, click)) {
                 val kinds = RegisterKinds.of(method)
@@ -152,10 +159,46 @@ class NativeSettingsFixtureTest {
                     }
                 }
             }
-            val changed = setOf(plan.builder.toString(), plan.click.toString()) +
+            val changed = setOf(plan.builder.toString(), plan.click.toString(), observers) +
                 SettingsPatchHosts.all().flatMap { it.methods.toList() }.map { it.toString() }
             for (method in methods(context).filter { it.toString() in originals && it.toString() !in changed })
                 assertEquals("retains $method", originals.getValue(method.toString()), operations(method))
+        }
+    }
+
+    /**
+     * Issue #76: Settings built its profile and suggestion observers on the global notification
+     * center, where Telegram never posts them, so a suggestion card stayed after Yes. The observer
+     * set now gets the fragment's own account center and nothing else in the method moves.
+     */
+    @Test fun settingsPageObservesItsAccountCenter() {
+        for (build in Fixtures.declaredBuilds()) {
+            val context = context(build)
+            val owner = context.resolveNativeSettings()!!.builder.definingClass
+            val fix = context.resolveSettingsObserverFix(owner)
+            assertNotNull("$build: Settings' observer set on the global center", fix)
+            val center = fix!!.getter.returnType
+            val self = fix.method.implementation!!.registerCount - 1
+            val stock = fix.method.body()
+            val global = stock[fix.index]
+            assertEquals(Opcode.INVOKE_STATIC, global.opcode)
+            assertTrue("$build: the observer set takes the global center", stock.subList(fix.index + 2, fix.index + 5).any {
+                it.opcode == Opcode.INVOKE_DIRECT && it.namedRegisters() == listOf(it.namedRegisters()[0],
+                    stock[fix.index + 1].namedRegisters().single(), self) })
+            val before = operations(fix.method, excluded = fix.index..fix.index)
+            assertEquals(emptyList<String>(), PatchLogCapture.warnings { settingsPatch.execute(context) })
+            val create = context.tgMutableClassDefBy(owner).methods.single { it.toString() == fix.method.toString() }
+            val call = create.body()[fix.index]
+            assertEquals(Opcode.INVOKE_VIRTUAL_RANGE, call.opcode)
+            assertEquals(fix.getter.origString(), call.ref())
+            assertEquals("$build: the fragment asks for its own center", listOf(self), call.namedRegisters())
+            assertEquals(Opcode.MOVE_RESULT_OBJECT, create.body()[fix.index + 1].opcode)
+            assertTrue("$build: no global center left in onFragmentCreate", create.body().none {
+                it.opcode == Opcode.INVOKE_STATIC && (it as ReferenceInstruction).reference.let { ref ->
+                    ref is MethodReference && ref.returnType == center && ref.parameterTypes.isEmpty() } })
+            assertEquals(before, operations(create, excluded = fix.index..fix.index))
+            // A page that already listens on its own center is left as it is.
+            assertNull(context.resolveSettingsObserverFix(owner))
         }
     }
 
@@ -170,9 +213,9 @@ class NativeSettingsFixtureTest {
             val before = operations(method)
             val warnings = PatchLogCapture.warnings { hideCommercePatch.execute(context) }
             // Only Settings is loaded here: the profile, channel, Wallet menu, Send Gram and Premium
-            // sticker targets each report themselves missing, and so do the emoji status, Premium
-            // app icon and local emoji status switches.
-            assertEquals(CommerceTarget.entries.size - 1 + PremiumStickerTarget.entries.size + 3, warnings.size)
+            // sticker targets each report themselves missing, and so do the emoji status and moving
+            // emoji status switches.
+            assertEquals(CommerceTarget.entries.size - 1 + PremiumStickerTarget.entries.size + 2, warnings.size)
             assertEquals(1, method.body().count { it.ref()?.contains("->$NATIVE_ROW_BRIDGE(") == true })
             assertEquals(5, method.body().count { it.ref()?.contains("->addSettingsRow(") == true })
             val body = method.body()
@@ -187,7 +230,8 @@ class NativeSettingsFixtureTest {
                 "commerceProfileSendGram" to 0, "commerceAddressSendGram" to 0, "commerceTransferSendGram" to 0,
                 "commerceProfileGiftMenu" to 0,
                 "commercePremiumStickers" to 0, "commercePremiumEffects" to 0, "commercePremiumEmojiPacks" to 0,
-                "commerceEmojiStatus" to 0, "commercePremiumIcons" to 0, "commerceLocalEmojiStatus" to 0)) {
+                "commerceEmojiStatus" to 0,
+                "commerceMovingEmojiStatus" to 0)) {
                 val flag = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == name }
                 assertEquals(expected, (flag.body().first() as NarrowLiteralInstruction).narrowLiteral)
             }

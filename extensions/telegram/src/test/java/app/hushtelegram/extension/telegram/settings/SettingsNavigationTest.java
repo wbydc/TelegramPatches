@@ -140,7 +140,7 @@ public class SettingsNavigationTest {
 
     /** Each task has its own section that opens in place, while search still reaches every original control. */
     @Test public void pauseBackupAndDiagnosticsSectionsOpenInPlaceInEveryShippedLanguage() {
-        String[][] languages = {{"en", null}, {"bg", "bg"}, {"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"}, {"tr", "tr"}};
+        String[][] languages = {{"en", null}, {"bg", "bg"}, {"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"it", "it"}, {"pt-rBR", "pt-rbr"}, {"tr", "tr"}};
         for (String[] language : languages) {
             controller.close();
             org.robolectric.RuntimeEnvironment.setQualifiers("+" + language[0]);
@@ -178,7 +178,7 @@ public class SettingsNavigationTest {
     /** The screen title is spoken once as a heading, each section keeps its localized name, and every control wraps at either text size. */
     @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void groupedPagesKeepTheirHeadingsAndAllControlsAtNormalAndDoubleText() {
-        String[] languages = {"en", "bg", "de", "es", "in-rID", "pt-rBR", "tr"};
+        String[] languages = {"en", "bg", "de", "es", "in-rID", "it", "pt-rBR", "tr"};
         try {
             for (String language : languages) for (float scale : new float[]{1f, 2f}) {
                 controller.close();
@@ -283,18 +283,33 @@ public class SettingsNavigationTest {
             assertEquals(expected, headings);
         }
         page.navigation.navigate(PatchFamily.Page.CONVERSATIONS.title);
-        assertEquals(position(Settings.HIDE_TRANSLATE_BAR.key) + 1, position(Settings.OUTSIDE_TRANSLATE.key));
+        assertEquals(position(Settings.HIDE_TRANSLATE_BAR.key) + 1, position(Settings.HIDE_PINNED_BAR.key));
+        assertEquals(position(Settings.HIDE_PINNED_BAR.key) + 1, position(Settings.ALWAYS_SHOW_TRANSLATE_BAR.key));
+        assertEquals(position(Settings.ALWAYS_SHOW_TRANSLATE_BAR.key) + 1, position(Settings.OUTSIDE_TRANSLATE.key));
+        assertEquals(position(Settings.MESSAGE_MENU_EDIT_COPY.key) + 1, position(Settings.LINK_PREVIEW_PHOTO.key));
         assertEquals(position(Settings.HIDE_BY_KEYWORD.key) + 1, position(FilterEditor.GROUPS));
         assertEquals(position(FilterEditor.GROUPS) + 1, position(FilterEditor.CHANNELS));
         assertEquals(position(Settings.KEEP_DELETED_MESSAGES.key) + 1, position(Settings.RED_DELETED_LABEL.key));
         assertEquals(position(Settings.RED_DELETED_LABEL.key) + 1, position(HushTelegramPreferenceFragment.CLEAR_KEPT));
-        assertEquals(position(HushTelegramPreferenceFragment.CLEAR_KEPT) + 1, position(Settings.KEEP_EDIT_HISTORY.key));
+        assertEquals(position(HushTelegramPreferenceFragment.CLEAR_KEPT) + 1, position(HushTelegramPreferenceFragment.KEPT_DAYS_ROW));
+        assertEquals(position(HushTelegramPreferenceFragment.KEPT_DAYS_ROW) + 1, position(Settings.KEEP_OWN_DELETED.key));
+        assertEquals(position(Settings.KEEP_OWN_DELETED.key) + 1, position(Settings.KEEP_EDIT_HISTORY.key));
         assertEquals(position(Settings.KEEP_EDIT_HISTORY.key) + 1, position(HushTelegramPreferenceFragment.CLEAR_EDITS));
         assertEquals(position(HushTelegramPreferenceFragment.CLEAR_EDITS) + 1, position(Settings.KEEP_TIMED_MEDIA.key));
+        assertEquals(position(Settings.KEEP_TIMED_MEDIA.key) + 1, position(Settings.KEEP_SECRET_TIMED.key));
+        assertEquals(position(Settings.KEEP_SECRET_TIMED.key) + 1, position(Settings.KEEP_REMOVED_CHATS.key));
         page.navigation.navigate(PatchFamily.Page.LOOK.title);
         assertEquals(position(Settings.CHANGE_STICKER_SIZE.key) + 1, position(HushTelegramPreferenceFragment.STICKER_SIZE_ROW));
+        assertEquals(position(Settings.KEEP_STICKER_CACHE.key) + 1, position(HushTelegramPreferenceFragment.STICKER_PANEL_ROW));
         assertEquals(position(Settings.HOLIDAY_LOOK.key) + 1, position(TitleEmojiEditor.KEY));
+        assertEquals(position(TitleEmojiEditor.KEY) + 1, position(Settings.CHAT_LIST_TITLE.key));
+        assertEquals(position(Settings.CHAT_LIST_TITLE.key) + 1, position(TitleEmojiEditor.TITLE_KEY));
+        assertEquals(position(TitleEmojiEditor.TITLE_KEY) + 1, position(HushTelegramPreferenceFragment.CHAT_LIST_BANNER_ROW));
         assertEquals(position(Settings.AMOLED_BLACK.key) - 1, titles().indexOf("Theme"));
+        // The two background picture rows take Android 13, so this phone doesn't list them.
+        assertEquals(-1, position(Settings.LIST_BACKGROUND.key));
+        assertEquals(-1, position(HushTelegramPreferenceFragment.LIST_BACKGROUND_ROW));
+        assertEquals(position(Settings.USE_SYSTEM_FONT.key) + 1, position(HushTelegramPreferenceFragment.FONT_FILE_ROW));
         assertTrue(page.navigation.open(page.findPreference(Settings.HIDE_TRANSLATE_BAR.key)));
         layout(dialog.getView());
         assertEquals("Translation", String.valueOf(((Preference) list().getItemAtPosition(list().getFirstVisiblePosition())).getTitle()));
@@ -1034,6 +1049,59 @@ public class SettingsNavigationTest {
     }
 
     /**
+     * Search finds a backup or report row by its own summary, not by the line it shows while it
+     * runs or the result it keeps afterwards. During an import the Export row read "Importing
+     * settings", so a search for "Import settings" listed it under a count of one, and a row
+     * searched by its own words went missing until the run was over.
+     */
+    @Test public void searchFindsARunningRowByItsOwnSummary() throws Exception {
+        String file = new org.json.JSONObject().put("format", SettingsBackup.FORMAT).put("schema", SettingsBackup.SCHEMA)
+                .put("settings", new org.json.JSONObject().put(Settings.HIDE_ADS.key, false)).toString();
+        String loads = String.valueOf(page.findPreference("action_import_settings").getSummary());
+        try (FailingStore store = FailingStore.holding()) {
+            page.pendingImport = SettingsBackup.parse(file).toBundle();
+            SettingsBackupPreference.showPreview(page);
+            org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog()
+                    .getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            ShadowLooper.idleMainLooper();
+            assertTrue("the import never reached its commit", store.awaitHeld());
+            assertEquals("Importing settings",
+                    String.valueOf(page.findPreference("action_export_settings").getSummary()));
+
+            page.navigation.search("import settings");
+            assertTrue(contains("action_import_settings"));
+            assertFalse("the Export row was found by the running line", contains("action_export_settings"));
+            page.navigation.search(loads);
+            assertTrue("the Import row was lost to the running line", contains("action_import_settings"));
+
+            store.letGo();
+            for (int round = 0; round < 3; round++) {
+                app.hushtelegram.extension.shared.Utils.awaitBackgroundTasksForTests();
+                ShadowLooper.idleMainLooper();
+            }
+        }
+        assertEquals("Settings imported. 1 switch changed.\n" + loads,
+                String.valueOf(page.findPreference("action_import_settings").getSummary()));
+        page.navigation.search("settings imported switch changed");
+        assertFalse("the Import row was found by its result line", contains("action_import_settings"));
+        page.navigation.search(loads);
+        assertTrue(contains("action_import_settings"));
+
+        Preference report = page.findPreference("action_export_diagnostic_report");
+        String resting = String.valueOf(report.getSummary());
+        report.getOnPreferenceClickListener().onPreferenceClick(report);
+        org.robolectric.Shadows.shadowOf(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(0);
+        assertEquals("Preparing the diagnostic report", String.valueOf(report.getSummary()));
+        page.navigation.search("preparing the diagnostic report");
+        assertFalse("the report row was found by the running line", contains("action_export_diagnostic_report"));
+        page.navigation.search(resting);
+        assertTrue("the report row was lost to the running line", contains("action_export_diagnostic_report"));
+        app.hushtelegram.extension.shared.Utils.awaitBackgroundTasksForTests();
+        ShadowLooper.idleMainLooper();
+        assertEquals(resting, String.valueOf(report.getSummary()));
+    }
+
+    /**
      * On the S22 with TalkBack, typing a search said only "Edit box": the list changed without a
      * word. The count now sits in a polite live region, written once the typing settles.
      */
@@ -1761,11 +1829,17 @@ public class SettingsNavigationTest {
             assertEquals(android.content.Intent.ACTION_CREATE_DOCUMENT, export.intent.getAction());
             while (page.navigation.back()) { }
 
-            // Every chooser: sticker size, both filter lists, the title emoji, the translation service and language,
-            // and the push app.
-            for (String key : Arrays.asList(HushTelegramPreferenceFragment.STICKER_SIZE_ROW, FilterEditor.GROUPS,
-                    FilterEditor.CHANNELS, TitleEmojiEditor.KEY, StorageFolderEditor.KEY, TranslateServiceEditor.KEY, TranslateTargetPicker.KEY,
-                    UnifiedPushPicker.KEY)) {
+            // Every chooser: sticker and avatar size, the chat list banner, the font file, both filter lists, the title
+            // emoji and title text, the translation service and language, the push app, Open a chat by ID, the proxy
+            // lists, the V2Ray links and server, the device in Active sessions and the link preview rules. The background
+            // picture row takes Android 13, so HushTelegramPreferenceFragmentTest tries it locked there.
+            for (String key : Arrays.asList(HushTelegramPreferenceFragment.STICKER_SIZE_ROW, HushTelegramPreferenceFragment.STICKER_PANEL_ROW,
+                    HushTelegramPreferenceFragment.AVATAR_SIZE_ROW,
+                    HushTelegramPreferenceFragment.CHAT_LIST_BANNER_ROW,
+                    HushTelegramPreferenceFragment.FONT_FILE_ROW, FilterEditor.GROUPS,
+                    FilterEditor.CHANNELS, TitleEmojiEditor.KEY, TitleEmojiEditor.TITLE_KEY, StorageFolderEditor.KEY, TranslateServiceEditor.KEY, TranslateTargetPicker.KEY,
+                    UnifiedPushPicker.KEY, OpenByIdEditor.KEY, ProxyListsEditor.KEY, V2RayEditor.LINKS_KEY, V2RayEditor.SERVER_KEY,
+                    SessionDeviceEditor.KEY, LinkPreviewRulesEditor.KEY)) {
                 Preference row = page.findPreference(key);
                 assertNotNull(key, row);
                 shown = org.robolectric.shadows.ShadowDialog.getLatestDialog();
@@ -1777,6 +1851,10 @@ public class SettingsNavigationTest {
             }
             page.showStickerSizes(controller.get(), page.findPreference(HushTelegramPreferenceFragment.STICKER_SIZE_ROW));
             assertSame("sticker sizes opened while locked", shown, org.robolectric.shadows.ShadowDialog.getLatestDialog());
+            page.showStickerPanelSizes(controller.get(), page.findPreference(HushTelegramPreferenceFragment.STICKER_PANEL_ROW));
+            assertSame("sticker panel sizes opened while locked", shown, org.robolectric.shadows.ShadowDialog.getLatestDialog());
+            page.showAvatarSizes(controller.get(), page.findPreference(HushTelegramPreferenceFragment.AVATAR_SIZE_ROW));
+            assertSame("avatar sizes opened while locked", shown, org.robolectric.shadows.ShadowDialog.getLatestDialog());
             // Every setting that was loaded when the lock went on holds what it held then.
             Map<String, Object> after = savedValues();
             after.keySet().retainAll(before.keySet());
@@ -2092,7 +2170,7 @@ public class SettingsNavigationTest {
      * all three in search.
      */
     @Test public void theAccountScopeIsSearchableInEveryShippedLanguage() {
-        String[][] languages = {{"en", null}, {"bg", "bg"}, {"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"}, {"tr", "tr"}};
+        String[][] languages = {{"en", null}, {"bg", "bg"}, {"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"it", "it"}, {"pt-rBR", "pt-rbr"}, {"tr", "tr"}};
         for (String[] language : languages) {
             controller.close();
             org.robolectric.RuntimeEnvironment.setQualifiers("+" + language[0]);

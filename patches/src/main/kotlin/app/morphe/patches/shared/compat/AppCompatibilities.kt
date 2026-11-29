@@ -44,25 +44,43 @@ internal object AppCompatibilities {
      * The telegram.org release every patch here was applied to and read against. telegram.org
      * moves on its own schedule, so it can trail [TELEGRAM_PLAY_TARGET_VERSION].
      */
-    const val TELEGRAM_TARGET_VERSION = "13.2.0"
+    const val TELEGRAM_TARGET_VERSION = "13.3.1"
 
     /** The Play release every patch here was applied to and read against. */
-    const val TELEGRAM_PLAY_TARGET_VERSION = "13.2.1"
+    const val TELEGRAM_PLAY_TARGET_VERSION = "13.3.1"
 
     /**
      * The version code of the Play build's universal [TELEGRAM_PLAY_TARGET_VERSION] APK on
      * APKMirror. It carries every ABI, so the one code stands for arm64-v8a too.
      */
-    const val TELEGRAM_PLAY_TARGET_VERSION_CODE = 72911
+    const val TELEGRAM_PLAY_TARGET_VERSION_CODE = 73461
 
     /** The version code of telegram.org's [TELEGRAM_TARGET_VERSION] APK, also universal. */
-    const val TELEGRAM_TARGET_VERSION_CODE = 72809
+    const val TELEGRAM_TARGET_VERSION_CODE = 73469
 
     /**
      * HushTelegram's floor, Android 9. Telegram itself runs from Android 5, but the extension's
      * settings screen and diagnostics use Android 9 APIs, the same floor as HushThreads.
      */
     const val TELEGRAM_TARGET_MIN_SDK = 28
+
+    /** Plus Messenger's icon teal. */
+    private const val PLUS_COLOR = 0x009688
+
+    /**
+     * Plus Messenger, a Telegram fork on Google Play built from the same 13.2 sources under its own
+     * package and key. Play hands it out as a bundle, so APKMirror carries it as an .apkm.
+     */
+    const val PLUS_PACKAGE = "org.telegram.plus"
+
+    /** SHA-256 of Plus Messenger's signing certificate (CN=rafalense, O=android developer plus). */
+    const val PLUS_SIGNER_SHA256 = "6ebb622268aad319dbe8a1f414837d2843a9b35856aefb7dee2971a3d493f276"
+
+    /** The Plus release every patch here was applied to and read against. */
+    const val PLUS_TARGET_VERSION = "13.2.2.1"
+
+    /** The version code of the Plus bundle on APKMirror, which carries all four ABIs. */
+    const val PLUS_TARGET_VERSION_CODE = 22710
 
     fun telegram(): Array<Compatibility> = arrayOf(
         Compatibility(
@@ -80,4 +98,10 @@ internal object AppCompatibilities {
             ),
         ),
     )
+
+    /**
+     * Telegram's own two builds, for a patch whose sites Plus Messenger's compiler lays out another
+     * way and that hasn't been read against Plus yet. Manager doesn't offer such a patch for Plus.
+     */
+    fun telegramOnly(): Array<Compatibility> = telegram().filter { it.packageName != PLUS_PACKAGE }.toTypedArray()
 }

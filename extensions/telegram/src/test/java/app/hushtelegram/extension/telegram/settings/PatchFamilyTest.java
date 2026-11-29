@@ -49,6 +49,7 @@ import app.hushtelegram.extension.shared.diagnostics.HookStatus;
 import app.hushtelegram.extension.shared.settings.BooleanSetting;
 import app.hushtelegram.extension.shared.settings.HushTelegramPause;
 import app.hushtelegram.extension.shared.settings.PauseForTests;
+import app.hushtelegram.extension.shared.settings.Setting;
 import app.hushtelegram.extension.shared.settings.preference.LogBufferManager;
 
 /**
@@ -75,6 +76,9 @@ public class PatchFamilyTest {
         Settings.GHOST_TYPING.resetToDefault();
         Settings.RECEIVE_ONLY.resetToDefault();
         Settings.POWER_OFF_ACCOUNTS.resetToDefault();
+        Settings.INSTANT_LOCK.resetToDefault();
+        Settings.QUIET_SIGN_UP.resetToDefault();
+        Settings.DURESS_WIPE.resetToDefault();
         Settings.GHOST_ONLINE.resetToDefault();
         Settings.GHOST_BUTTON.resetToDefault();
         Settings.DISABLE_UPDATE_CHECKS.resetToDefault();
@@ -82,7 +86,11 @@ public class PatchFamilyTest {
         Settings.MENTION_BY_ID.resetToDefault();
         Settings.SHOW_LOCAL_IDS.resetToDefault();
         Settings.PROFILE_DATA_CENTER.resetToDefault();
+        Settings.REGISTRATION_DATE.resetToDefault();
+        Settings.MEMBER_JOIN_DATES.resetToDefault();
+        Settings.FORWARD_DATES.resetToDefault();
         Settings.SPECIAL_CONTACTS.resetToDefault();
+        Settings.LOCAL_NAMES.resetToDefault();
         Settings.DISABLE_DOUBLE_TAP_REACTIONS.resetToDefault();
         Settings.HIDE_REACTION_ROWS.resetToDefault();
         Settings.HIDE_REACTION_PICKER.resetToDefault();
@@ -91,14 +99,23 @@ public class PatchFamilyTest {
         Settings.HIDE_GREETING_STICKERS.resetToDefault();
         Settings.USE_SYSTEM_FONT.resetToDefault();
         Settings.AMOLED_BLACK.resetToDefault();
+        Settings.LIST_BACKGROUND.resetToDefault();
+        Settings.LIST_BACKGROUND_DIM.resetToDefault();
         Settings.HIDE_TRANSLATE_BAR.resetToDefault();
+        Settings.HIDE_PINNED_BAR.resetToDefault();
+        Settings.ALWAYS_SHOW_TRANSLATE_BAR.resetToDefault();
         Settings.EXACT_NUMBERS.resetToDefault();
         Settings.REVEAL_SPOILERS.resetToDefault();
+        Settings.REVEAL_MENU.resetToDefault();
+        Settings.SEARCH_OPENS_QUOTES.resetToDefault();
+        Settings.REVEAL_TIMED_MEDIA.resetToDefault();
         Settings.HIDE_KEYBOARD_ON_SCROLL.resetToDefault();
         Settings.KEEP_VIDEOS_MUTED.resetToDefault();
         Settings.VIDEO_EITHER_LANDSCAPE.resetToDefault();
         Settings.VIDEO_ONLY_FROM_BUTTON.resetToDefault();
         Settings.VIDEO_STARTS_SILENT.resetToDefault();
+        Settings.VIDEO_TRACKS.resetToDefault();
+        Settings.EXTERNAL_PLAYER.resetToDefault();
         Settings.SWIPE_BACK_ON_PROFILES.resetToDefault();
         Settings.HIDE_PHONE_NUMBER.resetToDefault();
         Settings.MESSAGE_SECONDS.resetToDefault();
@@ -116,13 +133,16 @@ public class PatchFamilyTest {
         Settings.FORWARD_HIDE_SENDER.resetToDefault();
         Settings.VOICE_MUSIC_PLAYER.resetToDefault();
         Settings.PLAYBACK_POSITION.resetToDefault();
+        Settings.VOICE_SKIP.resetToDefault();
         Settings.SILENCE_NON_CONTACTS.resetToDefault();
         Settings.DISABLE_ARCHIVE_PULL.resetToDefault();
         Settings.REAR_CAMERA_FIRST.resetToDefault();
         Settings.HIDE_GALLERY_CAMERA_TILE.resetToDefault();
         Settings.HIDE_STICKER_TIME.resetToDefault();
         Settings.CHANGE_STICKER_SIZE.resetToDefault();
+        Settings.KEEP_STICKER_CACHE.resetToDefault();
         Settings.STICKER_SIZE.resetToDefault();
+        Settings.STICKER_PANEL_SIZE.resetToDefault();
         Settings.IGNORE_MUTED_MENTIONS.resetToDefault();
         Settings.HIDE_BLOCKED_IN_GROUPS.resetToDefault();
         Settings.HIDE_BY_KEYWORD.resetToDefault();
@@ -130,14 +150,16 @@ public class PatchFamilyTest {
         Settings.MESSAGE_MENU_REPEAT.resetToDefault();
         Settings.KEEP_DELETED_MESSAGES.resetToDefault();
         Settings.RED_DELETED_LABEL.resetToDefault();
+        Settings.KEEP_OWN_DELETED.resetToDefault();
+        Settings.KEEP_SECRET_TIMED.resetToDefault();
+        Settings.KEEP_REMOVED_CHATS.resetToDefault();
         Settings.ASK_BEFORE_STICKER.resetToDefault();
         Settings.OUTSIDE_TRANSLATE.resetToDefault();
         Settings.HIDE_CHANNEL_BUTTONS.resetToDefault();
         Settings.HIDE_CHANNEL_MUTE.resetToDefault();
         Settings.HIDE_CHANNEL_SHARE.resetToDefault();
         Settings.HIDE_EMOJI_STATUS.resetToDefault();
-        Settings.UNLOCK_PREMIUM_ICONS.resetToDefault();
-        Settings.LOCAL_EMOJI_STATUS.resetToDefault();
+        Settings.MOVING_EMOJI_STATUS.resetToDefault();
         Settings.HIDE_KEYBOARD_FEATURED.resetToDefault();
         Settings.HIDE_SEND_AS.resetToDefault();
         Settings.HIDE_CONTACTS_TAB.resetToDefault();
@@ -147,29 +169,54 @@ public class PatchFamilyTest {
         Settings.SAVE_DOWNLOADS.resetToDefault();
         Settings.SAVE_RESTRICTED_DOWNLOADS.resetToDefault();
         Settings.SAVE_TIMED_MEDIA.resetToDefault();
+        Settings.SAVE_SECRET_CHATS.resetToDefault();
         Settings.CHAT_TYPE_FOLDERS.resetToDefault();
         Settings.UNIFIED_PUSH.resetToDefault();
         Settings.REACTION_ALERTS.resetToDefault();
         Settings.REACTION_SOUND.resetToDefault();
+        Settings.CROP_GUARD.resetToDefault();
+        Settings.CAPTION_ORDER.resetToDefault();
+        Settings.PROXY_MENU.resetToDefault();
+        Settings.DND_MENU.resetToDefault();
+        Settings.FREE_PROXIES.resetToDefault();
+        Settings.SIGN_IN_PROXY.resetToDefault();
+        Settings.MY_MESSAGES.resetToDefault();
+        Settings.TEXT_DIRECTION.resetToDefault();
+        Settings.LYRICS.resetToDefault();
+        Settings.CHAT_PREVIEW_BUTTONS.resetToDefault();
+        Settings.SONG_DATES.resetToDefault();
         Settings.TEST_SERVER_SIGN_IN.resetToDefault();
         Settings.BOT_TOKEN_SIGN_IN.resetToDefault();
         Settings.ASK_BEFORE_GIF.resetToDefault();
         Settings.ASK_BEFORE_VOICE_VIDEO.resetToDefault();
+        Settings.ASK_BEFORE_ROUND_VIDEO.resetToDefault();
+        Settings.ASK_BEFORE_MESSAGE.resetToDefault();
         Settings.ASK_BEFORE_CALL.resetToDefault();
+        Settings.ASK_BEFORE_JOIN.resetToDefault();
         Settings.MESSAGE_MENU_COPY_PHOTO.resetToDefault();
         Settings.MESSAGE_MENU_DETAILS.resetToDefault();
         Settings.MESSAGE_MENU_QUICK_FORWARD.resetToDefault();
         Settings.MESSAGE_MENU_COPY_PROTECTED.resetToDefault();
         Settings.MESSAGE_MENU_SAVE_PROTECTED.resetToDefault();
         Settings.MESSAGE_MENU_FORWARD_COPY.resetToDefault();
-        Settings.STORY_SAVE_BUTTON.resetToDefault();
         Settings.ALLOW_SCREENSHOTS.resetToDefault();
+        Settings.SECRET_CHAT_SCREENSHOTS.resetToDefault();
+        Settings.TIMED_MEDIA_SCREENSHOTS.resetToDefault();
         Settings.MESSAGE_MENU_FAST_FORWARD.resetToDefault();
         Settings.MESSAGE_MENU_FORWARD_SAVED.resetToDefault();
         Settings.MESSAGE_MENU_SAVE_COVER.resetToDefault();
         Settings.MESSAGE_MENU_SAVE_ART.resetToDefault();
         Settings.MESSAGE_MENU_CLEAR_CACHE.resetToDefault();
+        Settings.MESSAGE_MENU_HIDE.resetToDefault();
+        Settings.MESSAGE_MENU_PLAIN_FORWARD.resetToDefault();
+        Settings.MESSAGE_MENU_DELETE_FOR_THEM.resetToDefault();
+        Settings.MESSAGE_MENU_BOOKMARKS.resetToDefault();
+        Settings.MESSAGE_MENU_EDIT_COPY.resetToDefault();
+        Settings.LINK_PREVIEW_PHOTO.resetToDefault();
         Settings.SELECT_BETWEEN.resetToDefault();
+        Settings.SELECTION_SCREENSHOT.resetToDefault();
+        Settings.SELECT_ALL.resetToDefault();
+        Settings.ALSO_DELETE_CHECKED.resetToDefault();
         HookStatus.clear();
     }
 
@@ -223,8 +270,8 @@ public class PatchFamilyTest {
     public void hidePremiumHasAnOffByDefaultEmojiStatusSwitchThatAChatAppliesWhenOpened() {
         PatchFamily family = PatchFamily.HIDE_COMMERCE;
         assertEquals("hideCommerce", family.statusMethod);
-        assertEquals(Arrays.asList(Settings.HIDE_COMMERCE, Settings.HIDE_EMOJI_STATUS, Settings.UNLOCK_PREMIUM_ICONS,
-                Settings.LOCAL_EMOJI_STATUS), family.switches);
+        assertEquals(Arrays.asList(Settings.HIDE_COMMERCE, Settings.HIDE_EMOJI_STATUS,
+                Settings.MOVING_EMOJI_STATUS), family.switches);
         assertTrue(family.expectedCapabilities().contains(PatchFamily.Capability.COMMERCE_EMOJI_STATUS));
         assertEquals("commerceEmojiStatus", PatchFamily.Capability.COMMERCE_EMOJI_STATUS.statusMethod);
         // Off by default, so the patch's own description stays true, and no restart: names redraw.
@@ -234,33 +281,25 @@ public class PatchFamilyTest {
     }
 
     @Test
-    public void hidePremiumHasAnOffByDefaultPremiumIconSwitchTheIconListReadsWhenOpened() {
+    public void hidePremiumHasAnOffByDefaultMovingEmojiStatusSwitchThatWaitsForARestart() {
         PatchFamily family = PatchFamily.HIDE_COMMERCE;
-        assertTrue(family.switches.contains(Settings.UNLOCK_PREMIUM_ICONS));
-        assertTrue(family.expectedCapabilities().contains(PatchFamily.Capability.COMMERCE_PREMIUM_ICONS));
-        assertEquals("commercePremiumIcons", PatchFamily.Capability.COMMERCE_PREMIUM_ICONS.statusMethod);
-        // An unlock is never on by default, and the icon list asks again each time it's drawn.
-        assertFalse(Settings.UNLOCK_PREMIUM_ICONS.defaultValue);
-        assertFalse(Settings.UNLOCK_PREMIUM_ICONS.rebootApp);
-    }
-
-    @Test
-    public void hidePremiumHasAnOffByDefaultLocalEmojiStatusSwitchTheTitleReadsWhenDrawn() {
-        PatchFamily family = PatchFamily.HIDE_COMMERCE;
-        assertTrue(family.switches.contains(Settings.LOCAL_EMOJI_STATUS));
-        assertTrue(family.expectedCapabilities().contains(PatchFamily.Capability.COMMERCE_LOCAL_EMOJI_STATUS));
-        assertEquals("commerceLocalEmojiStatus", PatchFamily.Capability.COMMERCE_LOCAL_EMOJI_STATUS.statusMethod);
-        // Off by default, and no restart: the chat list title asks each time it draws.
-        assertFalse(Settings.LOCAL_EMOJI_STATUS.defaultValue);
-        assertFalse(Settings.LOCAL_EMOJI_STATUS.rebootApp);
+        assertEquals(family.switches.indexOf(Settings.HIDE_EMOJI_STATUS) + 1, family.switches.indexOf(Settings.MOVING_EMOJI_STATUS));
+        assertTrue(family.expectedCapabilities().contains(PatchFamily.Capability.COMMERCE_MOVING_EMOJI_STATUS));
+        assertEquals("commerceMovingEmojiStatus", PatchFamily.Capability.COMMERCE_MOVING_EMOJI_STATUS.statusMethod);
+        // Off by default, since it costs battery. Telegram keeps each status's drawable for the
+        // whole run and sets its play count once, so a change shows after a restart.
+        assertFalse(Settings.MOVING_EMOJI_STATUS.defaultValue);
+        assertTrue(Settings.MOVING_EMOJI_STATUS.rebootApp);
     }
 
     @Test
     public void ghostModeIsAnOffByDefaultPartOfDisableAnalyticsWithBothItsPartsReadyForWhenItIsOn() {
         PatchFamily family = PatchFamily.DISABLE_ANALYTICS;
         assertEquals(Arrays.asList(Settings.DISABLE_ANALYTICS, Settings.GHOST_MODE, Settings.GHOST_READS,
-                Settings.GHOST_STORIES, Settings.GHOST_TYPING, Settings.GHOST_ONLINE, Settings.GHOST_BUTTON, Settings.RECEIVE_ONLY,
-                Settings.POWER_OFF_ACCOUNTS), family.switches);
+                Settings.GHOST_STORIES, Settings.GHOST_TYPING, Settings.GHOST_ONLINE, Settings.GHOST_BUTTON,
+                Settings.GHOST_READ_AFTER_SEND, Settings.GHOST_READS_BUTTON, Settings.GHOST_CHATS, Settings.FAKE_TYPING,
+                Settings.RECEIVE_ONLY, Settings.POWER_OFF_ACCOUNTS, Settings.INSTANT_LOCK, Settings.QUIET_SIGN_UP,
+                Settings.DURESS_WIPE), family.switches);
         assertFalse(Settings.GHOST_MODE.defaultValue);
         // Each part does nothing until Ghost mode is on, so turning that on alone covers both.
         assertTrue(Settings.GHOST_READS.defaultValue);
@@ -283,6 +322,21 @@ public class PatchFamilyTest {
         assertFalse(Settings.GHOST_BUTTON.defaultValue);
         assertFalse(Settings.GHOST_BUTTON.rebootApp);
         assertEquals("hushtelegram_ghost_button", Settings.GHOST_BUTTON.key);
+        // Letting held reads out is the person's call, so both ways start off and need no restart.
+        assertFalse(Settings.GHOST_READ_AFTER_SEND.defaultValue);
+        assertFalse(Settings.GHOST_READ_AFTER_SEND.rebootApp);
+        assertEquals("hushtelegram_ghost_read_after_send", Settings.GHOST_READ_AFTER_SEND.key);
+        assertFalse(Settings.GHOST_READS_BUTTON.defaultValue);
+        assertFalse(Settings.GHOST_READS_BUTTON.rebootApp);
+        assertEquals("hushtelegram_ghost_reads_button", Settings.GHOST_READS_BUTTON.key);
+        // Exceptions do nothing until chats are picked, and each request reads the list as it goes.
+        assertFalse(Settings.GHOST_CHATS.defaultValue);
+        assertFalse(Settings.GHOST_CHATS.rebootApp);
+        assertEquals("hushtelegram_ghost_chats", Settings.GHOST_CHATS.key);
+        // Fake typing only adds a menu item, which follows the switch on the next selection.
+        assertFalse(Settings.FAKE_TYPING.defaultValue);
+        assertFalse(Settings.FAKE_TYPING.rebootApp);
+        assertEquals("hushtelegram_fake_typing", Settings.FAKE_TYPING.key);
         assertTrue(family.expectedCapabilities().contains(PatchFamily.Capability.GHOST_MODE));
         assertEquals("ghostMode", PatchFamily.Capability.GHOST_MODE.statusMethod);
         assertEquals("read receipts and story views", PatchFamily.Capability.GHOST_MODE.label);
@@ -312,7 +366,8 @@ public class PatchFamilyTest {
         assertEquals("hideContactsTab", family.statusMethod);
         // The compact bar and the side menu start off too and work with or without the first.
         assertEquals(Arrays.asList(Settings.HIDE_CONTACTS_TAB, Settings.COMPACT_TAB_BAR, Settings.SIDE_MENU,
-                Settings.HIDE_NEW_MESSAGE), family.switches);
+                Settings.HIDE_NEW_MESSAGE, Settings.BAR_OUTLINE, Settings.HIDE_DOWNLOADS_BUTTON,
+                Settings.ALWAYS_SHOW_DOWNLOADS_BUTTON), family.switches);
         for (BooleanSetting setting : family.switches) assertFalse(setting.key, setting.defaultValue);
         // Telegram builds the bar with the main screen, so a change to it shows after a restart.
         assertTrue(Settings.HIDE_CONTACTS_TAB.rebootApp);
@@ -321,60 +376,118 @@ public class PatchFamilyTest {
         assertFalse(Settings.SIDE_MENU.rebootApp);
         // The pencil button is set up when the chat list is built, so hiding it needs one too.
         assertTrue(Settings.HIDE_NEW_MESSAGE.rebootApp);
+        // The bar's glass reads its outline when the main screen is built, so it needs one as well.
+        assertTrue(Settings.BAR_OUTLINE.rebootApp);
+        // The chat list works out the Downloads button again each time it comes back, so no restart.
+        assertFalse(Settings.HIDE_DOWNLOADS_BUTTON.rebootApp);
+        assertFalse(Settings.ALWAYS_SHOW_DOWNLOADS_BUTTON.rebootApp);
         assertEquals(EnumSet.of(PatchFamily.Capability.COMPACT_TAB_BAR, PatchFamily.Capability.SIDE_MENU,
-                PatchFamily.Capability.HIDE_NEW_MESSAGE), family.expectedCapabilities());
+                PatchFamily.Capability.HIDE_NEW_MESSAGE, PatchFamily.Capability.BAR_OUTLINE,
+                PatchFamily.Capability.HIDE_DOWNLOADS_BUTTON, PatchFamily.Capability.ALWAYS_SHOW_DOWNLOADS_BUTTON),
+                family.expectedCapabilities());
         assertOnItsPage(family);
         // The bar sits under the chat list, beside its folder switches.
         assertEquals(PatchFamily.Page.CHAT_LIST, PatchFamily.Page.of(family));
     }
 
     @Test
-    public void holidayLookCarriesTheTitleEmojiBesideItsOneSwitch() {
+    public void holidayLookCarriesTheTitleEmojiAndTheOwnTitleBesideItsSwitches() {
         PatchFamily family = PatchFamily.HOLIDAY_LOOK;
         assertEquals("Holiday look all year", family.patchName);
         assertEquals("holidayLook", family.statusMethod);
-        // The emoji is text, not a switch: Pause reaches it through its own empty paused value.
-        assertEquals(Collections.singletonList(Settings.HOLIDAY_LOOK), family.switches);
-        assertEquals(EnumSet.of(PatchFamily.Capability.TITLE_EMOJI), family.expectedCapabilities());
+        // The emoji and the title's text are text, not switches: Pause reaches them through their own
+        // empty paused values. The own title has a switch of its own, off by default.
+        assertEquals(Arrays.asList(Settings.HOLIDAY_LOOK, Settings.CHAT_LIST_TITLE), family.switches);
+        assertEquals(EnumSet.of(PatchFamily.Capability.TITLE_EMOJI, PatchFamily.Capability.CHAT_LIST_TITLE,
+                        PatchFamily.Capability.CHAT_LIST_BANNER),
+                family.expectedCapabilities());
         assertEquals("titleEmoji", PatchFamily.Capability.TITLE_EMOJI.statusMethod);
+        assertEquals("chatListTitle", PatchFamily.Capability.CHAT_LIST_TITLE.statusMethod);
+        // The chat list banner (#86) is a choice, not a switch: empty is Telegram's own bar, and it shows at once.
+        assertEquals("chatListBanner", PatchFamily.Capability.CHAT_LIST_BANNER.statusMethod);
+        assertEquals("", Settings.CHAT_LIST_BANNER.defaultValue);
+        assertFalse(Settings.CHAT_LIST_BANNER.rebootApp);
         assertEquals("", Settings.TITLE_EMOJI.defaultValue);
+        assertEquals(Boolean.FALSE, Settings.CHAT_LIST_TITLE.defaultValue);
+        assertEquals("", Settings.CHAT_LIST_TITLE_TEXT.defaultValue);
         // The chat list builds its title once, so new text shows after a restart.
         assertTrue(Settings.TITLE_EMOJI.rebootApp);
+        assertTrue(Settings.CHAT_LIST_TITLE.rebootApp);
+        assertTrue(Settings.CHAT_LIST_TITLE_TEXT.rebootApp);
         assertOnItsPage(family);
         assertEquals(PatchFamily.Page.LOOK, PatchFamily.Page.of(family));
     }
 
     @Test
-    public void askBeforeSendingHasFourOwnOffByDefaultSwitchesThatApplyAtOnce() {
+    public void askBeforeSendingHasSevenOwnOffByDefaultSwitchesThatApplyAtOnce() {
         PatchFamily family = PatchFamily.ASK_BEFORE_STICKER;
         assertEquals("Ask before sending a sticker", family.patchName);
-        assertEquals(Arrays.asList(Settings.ASK_BEFORE_STICKER, Settings.ASK_BEFORE_GIF, Settings.ASK_BEFORE_VOICE_VIDEO, Settings.ASK_BEFORE_CALL), family.switches);
+        assertEquals(Arrays.asList(Settings.ASK_BEFORE_STICKER, Settings.ASK_BEFORE_GIF, Settings.ASK_BEFORE_VOICE_VIDEO,
+                Settings.ASK_BEFORE_ROUND_VIDEO, Settings.ASK_BEFORE_MESSAGE, Settings.ASK_BEFORE_CALL, Settings.ASK_BEFORE_JOIN), family.switches);
         for (BooleanSetting setting : family.switches) {
             assertFalse(setting.key, setting.defaultValue);
             assertFalse(setting.key, setting.rebootApp);
         }
-        assertTrue(family.expectedCapabilities().isEmpty());
+        // The typed message's and the join's questions each back only their own row.
+        assertEquals(EnumSet.of(PatchFamily.Capability.ASK_TEXT, PatchFamily.Capability.ASK_JOIN), family.expectedCapabilities());
+        assertEquals("askBeforeText", PatchFamily.Capability.ASK_TEXT.statusMethod);
+        assertEquals("askBeforeJoin", PatchFamily.Capability.ASK_JOIN.statusMethod);
+        assertTrue(PatchFamily.Capability.ASK_TEXT.rowOnly);
+        assertTrue(PatchFamily.Capability.ASK_JOIN.rowOnly);
         assertOnItsPage(family);
+    }
+
+    @Test
+    public void aVoiceMessageQuestionTurnedOnBeforeTheSplitAsksAboutRoundVideosTooOnce() {
+        try {
+            Setting.preferences.removeKey(Settings.ROUND_VIDEO_CARRIED);
+            Settings.ASK_BEFORE_VOICE_VIDEO.save(true);
+            Settings.carryRoundVideo();
+            assertTrue("the one switch used to ask about both", Settings.ASK_BEFORE_ROUND_VIDEO.get());
+            assertTrue(Setting.preferences.getBoolean(Settings.ROUND_VIDEO_CARRIED, false));
+            // Turned off afterwards, it stays off: the carry runs once.
+            Settings.ASK_BEFORE_ROUND_VIDEO.save(false);
+            Settings.carryRoundVideo();
+            assertFalse(Settings.ASK_BEFORE_ROUND_VIDEO.get());
+
+            // With the voice question off nothing turns on, and the carry is done all the same.
+            Setting.preferences.removeKey(Settings.ROUND_VIDEO_CARRIED);
+            Settings.ASK_BEFORE_VOICE_VIDEO.save(false);
+            Settings.carryRoundVideo();
+            assertFalse(Settings.ASK_BEFORE_ROUND_VIDEO.get());
+            assertTrue(Setting.preferences.getBoolean(Settings.ROUND_VIDEO_CARRIED, false));
+            Settings.ASK_BEFORE_VOICE_VIDEO.save(true);
+            Settings.carryRoundVideo();
+            assertFalse("turned on later, the voice question stays its own", Settings.ASK_BEFORE_ROUND_VIDEO.get());
+        } finally {
+            Setting.preferences.removeKey(Settings.ROUND_VIDEO_CARRIED);
+            Settings.ASK_BEFORE_VOICE_VIDEO.resetToDefault();
+            Settings.ASK_BEFORE_ROUND_VIDEO.resetToDefault();
+        }
     }
 
     @Test
     public void keepDeletedMessagesHasItsOwnOffByDefaultSwitchThatAppliesAtOnce() {
         PatchFamily family = PatchFamily.KEEP_DELETED_MESSAGES;
         assertEquals("Keep deleted messages", family.patchName);
-        // The second switch, the red label, starts off too and shows at the next measuring. The third,
-        // the edit history, starts off and keeps from the next edit on. The fourth, timed media, starts off
-        // and holds the next timed media you open.
-        assertEquals(Arrays.asList(Settings.KEEP_DELETED_MESSAGES, Settings.RED_DELETED_LABEL, Settings.KEEP_EDIT_HISTORY,
-                Settings.KEEP_TIMED_MEDIA), family.switches);
+        // The second switch, the red label, starts off too and shows at the next measuring. The third, your
+        // own messages, starts off and keeps from the next deletion on. The edit history starts off and keeps
+        // from the next edit on. Timed media starts off and holds the next timed media you open. Secret chat
+        // timers start off and keep what's due from the next timer on. Chats you're removed from start off and
+        // are kept from the next removal on.
+        assertEquals(Arrays.asList(Settings.KEEP_DELETED_MESSAGES, Settings.RED_DELETED_LABEL, Settings.KEEP_OWN_DELETED, Settings.KEEP_EDIT_HISTORY,
+                Settings.KEEP_TIMED_MEDIA, Settings.KEEP_SECRET_TIMED, Settings.KEEP_REMOVED_CHATS), family.switches);
         for (BooleanSetting setting : family.switches) {
             assertFalse(setting.key, setting.defaultValue);
             assertFalse(setting.key, setting.rebootApp);
         }
         assertEquals(EnumSet.of(PatchFamily.Capability.RED_DELETED_LABEL, PatchFamily.Capability.EDIT_HISTORY,
-                PatchFamily.Capability.TIMED_MEDIA), family.expectedCapabilities());
+                PatchFamily.Capability.TIMED_MEDIA, PatchFamily.Capability.SECRET_TIMED, PatchFamily.Capability.REMOVED_CHATS), family.expectedCapabilities());
         assertEquals("redDeletedLabel", PatchFamily.Capability.RED_DELETED_LABEL.statusMethod);
         assertEquals("keepEditHistory", PatchFamily.Capability.EDIT_HISTORY.statusMethod);
         assertEquals("keepTimedMedia", PatchFamily.Capability.TIMED_MEDIA.statusMethod);
+        assertEquals("keepSecretTimed", PatchFamily.Capability.SECRET_TIMED.statusMethod);
+        assertEquals("keepRemovedChats", PatchFamily.Capability.REMOVED_CHATS.statusMethod);
         assertOnItsPage(family);
     }
 
@@ -383,13 +496,23 @@ public class PatchFamilyTest {
         PatchFamily family = PatchFamily.MESSAGE_MENU_REPEAT;
         assertEquals("Add Repeat to the message menu", family.patchName);
         assertEquals(Arrays.asList(Settings.MESSAGE_MENU_REPEAT, Settings.MESSAGE_MENU_COPY_PHOTO, Settings.MESSAGE_MENU_DETAILS,
-                Settings.MESSAGE_MENU_QUICK_FORWARD, Settings.MESSAGE_MENU_COPY_PROTECTED, Settings.MESSAGE_MENU_SAVE_PROTECTED, Settings.MESSAGE_MENU_FORWARD_COPY, Settings.MESSAGE_MENU_FAST_FORWARD, Settings.MESSAGE_MENU_FORWARD_SAVED, Settings.MESSAGE_MENU_SAVE_COVER, Settings.MESSAGE_MENU_SAVE_ART, Settings.MESSAGE_MENU_CLEAR_CACHE, Settings.STORY_SAVE_BUTTON, Settings.ALLOW_SCREENSHOTS, Settings.SELECT_BETWEEN), family.switches);
+                Settings.MESSAGE_MENU_QUICK_FORWARD, Settings.MESSAGE_MENU_COPY_PROTECTED, Settings.MESSAGE_MENU_SAVE_PROTECTED, Settings.MESSAGE_MENU_FORWARD_COPY, Settings.MESSAGE_MENU_FAST_FORWARD, Settings.MESSAGE_MENU_FORWARD_SAVED, Settings.MESSAGE_MENU_SAVE_COVER, Settings.MESSAGE_MENU_SAVE_ART, Settings.MESSAGE_MENU_CLEAR_CACHE, Settings.MESSAGE_MENU_HIDE, Settings.MESSAGE_MENU_PLAIN_FORWARD, Settings.MESSAGE_MENU_DELETE_FOR_THEM, Settings.MESSAGE_MENU_BOOKMARKS, Settings.MESSAGE_MENU_EDIT_COPY, Settings.ALLOW_SCREENSHOTS, Settings.SECRET_CHAT_SCREENSHOTS, Settings.TIMED_MEDIA_SCREENSHOTS, Settings.SELECT_BETWEEN, Settings.SELECTION_SCREENSHOT, Settings.SELECT_ALL, Settings.ALSO_DELETE_CHECKED, Settings.LINK_PREVIEW_PHOTO), family.switches);
         for (BooleanSetting setting : family.switches) {
             assertFalse(setting.key, setting.defaultValue);
             assertFalse(setting.key, setting.rebootApp);
         }
-        assertEquals(EnumSet.of(PatchFamily.Capability.COPY_SELECTION, PatchFamily.Capability.STORY_SAVE,
-                PatchFamily.Capability.SCREENSHOTS, PatchFamily.Capability.SELECT_BETWEEN), family.expectedCapabilities());
+        assertEquals(EnumSet.of(PatchFamily.Capability.COPY_SELECTION,
+                PatchFamily.Capability.SCREENSHOTS, PatchFamily.Capability.TIMED_SCREENSHOTS, PatchFamily.Capability.SELECT_BETWEEN, PatchFamily.Capability.SELECTION_SCREENSHOT, PatchFamily.Capability.SELECT_ALL,
+                PatchFamily.Capability.SHARED_MEDIA_SELECT_ALL,
+                PatchFamily.Capability.HIDE_FOR_ME, PatchFamily.Capability.ALSO_DELETE_CHECKED, PatchFamily.Capability.BOOKMARKS,
+                PatchFamily.Capability.PHOTO_EDIT, PatchFamily.Capability.LINK_PREVIEW_PHOTO),
+                family.expectedCapabilities());
+        assertEquals("timedScreenshots", PatchFamily.Capability.TIMED_SCREENSHOTS.statusMethod);
+        assertEquals("hideForMe", PatchFamily.Capability.HIDE_FOR_ME.statusMethod);
+        assertEquals("bookmarks", PatchFamily.Capability.BOOKMARKS.statusMethod);
+        assertEquals("photoEdit", PatchFamily.Capability.PHOTO_EDIT.statusMethod);
+        assertEquals("linkPreviewPhoto", PatchFamily.Capability.LINK_PREVIEW_PHOTO.statusMethod);
+        assertEquals("alsoDeleteChecked", PatchFamily.Capability.ALSO_DELETE_CHECKED.statusMethod);
         assertOnItsPage(family);
     }
 
@@ -457,13 +580,21 @@ public class PatchFamilyTest {
     public void changeStickerSizeHasItsOwnOffByDefaultSwitchAndASizeOfThreeQuarters() {
         PatchFamily family = PatchFamily.CHANGE_STICKER_SIZE;
         assertEquals("Change sticker size", family.patchName);
-        assertEquals(Collections.singletonList(Settings.CHANGE_STICKER_SIZE), family.switches);
+        assertEquals(Arrays.asList(Settings.CHANGE_STICKER_SIZE, Settings.KEEP_STICKER_CACHE), family.switches);
         assertFalse(Settings.CHANGE_STICKER_SIZE.defaultValue);
         assertFalse(Settings.CHANGE_STICKER_SIZE.rebootApp);
+        assertFalse(Settings.KEEP_STICKER_CACHE.defaultValue);
+        assertFalse(Settings.KEEP_STICKER_CACHE.rebootApp);
         assertEquals(75, (int) Settings.STICKER_SIZE.defaultValue);
         assertEquals(50, Settings.STICKER_SIZE.minimum());
         assertEquals(150, Settings.STICKER_SIZE.maximum());
-        assertTrue(family.expectedCapabilities().isEmpty());
+        assertEquals(72, (int) Settings.STICKER_PANEL_SIZE.defaultValue);
+        assertEquals(72, Settings.STICKER_PANEL_SIZE.minimum());
+        assertEquals(120, Settings.STICKER_PANEL_SIZE.maximum());
+        assertEquals(EnumSet.of(PatchFamily.Capability.KEEP_STICKER_CACHE, PatchFamily.Capability.STICKER_PANEL_SIZE),
+                family.expectedCapabilities());
+        assertEquals("stickerPanelSize", PatchFamily.Capability.STICKER_PANEL_SIZE.statusMethod);
+        assertTrue(PatchFamily.Capability.STICKER_PANEL_SIZE.rowOnly);
         assertOnItsPage(family);
     }
 
@@ -475,6 +606,98 @@ public class PatchFamilyTest {
         assertFalse(Settings.HIDE_GALLERY_CAMERA_TILE.defaultValue);
         assertFalse(Settings.HIDE_GALLERY_CAMERA_TILE.rebootApp);
         assertTrue(family.expectedCapabilities().isEmpty());
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void cropGuardHasItsOwnOnByDefaultSwitchThatAppliesAtOnce() {
+        PatchFamily family = PatchFamily.CROP_GUARD;
+        assertEquals("Never send an uncropped photo", family.patchName);
+        assertEquals("cropGuard", family.statusMethod);
+        assertEquals(Collections.singletonList(Settings.CROP_GUARD), family.switches);
+        assertTrue(Settings.CROP_GUARD.defaultValue);
+        assertFalse(Settings.CROP_GUARD.rebootApp);
+        assertTrue(family.expectedCapabilities().isEmpty());
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void captionOrderHasItsOwnOnByDefaultSwitchThatAppliesAtOnce() {
+        PatchFamily family = PatchFamily.CAPTION_ORDER;
+        assertEquals("Keep captions with their photos", family.patchName);
+        assertEquals("captionOrder", family.statusMethod);
+        assertEquals(Collections.singletonList(Settings.CAPTION_ORDER), family.switches);
+        assertTrue(Settings.CAPTION_ORDER.defaultValue);
+        assertFalse(Settings.CAPTION_ORDER.rebootApp);
+        assertTrue(family.expectedCapabilities().isEmpty());
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void proxyMenuHasItsOwnOffByDefaultSwitchThatAppliesAtOnce() {
+        PatchFamily family = PatchFamily.PROXY_MENU;
+        assertEquals("Proxy in the chat list menu", family.patchName);
+        assertEquals("proxyMenu", family.statusMethod);
+        assertEquals(Arrays.asList(Settings.PROXY_MENU, Settings.DND_MENU), family.switches);
+        assertFalse(Settings.PROXY_MENU.defaultValue);
+        assertFalse(Settings.PROXY_MENU.rebootApp);
+        // Do Not Disturb's switch starts off and applies at once; the item comes from its own capability.
+        assertFalse(Settings.DND_MENU.defaultValue);
+        assertFalse(Settings.DND_MENU.rebootApp);
+        assertEquals(EnumSet.of(PatchFamily.Capability.DO_NOT_DISTURB), family.expectedCapabilities());
+        assertEquals("doNotDisturb", PatchFamily.Capability.DO_NOT_DISTURB.statusMethod);
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void freeProxiesStartsOffButTheSignInButtonStartsOnAndBothApplyAtOnce() {
+        PatchFamily family = PatchFamily.FREE_PROXIES;
+        assertEquals("Free proxies", family.patchName);
+        assertEquals("freeProxies", family.statusMethod);
+        assertEquals(Arrays.asList(Settings.FREE_PROXIES, Settings.SIGN_IN_PROXY, Settings.V2RAY_PROXIES), family.switches);
+        // Going online through strangers' proxies is the person's choice; the button only offers it.
+        assertFalse(Settings.FREE_PROXIES.defaultValue);
+        assertTrue(Settings.SIGN_IN_PROXY.defaultValue);
+        // Running a proxy inside Telegram and going through servers from links is the person's choice too.
+        assertFalse(Settings.V2RAY_PROXIES.defaultValue);
+        assertFalse(Settings.FREE_PROXIES.rebootApp);
+        assertFalse(Settings.SIGN_IN_PROXY.rebootApp);
+        assertFalse(Settings.V2RAY_PROXIES.rebootApp);
+        assertFalse("the switch stays on this phone", Settings.V2RAY_PROXIES.includeWithImportExport);
+        // The proxy order has no switch of its own: the order saved is the setting.
+        assertEquals(EnumSet.of(PatchFamily.Capability.PROXY_ORDER, PatchFamily.Capability.V2RAY_PROXIES),
+                family.expectedCapabilities());
+        assertEquals("proxyOrder", PatchFamily.Capability.PROXY_ORDER.statusMethod);
+        assertEquals("v2rayProxies", PatchFamily.Capability.V2RAY_PROXIES.statusMethod);
+        assertEquals(PatchFamily.Page.CHAT_LIST, PatchFamily.Page.of(family));
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void myMessagesHasItsOwnOffByDefaultSwitchInAChat() {
+        PatchFamily family = PatchFamily.MY_MESSAGES;
+        assertEquals("My messages", family.patchName);
+        assertEquals("myMessages", family.statusMethod);
+        assertEquals(Arrays.asList(Settings.MY_MESSAGES, Settings.ADMIN_TOOLS), family.switches);
+        assertFalse(Settings.MY_MESSAGES.defaultValue);
+        assertFalse(Settings.MY_MESSAGES.rebootApp);
+        assertFalse(Settings.ADMIN_TOOLS.defaultValue);
+        assertFalse(Settings.ADMIN_TOOLS.rebootApp);
+        assertEquals(EnumSet.of(PatchFamily.Capability.ADMIN_TOOLS), family.expectedCapabilities());
+        assertEquals(PatchFamily.Page.CONVERSATIONS, PatchFamily.Page.of(family));
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void textDirectionHasItsOwnOffByDefaultSwitchInAChat() {
+        PatchFamily family = PatchFamily.TEXT_DIRECTION;
+        assertEquals("Text direction", family.patchName);
+        assertEquals("textDirection", family.statusMethod);
+        assertEquals(Collections.singletonList(Settings.TEXT_DIRECTION), family.switches);
+        assertFalse(Settings.TEXT_DIRECTION.defaultValue);
+        assertFalse(Settings.TEXT_DIRECTION.rebootApp);
+        assertTrue(family.expectedCapabilities().isEmpty());
+        assertEquals(PatchFamily.Page.CONVERSATIONS, PatchFamily.Page.of(family));
         assertOnItsPage(family);
     }
 
@@ -515,30 +738,64 @@ public class PatchFamilyTest {
     public void voiceMusicPlayerHasItsOwnOffByDefaultSwitchThatAppliesAtOnce() {
         PatchFamily family = PatchFamily.VOICE_MUSIC_PLAYER;
         assertEquals("Voice messages in the music player", family.patchName);
-        assertEquals(Arrays.asList(Settings.VOICE_MUSIC_PLAYER, Settings.PLAYBACK_POSITION), family.switches);
+        assertEquals(Arrays.asList(Settings.VOICE_MUSIC_PLAYER, Settings.PLAYBACK_POSITION, Settings.VOICE_SKIP), family.switches);
         for (BooleanSetting setting : family.switches) {
             assertFalse(setting.key, setting.defaultValue);
             assertFalse(setting.key, setting.rebootApp);
         }
-        assertEquals(EnumSet.of(PatchFamily.Capability.PLAYBACK_POSITION), family.expectedCapabilities());
+        assertEquals(EnumSet.of(PatchFamily.Capability.PLAYBACK_POSITION, PatchFamily.Capability.VOICE_SKIP),
+                family.expectedCapabilities());
         assertEquals("playbackPosition", PatchFamily.Capability.PLAYBACK_POSITION.statusMethod);
+        assertEquals("voiceSkip", PatchFamily.Capability.VOICE_SKIP.statusMethod);
         assertOnItsPage(family);
     }
 
     @Test
-    public void fasterDownloadsHasThreeOffByDefaultSwitchesOnPlaybackThatApplyAtOnce() {
+    public void chatPreviewButtonsStartOffOnChatListAndApplyAtOnce() {
+        PatchFamily family = PatchFamily.CHAT_PREVIEW_BUTTONS;
+        assertEquals("Chat preview buttons", family.patchName);
+        assertEquals("chatPreviewButtons", family.statusMethod);
+        assertEquals(Collections.singletonList(Settings.CHAT_PREVIEW_BUTTONS), family.switches);
+        assertFalse(Settings.CHAT_PREVIEW_BUTTONS.defaultValue);
+        // Each preview asks the switch as it opens, so it needs no restart.
+        assertFalse(Settings.CHAT_PREVIEW_BUTTONS.rebootApp);
+        assertEquals(EnumSet.noneOf(PatchFamily.Capability.class), family.expectedCapabilities());
+        assertEquals(PatchFamily.Page.CHAT_LIST, PatchFamily.Page.of(family));
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void lyricsAndSongDatesStartOffOnPlaybackAndApplyAtOnce() {
+        PatchFamily family = PatchFamily.LYRICS;
+        assertEquals("Lyrics and song dates", family.patchName);
+        assertEquals("lyrics", family.statusMethod);
+        assertEquals(Arrays.asList(Settings.LYRICS, Settings.SONG_DATES), family.switches);
+        for (BooleanSetting setting : family.switches) {
+            assertFalse(setting.key, setting.defaultValue);
+            assertFalse(setting.key, setting.rebootApp);
+        }
+        assertEquals(EnumSet.of(PatchFamily.Capability.SONG_DATES), family.expectedCapabilities());
+        assertEquals("songDates", PatchFamily.Capability.SONG_DATES.statusMethod);
+        assertEquals(PatchFamily.Page.PLAYBACK, PatchFamily.Page.of(family));
+        assertOnItsPage(family);
+    }
+
+    @Test
+    public void fasterDownloadsSwitchesStartOffOnPlaybackAndApplyAtOnce() {
         PatchFamily family = PatchFamily.FASTER_DOWNLOADS;
         assertEquals("Faster downloads", family.patchName);
         assertEquals("fasterDownloads", family.statusMethod);
         // The second switch, the Data Saver hold, starts off too and works with or without the first.
-        assertEquals(Arrays.asList(Settings.FASTER_DOWNLOADS, Settings.DATA_SAVER_DOWNLOADS, Settings.DOWNLOAD_MANAGER, Settings.FASTER_UPLOADS), family.switches);
+        assertEquals(Arrays.asList(Settings.FASTER_DOWNLOADS, Settings.DATA_SAVER_DOWNLOADS, Settings.DOWNLOAD_MANAGER, Settings.FASTER_UPLOADS,
+                Settings.BEST_QUALITY_MEDIA), family.switches);
         for (BooleanSetting setting : family.switches) {
             assertFalse(setting.key, setting.defaultValue);
             // Telegram picks the piece size each time a download starts and asks again before each
             // automatic download, so no restart is needed.
             assertFalse(setting.key, setting.rebootApp);
         }
-        assertEquals(EnumSet.of(PatchFamily.Capability.DATA_SAVER_DOWNLOADS, PatchFamily.Capability.FASTER_UPLOADS, PatchFamily.Capability.DOWNLOAD_MANAGER), family.expectedCapabilities());
+        assertEquals(EnumSet.of(PatchFamily.Capability.DATA_SAVER_DOWNLOADS, PatchFamily.Capability.FASTER_UPLOADS, PatchFamily.Capability.DOWNLOAD_MANAGER,
+                PatchFamily.Capability.BEST_QUALITY_MEDIA), family.expectedCapabilities());
         assertOnItsPage(family);
         assertEquals(PatchFamily.Page.PLAYBACK, PatchFamily.Page.of(family));
     }
@@ -549,20 +806,26 @@ public class PatchFamilyTest {
         assertEquals("Save downloaded files", family.patchName);
         assertEquals("saveDownloads", family.statusMethod);
         // The second switch lets chats that don't allow saving through and the third view-once and timed media (#9),
-        // so they start off like the first.
+        // and the fourth secret chats on top of the second (#82), so they start off like the first.
         // The storage folder switch (#7) moves Telegram's own folder at startup, so it starts off and needs a restart.
+        // File icons and thumbnails (#79) only changes how files look, so it starts off and applies at once,
+        // and so does Recognize files you already have (#79), read each time Telegram looks up a file's path.
         assertEquals(Arrays.asList(Settings.SAVE_DOWNLOADS, Settings.SAVE_RESTRICTED_DOWNLOADS, Settings.SAVE_TIMED_MEDIA,
-                Settings.STORAGE_FOLDER), family.switches);
+                Settings.SAVE_SECRET_CHATS, Settings.STORAGE_FOLDER, Settings.FILE_ICONS, Settings.KNOWN_FILES), family.switches);
         for (BooleanSetting setting : family.switches) {
             assertFalse(setting.key, setting.defaultValue);
-            // Each finished download reads the first three switches, so they need no restart.
+            // Each finished download reads the first four switches, so they need no restart.
             assertEquals(setting.key, setting == Settings.STORAGE_FOLDER, setting.rebootApp);
         }
         // The gallery folder choice (#30) and the storage folder (#7) ride on this patch as its tracked targets,
         // and both start on Telegram's folders.
-        assertEquals(EnumSet.of(PatchFamily.Capability.GALLERY_FOLDER, PatchFamily.Capability.STORAGE_FOLDER),
+        assertEquals(EnumSet.of(PatchFamily.Capability.GALLERY_FOLDER, PatchFamily.Capability.STORAGE_FOLDER,
+                PatchFamily.Capability.FILE_ICONS_CHAT, PatchFamily.Capability.FILE_ICONS_SHARED, PatchFamily.Capability.KNOWN_FILES),
                 family.expectedCapabilities());
         assertEquals("storageFolder", PatchFamily.Capability.STORAGE_FOLDER.statusMethod);
+        assertEquals("knownFiles", PatchFamily.Capability.KNOWN_FILES.statusMethod);
+        assertEquals("fileIconsChat", PatchFamily.Capability.FILE_ICONS_CHAT.statusMethod);
+        assertEquals("fileIconsShared", PatchFamily.Capability.FILE_ICONS_SHARED.statusMethod);
         assertEquals("galleryFolder", PatchFamily.Capability.GALLERY_FOLDER.statusMethod);
         assertEquals("", Settings.GALLERY_FOLDER.defaultValue);
         assertFalse(Settings.GALLERY_FOLDER.rebootApp);
@@ -575,12 +838,14 @@ public class PatchFamilyTest {
         PatchFamily family = PatchFamily.CHAT_TYPE_FOLDERS;
         assertEquals("Folders by chat type", family.patchName);
         assertEquals("chatTypeFolders", family.statusMethod);
-        assertEquals(Collections.singletonList(Settings.CHAT_TYPE_FOLDERS), family.switches);
+        assertEquals(Arrays.asList(Settings.CHAT_TYPE_FOLDERS, Settings.ADMIN_FOLDER), family.switches);
         assertFalse(Settings.CHAT_TYPE_FOLDERS.defaultValue);
+        assertFalse(Settings.ADMIN_FOLDER.defaultValue);
+        assertFalse(Settings.ADMIN_FOLDER.rebootApp);
         // Flipping the switch makes or removes the folders then and there, so no restart is needed.
         assertFalse(Settings.CHAT_TYPE_FOLDERS.rebootApp);
         assertNull(family.staysWhilePaused);
-        assertTrue(family.expectedCapabilities().isEmpty());
+        assertEquals(EnumSet.of(PatchFamily.Capability.ADMIN_FOLDER), family.expectedCapabilities());
         assertOnItsPage(family);
         assertEquals(PatchFamily.Page.CHAT_LIST, PatchFamily.Page.of(family));
     }
@@ -615,12 +880,17 @@ public class PatchFamilyTest {
         assertEquals("Disable call debug upload", family.patchName);
         assertEquals("disableCallDebug", family.statusMethod);
         // Record calls (#39) starts off and is read on every block of call audio, so no restart is needed.
-        assertEquals(Arrays.asList(Settings.DISABLE_CALL_DEBUG, Settings.RECORD_CALLS, Settings.RECORD_CALL_BUTTON), family.switches);
+        assertEquals(Arrays.asList(Settings.DISABLE_CALL_DEBUG, Settings.RECORD_CALLS, Settings.RECORD_CALL_BUTTON,
+                Settings.RECORD_CALLS_NOTIFY, Settings.RECORD_CALLS_OPUS), family.switches);
         assertTrue(Settings.DISABLE_CALL_DEBUG.defaultValue);
         assertFalse(Settings.RECORD_CALLS.defaultValue);
         assertFalse(Settings.RECORD_CALLS.rebootApp);
         assertFalse(Settings.RECORD_CALL_BUTTON.defaultValue);
         assertFalse(Settings.RECORD_CALL_BUTTON.rebootApp);
+        assertFalse(Settings.RECORD_CALLS_NOTIFY.defaultValue);
+        assertFalse(Settings.RECORD_CALLS_NOTIFY.rebootApp);
+        assertFalse(Settings.RECORD_CALLS_OPUS.defaultValue);
+        assertFalse(Settings.RECORD_CALLS_OPUS.rebootApp);
         assertEquals(EnumSet.of(PatchFamily.Capability.CALL_DEBUG_UPLOAD, PatchFamily.Capability.CALL_LOG_FILE_UPLOAD,
                         PatchFamily.Capability.CALL_LOG_UPLOAD, PatchFamily.Capability.CALL_RECORDING,
                         PatchFamily.Capability.CALL_RECORD_BUTTON),
@@ -654,27 +924,28 @@ public class PatchFamilyTest {
         assertEquals("Hide folder tab counters", family.patchName);
         // The folder the chat list opens on and the hidden chats start off too, and each works with or without the others.
         assertEquals(Arrays.asList(Settings.HIDE_FOLDER_COUNTERS, Settings.LAUNCH_FOLDER, Settings.HIDE_ALL_CHATS,
-                Settings.MOVE_ALL_CHATS, Settings.HIDDEN_CHATS, Settings.SORT_BY_DATE, Settings.SORT_OLDEST_FIRST, Settings.HIDDEN_CHATS_PASSCODE, Settings.ADMIN_CHATS, Settings.HIDE_ACCOUNTS, Settings.HIDDEN_ACCOUNTS_LOCK, Settings.HIDDEN_ACCOUNTS_MUTE, Settings.FIT_ALL_TABS), family.switches);
+                Settings.HIDDEN_CHATS, Settings.SORT_BY_DATE, Settings.SORT_OLDEST_FIRST, Settings.HIDDEN_CHATS_PASSCODE, Settings.ADMIN_CHATS, Settings.HIDE_ACCOUNTS, Settings.HIDDEN_ACCOUNTS_LOCK, Settings.HIDDEN_ACCOUNTS_MUTE, Settings.FIT_ALL_TABS, Settings.FOLDER_TABS_BOTTOM, Settings.FOLDER_TAB_ICONS, Settings.CHAT_LIST_AVATAR, Settings.SAVED_MEDIA_FIRST), family.switches);
         for (BooleanSetting setting : family.switches) {
             // Muting hidden accounts starts on, since it only acts on accounts someone chose to hide.
             assertEquals(setting.key, setting == Settings.HIDDEN_ACCOUNTS_MUTE, setting.defaultValue);
             // The counters change at once, the folder pick is for the next chat list, and the hidden
             // chats sort again when the switch flips, so none needs a restart. Hiding All Chats does,
-            // since each chat list reads it once, at its first tab build. Moving All Chats does too,
-            // since the folders are only put in place when they load.
-            assertEquals(setting.key, setting == Settings.HIDE_ALL_CHATS || setting == Settings.MOVE_ALL_CHATS, setting.rebootApp);
+            // since each chat list reads it once, at its first tab build. The tab icons do, since a tab
+            // takes its title once, when the strip makes it.
+            assertEquals(setting.key, setting == Settings.HIDE_ALL_CHATS || setting == Settings.FOLDER_TAB_ICONS, setting.rebootApp);
         }
-        assertEquals(EnumSet.of(PatchFamily.Capability.LAUNCH_FOLDER, PatchFamily.Capability.HIDE_ALL_CHATS, PatchFamily.Capability.ALL_CHATS_PLACE,
-                PatchFamily.Capability.HIDDEN_CHATS, PatchFamily.Capability.SORT_BY_DATE, PatchFamily.Capability.ADMIN_CHATS, PatchFamily.Capability.FIT_TABS, PatchFamily.Capability.HIDDEN_ACCOUNTS, PatchFamily.Capability.HIDDEN_MUTE, PatchFamily.Capability.HIDDEN_PASSCODE, PatchFamily.Capability.HIDDEN_UNREAD), family.expectedCapabilities());
+        assertEquals(EnumSet.of(PatchFamily.Capability.LAUNCH_FOLDER, PatchFamily.Capability.HIDE_ALL_CHATS,
+                PatchFamily.Capability.HIDDEN_CHATS, PatchFamily.Capability.SORT_BY_DATE, PatchFamily.Capability.ADMIN_CHATS, PatchFamily.Capability.FIT_TABS, PatchFamily.Capability.BOTTOM_TABS, PatchFamily.Capability.TAB_ICONS, PatchFamily.Capability.HIDDEN_ACCOUNTS, PatchFamily.Capability.HIDDEN_MUTE, PatchFamily.Capability.HIDDEN_PASSCODE, PatchFamily.Capability.HIDDEN_UNREAD, PatchFamily.Capability.CHAT_LIST_AVATAR, PatchFamily.Capability.SAVED_MEDIA_FIRST), family.expectedCapabilities());
         assertEquals("launchFolder", PatchFamily.Capability.LAUNCH_FOLDER.statusMethod);
         assertEquals("hideAllChats", PatchFamily.Capability.HIDE_ALL_CHATS.statusMethod);
-        assertEquals("allChatsPlace", PatchFamily.Capability.ALL_CHATS_PLACE.statusMethod);
         assertEquals("hiddenChats", PatchFamily.Capability.HIDDEN_CHATS.statusMethod);
         assertEquals("sortByDate", PatchFamily.Capability.SORT_BY_DATE.statusMethod);
         assertEquals("adminChats", PatchFamily.Capability.ADMIN_CHATS.statusMethod);
         assertEquals("hiddenAccounts", PatchFamily.Capability.HIDDEN_ACCOUNTS.statusMethod);
         assertEquals("hiddenPasscode", PatchFamily.Capability.HIDDEN_PASSCODE.statusMethod);
         assertEquals("hiddenUnread", PatchFamily.Capability.HIDDEN_UNREAD.statusMethod);
+        assertEquals("chatListAvatar", PatchFamily.Capability.CHAT_LIST_AVATAR.statusMethod);
+        assertEquals("savedMediaFirst", PatchFamily.Capability.SAVED_MEDIA_FIRST.statusMethod);
         assertOnItsPage(family);
     }
 
@@ -711,7 +982,10 @@ public class PatchFamilyTest {
             // Each play asks again, so both apply at once.
             assertFalse(setting.key, setting.rebootApp);
         }
-        assertEquals(EnumSet.of(PatchFamily.Capability.LOCKED_VOICE), family.expectedCapabilities());
+        assertEquals(EnumSet.of(PatchFamily.Capability.LOCKED_VOICE, PatchFamily.Capability.VOICE_CHANGER), family.expectedCapabilities());
+        // The voice is a choice, not a switch, and each recording reads it as it starts.
+        assertEquals("", Settings.VOICE_CHANGER.defaultValue);
+        assertFalse(Settings.VOICE_CHANGER.rebootApp);
         assertOnItsPage(family);
     }
 
@@ -722,17 +996,6 @@ public class PatchFamilyTest {
         assertEquals(Collections.singletonList(Settings.ALLOW_CHAT_BLUR), family.switches);
         assertFalse(Settings.ALLOW_CHAT_BLUR.defaultValue);
         assertFalse(Settings.ALLOW_CHAT_BLUR.rebootApp);
-        assertTrue(family.expectedCapabilities().isEmpty());
-        assertOnItsPage(family);
-    }
-
-    @Test
-    public void showRestrictedHasItsOwnOffByDefaultSwitchThatAppliesAfterARestart() {
-        PatchFamily family = PatchFamily.SHOW_RESTRICTED;
-        assertEquals("Show restricted channels", family.patchName);
-        assertEquals(Collections.singletonList(Settings.SHOW_RESTRICTED), family.switches);
-        assertFalse(Settings.SHOW_RESTRICTED.defaultValue);
-        assertTrue(Settings.SHOW_RESTRICTED.rebootApp);
         assertTrue(family.expectedCapabilities().isEmpty());
         assertOnItsPage(family);
     }
@@ -834,15 +1097,17 @@ public class PatchFamilyTest {
     public void keepVideosMutedHasItsOwnOffByDefaultSwitchThatAppliesAtOnce() {
         PatchFamily family = PatchFamily.KEEP_VIDEOS_MUTED;
         assertEquals("Keep videos muted on volume keys", family.patchName);
-        assertEquals(Arrays.asList(Settings.KEEP_VIDEOS_MUTED, Settings.VIDEO_EITHER_LANDSCAPE, Settings.VIDEO_ONLY_FROM_BUTTON, Settings.VIDEO_STARTS_SILENT), family.switches);
-        for (BooleanSetting setting : Arrays.asList(Settings.KEEP_VIDEOS_MUTED, Settings.VIDEO_EITHER_LANDSCAPE, Settings.VIDEO_ONLY_FROM_BUTTON, Settings.VIDEO_STARTS_SILENT)) {
+        assertEquals(Arrays.asList(Settings.KEEP_VIDEOS_MUTED, Settings.VIDEO_EITHER_LANDSCAPE, Settings.VIDEO_ONLY_FROM_BUTTON, Settings.VIDEO_STARTS_SILENT, Settings.VIDEO_TRACKS, Settings.EXTERNAL_PLAYER), family.switches);
+        for (BooleanSetting setting : Arrays.asList(Settings.KEEP_VIDEOS_MUTED, Settings.VIDEO_EITHER_LANDSCAPE, Settings.VIDEO_ONLY_FROM_BUTTON, Settings.VIDEO_STARTS_SILENT, Settings.VIDEO_TRACKS, Settings.EXTERNAL_PLAYER)) {
             assertFalse(setting.key, setting.defaultValue);
             assertFalse(setting.key, setting.rebootApp);
         }
         assertEquals(EnumSet.of(PatchFamily.Capability.VIDEO_EITHER_LANDSCAPE, PatchFamily.Capability.VIDEO_ONLY_FROM_BUTTON,
-                PatchFamily.Capability.VIDEO_STARTS_SILENT), family.expectedCapabilities());
+                PatchFamily.Capability.VIDEO_STARTS_SILENT, PatchFamily.Capability.VIDEO_TRACKS, PatchFamily.Capability.EXTERNAL_PLAYER), family.expectedCapabilities());
         assertEquals("videoOnlyFromButton", PatchFamily.Capability.VIDEO_ONLY_FROM_BUTTON.statusMethod);
         assertEquals("videoStartsSilent", PatchFamily.Capability.VIDEO_STARTS_SILENT.statusMethod);
+        assertEquals("videoTracks", PatchFamily.Capability.VIDEO_TRACKS.statusMethod);
+        assertEquals("externalPlayer", PatchFamily.Capability.EXTERNAL_PLAYER.statusMethod);
         assertEquals("videoEitherLandscape", PatchFamily.Capability.VIDEO_EITHER_LANDSCAPE.statusMethod);
         assertOnItsPage(family);
     }
@@ -862,10 +1127,16 @@ public class PatchFamilyTest {
     public void revealSpoilersHasItsOwnOffByDefaultSwitchThatAppliesAtOnce() {
         PatchFamily family = PatchFamily.REVEAL_SPOILERS;
         assertEquals("Reveal spoilers", family.patchName);
-        assertEquals(Collections.singletonList(Settings.REVEAL_SPOILERS), family.switches);
-        assertFalse(Settings.REVEAL_SPOILERS.defaultValue);
-        assertFalse(Settings.REVEAL_SPOILERS.rebootApp);
-        assertTrue(family.expectedCapabilities().isEmpty());
+        assertEquals(Arrays.asList(Settings.REVEAL_SPOILERS, Settings.REVEAL_MENU, Settings.SEARCH_OPENS_QUOTES, Settings.REVEAL_TIMED_MEDIA), family.switches);
+        for (BooleanSetting setting : family.switches) {
+            assertFalse(setting.key, setting.defaultValue);
+            assertFalse(setting.key, setting.rebootApp);
+        }
+        assertEquals(EnumSet.of(PatchFamily.Capability.CHAT_REVEAL_MENU, PatchFamily.Capability.SEARCH_HIT_QUOTES, PatchFamily.Capability.REVEAL_TIMED_MEDIA),
+                family.expectedCapabilities());
+        assertEquals("chatRevealMenu", PatchFamily.Capability.CHAT_REVEAL_MENU.statusMethod);
+        assertEquals("searchHitQuotes", PatchFamily.Capability.SEARCH_HIT_QUOTES.statusMethod);
+        assertEquals("revealTimedMedia", PatchFamily.Capability.REVEAL_TIMED_MEDIA.statusMethod);
         assertOnItsPage(family);
     }
 
@@ -933,7 +1204,10 @@ public class PatchFamilyTest {
         assertEquals(EnumSet.of(PatchFamily.Capability.READ_METRICS,
                         PatchFamily.Capability.PREMIUM_PROMO_SHOW, PatchFamily.Capability.PREMIUM_PROMO_TAP,
                         PatchFamily.Capability.PREMIUM_PROMO_ACCEPT, PatchFamily.Capability.PREMIUM_PROMO_FAIL, PatchFamily.Capability.DUAL_CAMERA_REPORTS,
-                        PatchFamily.Capability.GHOST_MODE, PatchFamily.Capability.RECEIVE_ONLY, PatchFamily.Capability.POWER_OFF_ACCOUNTS),
+                        PatchFamily.Capability.GHOST_MODE, PatchFamily.Capability.RECEIVE_ONLY, PatchFamily.Capability.POWER_OFF_ACCOUNTS,
+                        PatchFamily.Capability.INSTANT_LOCK, PatchFamily.Capability.QUIET_SIGN_UP,
+                        PatchFamily.Capability.SESSION_DEVICE, PatchFamily.Capability.DELETE_ACCOUNT,
+                        PatchFamily.Capability.DURESS_WIPE),
                 PatchFamily.DISABLE_ANALYTICS.expectedCapabilities());
         assertEquals(EnumSet.of(PatchFamily.Capability.READ_METRICS),
                 PatchFamily.DISABLE_ANALYTICS.installedCapabilities());
@@ -968,10 +1242,18 @@ public class PatchFamilyTest {
     public void translateBarHasItsOwnOffByDefaultSwitchThatAppliesAtOnce() {
         PatchFamily family = PatchFamily.HIDE_TRANSLATE_BAR;
         assertEquals("Hide translate bar", family.patchName);
-        assertEquals(Collections.singletonList(Settings.HIDE_TRANSLATE_BAR), family.switches);
-        assertFalse(Settings.HIDE_TRANSLATE_BAR.defaultValue);
-        assertFalse(Settings.HIDE_TRANSLATE_BAR.rebootApp);
-        assertTrue(family.expectedCapabilities().isEmpty());
+        // The pinned message bar and the always-on translate bar sit in the same chat screen and
+        // have their own switches.
+        assertEquals(Arrays.asList(Settings.HIDE_TRANSLATE_BAR, Settings.HIDE_PINNED_BAR, Settings.ALWAYS_SHOW_TRANSLATE_BAR),
+                family.switches);
+        for (BooleanSetting setting : family.switches) {
+            assertFalse(setting.key, setting.defaultValue);
+            assertFalse(setting.key, setting.rebootApp);
+        }
+        assertEquals(EnumSet.of(PatchFamily.Capability.HIDE_PINNED_BAR, PatchFamily.Capability.ALWAYS_TRANSLATE_BAR),
+                family.expectedCapabilities());
+        assertEquals("hidePinnedBar", PatchFamily.Capability.HIDE_PINNED_BAR.statusMethod);
+        assertEquals("alwaysTranslateBar", PatchFamily.Capability.ALWAYS_TRANSLATE_BAR.statusMethod);
         assertOnItsPage(family);
     }
 
@@ -979,10 +1261,15 @@ public class PatchFamilyTest {
     public void amoledBlackHasItsOwnOffByDefaultSwitchThatWaitsForARestart() {
         PatchFamily family = PatchFamily.AMOLED_BLACK;
         assertEquals("AMOLED black", family.patchName);
-        assertEquals(Collections.singletonList(Settings.AMOLED_BLACK), family.switches);
+        // The picture behind the lists (#88) rides along under the same patch and shows at once.
+        assertEquals(Arrays.asList(Settings.AMOLED_BLACK, Settings.LIST_BACKGROUND), family.switches);
         assertFalse(Settings.AMOLED_BLACK.defaultValue);
         assertTrue(Settings.AMOLED_BLACK.rebootApp);
-        assertTrue(family.expectedCapabilities().isEmpty());
+        assertFalse(Settings.LIST_BACKGROUND.defaultValue);
+        assertFalse(Settings.LIST_BACKGROUND.rebootApp);
+        assertEquals(40, (int) Settings.LIST_BACKGROUND_DIM.defaultValue);
+        assertEquals(EnumSet.of(PatchFamily.Capability.LIST_BACKGROUND), family.expectedCapabilities());
+        assertEquals("listBackground", PatchFamily.Capability.LIST_BACKGROUND.statusMethod);
         assertOnItsPage(family);
     }
 
@@ -993,7 +1280,11 @@ public class PatchFamilyTest {
         assertEquals(Collections.singletonList(Settings.USE_SYSTEM_FONT), family.switches);
         assertFalse(Settings.USE_SYSTEM_FONT.defaultValue);
         assertTrue(Settings.USE_SYSTEM_FONT.rebootApp);
-        assertTrue(family.expectedCapabilities().isEmpty());
+        // A font file of your own is the part a build can miss when Telegram builds its text another way (#79).
+        assertEquals(EnumSet.of(PatchFamily.Capability.CUSTOM_FONT), family.expectedCapabilities());
+        assertEquals("customFont", PatchFamily.Capability.CUSTOM_FONT.statusMethod);
+        assertEquals("", Settings.CUSTOM_FONT.defaultValue);
+        assertTrue("the font is handed out once per start", Settings.CUSTOM_FONT.rebootApp);
         assertOnItsPage(family);
     }
 
@@ -1011,14 +1302,16 @@ public class PatchFamilyTest {
     public void localControlsHaveIndependentOffByDefaultSwitchesAndExactCoverageWhilePaused() {
         Map<PatchFamily, Set<PatchFamily.Capability>> expected = new LinkedHashMap<>();
         expected.put(PatchFamily.NORMAL_PASTE, EnumSet.of(PatchFamily.Capability.COMPOSE_PLAIN_PASTE, PatchFamily.Capability.CAPTION_PLAIN_PASTE, PatchFamily.Capability.MENTION_BY_ID));
-        expected.put(PatchFamily.SHOW_LOCAL_IDS, EnumSet.of(PatchFamily.Capability.PROFILE_LOCAL_IDS, PatchFamily.Capability.SPECIAL_CONTACTS));
+        expected.put(PatchFamily.SHOW_LOCAL_IDS, EnumSet.of(PatchFamily.Capability.PROFILE_LOCAL_IDS, PatchFamily.Capability.SPECIAL_CONTACTS,
+                PatchFamily.Capability.REGISTRATION_DATE, PatchFamily.Capability.MEMBER_JOIN_DATES, PatchFamily.Capability.FORWARD_DATES,
+                PatchFamily.Capability.LOCAL_NAMES));
         expected.put(PatchFamily.DISABLE_DOUBLE_TAP_REACTIONS, EnumSet.of(PatchFamily.Capability.CHAT_DOUBLE_TAP_REACTION, PatchFamily.Capability.PREVIEW_DOUBLE_TAP_REACTION, PatchFamily.Capability.REACTION_ROWS, PatchFamily.Capability.REACTION_PICKER, PatchFamily.Capability.REACTION_SELECTION, PatchFamily.Capability.EMOJI_PACK_NOTE));
         PatchFamily.inBuildForTests = expected.keySet();
         for (Map.Entry<PatchFamily, Set<PatchFamily.Capability>> entry : expected.entrySet()) {
             PatchFamily family = entry.getKey();
             assertEquals(entry.getValue(), family.expectedCapabilities());
-            // Show user and chat IDs carries switches for the profile's data center and Special contacts, and Use normal paste one for mentions.
-            assertEquals(family == PatchFamily.SHOW_LOCAL_IDS ? 3 : family == PatchFamily.NORMAL_PASTE ? 2 : family == PatchFamily.DISABLE_DOUBLE_TAP_REACTIONS ? 4 : 1, family.switches.size());
+            // Show user and chat IDs carries switches for the profile's data center, registration month, member join dates, forward dates, Special contacts and Rename on this phone, and Use normal paste one for mentions.
+            assertEquals(family == PatchFamily.SHOW_LOCAL_IDS ? 7 : family == PatchFamily.NORMAL_PASTE ? 2 : family == PatchFamily.DISABLE_DOUBLE_TAP_REACTIONS ? 4 : 1, family.switches.size());
             // Double-tap reactions also carries the reaction row and picker switches.
             for (BooleanSetting setting : family.switches) assertFalse(setting.key, setting.defaultValue);
             for (PatchFamily.Capability only : entry.getValue()) {
@@ -1144,10 +1437,12 @@ public class PatchFamilyTest {
         assertEquals(Arrays.asList(
                 "Hide ads: on (hushtelegram_hide_ads=on)",
                 "Disable analytics: on (hushtelegram_disable_analytics=off, hushtelegram_ghost_mode=off, "
-                        + "hushtelegram_ghost_read_receipts=on, hushtelegram_ghost_stories=on, hushtelegram_ghost_typing=off, hushtelegram_ghost_online=off, hushtelegram_ghost_button=off, hushtelegram_receive_only=off, hushtelegram_power_off_accounts=off)",
-                "not in this build: Hide Stories, Hide recommendations, Hide Premium, gifts and Stars, Hide promotional banners, Hide sponsored proxy channel, Hide popular apps, Hide contacts on Telegram, Hide greeting stickers, Disable chat swipe actions, Disable pull to next channel, Use normal paste, Show user and chat IDs, Disable double-tap reactions, Quiet contacts nag, Holiday look all year, Use system font, AMOLED black, Hide translate bar, Exact numbers, Reveal spoilers, Hide keyboard on scroll, Keep videos muted on volume keys, Swipe back on profiles, Hide phone number, Message times with seconds, Allow chat blur on slower phones, Show restricted channels, Play voice messages one at a time, Turn off haptic feedback, Turn off reaction effects, Hide folder tab counters, Hide sender names when forwarding, Voice messages in the music player, Silence people outside your contacts, Disable pull to archive, Start the camera on the rear lens, Hide gallery camera tile, Hide time on stickers, Change sticker size, Ignore mentions in muted chats, Hide blocked users in groups, Hide messages by keyword, Hide Telegram Features and Invite Friends, Add Repeat to the message menu, Keep deleted messages, Ask before sending a sticker, Translate with an outside service, Hide channel bar buttons, Hide Send as button, Hide Contacts tab, Faster downloads, Save downloaded files, Folders by chat type, Disable call debug upload, Disable draft link previews, Gallery camera on tap, Open links externally, Strip link tracking, Disable update checks, Repair Firebase push registration, UnifiedPush notifications, Test server sign-in, Bot token sign-in",
+                        + "hushtelegram_ghost_read_receipts=on, hushtelegram_ghost_stories=on, hushtelegram_ghost_typing=off, hushtelegram_ghost_online=off, hushtelegram_ghost_button=off, hushtelegram_ghost_read_after_send=off, hushtelegram_ghost_reads_button=off, hushtelegram_ghost_chats=off, hushtelegram_fake_typing=off, hushtelegram_receive_only=off, hushtelegram_power_off_accounts=off, hushtelegram_instant_lock=off, hushtelegram_quiet_sign_up=off, hushtelegram_duress_wipe=off)",
+                "not in this build: Hide Stories, Hide recommendations, Hide Premium, gifts and Stars, Hide promotional banners, Hide sponsored proxy channel, Hide popular apps, Hide contacts on Telegram, Hide greeting stickers, Disable chat swipe actions, Disable pull to next channel, Use normal paste, Show user and chat IDs, Disable double-tap reactions, Quiet contacts nag, Holiday look all year, Use system font, AMOLED black, Hide translate bar, Exact numbers, Reveal spoilers, Hide keyboard on scroll, Keep videos muted on volume keys, Swipe back on profiles, Hide phone number, Message times with seconds, Allow chat blur on slower phones, Play voice messages one at a time, Turn off haptic feedback, Turn off reaction effects, Hide folder tab counters, Hide sender names when forwarding, Voice messages in the music player, Silence people outside your contacts, Disable pull to archive, Start the camera on the rear lens, Hide gallery camera tile, Hide time on stickers, Change sticker size, Ignore mentions in muted chats, Hide blocked users in groups, Hide messages by keyword, Hide Telegram Features and Invite Friends, Add Repeat to the message menu, Keep deleted messages, Ask before sending a sticker, Translate with an outside service, Hide channel bar buttons, Hide Send as button, Hide Contacts tab, Faster downloads, Save downloaded files, Folders by chat type, Disable call debug upload, Disable draft link previews, Gallery camera on tap, Open links externally, Strip link tracking, Disable update checks, Repair Firebase push registration, UnifiedPush notifications, Test server sign-in, Bot token sign-in, "
+                        + "Suppress screenshot notification, Bypass channel restrictions, "
+                        + "Bypass integrity check, Auto-forwarding rules, Never send an uncropped photo, Keep captions with their photos, Proxy in the chat list menu, Free proxies, My messages, Text direction, Lyrics and song dates, Chat preview buttons",
                 "Hide ads coverage: channel ads, video ads, search ads",
-                "Disable analytics coverage: channel read metrics, Premium promo views, Premium promo taps, Premium promo accepts, Premium promo failures, dual camera reports, read receipts and story views, receive only mode, powering off accounts"),
+                "Disable analytics coverage: channel read metrics, Premium promo views, Premium promo taps, Premium promo accepts, Premium promo failures, dual camera reports, read receipts and story views, receive only mode, powering off accounts, instant lock, quiet sign-up, the device in Active sessions, account deletion, duress passcode"),
                 running);
 
         // Every family in this build has a switch, but the line still has room, after the switch's
@@ -1163,7 +1458,7 @@ public class PatchFamilyTest {
         assertEquals("Hide ads: disabled while paused (saved hushtelegram_hide_ads=on); stays in while paused: "
                 + "the sponsored message cache cleared when you patched", paused.get(0));
         assertEquals("Disable analytics: disabled while paused (saved hushtelegram_disable_analytics=off, "
-                        + "hushtelegram_ghost_mode=off, hushtelegram_ghost_read_receipts=on, hushtelegram_ghost_stories=on, hushtelegram_ghost_typing=off, hushtelegram_ghost_online=off, hushtelegram_ghost_button=off, hushtelegram_receive_only=off, hushtelegram_power_off_accounts=off)",
+                        + "hushtelegram_ghost_mode=off, hushtelegram_ghost_read_receipts=on, hushtelegram_ghost_stories=on, hushtelegram_ghost_typing=off, hushtelegram_ghost_online=off, hushtelegram_ghost_button=off, hushtelegram_ghost_read_after_send=off, hushtelegram_ghost_reads_button=off, hushtelegram_ghost_chats=off, hushtelegram_fake_typing=off, hushtelegram_receive_only=off, hushtelegram_power_off_accounts=off, hushtelegram_instant_lock=off, hushtelegram_quiet_sign_up=off, hushtelegram_duress_wipe=off)",
                 paused.get(1));
         assertEquals(running.get(2), paused.get(2));
         assertEquals("Pause must keep patch-time coverage facts", running.subList(3, 5), paused.subList(3, 5));
@@ -1177,7 +1472,7 @@ public class PatchFamilyTest {
                 PatchFamily.Capability.READ_METRICS);
         List<String> running = PatchFamily.reportLines(build, false);
         assertTrue(running.toString(), running.contains("Hide ads coverage: channel ads; missing: video ads, search ads"));
-        assertTrue(running.toString(), running.contains("Disable analytics coverage: channel read metrics; missing: Premium promo views, Premium promo taps, Premium promo accepts, Premium promo failures, dual camera reports, read receipts and story views, receive only mode, powering off accounts"));
+        assertTrue(running.toString(), running.contains("Disable analytics coverage: channel read metrics; missing: Premium promo views, Premium promo taps, Premium promo accepts, Premium promo failures, dual camera reports, read receipts and story views, receive only mode, powering off accounts, instant lock, quiet sign-up, the device in Active sessions, account deletion, duress passcode"));
         Settings.HIDE_ADS.save(false);
         Settings.DISABLE_ANALYTICS.save(false);
         List<String> disabled = PatchFamily.reportLines(build, false);
@@ -1187,7 +1482,7 @@ public class PatchFamilyTest {
         PatchFamily.capabilitiesForTests = EnumSet.noneOf(PatchFamily.Capability.class);
         List<String> none = PatchFamily.reportLines(build, false);
         assertTrue(none.toString(), none.contains("Hide ads coverage: none; missing: channel ads, video ads, search ads"));
-        assertTrue(none.toString(), none.contains("Disable analytics coverage: none; missing: channel read metrics, Premium promo views, Premium promo taps, Premium promo accepts, Premium promo failures, dual camera reports, read receipts and story views, receive only mode, powering off accounts"));
+        assertTrue(none.toString(), none.contains("Disable analytics coverage: none; missing: channel read metrics, Premium promo views, Premium promo taps, Premium promo accepts, Premium promo failures, dual camera reports, read receipts and story views, receive only mode, powering off accounts, instant lock, quiet sign-up, the device in Active sessions, account deletion, duress passcode"));
     }
 
     /** A target that only adds its own row leaves the switch working, so its description and report say so. */
@@ -1203,17 +1498,21 @@ public class PatchFamilyTest {
         List<String> report = PatchFamily.reportLines(build, false);
         assertTrue(report.toString(), report.contains(
                 "Save downloaded files coverage: switch only; missing: gallery folder for saved photos and videos, "
-                        + "Telegram's own files in internal storage"));
+                        + "Telegram's own files in internal storage, file icons and thumbnails in chats, "
+                        + "file icons and thumbnails in Shared media, how files you already have show up"));
         assertTrue(report.toString(), report.contains(
-                "Faster downloads coverage: switch only; missing: automatic downloads on Data Saver, uploads, download manager"));
+                "Faster downloads coverage: switch only; missing: automatic downloads on Data Saver, uploads, download manager, "
+                        + "photos and videos in their best quality"));
         assertTrue(report.toString(), report.contains("Hide ads coverage: none; missing: channel ads, video ads, search ads"));
 
         PatchFamily.capabilitiesForTests = EnumSet.of(PatchFamily.Capability.GALLERY_FOLDER,
                 PatchFamily.Capability.DATA_SAVER_DOWNLOADS);
         report = PatchFamily.reportLines(build, false);
         assertTrue(report.toString(), report.contains("Save downloaded files coverage: gallery folder for saved photos and videos; "
-                + "missing: Telegram's own files in internal storage"));
-        assertTrue(report.toString(), report.contains("Faster downloads coverage: automatic downloads on Data Saver; missing: uploads, download manager"));
+                + "missing: Telegram's own files in internal storage, file icons and thumbnails in chats, "
+                + "file icons and thumbnails in Shared media, how files you already have show up"));
+        assertTrue(report.toString(), report.contains("Faster downloads coverage: automatic downloads on Data Saver; missing: uploads, download manager, "
+                + "photos and videos in their best quality"));
     }
 
     /**

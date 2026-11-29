@@ -12,6 +12,7 @@ import app.morphe.util.names.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -68,6 +69,8 @@ private const val DIALOG_TRANSLATABLE = "$TRANSLATE_CONTROLLER->isDialogTranslat
 private const val IS_TRANSLATABLE = "$TRANSLATE_CONTROLLER->isTranslatable($MESSAGE_OBJECT)Z"
 /** Hide translate bar's stand-in for the chat screen's [BAR_HIDDEN] reads, with the same registers. */
 internal const val BAR_HIDDEN_HOOK = "$TRANSLATE_BAR->hidden(Ljava/lang/Object;J)Z"
+/** Always show translate bar's stand-in for the translate item updater's [DIALOG_TRANSLATABLE] question, with the same registers. */
+internal const val BAR_OFFERED_HOOK = "$TRANSLATE_BAR->offered(Ljava/lang/Object;J)Z"
 private const val TL_MESSAGE = "Lorg/telegram/tgnet/TLRPC\$Message;"
 private const val TL_TEXT = "Lorg/telegram/tgnet/TLRPC\$TL_textWithEntities;"
 private const val NOTIFICATIONS = "Lorg/telegram/messenger/NotificationCenter;"
@@ -188,7 +191,7 @@ internal fun BytecodePatchContext.resolveOutsideTranslate(): OutsideTranslateSit
     for (name in listOf("messageType", "id")) controlHook(OUTSIDE_TRANSLATE, name, listOf(OBJECT), "I")
     for (name in listOf("dialog", "chatDialog", "owner", "chatOwner")) controlHook(OUTSIDE_TRANSLATE, name, listOf(OBJECT), "J")
     controlHook(OUTSIDE_TRANSLATE, "entities", listOf(OBJECT), LIST)
-    controlHook(OUTSIDE_TRANSLATE, "applyTranslated", listOf(OBJECT, "Ljava/lang/String;", "Ljava/lang/String;"), "V")
+    controlHook(OUTSIDE_TRANSLATE, "applyTranslated", listOf(OBJECT, "Ljava/lang/String;", "Ljava/lang/String;", LIST), "V")
     controlHook(OUTSIDE_TRANSLATE, "notifyTranslated", listOf(OBJECT), "V")
     controlHook(OUTSIDE_TRANSLATE, "notifyDialog", listOf("J"), "V")
     controlHook(OUTSIDE_TRANSLATE, "translateIcon", listOf(), "I")
@@ -230,12 +233,35 @@ internal fun BytecodePatchContext.resolveOutsideTranslate(): OutsideTranslateSit
         "the message menu already uses the extension's numbers")
     controlShape(ControlFlow.of(choose).normal.none { 0 in it }, "something jumps back to the start of the menu choice")
 
+    val header = resolveChatHeader(chat, chatClass, NAME)
+    requireTranslateHostMembers()
+    return OutsideTranslateSite(chat, update, fill, choose, header.visibility, header.delegate, selected, header.translateItem,
+        header.headerItem, header.lazyAdd, header.setHeaderText, header.dialogGetter, header.outer, header.accountGetter)
+}
+
+/**
+ * The chat's menu at the top, found by Telegram's own Translate item in it: the updater that runs
+ * after the item is made [visibility], the menu [headerItem] and its item adder [lazyAdd], the
+ * delegate its choices go to [delegate] with its chat [outer], and the chat's ID and account getters.
+ */
+internal class ChatHeader(
+    val visibility: MutableMethod, val translateItem: FieldReference, val headerItem: FieldReference, val lazyAdd: MethodReference,
+    val setHeaderText: MethodReference, val dialogGetter: MethodReference, val delegate: MutableMethod, val outer: FieldReference,
+    val accountGetter: String,
+)
+
+/**
+ * The chat's menu at the top on [chatClass], for [patch], whose hooks go first in the item updater
+ * and the click delegate. Every chat with that menu has Telegram's Translate item in it, made right
+ * before the chat updates it, and the menu's choices go to a delegate that calls Telegram's own toggle.
+ */
+internal fun BytecodePatchContext.resolveChatHeader(chat: String, chatClass: MutableClass, patch: String): ChatHeader {
     // The chat's own Translate item and the updater that follows its creation. Hide translate bar
-    // may already have swapped the updater's hidden-bar read for its own, with the same registers.
+    // may already have swapped the updater's two questions for its own, with the same registers.
     val asksHidden = { ref: String? -> ref == BAR_HIDDEN || ref == BAR_HIDDEN_HOOK }
     val visibility = chatClass.methods.filter { m ->
         !AccessFlags.STATIC.isSet(m.accessFlags) && m.origReturnType == "V" && m.parameterTypes.isEmpty() &&
-            m.controlBody().map { it.controlRef() }.let { refs -> refs.any(asksHidden) && DIALOG_TRANSLATABLE in refs }
+            m.controlBody().map { it.controlRef() }.let { refs -> refs.any(asksHidden) && (DIALOG_TRANSLATABLE in refs || BAR_OFFERED_HOOK in refs) }
     }.controlSingle("translate item updater")
     val shown = visibility.controlBody()
     val translateItem = shown.firstOrNull { it.opcode == Opcode.IGET_OBJECT && it.controlField()?.origDefiningClass == chat }?.controlField()
@@ -252,7 +278,7 @@ internal fun BytecodePatchContext.resolveOutsideTranslate(): OutsideTranslateSit
     }, "the chat's ID getter is inaccessible")
     controlShape(visibility.implementation!!.registerCount >= 1 && ControlFlow.of(visibility).normal.none { 0 in it },
         "something jumps back to the start of the translate item updater")
-    visibility.requireThisIntact(NAME, listOf(0))
+    visibility.requireThisIntact(patch, listOf(0))
 
     // The header menu the item was added to, read where the item is created.
     val creations = chatClass.methods.flatMap { m ->
@@ -311,13 +337,19 @@ internal fun BytecodePatchContext.resolveOutsideTranslate(): OutsideTranslateSit
     val delegate = delegateClass.methods.single { signature(it) == delegateSignature }
     controlShape(delegate.implementation!!.registerCount >= 3 && ControlFlow.of(delegate).normal.none { 0 in it },
         "something jumps back to the start of the header click delegate")
-    delegate.requireThisIntact(NAME, listOf(0))
-    delegate.requireParameterIntact(NAME, 0, listOf(0))
+    delegate.requireThisIntact(patch, listOf(0))
+    delegate.requireParameterIntact(patch, 0, listOf(0))
     val outer = delegateClass.fields.filter { it.origType == chat && !AccessFlags.STATIC.isSet(it.accessFlags) }.controlSingle("the delegate's chat field")
     controlShape(AccessFlags.PUBLIC.isSet(outer.accessFlags), "the delegate's chat field is inaccessible")
 
-    // The account the chat screen is in, from the public getter on Telegram's base screen class,
-    // which R8 renames per build (s2 on the web build) but leaves this name on.
+    return ChatHeader(visibility, translateItem, header, lazyCall, setHeaderText, getter, delegate, outer, chatAccountGetter(chat))
+}
+
+/**
+ * The account the chat screen is in, from the public getter on Telegram's base screen class, which
+ * R8 renames per build (s2 on the web build) but leaves this name on.
+ */
+internal fun BytecodePatchContext.chatAccountGetter(chat: String): String {
     val accountGetter = superclassChain(chat).mapNotNull { tgClassDefByOrNull(it) }
         .flatMap { it.methods.asSequence() }
         .firstOrNull { it.origName == "getCurrentAccount" && it.parameterTypes.isEmpty() && it.origReturnType == "I" && !AccessFlags.STATIC.isSet(it.accessFlags) }
@@ -325,10 +357,7 @@ internal fun BytecodePatchContext.resolveOutsideTranslate(): OutsideTranslateSit
         tgClassDefByOrNull(accountGetter.definingClass)?.let { AccessFlags.PUBLIC.isSet(it.accessFlags) } == true &&
         accountGetter.controlBody().any { it.opcode == Opcode.IGET && it.controlField()?.let { f -> f.origName == "currentAccount" && f.origType == "I" } == true },
         "the chat screen no longer says which account it's in")
-
-    requireTranslateHostMembers()
-    return OutsideTranslateSite(chat, update, fill, choose, visibility, delegate, selected, translateItem, header,
-        lazyCall, setHeaderText, getter, outer, signature(accountGetter!!))
+    return signature(accountGetter!!)
 }
 
 private fun branches(opcode: Opcode): Boolean {
@@ -347,7 +376,7 @@ private fun BytecodePatchContext.requireTranslateHostMembers() {
     controlMembers(NOTIFICATIONS, "static getInstance(I)$NOTIFICATIONS", "postNotificationName(I[Ljava/lang/Object;)V",
         "static messageTranslated:I", "static dialogTranslate:I")
     controlMembers(ACCOUNT_CONFIG, "static selectedAccount:I", "static getInstance(I)$ACCOUNT_CONFIG", "getClientUserId()J")
-    controlMembers(LOCALES, "static getInstance()$LOCALES", "getCurrentLocale()Ljava/util/Locale;")
+    controlMembers(LOCALES, "static getInstance()$LOCALES", "currentLocale:Ljava/util/Locale;")
     controlMembers(DRAWABLES, "static msg_translate:I")
     // An empty list to start with, which the stub relies on for entities the text doesn't have.
     val text = tgClassDefByOrNull(TL_TEXT)!!
@@ -405,12 +434,15 @@ internal fun BytecodePatchContext.writeOutsideTranslateStubs(site: OutsideTransl
         return v0
     """)
     // The translation goes in the fields Telegram's own layout reads, with the flag set while the text is laid out so its
-    // entities are the translation's, which are none.
-    writeStub(OUTSIDE_TRANSLATE, "applyTranslated", 5, """
+    // entities are the translation's: the formatting the extension carried over, or none.
+    writeStub(OUTSIDE_TRANSLATE, "applyTranslated", 6, """
         check-cast p0, $MESSAGE_OBJECT
         new-instance v0, $TL_TEXT
         invoke-direct {v0}, $TL_TEXT-><init>()V
         iput-object p1, v0, $TL_TEXT->text:Ljava/lang/String;
+        if-eqz p3, :no_entities
+        iput-object p3, v0, $TL_TEXT->entities:$LIST
+        :no_entities
         iget-object v1, p0, $MESSAGE_OBJECT->messageOwner:$TL_MESSAGE
         iput-object v0, v1, $TL_MESSAGE->translatedText:$TL_TEXT
         iput-object p2, v1, $TL_MESSAGE->translatedToLanguage:Ljava/lang/String;
@@ -451,11 +483,11 @@ internal fun BytecodePatchContext.writeOutsideTranslateStubs(site: OutsideTransl
         return-void
     """)
     writeStub(OUTSIDE_TRANSLATE, "translateIcon", 1, "sget v0, $DRAWABLES->msg_translate:I\nreturn v0")
+    // The field getCurrentLocale() returns, read straight: Plus Messenger's R8 inlined the getter away.
     writeStub(OUTSIDE_TRANSLATE, "appLocale", 1, """
         invoke-static {}, $LOCALES->getInstance()$LOCALES
         move-result-object v0
-        invoke-virtual {v0}, $LOCALES->getCurrentLocale()Ljava/util/Locale;
-        move-result-object v0
+        iget-object v0, v0, $LOCALES->currentLocale:Ljava/util/Locale;
         return-object v0
     """)
     // The language Telegram's own translate bar shows for the message's chat: its pick there, else the last one, else the app's.

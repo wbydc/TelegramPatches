@@ -79,7 +79,8 @@ class ChatListTitlePressFixtureTest {
 
     @Test
     fun `the holiday look's logo edits and the title hook go in either order`() {
-        for (build in Fixtures.declaredBuilds()) for (titleFirst in listOf(true, false)) {
+        // The holiday look isn't declared for Plus Messenger, whose bar checks for an empty title first.
+        for (build in Fixtures.declaredBuilds().filterNot { it.name.startsWith("plus-") }) for (titleFirst in listOf(true, false)) {
             val name = "${build.name} ${if (titleFirst) "title first" else "holiday first"}"
             val context = contextFor(build)
             val warnings = PatchLogCapture.warnings {

@@ -235,18 +235,12 @@ Hide emoji statuses	Durum ifadelerini gizle
 The emoji a Premium account puts next to its name goes away in chats, the chat list and profiles, and the Premium star shows instead. Your own status hides too but stays set for everyone else. A chat picks this up the next time you open it.	Premium hesabın adının yanına koyduğu emoji sohbetlerde, sohbet listesinde ve profillerde kalkar, yerine Premium yıldızı görünür. Kendi durumunuz da gizlenir ama diğer herkes için ayarlı kalır. Bir sohbet bunu bir sonraki açışınızda uygular.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Premium, gifts and Stars that hides emoji statuses.
 emoji statuses next to names	adların yanındaki durum ifadeleri
-# context: a switch under Hide Premium, gifts and Stars. App Icon is Telegram's list of launcher icons in its appearance settings; use the applied translations of its title (key AppIcon, "App Icon") and of the icon names (keys AppIconPremium, AppIconTurbo, AppIconNox).
-Unlock Premium app icons	Premium uygulama simgelerinin kilidini aç
-# context: that switch's summary. Premium, Turbo and Nox are three icons in that list (keys AppIconPremium, AppIconTurbo, AppIconNox). The Premium sheet is the page Telegram opens to sell Premium when a locked icon is tapped.
-Premium, Turbo and Nox in Telegram's App Icon list work without Premium, with no lock and no Premium sheet. Only the icon on your home screen changes.	Telegram'ın Uygulama Simgesi listesindeki Premium, Turbo ve Nox, Premium olmadan, kilit ve Premium penceresi çıkmadan çalışır. Yalnızca ana ekranınızdaki simge değişir.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Premium, gifts and Stars that unlocks the Premium app icons.
-Premium icons in the App Icon list	Uygulama Simgesi listesindeki Premium simgeler
-# context: a switch under Hide Premium, gifts and Stars. An emoji status is the emoji a Premium account sets next to its name; use the applied translation of Telegram's term (key PremiumPreviewEmojiStatus, "Emoji Status"), in the singular.
-Emoji status on this phone	Bu telefonda durum ifadesi
-# context: that switch's summary. Telegram is the title at the top of the chat list; the star next to it is Telegram's Premium star, which opens the emoji status picker.
-Tap the star next to Telegram at the top of the chat list and pick any emoji status, animated ones too, without Premium. It shows there on this phone only. Nobody else sees it, and nothing is sent to Telegram.	Sohbet listesinin üstünde Telegram'ın yanındaki yıldıza dokunun ve Premium olmadan, hareketliler dahil istediğiniz durum ifadesini seçin. Yalnızca bu telefonda orada görünür. Başka kimse görmez ve Telegram'a hiçbir şey gönderilmez.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Premium, gifts and Stars that keeps your emoji status on this phone.
-your emoji status on this phone	bu telefondaki durum ifadeniz
+# context: a switch under Hide Premium, gifts and Stars. An emoji status is the emoji a Premium account sets next to its name; use the applied translation of Telegram's term (key PremiumPreviewEmojiStatus, "Emoji Status"), in the plural. Animated statuses play twice and then stop; this switch keeps them playing.
+Keep emoji statuses moving	Durum ifadelerini hareketli tut
+# context: that switch's summary. A play is one run of a status's animation.
+Emoji statuses next to names keep playing instead of stopping after two plays. It uses a little more battery. Restart Telegram to see the change.	Adların yanındaki durum ifadeleri iki kez oynatıldıktan sonra durmak yerine oynamaya devam eder. Biraz daha fazla pil kullanır. Değişikliği görmek için Telegram'ı yeniden başlatın.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Premium, gifts and Stars that keeps emoji statuses playing.
+how often emoji statuses play	durum ifadelerinin kaç kez oynatıldığı
 Hide promotional banners	Tanıtım afişlerini gizle
 Hides the Premium, birthday and low Stars balance banners above your chat list. Account security notices and other suggestions still show.	Sohbet listenizin üstündeki Premium, doğum günü ve düşük Stars bakiyesi afişlerini gizler. Hesap güvenliği bildirimleri ve diğer öneriler görünmeye devam eder.
 promotional suggestions	tanıtım önerileri
@@ -357,12 +351,44 @@ Saved.	Kaydedildi.
 The emoji next to the chat list title will change.	Sohbet listesi başlığının yanındaki emoji değişecek.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Holiday look all year that draws the emoji after the chat list title.
 emoji next to the chat list title	sohbet listesi başlığının yanındaki emoji
+# context: Look and feel page switch title, below Emoji next to the chat list title. When on, the person's own text takes the place of Telegram's name (its logo) at the top of the chat list.
+Your own chat list title	Kendi sohbet listesi başlığınız
+# context: Summary under the Your own chat list title switch. The text is drawn in the title's own bold font and theme color.
+Shows text of your choice in place of Telegram's name at the top of the chat list, in the title's own font and color. It stays on this phone. Restart Telegram to see the change.	Sohbet listesinin üstünde Telegram adı yerine seçtiğiniz bir metni, başlığın kendi yazı tipi ve rengiyle gösterir. Bu telefonda kalır. Değişikliği görmek için Telegram'ı yeniden başlatın.
+# context: Look and feel page row title below the Your own chat list title switch, the title of its editor dialog, and a label in the settings import preview line "%1$s: %2$s to %3$s".
+Text for the chat list title	Sohbet listesi başlığı metni
+# context: Summary under the Text for the chat list title row while nothing is saved. Your own chat list title is the switch above it.
+Type what shows in place of Telegram's name while Your own chat list title is on. Empty keeps Telegram's name.	Kendi sohbet listesi başlığınız açıkken Telegram adı yerine görünecek metni yazın. Boş bırakılırsa Telegram adı kalır.
+# context: Summary under the Text for the chat list title row once something is saved. %1$s is the text the person saved. Your own chat list title is the switch above it.
+%1$s shows in place of Telegram's name while Your own chat list title is on. Tap to change it.	%1$s, Kendi sohbet listesi başlığınız açıkken Telegram adı yerine görünür. Değiştirmek için dokunun.
+# context: Label and hint of the one text field in the Text for the chat list title editor dialog.
+A short name	Kısa bir ad
+# context: Instructions at the top of the Text for the chat list title editor dialog. Your own chat list title is the switch on the same page.
+Shown in place of Telegram's name at the top of the chat list while Your own chat list title is on, in the title's own font and color. It stays on this phone, so nothing goes to Telegram. Leave it empty to keep Telegram's name, and restart Telegram to see a change.	Kendi sohbet listesi başlığınız açıkken sohbet listesinin üstünde Telegram adı yerine, başlığın kendi yazı tipi ve rengiyle görünür. Bu telefonda kalır, yani Telegram'a hiçbir şey gitmez. Telegram adını korumak için boş bırakın ve değişikliği görmek için Telegram'ı yeniden başlatın.
+# context: Error under the field and toast when the chat list title text is too long to save. Must fit two short toast lines.
+That's too long. Try a shorter name.	Bu çok uzun. Daha kısa bir ad deneyin.
+# context: Error under the field and toast when saving the chat list title text failed. Must fit two short toast lines.
+Couldn't save the title. Try again in a moment.	Başlık kaydedilemedi. Birazdan tekrar deneyin.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of New Year look all year that puts the person's own text in place of Telegram's name at the top of the chat list.
+your own chat list title	kendi sohbet listesi başlığınız
 Use system font	Sistem yazı tipini kullan
 Bold, italic and code text use your phone's font instead of Telegram's built-in one. Restart Telegram to see the change.	Kalın, italik ve kod metni, Telegram'ın yerleşik yazı tipi yerine telefonunuzun yazı tipini kullanır. Değişikliği görmek için Telegram'ı yeniden başlatın.
 AMOLED black	AMOLED siyahı
 Night and Dark themes use pure black screens. Message bubbles and menus keep their colors. Restart Telegram to see the change.	Gece ve Koyu temalar saf siyah ekranlar kullanır. Mesaj balonları ve menüler renklerini korur. Değişikliği görmek için Telegram'ı yeniden başlatın.
 Hide translate bar	Çeviri çubuğunu gizle
 Chats in another language stop showing the translate bar at the top. Translate moves to the chat's menu, and a chat you're translating keeps its bar.	Başka dildeki sohbetler üstte çeviri çubuğunu göstermez. Çevir, sohbet menüsüne taşınır ve çevirdiğiniz bir sohbet çubuğunu korur.
+# context: Conversations page switch title, below Hide translate bar. It hides the bar under a chat's top bar that shows the pinned message (Telegram's PinnedMessage strings).
+Hide pinned message bar	Sabitlenmiş mesaj çubuğunu gizle
+# context: Summary under the Hide pinned message bar switch. The counter is the multi-pin indicator and the list button opens all pinned messages.
+The bar under a chat's top bar that shows pinned messages is gone, along with its counter and list button. Messages stay pinned and nothing is marked as read.	Sohbetin üst çubuğunun altında sabitlenmiş mesajları gösteren çubuk, sayacı ve liste düğmesiyle birlikte kaybolur. Mesajlar sabitli kalır ve hiçbir şey okundu olarak işaretlenmez.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide translate bar that hides the pinned message bar in chats.
+pinned message bar in chats	sohbetlerdeki sabitlenmiş mesaj çubuğu
+# context: Conversations page switch title, below Hide pinned message bar. It puts the translate bar at the top of every chat, including chats where Telegram doesn't detect another language.
+Always show translate bar	Çeviri çubuğunu her zaman göster
+# context: Summary under the Always show translate bar switch. Premium is Telegram Premium, the outside translation service is the Translate with an outside service switch, and Hide translate bar is the switch of that name, which overrules this one.
+Every chat gets the translate bar, even when Telegram doesn't spot another language. It needs Premium or an outside translation service, and Hide translate bar wins.	Telegram başka bir dil algılamasa bile her sohbette çeviri çubuğu görünür. Premium veya harici bir çeviri hizmeti gerekir ve Çeviri çubuğunu gizle önceliklidir.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide translate bar that shows the translate bar in every chat.
+translate bar in every chat	her sohbette çeviri çubuğu
 Exact numbers	Sayıları tam göster
 Member, subscriber, view, reply and reaction counts show in full, like 12,345 instead of 12.3K.	Üye, abone, görüntülenme, yanıt ve tepki sayıları tam gösterilir, örneğin 12,3 B yerine 12.345.
 Reveal spoilers	Spoilerları göster
@@ -414,7 +440,7 @@ When someone reacts to a message, the emoji doesn't fly across the screen and bu
 Hide folder tab counters	Klasör sekmesi sayaçlarını gizle
 Folder tabs above the chat list show just their names, without unread counts. Chats stay unread and the app icon badge doesn't change.	Sohbet listesinin üstündeki klasör sekmeleri okunmamış sayısı olmadan yalnızca adlarını gösterir. Sohbetler okunmamış kalır ve uygulama simgesindeki rozet değişmez.
 Hide sender names when forwarding	İletirken gönderen adlarını gizle
-Each new forward starts with Hide sender's name turned on, so copies arrive without the original author. You can still turn it off before sending.	Her yeni iletme, Gönderen adını gizle açık olarak başlar; böylece kopyalar asıl yazar olmadan ulaşır. Göndermeden önce yine kapatabilirsiniz.
+Each new forward starts with Hide sender's name turned on, so copies arrive without the original author, even when you pick several chats at once. You can still turn it off in the forward preview, or by holding the send button in the Share sheet. Forwards to Saved Messages keep the sender.	Her yeni iletme, Gönderen adını gizle açık olarak başlar; böylece kopyalar asıl yazar olmadan ulaşır, birkaç sohbeti birden seçtiğinizde bile. Yine de iletme önizlemesinde ya da Paylaş penceresinde gönder düğmesine basılı tutarak kapatabilirsiniz. Kayıtlı Mesajlar'a iletilenler göndereni korur.
 Voice messages in the music player	Sesli mesajlar müzik çalarda
 While a voice message plays, tapping the bar above the chat opens the full music player, where you can drag to skip around, instead of jumping to the message.	Bir sesli mesaj çalarken sohbetin üstündeki çubuğa dokunmak, mesaja atlamak yerine, ileri geri sarabileceğiniz tam müzik çaları açar.
 Silence people outside your contacts	Kişileriniz dışındakileri sessize al
@@ -440,6 +466,9 @@ Messages others delete stay in your chat on this phone, marked deleted next to t
 Show deleted in red	Silindi etiketini kırmızı göster
 # context: that switch's summary. "deleted" is the label shown next to the time, "Keep deleted messages" the name of the switch above it.
 The deleted label next to a kept message's time turns red, so it stands out in the chat. Works with Keep deleted messages on.	Saklanan bir mesajın saatinin yanındaki silindi etiketi kırmızı olur, böylece sohbette göze çarpar. Silinen mesajları sakla açıkken çalışır.
+# context: Keep deleted messages sub-switch that also keeps your own messages when a chat is deleted for both sides.
+Keep my messages too	Benim mesajlarımı da sakla
+When someone deletes a whole chat for both of you, your own messages stay here along with theirs. So do messages you delete on another of your devices. Works with Keep deleted messages on.	Biri tüm sohbeti ikiniz için de sildiğinde, kendi mesajlarınız da onunkilerle birlikte burada kalır. Başka bir cihazınızda sildiğiniz mesajlar da kalır. Silinen mesajları sakla açıkken çalışır.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that draws the deleted label in red.
 red deleted label	kırmızı silindi etiketi
 # context: an action row under Keep deleted messages; a tap deletes every message that switch kept
@@ -453,6 +482,16 @@ Removing %1$d kept messages.	%1$d saklanan mesaj kaldırılıyor.
 # context: the notice once Telegram has finished removing them, with how many went
 Removed %1$d kept message.	%1$d saklanan mesaj kaldırıldı.
 Removed %1$d kept messages.	%1$d saklanan mesaj kaldırıldı.
+# context: A row under Clear kept messages on the Keep deleted messages page (#91). A tap lists how long a kept deleted message stays on the phone before it's removed: Never, 1 day, 7 days, 30 days, 90 days.
+Remove kept messages after	Saklanan mesajları şu süre sonra kaldır
+# context: Line under Remove kept messages after when it's set to Never. Clear kept messages is the name of the row above it.
+Kept messages stay until you clear them.	Saklanan mesajlar siz temizleyene kadar kalır.
+# context: Line under Remove kept messages after once a number of days is picked, singular. The days count from when the other person deleted the message.
+Kept messages are removed %1$d day after they were deleted.	Saklanan mesajlar silindikten %1$d gün sonra kaldırılır.
+# context: The same line, plural.
+Kept messages are removed %1$d days after they were deleted.	Saklanan mesajlar silindikten %1$d gün sonra kaldırılır.
+# context: The first choice in the Remove kept messages after list, and how a settings file's preview names it: kept messages are never removed on their own.
+Never	Asla
 # context: a third switch under Keep deleted messages. Turned on, the text a message had before someone else edited it is kept on the phone.
 Keep edit history	Düzenleme geçmişini sakla
 # context: that switch's summary. "Message details" is HushTelegram's own message menu item, translated the same as that row.
@@ -467,6 +506,22 @@ Keep view-once and timed media	Tek görüntülemelik ve süreli medyaları sakla
 View-once and timed photos, videos and voice messages someone sends you stay in the chat after you open them, with no timer. The sender doesn't see them opened. Secret chats work as usual.	Birinin size gönderdiği tek görüntülemelik ve süreli fotoğraflar, videolar ve sesli mesajlar, açtıktan sonra zamanlayıcı olmadan sohbette kalır. Gönderen, onları açtığınızı görmez. Gizli sohbetler her zamanki gibi çalışır.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that keeps view-once and timed media.
 view-once and timed media	tek görüntülemelik ve süreli medyaları
+# context: a fifth switch under Keep deleted messages (#82). Turned on, messages, photos and videos in secret chats stay on this phone when their self-destruct timer runs out. The other person's copy still goes on their own timer. Same secret chat term as Also save from secret chats.
+Keep self-destructing secret chat messages	Gizli sohbetlerde kendini imha eden mesajları sakla
+# context: that switch's summary. "They aren't told" means the other person gets no notice that the messages were kept.
+Messages, photos and videos in secret chats stay on this phone when their self-destruct timer runs out. The other person's copy still disappears on their own timer, and they aren't told.	Gizli sohbetlerdeki mesajlar, fotoğraflar ve videolar, kendini imha zamanlayıcıları dolduğunda bu telefonda kalır. Karşı tarafın kopyası yine kendi zamanlayıcısıyla kaybolur ve ona haber verilmez.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that keeps self-destructing secret chat messages.
+self-destructing secret chat messages	gizli sohbetlerde kendini imha eden mesajları
+# context: a sixth switch under Keep deleted messages (#71). Turned on, a group or channel that removes you or bans you stays in the chat list with the messages this phone already saved, and opens read-only. Same removed and banned terms Telegram uses for a member an admin takes out.
+Keep chats you're removed from	Çıkarıldığınız sohbetleri sakla
+# context: that switch's summary. "Let it go" means deleting the kept chat from the chat list removes it for good, from the list and from this phone.
+When a group or channel removes or bans you, it stays in your chats with what this phone saved, and you can still open and scroll it. Delete it from the chat list to let it go.	Bir grup veya kanal sizi çıkardığında ya da engellediğinde sohbet, bu telefonun kaydettikleriyle sohbetlerinizde kalır ve onu açıp kaydırmaya devam edebilirsiniz. Tamamen kaldırmak için sohbet listesinden silin.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that keeps chats you're removed from.
+chats you're removed from	çıkarıldığınız sohbetler
+# context: Toast when you open a chat Keep chats you're removed from kept, in place of Telegram's alert that the chat can't be opened. Short, two lines at most.
+You were removed. This is what's saved on this phone.	Çıkarıldınız. Bu telefonda kayıtlı olanlar bunlar.
+# context: Name of the list Keep chats you're removed from keeps, in the import preview line "%1$s: %2$s to %3$s", where the counts follow
+Chats you were removed from	Çıkarıldığınız sohbetler
 Forgets the earlier text this phone kept for edited messages, in every account.	Bu telefonun düzenlenen mesajlar için sakladığı önceki metni her hesapta unutur.
 # context: the notice after that tap when nothing was kept. A toast: two short lines at most.
 There's no edit history to clear.	Temizlenecek düzenleme geçmişi yok.
@@ -490,10 +545,24 @@ Lots to translate at once. The rest will follow.	Aynı anda çevrilecek çok şe
 Turn chat translation on again. It's now set per account.	Sohbet çevirisini yeniden açın. Artık her hesap için ayrı.
 Ask before sending a GIF	GIF göndermeden önce sor
 Asks Send or Cancel before a GIF you tap goes into a chat. Cancel drops it. Scheduled GIFs go out without asking.	Dokunduğunuz bir GIF sohbete girmeden önce Gönder veya İptal sorar. İptal onu atar. Zamanlanmış GIF'ler sormadan gider.
-Ask before sending a voice or video message	Sesli veya görüntülü mesaj göndermeden önce sor
-Asks Send or Cancel before a voice or video message you recorded goes out. The recording pauses first, and Cancel leaves it paused, ready to play, delete or send.	Kaydettiğiniz sesli veya görüntülü mesaj gitmeden önce Gönder veya İptal sorar. Kayıt önce duraklatılır, İptal ise onu oynatmaya, silmeye veya göndermeye hazır şekilde duraklatılmış bırakır.
+# context: Title of the switch on the Conversations page, next to Ask before sending a GIF (#79), that asks before a recorded voice message goes out
+Ask before sending a voice message	Sesli mesaj göndermeden önce sor
+# context: Summary of the Ask before sending a voice message switch. Send and Cancel are the dialog's buttons
+Asks Send or Cancel before a voice message you recorded goes out. The recording pauses first, and Cancel leaves it paused, ready to play, delete or send.	Kaydettiğiniz sesli mesaj gitmeden önce Gönder veya İptal sorar. Kayıt önce duraklatılır, İptal ise onu oynatmaya, silmeye veya göndermeye hazır şekilde duraklatılmış bırakır.
+# context: Title of the switch on the Conversations page (#79) that asks before a recorded round video message (Telegram's video in a circle) goes out
+Ask before sending a round video message	Yuvarlak görüntülü mesaj göndermeden önce sor
+# context: Summary of the Ask before sending a round video message switch. Send and Cancel are the dialog's buttons
+Asks Send or Cancel before a round video message you recorded goes out. The recording pauses first, and Cancel leaves it paused, ready to play, delete or send.	Kaydettiğiniz yuvarlak görüntülü mesaj gitmeden önce Gönder veya İptal sorar. Kayıt önce duraklatılır, İptal ise onu oynatmaya, silmeye veya göndermeye hazır şekilde duraklatılmış bırakır.
+# context: Title of the switch on the Conversations page (#79) that asks before a typed text message goes out
+Ask before sending a message	Mesaj göndermeden önce sor
+# context: Summary of the Ask before sending a message switch. Send and Cancel are the dialog's buttons; silent messages are the ones sent without sound from the send button's menu
+Asks Send or Cancel before the send button or the keyboard's send key sends what you typed. Cancel leaves the text as it was. Scheduled and silent messages, edits and forwards go out without asking.	Gönder düğmesi veya klavyenin gönder tuşu yazdığınızı göndermeden önce Gönder veya İptal sorar. İptal metni olduğu gibi bırakır. Zamanlanmış ve sessiz mesajlar, düzenlemeler ve iletmeler sormadan gider.
 Ask before starting a call	Arama başlatmadan önce sor
 Asks Call or Cancel before the call button in a chat or on a profile starts a call.	Bir sohbetteki veya profildeki arama düğmesi arama başlatmadan önce Ara veya İptal sorar.
+# context: Title of the switch on the Conversations page (#79) that asks before you join a group's voice chat or a channel's live stream
+Ask before joining a voice chat	Sesli sohbete katılmadan önce sor
+# context: Summary of the Ask before joining a voice chat switch. Join and Cancel are the dialog's buttons
+Asks Join or Cancel before you join a group's voice chat or a channel's live stream. Starting a new one doesn't ask.	Bir grubun sesli sohbetine veya bir kanalın canlı yayınına katılmadan önce Katıl veya İptal sorar. Yeni bir tane başlatmak sormaz.
 Send sticker	Çıkartma gönder
 Send this sticker to this chat?	Bu çıkartma bu sohbete gönderilsin mi?
 Send GIF	GIF gönder
@@ -507,6 +576,20 @@ Start a call	Arama başlat
 Start a voice call?	Sesli arama başlatılsın mı?
 Start a video call?	Görüntülü arama başlatılsın mı?
 Call	Ara
+# context: Title of the dialog that asks before a typed message goes out (#79)
+Send message	Mesaj gönder
+# context: The question in that dialog, above its Send and Cancel buttons
+Send this message to this chat?	Bu mesaj bu sohbete gönderilsin mi?
+# context: Title of the dialog that asks before you join a group's voice chat (#79)
+Join voice chat	Sesli sohbete katıl
+# context: The question in that dialog, above its Join and Cancel buttons
+Join this voice chat?	Bu sesli sohbete katılınsın mı?
+# context: Title of the dialog that asks before you join a channel's live stream (#79)
+Join live stream	Canlı yayına katıl
+# context: The question in that dialog, above its Join and Cancel buttons
+Join this live stream?	Bu canlı yayına katılınsın mı?
+# context: The button in those two dialogs that joins the voice chat or live stream
+Join	Katıl
 # context: the label before the time of a message someone else deleted that this phone kept
 deleted	silindi
 Add Copy photo to the message menu	Mesaj menüsüne Fotoğrafı kopyala ekle
@@ -525,6 +608,16 @@ Original sender ID: %1$s	Asıl gönderenin kimliği: %1$s
 Originally sent: %1$s	İlk gönderilme: %1$s
 File data center: %1$s	Dosyanın veri merkezi: %1$s
 File size: %1$s	Dosya boyutu: %1$s
+# context: a line in Message details (#87): the attached file's name as it was sent
+File name: %1$s	Dosya adı: %1$s
+# context: a line in Message details (#87): the file's MIME type, such as video/mp4. Keep the word MIME as is
+MIME type: %1$s	MIME türü: %1$s
+# context: a line in Message details (#87): a photo's or video's size in pixels, width x height, such as 1920x1080
+Resolution: %1$s	Çözünürlük: %1$s
+# context: a line in Message details (#87): a song's, voice message's or video's length, such as 1:02:09
+Duration: %1$s	Süre: %1$s
+# context: a line in Message details (#87): the file's average bitrate in kilobits a second, worked out from its size and length. %1$s is a whole number
+Bitrate: %1$s kbps	Bit hızı: %1$s kbps
 Copy	Kopyala
 Message details copied	Mesaj ayrıntıları kopyalandı
 Add Quick forward to the message menu	Mesaj menüsüne Hızlı ilet ekle
@@ -738,11 +831,14 @@ Each file or song you download also goes to Download/Telegram on your phone, whe
 # context: a second switch under Save downloaded files (#29). Turned on, it also copies files from chats whose owner turned on Telegram's content protection. Secret chats stay excluded.
 Also save from chats that don't allow saving	Kaydetmeye izin vermeyen sohbetlerden de kaydet
 # context: that switch's summary, a warning that it goes past the chat owner's choice. "Save downloaded files" is the name of the switch above it.
-With Save downloaded files on, files from chats whose owner turned off saving get copied too. Only use it where the owner is fine with you keeping a copy, since it goes past their setting. Secret chats still stay in Telegram.	İndirilen dosyaları kaydet açıkken, sahibi kaydetmeyi kapatmış sohbetlerdeki dosyalar da kopyalanır. Bunu yalnızca sahibinin bir kopya saklamana itiraz etmediği yerlerde kullan, çünkü onun ayarını aşar. Gizli sohbetler yine Telegram'da kalır.
+With Save downloaded files on, files from chats whose owner turned off saving get copied too. Only use it where the owner is fine with you keeping a copy, since it goes past their setting. Secret chats need Also save from secret chats too.	İndirilen dosyaları kaydet açıkken, sahibi kaydetmeyi kapatmış sohbetlerdeki dosyalar da kopyalanır. Bunu yalnızca sahibinin bir kopya saklamana itiraz etmediği yerlerde kullan, çünkü onun ayarını aşar. Gizli sohbetler için Gizli sohbetlerden de kaydet de açık olmalı.
 # context: a third switch under Save downloaded files (#9). Turned on, it also copies view-once and self-destructing (timed) photos, videos, voice and video messages. Secret chats stay excluded.
 Also save view-once and timed media	Tek görüntülemelik ve süreli medyaları da kaydet
 # context: that switch's summary, a warning that it goes past the sender's choice to have the media disappear. "Save downloaded files" is the name of the first switch.
-With Save downloaded files on, view-once and self-destructing photos, videos, voice and video messages get copied to Download/Telegram when they download. The sender meant them to disappear, so only use it where they're fine with you keeping a copy. Secret chats still stay in Telegram.	İndirilen dosyaları kaydet açıkken, tek görüntülemelik ya da kendini imha eden fotoğraflar, videolar, sesli ve görüntülü mesajlar da indirildiklerinde Download/Telegram klasörüne kopyalanır. Gönderen bunların kaybolmasını istedi, bu yüzden yalnızca bir kopya saklamana itiraz etmediği yerlerde kullan. Gizli sohbetler yine Telegram'da kalır.
+With Save downloaded files on, view-once and self-destructing photos, videos, voice and video messages get copied to Download/Telegram when they download. The message menu's Save to Downloads shows up on them too. The sender meant them to disappear, so only use it where they're fine with you keeping a copy. Secret chats need Also save from secret chats too.	İndirilen dosyaları kaydet açıkken, tek görüntülemelik ya da kendini imha eden fotoğraflar, videolar, sesli ve görüntülü mesajlar da indirildiklerinde Download/Telegram klasörüne kopyalanır. Mesaj menüsündeki İndirilenlere kaydet bunlar için de görünür. Gönderen bunların kaybolmasını istedi, bu yüzden yalnızca bir kopya saklamana itiraz etmediği yerlerde kullan. Gizli sohbetler için Gizli sohbetlerden de kaydet de açık olmalı.
+# context: a fourth switch under Save downloaded files (#82). Turned on, it also copies files, photos and videos from Telegram secret chats, on top of Also save from chats that don't allow saving. The names in it are the switches above it and the message menu item Save to Downloads.
+Also save from secret chats	Gizli sohbetlerden de kaydet
+Works with Also save from chats that don't allow saving on. Files, photos and videos from secret chats get copied too, and the message menu's Save to Downloads shows up there. Their view-once and timed media also need Also save view-once and timed media. A secret chat is meant to stay on your two phones, so only use it where the other person is fine with that.	Kaydetmeye izin vermeyen sohbetlerden de kaydet açıkken çalışır. Gizli sohbetlerdeki dosyalar, fotoğraflar ve videolar da kopyalanır ve İndirilenlere kaydet orada mesaj menüsünde görünür. Tek görüntülemelik ve süreli medyaları için Tek görüntülemelik ve süreli medyaları da kaydet de açık olmalı. Gizli sohbet yalnızca ikinizin telefonunda kalmak içindir, bu yüzden bunu yalnızca karşı tarafın sorun etmediği yerlerde kullan.
 # context: Folders by chat type, a switch on the Chat list page. Turning it on makes Telegram chat folders for each kind of chat.
 Folders by chat type	Sohbet türüne göre klasörler
 # context: that switch's summary. Private, Groups, Channels and Bots are the folder names, use the same words as their own entries.
@@ -794,8 +890,6 @@ Telegram is still answering. Try again in a moment.	Telegram hâlâ yanıt veriy
 # context: Toast on Telegram's login email screen when the Google button fails, pointing at the email box above it (#19). The login still works with a typed email.
 Google sign-in failed. Type your email above.	Google girişi başarısız. E-postanı yukarıya yaz.
 Telegram refused this app's ID	Telegram bu uygulamanın kimliğini reddetti
-Telegram turned down the API ID this app signs in with, so no login code was sent. Patch HushTelegram again with Use registered Telegram API credentials and your own ID from my.telegram.org/apps. The guide walks you through it.	Telegram bu uygulamanın giriş için kullandığı API kimliğini reddetti, bu yüzden giriş kodu gönderilmedi. HushTelegram'ı Use registered Telegram API credentials ve my.telegram.org/apps adresinden aldığınız kendi kimliğinizle yeniden yamalayın. Rehber adım adım anlatıyor.
-Telegram didn't accept the API ID and hash this app was patched with, so no login code was sent. Copy both again from my.telegram.org/apps and patch once more.	Telegram bu uygulamanın yamalandığı API kimliğini ve hash değerini kabul etmedi, bu yüzden giriş kodu gönderilmedi. İkisini my.telegram.org/apps adresinden yeniden kopyalayın ve tekrar yamalayın.
 Open the guide	Rehberi aç
 %1$s turns on	%1$s açılacak
 %1$s turns off	%1$s kapanacak
@@ -990,12 +1084,6 @@ Couldn't read your folders.	Klasörleriniz okunamadı.
 which folder the chat list opens on	sohbet listesinin açıldığı klasör
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide folder tab counters that hides the All Chats tab. All Chats is Telegram's name for the first folder tab (FilterAllChats): use the same name as the Hide All Chats switch
 the All Chats tab	Tüm Sohbetler sekmesi
-# context: Switch title under the folder tabs settings. It lets an account without Premium drag the All Chats tab. Uses the same name for All Chats as the Hide All Chats row.
-Move All Chats	Tüm Sohbetler'i taşı
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the place of the All Chats tab among the folder tabs.
-where All Chats sits	Tüm Sohbetler'in yeri
-# context: Summary under the Move All Chats switch. Uses the same names for All Chats and Hide All Chats as those rows.
-Lets you drag All Chats to another place among your folder tabs, as Premium does. The place is saved on this phone for this account, and your other devices keep All Chats first. Has no effect while Hide All Chats is on.	Tüm Sohbetler'i Premium'daki gibi klasör sekmeleriniz arasında başka bir yere sürüklemenizi sağlar. Yer bu telefonda bu hesap için saklanır, diğer cihazlarınızda Tüm Sohbetler başta kalır. Tüm Sohbetler'i gizle açıkken etkisi yoktur.
 # context: Switch on the Chat list page under Hide folder tab counters, off by default. With it on, the chats the user ticks in Chats to hide stop showing in the chat list
 Hide picked chats	Seçilen sohbetleri gizle
 # context: Summary of Hide picked chats, followed by one of the next two sentences. All Chats is Telegram's own name for the first folder tab and Archived Chats Telegram's name for the archive (ArchivedChats): use Telegram's translations
@@ -1114,6 +1202,8 @@ Add Forward as copy to the message menu	Mesaj menüsüne Kopya olarak ilet ekle
 Adds Forward as copy to a message in a chat that doesn't allow forwarding. Pick a chat and the message's text, or its downloaded photo or file, is sent there as a new message.	İletmeye izin vermeyen bir sohbetteki mesaja Kopya olarak ilet ekler. Bir sohbet seçin; mesajın metni ya da indirilmiş fotoğrafı veya dosyası oraya yeni bir mesaj olarak gönderilir.
 Forward as copy	Kopya olarak ilet
 Open it first to download it	İndirmek için önce açın
+Downloading it first. It'll send when it's done.	Önce indiriliyor. Bitince gönderilecek.
+Couldn't download that. Try again.	İndirilemedi. Tekrar dene.
 # context: Ways in section (#29): four switches for the ways that open the HushTelegram settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
 Ways in	Giriş yolları
 Ways to open these settings	Bu ayarları açma yolları
@@ -1146,7 +1236,7 @@ Couldn't save the call recording.	Arama kaydı kaydedilemedi.
 # context: a switch on the Privacy page under Record calls (#39), off by default. Turned on, it puts a round record button on Telegram's call screen, right under the minimize arrow in the top left corner.
 Record button on calls	Aramalarda kayıt düğmesi
 # context: that switch's summary. "Record calls" is the name of the switch above it, which records every call. A tap on the button records only the call on screen, or, with Record calls on, skips recording that one call.
-A button on the call screen records just that call, or stops recording it when Record calls is on.	Arama ekranındaki bir düğme yalnızca o aramayı kaydeder ya da Aramaları kaydet açıkken o aramanın kaydını durdurur.
+A button on the call and voice chat screens records just that call, or stops recording it when Record calls is on.	Arama ve sesli sohbet ekranındaki bir düğme yalnızca o aramayı kaydeder ya da Aramaları kaydet açıkken o aramanın kaydını durdurur.
 # context: a short toast shown when the record button on the call screen is tapped and the call starts recording.
 Recording this call	Bu arama kaydediliyor
 # context: a short toast shown when the record button on the call screen is tapped again and the call stops recording. What was already recorded is still saved.
@@ -1155,13 +1245,14 @@ Recording stopped	Kayıt durduruldu
 Record call	Aramayı kaydet
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the record button on the call screen.
 call record button	arama kayıt düğmesi
-# context: Switch on the Conversations page that adds Telegram's Save to Gallery to a story's three-dot menu (#52). The label is Telegram's applied translation of SaveToGallery.
-Add Save to Gallery to stories	Hikâyelere Galeriye Kaydet'i ekle
-Puts Save to Gallery in a story's three-dot menu without Premium, stories that don't allow saving included. It saves only the ones you pick.	Galeriye Kaydet'i Premium olmadan hikâyenin üç nokta menüsüne koyar, kaydetmeye izin vermeyen hikâyeler dahil. Yalnızca seçtiklerini kaydeder.
-Save to Gallery in stories	Hikâyelerde Galeriye Kaydet
 # context: Switch on the Conversations page (Discussion #34). Turned on, screenshots and screen recording work in chats, channels, their photos, profiles and stories whose owner turned on Telegram's content protection. Secret chats, view-once media and the passcode lock stay protected.
 Allow screenshots in chats that don't allow saving	Kaydetmeye izin vermeyen sohbetlerde ekran görüntüsüne izin ver
-Screenshots and screen recording work in those chats, their photos, profiles and stories. Telegram doesn't tell anyone. Secret chats, view-once media and the passcode screen stay blocked.	Ekran görüntüsü ve ekran kaydı bu sohbetlerde, fotoğraflarında, profillerinde ve hikâyelerinde çalışır. Telegram kimseye haber vermez. Gizli sohbetler, tek görüntülemelik medya ve Şifre Kilidi ekranı engelli kalır.
+Screenshots and screen recording work in those chats, their photos, profiles and stories. Telegram doesn't tell anyone. Secret chats need Also allow screenshots in secret chats. View-once media and the passcode screen stay blocked.	Ekran görüntüsü ve ekran kaydı bu sohbetlerde, fotoğraflarında, profillerinde ve hikâyelerinde çalışır. Telegram kimseye haber vermez. Gizli sohbetler için Gizli sohbetlerde de ekran görüntüsüne izin ver gerekir. Tek görüntülemelik medya ve Şifre Kilidi ekranı engelli kalır.
+# context: Switch under Allow screenshots in chats that don't allow saving (#82). Turned on with it, screenshots and screen recording work in secret chats, their photo viewer and profile too. Telegram sends the other person a screenshot notice unless the Suppress screenshot notification patch is on. View-once media keeps its own block.
+Also allow screenshots in secret chats	Gizli sohbetlerde de ekran görüntüsüne izin ver
+Works with Allow screenshots in chats that don't allow saving on. Secret chats, their photos and profiles can be captured too. Telegram tells the other person when you take one, unless Suppress screenshot notification is on. Their view-once media stays blocked.	Kaydetmeye izin vermeyen sohbetlerde ekran görüntüsüne izin ver açıkken çalışır. Gizli sohbetler, fotoğrafları ve profilleri de kaydedilebilir. Ekran görüntüsü bildirimini engelle açık değilse Telegram, görüntü aldığında karşı tarafa haber verir. Tek görüntülemelik medyaları engelli kalır.
+Also allow screenshots of view-once and timed media	Tek görüntülemelik ve süreli medyanın da ekran görüntüsüne izin ver
+Works with Allow screenshots in chats that don't allow saving on. The screen that opens view-once and self-destructing photos and videos can be captured too. In a secret chat it also needs Also allow screenshots in secret chats, and Telegram tells the other person unless Suppress screenshot notification is on.	Kaydetmeye izin vermeyen sohbetlerde ekran görüntüsüne izin ver açıkken çalışır. Tek görüntülemelik ve kendini imha eden fotoğraf ve videoları açan ekranın da görüntüsü alınabilir. Gizli sohbette ayrıca Gizli sohbetlerde de ekran görüntüsüne izin ver gerekir ve Ekran görüntüsü bildirimini engelle açık değilse Telegram karşı tarafa haber verir.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the switch that allows screenshots in chats that don't allow saving.
 screenshots in chats that don't allow saving	kaydetmeye izin vermeyen sohbetlerdeki ekran görüntülerini
 # context: Switch for Fast forward in the message menu (#53), its item, choices and picker.
@@ -1284,8 +1375,19 @@ the hidden accounts	gizli hesaplar
 Fit all folder tabs	Tüm klasör sekmelerini sığdır
 # context: Summary of the Fit all folder tabs switch. The folder tabs shrink so none of them scrolls out of sight; with few folders nothing changes
 Shrinks the folder tabs above the chat list until all of them fit on the screen, so you never scroll sideways to find one. With only a few folders nothing changes.	Sohbet listesinin üstündeki klasör sekmelerini hepsi ekrana sığana kadar küçültür, böylece birini bulmak için yana kaydırman gerekmez. Klasör azsa hiçbir şey değişmez.
+# context: Switch title on the Chat list page. Moves the folder tabs (All, Personal, Channels) from the top of the screen down to just above the bottom navigation bar
+Folder tabs at the bottom	Klasör sekmeleri altta
+# context: Summary of the Folder tabs at the bottom switch. The bottom bar is the one with Chats, Contacts, Settings and Profile; the point is reaching the tabs one-handed
+Moves the folder tabs from the top of the chat list to just above the bottom bar, where your thumb can reach them.	Klasör sekmelerini sohbet listesinin üstünden alt çubuğun hemen üzerine taşır, böylece başparmağın onlara yetişir.
+# context: Switch title on the Chat list page under Hide folder tab counters, off by default. It puts an icon for the kind of folder in front of each folder tab's name above the chat list
+Folder icons on tabs	Klasör sekmelerinde simgeler
+# context: Summary of the Folder icons on tabs switch. All Chats gets two speech bubbles, a folder of only private chats a person, of only groups a group, of only channels a channel, of only bots a bot. All Chats is Telegram's FilterAllChats label
+Puts a small icon in front of each folder tab's name: a chat bubble for All Chats, and a person, group, channel or bot for a folder of that kind of chat. Other folders get a folder icon. With a pack picked under Folder icons, the tabs use that pack instead.	Her klasör sekmesinin adının önüne küçük bir simge koyar: Tüm Sohbetler için bir balon, o türden sohbetlerin olduğu bir klasör için kişi, grup, kanal ya da bot. Diğer klasörler klasör simgesi alır. Klasör simgeleri'nde bir paket seçiliyse sekmeler o paketi kullanır.
 # context: Lowercase noun phrase naming a part of Hide folder tab counters in a diagnostic line. It names the switch that shrinks the folder tabs to fit the screen
 the fitted folder tabs	sığdırılmış klasör sekmeleri
+the folder tab icons	klasör sekmesi simgeleri
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide folder tab counters that moves the folder tabs down to just above the bottom bar
+the folder tabs at the bottom	alttaki klasör sekmeleri
 # context: Switch under Privacy for Receive only mode, per account (#53).
 Receive only mode	Yalnızca alma modu
 The accounts you pick below can read but not write. Messages, reactions, drafts and typing stay on this phone and show an error. Reading, files and read receipts work. Works with this switch on.	Aşağıda seçtiğiniz hesaplar okuyabilir ama yazamaz. Mesajlar, tepkiler, taslaklar ve yazıyor bilgisi bu telefonda kalır ve hata gösterir. Okuma, dosyalar ve okundu bilgisi çalışır. Bu anahtar açıkken geçerlidir.
@@ -1347,6 +1449,8 @@ None	Yok
 Couldn't save the choice. Try again in a moment.	Seçim kaydedilemedi. Birazdan tekrar dene.
 # context: Summary of the Folder icons row. %1$s is the chosen pack (Regular, Bold, Filled or None).
 %1$s. Icons show beside folder names in HushTelegram's own lists. Telegram's folder tabs stay as they are.	%1$s. Simgeler, HushTelegram'ın kendi listelerinde klasör adlarının yanında görünür. Telegram'ın klasör sekmeleri olduğu gibi kalır.
+# context: Summary of the Folder icons row in a build that can put icons on the folder tabs. %1$s is the chosen pack (Regular, Bold, Filled or None). Folder icons on tabs is the switch above it
+%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Simgeler, HushTelegram'ın kendi listelerinde klasör adlarının yanında görünür, Klasör sekmelerinde simgeler açıkken klasör sekmelerinde de.
 # context: Settings row that makes downloads run one at a time. Its list is in the side menu.
 Download manager	İndirme yöneticisi
 # context: Summary of the Download manager row.
@@ -1391,6 +1495,38 @@ Start videos without sound	Videoları sessiz başlat
 A video you open plays muted until you press a volume key. Round videos keep their sound.	Açtığın bir video, bir ses tuşuna basana kadar sessiz oynar. Yuvarlak videolar seslerini korur.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep videos muted on volume keys that starts opened videos without sound.
 videos starting without sound	videoları sessiz başlatma
+# context: a switch under Keep videos muted on volume keys (#79). With it on, Telegram's video viewer menu offers a choice of audio track and subtitles.
+Audio track and subtitles	Ses parçası ve altyazılar
+# context: that switch's summary. Audio track and Subtitles are the names of the two rows it adds to the menu that opens from the three dots in Telegram's video viewer.
+A video's settings menu gets Audio track when the video has more than one, and Subtitles when it has any. The subtitles you pick show over the video.	Bir videonun ayarlar menüsüne, birden fazla ses parçası varsa Ses parçası, altyazısı varsa Altyazılar eklenir. Seçtiğin altyazılar videonun üzerinde görünür.
+# context: a switch under Keep videos muted on volume keys (#99). With it on, tapping a video in a chat opens it in another app, such as VLC, instead of Telegram's video viewer.
+Play videos in another app	Videoları başka bir uygulamada oynat
+# context: that switch's summary. Secret, view-once and protected (no forwarding) are Telegram's kinds of restricted media. VLC and MX Player are app names, keep them.
+Tapping a video in a chat opens it in a player app like VLC or MX Player. Videos that aren't downloaded stream as they play. Secret, view-once and protected videos stay in Telegram's player.	Sohbetteki bir videoya dokunmak onu VLC veya MX Player gibi bir oynatıcı uygulamasında açar. İndirilmemiş videolar oynatılırken akışla aktarılır. Gizli, tek seferlik ve korumalı videolar Telegram'ın oynatıcısında kalır.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep videos muted on volume keys that lets you pick a video's audio track and subtitles.
+audio track and subtitle choice	ses parçası ve altyazı seçme
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep videos muted on volume keys that opens videos in a player app
+opening videos in another app	videoları başka bir uygulamada açma
+# context: a short toast. The phone has no app that can open the video, so it opens in Telegram's own viewer instead.
+No app can play this video	Bu videoyu oynatabilecek uygulama yok
+# context: a short toast. The video couldn't be sent to the player app while it downloads, so it opens in Telegram's own viewer instead.
+Couldn't stream this video	Bu video akışla aktarılamadı
+# context: title of the notification shown while a player app streams a video from Telegram.
+Playing video in another app	Video başka bir uygulamada oynatılıyor
+# context: text of that notification. The stream ends by itself once the player app is closed.
+Stops on its own when the player closes.	Oynatıcı kapanınca kendiliğinden durur.
+# context: button on that notification. It ends the video stream.
+Stop	Durdur
+# context: name of that notification's channel in Android's notification settings.
+Video streaming	Video akışı
+# context: a row in the menu of Telegram's video viewer, and the title of the list it opens. Picks which audio track (language) of a video plays.
+Audio track	Ses parçası
+# context: a row in the menu of Telegram's video viewer, and the title of the list it opens. Picks which subtitles show over a video.
+Subtitles	Altyazılar
+# context: the first choice in the Audio track list. Telegram's player picks the audio track itself.
+Automatic	Otomatik
+# context: a name for an audio or subtitle track that has no language or label. %1$d is its place in the list, starting at 1.
+Track %1$d	Parça %1$d
 # context: a switch under Ghost mode (#62). With it on, a ghost button sits at the top of the chat list, among Telegram's own buttons there.
 Ghost mode button	Hayalet modu düğmesi
 # context: that switch's summary. Filled means the ghost icon is drawn solid rather than as an outline.
@@ -1413,6 +1549,30 @@ special contacts	özel kişiler
 Track this user	Bu kullanıcıyı izle
 # context: the same profile menu row for someone already tracked, and the button in that person's history that stops tracking them
 Stop tracking	İzlemeyi bırak
+# context: Item in a profile's menu (the three dots) and in the chat list's long press menu, and the title of its switch on the Look and feel page and of its dialog (#104). It gives a person, bot, group or channel a name that only this phone shows
+Rename on this phone	Bu telefonda yeniden adlandır
+# context: Summary under the Rename on this phone switch (#104). Rename on this phone is the menu item's own label
+A profile's menu and the chat list's long press menu get Rename on this phone. The name you give a person, bot, group or channel shows in place of theirs everywhere in Telegram on this phone. Telegram and the other person never see it.	Bir profilin menüsüne ve sohbet listesindeki uzun basma menüsüne Bu telefonda yeniden adlandır eklenir. Bir kişiye, bota, gruba veya kanala verdiğin ad, bu telefonda Telegram'ın her yerinde kendi adının yerine görünür. Telegram ve karşı taraf bunu asla görmez.
+# context: Label of the one text field in the Rename on this phone dialog, which holds the name to show
+Name	Ad
+# context: Note at the top of the Rename on this phone dialog
+Only this phone shows this name. Telegram and the other person never see it.	Bu adı yalnızca bu telefon gösterir. Telegram ve karşı taraf bunu asla görmez.
+# context: Toast after Save in the Rename on this phone dialog. Two short lines at most
+Renamed on this phone.	Bu telefonda yeniden adlandırıldı.
+# context: Toast after Remove (or saving an empty name) in the Rename on this phone dialog: the name from Telegram shows again. Two short lines at most
+Telegram's name is back.	Telegram'daki ad geri geldi.
+# context: Toast when a name from Rename on this phone couldn't be saved. Two short lines at most
+Couldn't save the name. Try again in a moment.	Ad kaydedilemedi. Birazdan tekrar deneyin.
+# context: Toast when Rename on this phone already holds the most names it keeps (%1$d is 50). Two short lines at most
+You can rename up to %1$d chats on this phone.	En fazla %1$d sohbetin adını değiştirebilirsin.
+# context: Label in the settings import preview for the names Rename on this phone gave, shown as a count
+Names given on this phone	Bu telefonda verilen adlar
+# context: Count of names in the settings import preview, one
+%1$d name	%1$d ad
+# context: Count of names in the settings import preview, more than one
+%1$d names	%1$d ad
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Show user and chat IDs that shows names given on this phone
+names given on this phone	bu telefonda verilen adlar
 # context: short message after Stop tracking
 Stopped tracking	İzleme bırakıldı
 # context: short message after Track this user
@@ -1510,8 +1670,6 @@ That bot token was revoked.	Bu bot jetonu iptal edilmiş.
 Wait %1$s seconds, then try again.	%1$s saniye bekleyin, sonra tekrar deneyin.
 # context: short message when Telegram refuses the sign-in with an error code of its own. %1$s is that code, in capitals, as Telegram sends it.
 Telegram refused it: %1$s	Telegram reddetti: %1$s
-Show restricted channels	Kısıtlanmış kanalları göster
-Channels, groups, bots and posts that Telegram blocks on Android with a notice like This channel can't be displayed open normally, when the server still sends them. Telegram's 18+ filter stays as it is.	Telegram'ın Android'de "Bu kanal görüntülenemiyor" gibi bir uyarıyla engellediği kanallar, gruplar, botlar ve gönderiler, sunucu yine de gönderdiğinde normal şekilde açılır. Telegram'ın 18+ filtresi olduğu gibi kalır.
 At least one account has to stay shown.	En az bir hesap görünür kalmalı.
 %1$s is hidden.	%1$s gizlendi.
 %1$s shows again.	%1$s yeniden gösteriliyor.
@@ -1519,3 +1677,901 @@ Mute hidden accounts	Gizli hesapları sessize al
 A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Gizli bir hesap, kullandığınız hesap olmadıkça bildirim göstermez. Bunu kapatırsanız bildirimleri Telegram'ın kendi ayarlarına uyar.
 The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Aşağıda seçtiğiniz hesaplar Telegram'ın hesap listelerinden çıkar, ama yalnızca oradan. Her biri oturumu açık kalır ve eşitlenmeye devam eder. Hiçbir şeyden çıkış yapılmaz ya da silinmez ve kullandığınız hesap her zaman görünür. Hesap değiştiricide bir hesabı gizlemek ya da göstermek için basılı tutun, gizli olanları kapanana kadar görmek için listede yukarı kaydırın.
 muting hidden accounts	gizli hesapları sessize alma
+# context: Five experimental patches added in the 72919 retarget. All off by default.
+Suppress screenshot notification	Ekran görüntüsü bildirimini engelle
+Telegram no longer tells the other person in a secret chat when you take a screenshot.	Telegram, ekran görüntüsü aldığında gizli sohbetteki diğer kişiye artık haber vermez.
+Bypass channel restrictions	Kanal kısıtlamalarını aş
+Channels and chats that block forwarding and saving let you forward messages and save media.	İletmeyi ve kaydetmeyi engelleyen kanallarda ve sohbetlerde mesajları iletebilir ve medyayı kaydedebilirsin.
+Bypass integrity check	Bütünlük denetimini aş
+Telegram's two emulator checks always say this phone isn't an emulator.	Telegram'ın iki emülatör denetimi bu telefonun emülatör olmadığını her zaman söyler.
+Auto-forwarding rules	Otomatik iletme kuralları
+# context: Auto-forwarding rules. The row under the switch, its list of rules and the three pickers that add one. %1$s and %2$s are chat names, the chat new messages come from and the chat they go to.
+New messages in a chat are forwarded to another chat by the rules below. Your own forwards are never forwarded again, and at most 20 go out a minute.	Bir sohbetteki yeni mesajlar aşağıdaki kurallara göre başka bir sohbete iletilir. Kendi ilettikleriniz asla yeniden iletilmez ve dakikada en fazla 20 ileti gönderilir.
+Forwarding rules	İletme kuralları
+No rules yet.	Henüz kural yok.
+%1$s to %2$s	%1$s → %2$s
+%1$s to %2$s, media only	%1$s → %2$s, yalnızca medya
+Add rule	Kural ekle
+Tap a rule to remove it	Kaldırmak için bir kurala dokunun
+Couldn't save the rules. Try again in a moment.	Kurallar kaydedilemedi. Birazdan tekrar deneyin.
+Rule removed	Kural kaldırıldı
+A rule needs two chats.	Bir kural için iki sohbet gerekir.
+Forward new messages from	Yeni mesajları şuradan ilet
+Forward them to	Şuraya ilet
+Those chats already have a rule.	Bu sohbetler için zaten bir kural var.
+What to forward	Neler iletilsin
+Every message	Her mesaj
+Only messages with media	Yalnızca medya içeren mesajlar
+Rule saved	Kural kaydedildi
+Open restricted channels	Kısıtlanmış kanalları aç
+Channels, groups and messages Telegram says are unavailable for copyright or local law open anyway, as long as Telegram still sends them.	Telegram'ın telif hakkı veya yerel yasalar nedeniyle kullanılamıyor dediği kanallar, gruplar ve mesajlar, Telegram onları göndermeye devam ettiği sürece yine de açılır.
+channels restricted for copyright or local law	telif hakkı veya yerel yasalar nedeniyle kısıtlanmış kanallar
+banned channels on the web	sizi engelleyen kanallar, web'de
+A channel that banned you offers Open on the web, which shows its public posts in your browser.	Sizi engelleyen bir kanal, herkese açık gönderilerini tarayıcınızda gösteren Web'de aç seçeneğini sunar.
+Open on the web	Web'de aç
+No browser could open %1$s.	Hiçbir tarayıcı %1$s adresini açamadı.
+Send photos and videos in the best quality	Fotoğraf ve videoları en iyi kalitede gönder
+Photos go out in HD and videos at their own size and quality, without touching the quality button first. You can still lower one before sending. Only sending as a file keeps a photo exactly as it is.	Fotoğraflar HD, videolar kendi boyutu ve kalitesiyle gider, önce kalite düğmesine dokunmana gerek kalmaz. Göndermeden önce birinin kalitesini yine düşürebilirsin. Bir fotoğrafı tam olduğu gibi yalnızca dosya olarak göndermek korur.
+photos and videos in their best quality	en iyi kalitede fotoğraf ve videolar
+# context: Never send an uncropped photo. A switch on Conversations, on by default, and the toast shown when Telegram's photo editor can't finish a crop and stays open.
+Never send an uncropped photo	Kırpılmamış fotoğrafı asla gönderme
+When Telegram can't finish a crop, the editor stays open and asks you to try again, so the part you cropped out never gets sent. Covers photos and profile pictures. Videos crop as usual.	Telegram bir kırpmayı bitiremezse düzenleyici açık kalır ve tekrar denemeni ister, böylece kırptığın kısım asla gönderilmez. Fotoğrafları ve profil fotoğraflarını kapsar. Videolar her zamanki gibi kırpılır.
+Couldn't crop the photo. Try again.	Fotoğraf kırpılamadı. Tekrar dene.
+# context: Keep captions with their photos. A switch on Conversations, on by default, for the attach menu: when several picked photos each have their own caption, unpicking or reordering them keeps each caption on its own photo.
+Keep captions with their photos	Açıklamaları fotoğraflarıyla tut
+When you remove or reorder photos that each have a caption, every caption stays with its own photo.	Her birinin kendi açıklaması olan fotoğrafları kaldırdığında veya yeniden sıraladığında, her açıklama kendi fotoğrafında kalır.
+# context: a switch under Ghost mode (#69). With it on, sending a message in a chat also sends the read receipt Ghost mode held back for that chat.
+Read after you reply	Yanıt verince okundu
+# context: that switch's summary. No read receipts is the switch title under Ghost mode, translated the same as that row.
+When you send a message in a chat, the read receipt Ghost mode held back there goes out too, so your other devices stop showing it unread. Works with Ghost mode and No read receipts on.	Bir sohbette mesaj gönderdiğinizde Hayalet modunun orada tuttuğu okundu bilgisi de gönderilir ve diğer cihazlarınız sohbeti okunmamış göstermeyi bırakır. Hayalet modu ve Okundu bilgisi gönderme açıkken çalışır.
+# context: a switch under Ghost mode (#69). With it on, a double check button sits at the top of the chat list, next to the ghost.
+Read receipts button	Okundu bilgisi düğmesi
+# context: that switch's summary. A double check is the two tick marks Telegram shows on a read message.
+A double check at the top of the chat list sends the read receipts Ghost mode is holding for the account you're on, from chats read since Telegram last started. Send read receipts in a chat's menu sends just that chat's. Shows with Ghost mode and No read receipts on.	Sohbet listesinin üstündeki çift tik, Hayalet modunun kullandığınız hesap için tuttuğu okundu bilgilerini, Telegram son açıldığından beri okunan sohbetlerden gönderir. Bir sohbetin menüsündeki Okundu bilgilerini gönder yalnızca o sohbetinkileri gönderir. Hayalet modu ve Okundu bilgisi gönderme açıkken görünür.
+# context: what a screen reader says for the chat list's double check button.
+Send read receipts	Okundu bilgilerini gönder
+# context: short message after a tap on the chat list's double check button sent the held read receipts.
+Read receipts sent	Okundu bilgileri gönderildi
+# context: short message after a tap on the chat list's double check button found no held read receipts.
+No read receipts waiting	Bekleyen okundu bilgisi yok
+# context: short message after a tap on the chat list's double check button couldn't send the held read receipts.
+Couldn't send read receipts	Okundu bilgileri gönderilemedi
+# context: Proxy in the chat list menu (#67). A switch on Chat list, off by default: the menu that opens from the top of the chat list (New Group, Saved Messages and so on) always gets Telegram's own Proxy row, which Telegram otherwise shows only while a proxy is on or where Telegram is blocked.
+Proxy in the chat list menu	Sohbet listesi menüsünde Proxy
+The menu at the top of the chat list always has Proxy, so your proxies are one tap away even where Telegram isn't blocked.	Sohbet listesinin üstündeki menüde her zaman Proxy bulunur, böylece Telegram'ın engellenmediği yerlerde bile proxy'leriniz bir dokunuş uzaklıkta olur.
+# context: Free proxies (#66), on Chat list. A switch, off by default, that every 6 hours downloads a public list of MTProto proxies, times a connect to each and puts the 10 fastest in Telegram's own proxy list. A row runs it now and says what the last try found. A second switch, on by default, keeps Telegram's proxy button on the phone number screen before sign-in.
+Free proxies	Ücretsiz proxy'ler
+Every 6 hours, downloads a public list of proxies and adds the 10 fastest to Telegram's proxy list, and Telegram connects through them unless you use a proxy of your own. Whoever runs a proxy can see your IP address. Turning this off leaves them in the list.	Her 6 saatte bir herkese açık bir proxy listesi indirir ve en hızlı 10 tanesini Telegram'ın proxy listesine ekler. Kendi proxy'nizi kullanmıyorsanız Telegram bunlar üzerinden bağlanır. Bir proxy'yi işleten kişi IP adresinizi görebilir. Bunu kapatmak, proxy'leri listede bırakır.
+Find free proxies now	Ücretsiz proxy'leri şimdi bul
+Proxy button when signing in	Giriş yaparken proxy düğmesi
+The phone number screen always has the proxy button, so you can add a proxy before you sign in.	Telefon numarası ekranında her zaman proxy düğmesi bulunur, böylece giriş yapmadan önce proxy ekleyebilirsiniz.
+Looking for free proxies now.	Ücretsiz proxy'ler aranıyor.
+Downloads a public list of proxies now, times them and adds the fastest to Telegram's proxy list, even with the switch above off.	Şimdi herkese açık bir proxy listesi indirir, proxy'lerin hızını ölçer ve en hızlılarını Telegram'ın proxy listesine ekler, yukarıdaki anahtar kapalı olsa bile.
+Proxies added last time: %1$s. They're in Telegram's proxy list.	Geçen sefer eklenen proxy'ler: %1$s. Telegram'ın proxy listesindeler.
+Proxies added last time: %1$s of %2$s read. They're in Telegram's proxy list.	Geçen sefer eklenen proxy'ler: %2$s okunan proxy'den %1$s. Telegram'ın proxy listesindeler.
+Couldn't download a proxy list last time. Check your connection and try again.	Geçen sefer proxy listesi indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.
+None of the listed proxies answered last time. Try again later.	Geçen sefer listedeki proxy'lerin hiçbiri yanıt vermedi. Daha sonra tekrar deneyin.
+Telegram didn't take the proxies last time.	Geçen sefer Telegram proxy'leri kabul etmedi.
+# context: Ghost mode exceptions (#71), a switch under Ghost mode, off by default. The chats picked for it get the opposite of Ghost mode: with Ghost mode on they act as in stock Telegram, with it off they keep back what the Ghost mode switches keep back. Online status stays with Ghost mode.
+Ghost mode exceptions	Hayalet modu istisnaları
+# context: that switch's summary. The three dots are the menu Telegram's chat list shows after a long press, where Ghost mode exception sits
+The chats you pick work the other way around. While Ghost mode is on they act as usual, and while it's off the Ghost mode switches above apply there. Long press chats in the chat list and use the three dots to add them. Online status follows Ghost mode everywhere.	Seçtiğiniz sohbetler tersine çalışır. Hayalet modu açıkken her zamanki gibi davranırlar, kapalıyken ise yukarıdaki Hayalet modu anahtarları orada geçerli olur. Sohbet listesinde sohbetlere uzun basın ve eklemek için üç noktayı kullanın. Çevrimiçi durumu her yerde Hayalet modunu izler.
+# context: Row under Ghost mode exceptions, and the title of the list it opens. Its summary names the picked chats, and a tap lists the account's chats to tick
+Exception chats	İstisna sohbetler
+# context: Summary of Exception chats when no chat is ticked
+No chats picked yet.	Henüz seçilen sohbet yok.
+# context: Item in the chat list's long press menu (the three dots, under Hide from chat list), shown while Ghost mode exceptions is on. It adds the selected chats to the exceptions, or takes them out when they all were
+Ghost mode exception	Hayalet modu istisnası
+# context: Toast after Ghost mode exception took the selected chats back out of the exceptions
+These chats follow Ghost mode again.	Bu sohbetler yine Hayalet modunu izliyor.
+# context: Toast after Ghost mode exception added the selected chats while Ghost mode is on, so it no longer applies there
+Ghost mode is off in these chats.	Bu sohbetlerde Hayalet modu kapalı.
+# context: Toast after Ghost mode exception added the selected chats while Ghost mode is off, so it applies there
+Ghost mode is on in these chats.	Bu sohbetlerde Hayalet modu açık.
+# context: Fake typing (#71), a switch under Ghost mode, off by default, and the item it adds to the chat list's long press menu (the three dots). The picked chats show the account as typing, the way Telegram's own typing status shows
+Fake typing	Sahte yazıyor
+# context: that switch's summary. The status keeps going out every few seconds until ten minutes pass or the chats are picked again
+Adds Fake typing to the three dots menu when you long press chats in the chat list. The chats you pick show you typing for 10 minutes, or until you pick them again, even with Ghost mode on.	Sohbet listesinde sohbetlere uzun bastığınızda üç nokta menüsüne Sahte yazıyor ekler. Seçtiğiniz sohbetlerde 10 dakika boyunca ya da onları yeniden seçene kadar, Hayalet modu açıkken bile yazıyormuş gibi görünürsünüz.
+# context: Toast after Fake typing started the selected chats typing
+Typing in these chats for 10 minutes.	Bu sohbetlerde 10 dakika yazıyorsunuz.
+# context: Toast after Fake typing stopped the selected chats, which were all typing
+Stopped typing in these chats.	Bu sohbetlerde yazma durdu.
+# context: Toast when only secret chats (or archive folders) were selected for Fake typing, which can't carry it
+Secret chats can't show typing.	Gizli sohbetler yazıyor göstermez.
+# context: Switch title on the Privacy page (#71), off by default. With a Telegram passcode set, the app locks about a second after you leave it instead of after the Auto-lock time picked in Telegram
+Instant lock	Anında kilit
+# context: Summary of Instant lock. Auto-lock is Telegram's own passcode setting; the user's Auto-lock choice is kept and comes back when the switch is off
+With a Telegram passcode set, Telegram locks a second or two after you leave it instead of waiting for Auto-lock. Turning this off brings your Auto-lock time back.	Bir Telegram parolası ayarlıysa Telegram, otomatik kilidi beklemek yerine çıktıktan bir iki saniye sonra kilitlenir. Kapatırsan otomatik kilit süren geri gelir.
+# context: Lowercase noun phrase naming the Instant lock switch (#71) in the patch status list
+instant lock	anında kilit
+# context: Switch title on the Privacy page (#71), off by default. Signing up a phone number new to Telegram normally tells everyone who has that number saved that it joined; with this on, they aren't told
+Don't notify contacts	Kişilere bildirim gönderme
+# context: Summary of Don't notify contacts. It only matters when a new account is created, for example through Add account with a number that has never used Telegram
+When you sign up a phone number that's new to Telegram, people who have it saved aren't told you joined. Accounts that already exist aren't affected.	Telegram'da yeni olan bir telefon numarasıyla kaydolduğunda, onu kayıtlı tutan kişilere katıldığın bildirilmez. Zaten var olan hesaplar etkilenmez.
+# context: Lowercase noun phrase naming the Don't notify contacts switch (#71) in the patch status list
+quiet sign-up	sessiz kayıt
+# context: Lowercase noun phrase naming the Delete account row (#71) in the patch status list
+account deletion	hesap silme
+# context: Lowercase noun phrase naming Proxy order (#71) in the patch status list
+proxy order	proxy sırası
+# context: Title of the Proxy order row on the Chat list page and of its editor dialog (#71). It sets the order of the proxies on Telegram's own proxy screen
+Proxy order	Proxy sırası
+# context: Summary of the Proxy order row when nothing has been arranged yet
+Drag the proxies in Telegram's proxy list into your own order, or pin some on top.	Telegram'ın proxy listesindeki proxy'leri sürükleyip kendi sırana koy ya da bazılarını en üste sabitle.
+# context: Summary of the Proxy order row once the person has dragged proxies into an order of their own
+Telegram's proxy list is in your order. Tap to change it.	Telegram'ın proxy listesi senin sıranda. Değiştirmek için dokun.
+# context: Summary of the Proxy order row, singular form: the person's own order with this many proxies pinned at the top
+Telegram's proxy list is in your order, with %1$d proxy pinned on top.	Telegram'ın proxy listesi senin sıranda, en üstte %1$d sabitlenmiş proxy var.
+# context: Summary of the Proxy order row, plural form: the person's own order with this many proxies pinned at the top
+Telegram's proxy list is in your order, with %1$d proxies pinned on top.	Telegram'ın proxy listesi senin sıranda, en üstte %1$d sabitlenmiş proxy var.
+# context: Summary of the Proxy order row, singular form: only pins are set, and the other proxies keep Telegram's own speed order
+%1$d proxy pinned on top of Telegram's proxy list. The rest keep Telegram's order.	Telegram'ın proxy listesinin en üstünde %1$d proxy sabitlendi. Geri kalanlar Telegram'ın sırasında kalır.
+# context: Summary of the Proxy order row, plural form: only pins are set, and the other proxies keep Telegram's own speed order
+%1$d proxies pinned on top of Telegram's proxy list. The rest keep Telegram's order.	Telegram'ın proxy listesinin en üstünde %1$d proxy sabitlendi. Geri kalanlar Telegram'ın sırasında kalır.
+# context: Name shown in the Proxy order editor for a proxy whose address couldn't be read
+Proxy	Proxy
+# context: Button that closes the Proxy order editor; every change was already kept
+Done	Tamam
+# context: Button in the Proxy order editor that drops the person's own order, keeping only pins, so the rest go back to Telegram's speed order
+Sort by speed	Hıza göre sırala
+# context: Short toast after Sort by speed, at most two short lines
+Unpinned proxies sort by speed again.	Sabitlenmeyenler yine hıza göre.
+# context: Short toast when the proxy order couldn't be saved, at most two short lines
+Couldn't save the order. Try again.	Sıra kaydedilemedi. Tekrar dene.
+# context: Note in the Proxy order editor when Telegram has no saved proxies. Find free proxies is a row on the same page
+Telegram's proxy list is empty. Add a proxy in Telegram's proxy settings, or find free proxies, then come back here.	Telegram'ın proxy listesi boş. Telegram'ın proxy ayarlarından bir proxy ekle ya da ücretsiz proxy bul, sonra buraya dön.
+# context: Note at the top of the Proxy order editor. Each proxy has a handle (three short lines) to drag it by and a Pin button
+Drag a proxy by its handle to move it, and pin the ones you want on top. Telegram's proxy screen shows them in this order. Once you've moved one, proxies added later go below in Telegram's order.	Bir proxy'yi taşımak için tutamacından sürükle, en üstte olmasını istediklerini sabitle. Telegram'ın proxy ekranı onları bu sırada gösterir. Bir tanesini taşıdıktan sonra, sonradan eklenen proxy'ler Telegram'ın sırasıyla altta yer alır.
+# context: Screen reader action on a proxy in the Proxy order editor that moves it one place up
+Move up	Yukarı taşı
+# context: Screen reader action on a proxy in the Proxy order editor that moves it one place down
+Move down	Aşağı taşı
+# context: Button on a proxy in the Proxy order editor that keeps it at the top of Telegram's proxy list
+Pin	Sabitle
+# context: Button on a pinned proxy in the Proxy order editor that lets it go back among the others
+Unpin	Sabitlemeyi kaldır
+# context: Short toast after a proxy is pinned in the Proxy order editor
+Pinned on top.	En üste sabitlendi.
+# context: Short toast after a proxy is unpinned in the Proxy order editor
+Unpinned.	Sabitleme kaldırıldı.
+# context: State line under a proxy in the Proxy order editor: it's pinned and Telegram connects through it now
+Pinned, in use	Sabitlendi, kullanımda
+# context: State line under a pinned proxy in the Proxy order editor
+Pinned	Sabitlendi
+# context: State line under the proxy Telegram connects through now, in the Proxy order editor
+In use	Kullanımda
+# context: Title of the My messages row on the Conversations page (#71), and the item it adds to a group's menu at the top (the three dots), which searches the group for the messages the person sent
+My messages	Mesajlarım
+# context: Summary of the My messages row on the Conversations page. My messages is the name of the item it adds
+A group's menu at the top gets My messages, which shows the messages you sent there in the chat's search.	Bir grubun üstteki menüsüne Mesajlarım eklenir. Orada gönderdiğin mesajları sohbet aramasında gösterir.
+# context: Short toast when My messages couldn't open the chat's search on the person's messages, at most two short lines
+Couldn't open your messages here.	Mesajların burada açılamadı.
+# context: Title of the Text direction row on the Conversations page (#71), which adds Right to left, Left to right and Control character to the text selection menu of the message box
+Text direction	Metin yönü
+# context: Summary of the Text direction row on the Conversations page. Right to left, Left to right and Control character are the names of the items it adds to the message box's text selection menu; RLM and ZWJ stay as they are
+The message box's text menu gets Right to left and Left to right for the lines you selected, and Control character for invisible marks like RLM or ZWJ.	Mesaj kutusunun metin menüsüne seçtiğin satırlar için Sağdan sola ve Soldan sağa, RLM veya ZWJ gibi görünmez işaretler için Kontrol karakteri eklenir.
+# context: Item in the message box's text selection menu, next to Telegram's Bold and Italic, that makes the selected lines read from right to left
+Right to left	Sağdan sola
+# context: Item in the message box's text selection menu, next to Telegram's Bold and Italic, that makes the selected lines read from left to right
+Left to right	Soldan sağa
+# context: Item in the message box's text selection menu that opens a list of invisible Unicode control characters, and the title of that list
+Control character	Kontrol karakteri
+# context: Short toast when Text direction couldn't change the message box's text, at most two short lines
+Couldn't change the text.	Metin değiştirilemedi.
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Left-to-right mark	Soldan sağa işareti
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Right-to-left mark	Sağdan sola işareti
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Zero width joiner	Sıfır genişlikli birleştirici
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Zero width non-joiner	Sıfır genişlikli ayırıcı
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Zero width space	Sıfır genişlikli boşluk
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Start of left-to-right embedding	Soldan sağa gömme başlangıcı
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Start of right-to-left embedding	Sağdan sola gömme başlangıcı
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Start of left-to-right override	Soldan sağa zorlama başlangıcı
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Start of right-to-left override	Sağdan sola zorlama başlangıcı
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Pop directional formatting	Yön biçimlendirmesi sonu
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Left-to-right isolate	Soldan sağa yalıtım
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Right-to-left isolate	Sağdan sola yalıtım
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+First strong isolate	İlk güçlü karaktere göre yalıtım
+# context: Name of an invisible Unicode control character in the Text direction feature's Control character list, shown after its short code (for example LRM). Keep it close to the character's Unicode name
+Pop directional isolate	Yalıtım sonu
+# context: Item in a message's long-press menu that takes the message out of the chat on this phone only. Nothing is sent, and everyone else still sees it
+Hide for me	Benim için gizle
+# context: Short toast right after Hide for me took a message out of the chat, at most two short lines
+Hidden on this phone.	Bu telefonda gizlendi.
+# context: Short toast after tapping Show hidden messages when nothing was hidden, at most two short lines
+No messages are hidden.	Gizli mesaj yok.
+# context: Short toast after tapping Show hidden messages, with how many hidden messages will show again. At most two short lines
+%1$d message shows again.	%1$d mesaj yeniden görünür.
+%1$d messages show again.	%1$d mesaj yeniden görünür.
+# context: Title of the switch on the Conversations page that adds Hide for me to a message's long-press menu
+Add Hide for me to the message menu	Mesaj menüsüne Benim için gizle ekle
+# context: Summary of the Add Hide for me to the message menu switch. Hide for me is the menu item's name
+Adds Hide for me to a message. It leaves the chat on this phone only, with nothing sent to Telegram, so everyone else still sees it. Turn this off and hidden messages show again.	Mesaja Benim için gizle ekler. Mesaj yalnızca bu telefonda sohbetten çıkar, Telegram'a hiçbir şey gitmez, yani herkes onu görmeye devam eder. Bunu kapatırsan gizli mesajlar yeniden görünür.
+# context: Title of the row on the Conversations page that brings back every message hidden with Hide for me
+Show hidden messages	Gizli mesajları göster
+# context: Summary of the Show hidden messages row. Hide for me is the message menu item's name
+Brings back every message you hid with Hide for me, in every account. Open the chat again to see them.	Benim için gizle ile gizlediğin her mesajı her hesapta geri getirir. Görmek için sohbeti yeniden aç.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Hide for me in the message menu
+hiding messages for you	mesajları yalnızca kendin için gizleme
+# context: Item in a message's long-press menu, and the title of the chat picker it opens. It sends the message's text to the picked chat as a new message, with no formatting
+Forward as plain text	Düz metin olarak ilet
+# context: Title of the switch on the Conversations page that adds Forward as plain text to a message's long-press menu
+Add Forward as plain text to the message menu	Mesaj menüsüne Düz metin olarak ilet ekle
+# context: Summary of the Add Forward as plain text to the message menu switch. Forward as plain text is the menu item's name. Custom emoji are Telegram's Premium emoji. Regular ones are the phone's own emoji
+Adds Forward as plain text to a message you can forward. Pick a chat and its text is sent there as a new message, with no formatting or sender name. Custom emoji become regular ones.	İletebileceğiniz bir mesaja Düz metin olarak ilet ekler. Bir sohbet seçin; mesajın metni oraya biçimlendirme ve gönderen adı olmadan yeni bir mesaj olarak gönderilir. Özel emojiler normal emojilere dönüşür.
+# context: Item in the long-press menu of your own message. It deletes the message for everyone else in the chat and keeps it on this phone
+Delete for them	Diğerleri için sil
+# context: Title of the switch on the Conversations page that adds Delete for them to the long-press menu of your own messages
+Add Delete for them to the message menu	Mesaj menüsüne Diğerleri için sil ekle
+# context: Summary of the Add Delete for them to the message menu switch. Delete for them is the menu item's name. Marked deleted means the word deleted next to the message's time. Clear kept messages is the name of a row in settings
+Adds Delete for them to your own messages in chats and groups. It deletes the message for everyone else and keeps it on this phone, marked deleted. Clear kept messages removes it here too.	Sohbetlerdeki ve gruplardaki kendi mesajlarınıza Diğerleri için sil ekler. Mesaj diğer herkes için silinir ve bu telefonda silindi olarak işaretlenmiş şekilde kalır. Saklanan mesajları temizle onu buradan da kaldırır.
+# context: Short message shown after Delete for them: the message is gone for everyone else in the chat and stays on this phone
+Deleted for them, kept here.	Diğerleri için silindi, burada kaldı.
+# context: Title of the switch on the Conversations page under Add Repeat to the message menu (#83). Also delete for is the checkbox in Telegram's delete messages dialog, "Also delete for [name]" (key DeleteMessagesOptionAlso on translations.telegram.org). Telegram's Turkish label is "%1$s için de sil", written here with the name left out as an ellipsis
+Check Also delete for by default	… için de sil kutusunu önceden işaretle
+# context: Summary of the Check Also delete for by default switch. Also delete for is the checkbox in Telegram's delete messages dialog (key DeleteMessagesOptionAlso), offered only in a chat with one person. Telegram's Turkish label is "%1$s için de sil", written here with the name left out as an ellipsis
+When you delete messages in a chat with a person, Telegram's Also delete for box starts checked, so they're deleted for both of you. Uncheck it to delete them just for you.	Bir kişiyle sohbette mesaj sildiğinizde Telegram'ın … için de sil kutusu işaretli gelir, böylece mesajlar ikiniz için de silinir. Yalnızca kendiniz için silmek için işareti kaldırın.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Check Also delete for by default switch (key DeleteMessagesOptionAlso). Telegram's Turkish label is "%1$s için de sil", written here with the name left out as an ellipsis
+checking Also delete for by default	… için de sil kutusunu önceden işaretleme
+# context: Item in the music player's menu (the three dots, #71) that opens the song's lyrics over the player
+Lyrics	Şarkı sözleri
+# context: Line in the lyrics panel while the song's lyrics load
+Looking for the lyrics.	Şarkı sözleri aranıyor.
+# context: Line in the lyrics panel when the lyrics couldn't be loaded. Tapping the line tries again
+Couldn't load the lyrics. Tap to try again.	Şarkı sözleri yüklenemedi. Tekrar denemek için dokunun.
+# context: Line in the lyrics panel when the lyrics library has nothing for the song playing
+No lyrics found for this song.	Bu şarkı için söz bulunamadı.
+# context: Line in the lyrics panel when the lyrics library lists the song as having no words
+This song is instrumental.	Bu şarkı enstrümantal.
+# context: Small credit line at the bottom of the lyrics panel. lrclib.net is the website's name and stays as it is
+Lyrics from lrclib.net	Sözler lrclib.net'ten
+# context: Title of the switch on the Playback page (#71) that adds Lyrics to the music player's menu
+Lyrics in the music player	Müzik çalarda şarkı sözleri
+# context: Summary of the Lyrics in the music player switch. Lyrics is the name of the menu item it adds; lrclib.net stays as it is. Timed lyrics are ones that know when each line is sung
+The music player's menu gets Lyrics. They come from lrclib.net, and timed ones follow along with the song.	Müzik çaların menüsüne Şarkı sözleri eklenir. Sözler lrclib.net'ten gelir ve zamanlı olanlar şarkıyla birlikte ilerler.
+# context: Title of the switch on the Playback page (#71) that shows the day each song was added to your profile's song list
+Dates on your profile songs	Profil şarkılarınızda tarihler
+# context: Summary of the Dates on your profile songs switch. The day is shown after the song's artist in your profile's song list
+Songs you add to your profile from now on show the day you added them, after the artist. The days are kept on this phone only.	Bundan sonra profilinize eklediğiniz şarkılar, sanatçıdan sonra eklediğiniz günü gösterir. Tarihler yalnızca bu telefonda tutulur.
+# context: Lowercase noun phrase naming Dates on your profile songs (#71) in the patch status list
+dates on your profile songs	profil şarkılarında tarihler
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Ask before sending a sticker that asks before a typed message goes out (#79)
+asking before a typed message goes out	yazılan bir mesaj gitmeden önce sorma
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Ask before sending a sticker that asks before you join a voice chat or live stream (#79)
+asking before you join a voice chat	sesli sohbete katılmadan önce sorma
+# context: Item at the end of the menu under a chat's preview (press and hold a chat, #71) that opens the previewed chat fully
+Open chat	Sohbeti aç
+# context: Item at the end of the menu under a chat's preview (press and hold a chat, #71) that closes the preview
+Close preview	Önizlemeyi kapat
+# context: Title of the switch on the Chat list page (#71) that adds Open chat and Close preview to the menu under a chat's preview
+Buttons in chat previews	Sohbet önizlemesinde düğmeler
+# context: Summary of the Buttons in chat previews switch. Open chat and Close preview are the names of the two menu items it adds
+Pressing and holding a chat adds Open chat and Close preview to the menu under its preview.	Bir sohbete basılı tuttuğunuzda önizlemesinin altındaki menüye Sohbeti aç ve Önizlemeyi kapat eklenir.
+# context: Title of a switch under Add Repeat to the message menu (#71). Turned on, the bar that shows while messages are selected gets a Screenshot button that saves a picture of them.
+Screenshot selected messages	Seçili mesajların ekran görüntüsü
+# context: Summary of the Screenshot selected messages switch. Screenshot is the button's own label. Pictures/Telegram is a folder name on the phone, keep it as it is.
+Adds a Screenshot button to the bar that shows while you pick messages. It saves a picture of them as the chat shows them, background, dates and times included, to Pictures/Telegram.	Mesaj seçerken beliren çubuğa Ekran görüntüsü düğmesi ekler. Mesajların sohbette göründüğü hâliyle, arka plan, tarih ve saatlerle birlikte bir resmini Pictures/Telegram klasörüne kaydeder.
+# context: Label of the button in the bar that shows while messages are selected (#71). Tapping it saves a picture of the selected messages.
+Screenshot	Ekran görüntüsü
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Screenshot button for selected messages.
+screenshots of selected messages	seçili mesajların ekran görüntüleri
+# context: Toast from the Screenshot button when a selected message isn't on screen, so it can't be pictured. Two short lines at most.
+Scroll so they're all on screen	Hepsi görünene kadar kaydır
+# context: Toast from the Screenshot button in a secret chat, where it never takes a picture. Two short lines at most.
+Not in secret chats	Gizli sohbetlerde olmaz
+# context: Toast from the Screenshot button in a chat whose owner turned off saving and copying. Two short lines at most.
+This chat doesn't allow saving	Bu sohbet kaydetmeye izin vermiyor
+# context: Toast once the Screenshot button's picture is saved. Pictures is the phone's pictures folder. Two short lines at most.
+Screenshot saved to Pictures	Ekran görüntüsü Resimler'e kaydedildi
+
+# context: Title of a settings row and of its dialog: type a user, group or channel ID and that chat opens
+Open a chat by ID	Kimlikle sohbet aç
+# context: Summary of the Open a chat by ID row. Telegram only opens people and chats it already has stored on the phone
+Type a user, group or channel ID to open that chat. It works for anyone this app has already seen, such as someone who wrote in a group you opened.	O sohbeti açmak için bir kullanıcının, grubun veya kanalın kimliğini yazın. Bu uygulamanın daha önce gördüğü herkes için çalışır, örneğin açtığınız bir grupta yazan biri için.
+# context: Hint and label of the number field in the Open a chat by ID dialog
+User or chat ID	Kullanıcı veya sohbet kimliği
+# context: Note in the Open a chat by ID dialog. The ID row is the one Show user and chat IDs adds to a profile; bots write a group ID with a minus sign and a channel ID starting with -100
+The number from a profile's ID row, or a chat ID the way bots write it.	Bir profilin kimlik satırındaki sayı ya da botların yazdığı biçimde bir sohbet kimliği.
+# context: Button in the Open a chat by ID dialog that opens the chat
+Open	Aç
+# context: Toast when what was typed in Open a chat by ID isn't a number. Two short lines at most.
+Type the ID in numbers	Kimliği rakamla yazın
+# context: Toast when Telegram on this phone has never stored that user or chat, so it can't open it. Two short lines at most.
+This app hasn't seen that ID yet	Bu uygulama o kimliği henüz görmedi
+# context: Title of a settings row under Free proxies and of its dialog: the addresses of proxy lists the person adds
+Your proxy lists	Proxy listeleriniz
+# context: Summary of the Your proxy lists row when none are added. Free proxies is the name of the switch above it
+Add the addresses of proxy lists you trust, and Free proxies reads those instead of the public ones.	Güvendiğiniz proxy listelerinin adreslerini ekleyin, Ücretsiz proxy'ler herkese açık listeler yerine bunları okusun.
+# context: Summary of the Your proxy lists row with the number of lists added. Free proxies is the name of the switch above it
+Lists added: %1$s. Free proxies reads these instead of the public ones.	Eklenen listeler: %1$s. Ücretsiz proxy'ler herkese açık listeler yerine bunları okur.
+# context: Hint and label of the box in the Your proxy lists dialog, where each line is one web address
+One https address a line	Her satıra bir https adresi
+# context: Note in the Your proxy lists dialog. t.me/proxy and tg://proxy are link forms and stay as they are
+Each list is a page of t.me/proxy or tg://proxy links. Free proxies times them and adds the 10 fastest. Leave it empty to use the public lists again.	Her liste, t.me/proxy veya tg://proxy bağlantılarından oluşan bir sayfadır. Ücretsiz proxy'ler bunların hızını ölçer ve en hızlı 10 tanesini ekler. Herkese açık listeleri yeniden kullanmak için boş bırakın.
+# context: Toast when a line in Your proxy lists isn't an https web address. Two short lines at most.
+Each line needs an https address	Her satırda bir https adresi olmalı
+# context: Toast when more lists are typed than Your proxy lists keeps; %1$s is the most it keeps (5). Two short lines at most.
+Up to %1$s lists	En fazla %1$s liste
+# context: Toast when Your proxy lists couldn't be saved. Two short lines at most.
+Couldn't save the lists. Try again in a moment.	Listeler kaydedilemedi. Birazdan tekrar deneyin.
+# context: Summary of the Find free proxies now row before its first try, when the person has added lists of their own
+Downloads your proxy lists now, times them and adds the fastest to Telegram's proxy list, even with the switch above off.	Proxy listelerinizi şimdi indirir, proxy'lerin hızını ölçer ve en hızlılarını Telegram'ın proxy listesine ekler, yukarıdaki anahtar kapalı olsa bile.
+# context: Toast and dialog note when Open a chat by ID couldn't look the ID up or couldn't start the chat. Two short lines at most.
+Couldn't open that. Try again.	Açılamadı. Tekrar deneyin.
+# context: Record calls (#72). The chat list long press item and its toasts, the call screen's pause button and toasts, and three settings rows: which calls are recorded, the chats picked for it, and how long recordings are kept.
+Record calls here	Aramaları burada kaydet
+Calls in these chats aren't recorded anymore.	Bu sohbetlerdeki aramalar artık kaydedilmiyor.
+Calls in these chats are recorded.	Bu sohbetlerdeki aramalar kaydediliyor.
+Recording paused	Kayıt duraklatıldı
+Recording resumed	Kayıt devam ediyor
+Pause recording	Kaydı duraklat
+Resume recording	Kayda devam et
+Calls to record	Kaydedilecek aramalar
+Every call	Her arama
+Private calls only	Yalnızca özel aramalar
+Voice chats and live streams only	Yalnızca sesli sohbetler ve canlı yayınlar
+Only calls in the chats you pick below	Yalnızca aşağıda seçtiğiniz sohbetlerdeki aramalar
+Chats to record	Kaydedilecek sohbetler
+Keep recordings	Kayıtları sakla
+Recordings stay until you delete them.	Kayıtlar siz silene kadar kalır.
+Recordings older than %1$d day are deleted when the next one is saved.	%1$d günden eski kayıtlar bir sonraki kaydedildiğinde silinir.
+Recordings older than %1$d days are deleted when the next one is saved.	%1$d günden eski kayıtlar bir sonraki kaydedildiğinde silinir.
+Until you delete them	Siz silene kadar
+Recordings folder	Kayıt klasörü
+Recordings go to %1$s. The usual folder is %2$s.	Kayıtlar %1$s klasörüne gider. Olağan klasör %2$s.
+Choose another folder	Başka klasör seç
+Use the usual folder	Olağan klasörü kullan
+Couldn't use that folder. Pick another one.	Bu klasör kullanılamıyor. Başka birini seç.
+This phone has no folder picker.	Bu telefonda klasör seçici yok.
+Internal storage	Dahili depolama
+Save recordings as Opus	Kayıtları Opus olarak kaydet
+Files about half the size, ending in .ogg. Some older players can't open them.	Dosyalar yaklaşık yarı boyutta olur ve .ogg ile biter. Bazı eski oynatıcılar bunları açamaz.
+Notify when a call is saved	Arama kaydedilince bildir
+A tap on the notification plays the recording. Its buttons share it or send it to your Saved Messages.	Bildirime dokunmak kaydı oynatır. Düğmeleri kaydı paylaşır veya Kayıtlı Mesajlar'a gönderir.
+Call recordings	Arama kayıtları
+Call recording saved	Arama kaydı kaydedildi
+Share	Paylaş
+%1$d day	%1$d gün
+%1$d days	%1$d gün
+# context: Delete account (#71). A row on the Privacy page, the dialog it opens (the name is the account's, and the button is the row's title again) and the toasts after Telegram answers. The day count is how long Telegram waits before deleting an account that has a cloud password.
+Delete account	Hesabı sil
+Deletes the account you're using now, with its messages and contacts. If it has a cloud password, Telegram waits a week first.	Şu an kullandığın hesabı mesajları ve kişileriyle birlikte siler. Bulut şifresi varsa Telegram önce bir hafta bekler.
+Delete this account?	Bu hesap silinsin mi?
+Telegram deletes %1$s with all its messages and contacts. This can't be undone.	Telegram %1$s hesabını tüm mesajları ve kişileriyle birlikte siler. Bu geri alınamaz.
+Account deleted.	Hesap silindi.
+Telegram deletes the account in %1$d day.	Telegram hesabı %1$d gün içinde silecek.
+Telegram deletes the account in %1$d days.	Telegram hesabı %1$d gün içinde silecek.
+Telegram didn't delete the account.	Telegram hesabı silmedi.
+# context: Show all spoilers and quotes (#71). Two items in a chat's menu at the top (the three dots), the toasts they show, and two switches on the Reveal spoilers page. The summary names the two menu items, so use the same words for them there. A collapsed quote is a long quote Telegram shows folded, with a button to expand it.
+Show all spoilers	Tüm spoilerları göster
+Expand all quotes	Tüm alıntıları genişlet
+Couldn't update the messages here.	Buradaki mesajlar güncellenemedi.
+No hidden spoilers in the loaded messages.	Yüklenen mesajlarda gizli spoiler yok.
+No collapsed quotes in the loaded messages.	Yüklenen mesajlarda daraltılmış alıntı yok.
+Show all spoilers and quotes	Tüm spoilerları ve alıntıları göster
+A chat's menu at the top gets Show all spoilers and Expand all quotes, for the messages loaded so far.	Bir sohbetin üstteki menüsüne, şimdiye kadar yüklenen mesajlar için Tüm spoilerları göster ve Tüm alıntıları genişlet eklenir.
+Open quotes on search hits	Arama sonuçlarında alıntıları aç
+When a chat search lands on a match inside a collapsed quote, the quote opens so the highlighted match stays in view.	Sohbet araması daraltılmış bir alıntının içindeki bir eşleşmeye denk geldiğinde, vurgulanan eşleşme görünür kalsın diye alıntı açılır.
+Show view-once and timed media unblurred	Tek görüntülemelik ve süreli medyayı bulanıklaştırmadan göster
+View-once and self-destructing photos and videos show clearly in the chat, even with Reveal spoilers off. Tapping one still opens it the way Telegram does. Paid and sensitive media stay covered.	Tek görüntülemelik ve kendini imha eden fotoğraf ve videolar, Spoilerları göster kapalı olsa bile sohbette net görünür. Dokununca yine Telegram'daki gibi açılırlar. Ücretli ve hassas medya kapalı kalır.
+# context: Lowercase noun phrase naming the Show all spoilers and quotes switch (#71) in the patch status list
+spoiler and quote items in the chat menu	sohbet menüsünde spoiler ve alıntı öğeleri
+# context: Lowercase noun phrase naming the Open quotes on search hits switch (#71) in the patch status list
+quotes opened on search hits	arama sonuçlarında açılan alıntılar
+# context: Label of the Select all button (#73) in the bar that shows while messages are selected, and of its switch.
+Select all	Tümünü seç
+# context: Toast from Select all when every loaded message is already selected.
+Everything here is already selected	Buradaki her şey zaten seçili
+# context: Summary of the Select all switch (#73). The bar is the one that appears at the top of a chat, or of a chat's shared media, while messages are selected.
+Adds a Select all button to the bar that shows while you pick messages, in chats and in a chat's shared media. It selects everything loaded, newest first, up to Telegram's limit of 100.	Mesaj seçerken beliren çubuğa, sohbetlerde ve bir sohbetin paylaşılan medyasında Tümünü seç düğmesi ekler. Yüklenen her şeyi en yeniden başlayarak, Telegram'ın 100 sınırına kadar seçer.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Select all button in chats.
+selecting every loaded message in a chat	bir sohbette yüklenen tüm mesajları seçme
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Select all button in a chat's shared media.
+selecting everything in shared media	paylaşılan medyada her şeyi seçme
+# context: Switch on the Playback page under Voice messages in the music player (#77). It gives voice messages the next and previous buttons Telegram gives songs.
+Skip between voice messages	Sesli mesajlar arasında geç
+# context: Summary of the switch Skip between voice messages. Next and previous are the media buttons Telegram shows for songs. With the switch on they move between the voice messages of the chat that's playing.
+Next and previous on headphones, in a car, in the notification, on the lock screen and in the full player move between a chat's voice messages, as they do for songs.	Kulaklıkta, arabada, bildirimde, kilit ekranında ve tam müzik çalarda ileri ve geri, şarkılarda olduğu gibi bir sohbetin sesli mesajları arasında geçer.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Skip between voice messages switch.
+skipping between voice messages	sesli mesajlar arasında geçiş
+# context: Row title on the Privacy page (#79), under Don't notify contacts, and the title of its dialog. Active sessions is the list under Settings > Devices in Telegram, so use Telegram's own word for it in your language
+Device in Active sessions	Aktif oturumlardaki cihaz
+# context: Summary under that row. %1$s is the device name and %2$s the system version your other phones and computers show for this one, for example samsungSM-S901U and SDK 36
+Your other sessions see %1$s, %2$s.	Diğer oturumlarınız %1$s, %2$s görüyor.
+# context: Instructions at the top of that dialog. Settings and Devices are Telegram's own menu names, so use Telegram's words in your language. Each box left empty sends what Telegram would send anyway
+Settings > Devices on your other phones and computers shows this phone with these. Leave a box empty for what Telegram sends, and restart Telegram after a change.	Diğer telefonlarınızdaki ve bilgisayarlarınızdaki Ayarlar > Cihazlar, bu telefonu bu bilgilerle gösterir. Telegram'ın gönderdiğini kullanmak için bir kutuyu boş bırakın ve bir değişiklikten sonra Telegram'ı yeniden başlatın.
+# context: Label over the first box in that dialog, the name your other sessions show for this phone
+Device name	Cihaz adı
+# context: Label over the second box in that dialog, shown beside the device name, for example SDK 36
+System version	Sistem sürümü
+# context: Shown when saving the device name and system version didn't work
+Couldn't save the device. Try again in a moment.	Cihaz kaydedilemedi. Birazdan tekrar deneyin.
+# context: Lowercase noun phrase naming the Device in Active sessions row (#79) in the patch status list
+the device in Active sessions	aktif oturumlardaki cihaz
+# context: Item in a message's long-press menu (#79) while Ghost mode keeps the chat's read receipts back. It tells the sender this message, and the ones before it, were read
+Send read receipt	Okundu bilgisi gönder
+# context: Shown once the read receipt for that message has gone out
+Read receipt sent.	Okundu bilgisi gönderildi.
+# context: Shown when the read receipt for that message couldn't go out
+Couldn't send the read receipt. Try again.	Okundu bilgisi gönderilemedi. Tekrar deneyin.
+# context: Row in a person's profile menu (#79), under the ID row. %1$s is a month and year such as "March 2016", already in the phone's language. It's an estimate worked out from the user ID
+Registered about %1$s	Yaklaşık %1$s tarihinde kaydoldu
+# context: Row in a person's profile menu (#79) for an account newer than every known point. %1$s is a month and year such as "September 2026", already in the phone's language
+Registered after %1$s	%1$s tarihinden sonra kaydoldu
+# context: Spoken label of a profile menu row that copies its own text when tapped. %1$s is the row's text
+Copy %1$s	Kopyala: %1$s
+# context: Short message after the registration month row in a profile menu was tapped and its text copied
+Registration date copied	Kayıt tarihi kopyalandı
+# context: Title of a switch under Show user and chat IDs (#79). It adds about when a person's account was made to their profile menu
+Show when an account was made	Hesabın ne zaman açıldığını göster
+# context: Summary under the Show when an account was made switch
+A person's profile menu also shows about which month they joined Telegram, worked out from their user ID. It's an estimate, and nothing is asked of Telegram. Bots, groups and channels get none.	Bir kişinin profil menüsü, kullanıcı kimliğinden hesaplanarak Telegram'a yaklaşık hangi ay katıldığını da gösterir. Bu bir tahmindir ve Telegram'dan hiçbir şey istenmez. Botlar, gruplar ve kanallar bunu almaz.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Show user and chat IDs that shows about when an account was made
+account registration dates	hesap kayıt tarihleri
+# context: Second line of a row in a group's member list (#79). %1$s is Telegram's own text there, such as "last seen recently" or "online", and %2$s is the date and time the person joined the group, already written the way the phone writes dates
+%1$s · joined %2$s	%1$s · katılma: %2$s
+# context: Title of a switch under Show user and chat IDs (#79). It adds when each person joined to a group's member lists
+Show when members joined	Üyelerin ne zaman katıldığını göster
+# context: Summary under the Show when members joined switch. Members is the title of Telegram's page listing a group's members (Telegram key ChannelMembers); last seen is the text Telegram shows under a person's name
+A group's member lists, on its profile and its Members page, also show when each person joined, next to their last seen. The date comes with the list, so nothing more is asked of Telegram. Admins and the owner keep their role.	Bir grubun üye listeleri, profilinde ve Üyeler sayfasında, her kişinin ne zaman katıldığını da son görülme bilgisinin yanında gösterir. Tarih listeyle birlikte gelir, bu yüzden Telegram'dan başka bir şey istenmez. Yöneticiler ve sahip rollerini korur.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Show user and chat IDs that shows when each person joined a group
+member join dates	üyelerin katılma tarihleri
+# context: Switch title on the Chat list page under Hide folder tab counters, off by default (#89). With it on, chat pictures (avatars) in the chat list show at the size picked under Avatar size, a percent of Telegram's own size
+Change avatar size	Avatar boyutunu değiştir
+# context: Summary of Change avatar size. The size is picked in the Avatar size row right below it; each chat list row keeps its height and the picture shrinks or grows around its own center
+Chat pictures in the chat list show at the size you pick below. Each row keeps its height, and the picture stays centered where Telegram puts it.	Sohbet listesindeki sohbet resimleri aşağıda seçtiğin boyutta görünür. Her satır yüksekliğini korur ve resim Telegram'ın koyduğu yerde ortalı kalır.
+# context: Switch title on the Chat list page under Hide folder tab counters, off by default (#103). With it on, tapping Saved Messages in the chat list opens its shared media page instead of the chat. Saved Messages is Telegram's own name for the chat with yourself (key SavedMessages); use its applied translation
+Open Saved Messages on its media	Kayıtlı Mesajlar'ı medyasıyla aç
+# context: Summary of Open Saved Messages on its media (#103). Saved Messages (key SavedMessages), the Chats tab of its media page (key SavedDialogsTab) and the View as Messages menu item (key SavedViewAsMessages) are Telegram's own labels; use their applied translations, or Telegram's English where the language has none (Bulgarian has none for the last two)
+Tapping Saved Messages in the chat list opens its shared media page, with your saved chats, media, files, links, music and voice messages. To open the chat itself, tap the menu on the Chats tab and pick View as Messages.	Sohbet listesinde Kayıtlı Mesajlar'a dokununca paylaşılan medya sayfası açılır. Burada kayıtlı sohbetlerin, medyan, dosyaların, bağlantıların, müziğin ve sesli mesajların bulunur. Sohbetin kendisini açmak için Sohbetler sekmesindeki menüye dokun ve Mesaj olarak görüntüle'yi seç.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide folder tab counters that opens Saved Messages (key SavedMessages) on its shared media page
+Saved Messages opening on its media	Kayıtlı Mesajlar'ın medyasıyla açılması
+# context: Row title and dialog title. The person picks the chat list's avatar size as a percent of Telegram's own size (70%, 80%, 90%, 110% or 120%); the row's summary reads "%1$s of Telegram's size"
+Avatar size	Avatar boyutu
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide folder tab counters that changes the size of chat pictures in the chat list
+avatar size in the chat list	sohbet listesindeki avatar boyutu
+# context: Count of chats in the import preview, singular form. %1$d is the number
+%1$d chat	%1$d sohbet
+# context: Count of chats in the import preview, plural form. %1$d is the number
+%1$d chats	%1$d sohbet
+# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+Turn on Do Not Disturb	Rahatsız Etmeyin'i aç
+# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+Turn off Do Not Disturb	Rahatsız Etmeyin'i kapat
+# context: Toast after Turn on Do Not Disturb in the chat list menu. Two short lines at most
+Do Not Disturb is on.	Rahatsız Etmeyin açık.
+# context: Toast after Turn off Do Not Disturb in the chat list menu. Two short lines at most
+Do Not Disturb is off.	Rahatsız Etmeyin kapalı.
+# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+Do Not Disturb in the chat list menu	Sohbet listesi menüsünde Rahatsız Etmeyin
+# context: Summary of Do Not Disturb in the chat list menu. The menu is the one that opens from the top of the chat list; a message notification is the one Telegram posts for a new message; calls still ring
+Adds Do Not Disturb to the menu at the top of the chat list. While it's on, no message notification shows or makes a sound, and messages still arrive. Calls ring as usual.	Sohbet listesinin üstündeki menüye Rahatsız Etmeyin seçeneğini ekler. Açıkken hiçbir mesaj bildirimi görünmez veya ses çıkarmaz, mesajlar yine de gelir. Aramalar her zamanki gibi çalar.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+Do Not Disturb menu item	Rahatsız Etmeyin menü öğesi
+# context: Privacy page switch under Draft link previews. It makes the preview of a link you send come from another site, the way the rules in Link preview rules say
+Fix link previews	Bağlantı önizlemelerini düzelt
+# context: Line under the Fix link previews switch. fixupx.com and x.com are web sites and stay as they are
+When you send a link to a site in your rules, its preview comes from the other site the rule names, like fixupx.com for x.com. Your message keeps the link you typed.	Kurallarınızdaki bir siteye bağlantı gönderdiğinizde, önizlemesi kuralın belirttiği diğer siteden gelir, örneğin x.com için fixupx.com. Mesajınız yazdığınız bağlantıyı korur.
+# context: Privacy page row title under the Fix link previews switch, the title of its editor dialog, and a label in the settings import preview line "%1$s: %2$s to %3$s"
+Link preview rules	Bağlantı önizleme kuralları
+# context: Summary of the Link preview rules row when it holds no rules. x.com -> fixupx.com is a rule as typed and stays as it is
+No rules yet. Add one per line, like x.com/*/status -> fixupx.com.	Henüz kural yok. Her satıra bir tane ekleyin, örneğin x.com/*/status -> fixupx.com.
+# context: Summary of the Link preview rules row with the number of rules. Fix link previews is the name of the switch above it
+Rules: %1$s. Fix link previews follows these for the links you send.	Kurallar: %1$s. Bağlantı önizlemelerini düzelt, gönderdiğiniz bağlantılarda bunları izler.
+# context: Hint and label of the box in the Link preview rules dialog, where each line is one rule. x.com -> fixupx.com stays as it is
+One rule per line, like x.com/*/status -> fixupx.com	Her satıra bir kural, örneğin x.com/*/status -> fixupx.com
+# context: Note in the Link preview rules dialog. The arrow is the -> typed between two sites; *. and the sites stay as they are
+Each line is a site, an arrow and the site its previews come from. Put *. in front of both to cover subdomains too, like *.tiktok.com -> *.kktiktok.com. A path after the first site covers only links that start with it, * standing for any one part, like x.com/*/status -> fixupx.com. Lines that aren't rules are left out.	Her satır bir site, bir ok ve önizlemelerin geldiği sitedir. Alt alan adlarını da kapsamak için ikisinin de önüne *. koyun, örneğin *.tiktok.com -> *.kktiktok.com. İlk sitenin ardından gelen bir yol yalnızca onunla başlayan bağlantıları kapsar, * herhangi bir parçanın yerini tutar, örneğin x.com/*/status -> fixupx.com. Kural olmayan satırlar atlanır.
+# context: Button in the Link preview rules dialog, next to Save and Cancel. It puts the starting rules back in the box. Short
+Default rules	Varsayılan kurallar
+# context: Toast when the rules typed in Link preview rules are too long to keep. Two short lines at most.
+Too many rules to keep. Take some out.	Çok fazla kural var. Birkaçını silin.
+# context: Toast after saving Link preview rules when some lines weren't rules; %1$s is how many were left out. Two short lines at most.
+Lines left out: %1$s. They aren't rules.	Atlanan satırlar: %1$s. Bunlar kural değil.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Draft link previews that points a sent link's preview at another site
+link preview rules	bağlantı önizleme kuralları
+# context: Count of rules in the settings import preview line "Link preview rules: 6 rules to 7 rules", when it's one
+%1$d rule	%1$d kural
+# context: Count of rules in the settings import preview line "Link preview rules: 6 rules to 7 rules", when it's more than one
+%1$d rules	%1$d kural
+# context: Playback page switch under Save downloaded files. It gives APK and EXE files their own icon and shows a downloaded PDF's first page or a video's frame as the file's picture
+File icons and thumbnails	Dosya simgeleri ve küçük resimler
+# context: Line under the File icons and thumbnails switch. APK, EXE and PDF are file types and stay as they are. Shared media is the page of a chat's photos, files and links
+APK and EXE files get their own icon in chats and in Shared media. Once downloaded, a PDF shows its first page and a video a frame from it. Files with a thumbnail from Telegram keep it.	APK ve EXE dosyaları sohbetlerde ve paylaşılan medyada kendi simgesini alır. İndirildikten sonra bir PDF ilk sayfasını, bir video da ondan bir kare gösterir. Telegram'dan küçük resmi olan dosyalar onu korur.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Save downloaded files that draws file icons in chat bubbles
+file icons and thumbnails in chats	sohbetlerdeki dosya simgeleri ve küçük resimler
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Save downloaded files that draws file icons in a chat's Shared media page
+file icons and thumbnails in Shared media	paylaşılan medyadaki dosya simgeleri ve küçük resimler
+# context: Playback page switch under Save downloaded files, off by default (#79). With it on, a file Telegram already has on the phone shows as downloaded instead of with a download button.
+Recognize files you already have	Zaten sahip olduğun dosyaları tanı
+# context: Line under the Recognize files you already have switch. Keep Telegram's files in internal storage is the name of another switch on the same page, so use its translation.
+A file Telegram already downloaded, in another account for example, shows as downloaded here too when its folders hold one with the same name and size. With Keep Telegram's files in internal storage on, files from before a reinstall count too.	Telegram'ın zaten indirdiği bir dosya, örneğin başka bir hesapta, klasörlerinde aynı ad ve boyutta bir dosya varsa burada da indirilmiş görünür. Telegram dosyalarını dahili depolamada tut açıkken yeniden yüklemeden önceki dosyalar da sayılır.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Save downloaded files that shows files already on the phone as downloaded.
+how files you already have show up	zaten sahip olduğun dosyaların nasıl göründüğü
+# context: Switch title on the Look and feel page under AMOLED black, off by default (#88). It shows a picture from the gallery behind Telegram's list screens.
+Picture behind the lists	Listelerin arkasında resim
+# context: Summary of Picture behind the lists. Settings is Telegram's own Settings screen; built-in themes are the ones Telegram ships (Day, Classic, Night, Dark), not a theme installed from a file.
+Shows a picture from your gallery behind the chat list, Settings, profiles and the other lists. Chats keep their wallpaper, and menus and dialogs stay solid. Works with Telegram's built-in themes.	Galerinizden bir resmi sohbet listesinin, Ayarlar'ın, profillerin ve diğer listelerin arkasında gösterir. Sohbetler kendi duvar kağıdını korur, menüler ve iletişim kutuları opak kalır. Telegram'ın yerleşik temalarıyla çalışır.
+# context: Row title under Picture behind the lists. A tap picks the picture from the gallery, or changes how dim it is.
+Background picture	Arka plan resmi
+# context: Summary of the Background picture row before a picture is picked. Must fit two short lines.
+No picture yet. Tap to pick one.	Henüz resim yok. Seçmek için dokunun.
+# context: Summary of the Background picture row once a picture is saved. %1$s is a percentage like 40%. Must fit two short lines.
+Dimmed by %1$s. Tap to change it.	%1$s karartıldı. Değiştirmek için dokunun.
+# context: Title of the dialog that lists how much the background picture is dimmed (20%, 40%, 60%, 80%).
+Dim the picture	Resmi karart
+# context: Toast when the dim picked for the background picture could not be saved. Must fit two short toast lines.
+Couldn't save the dim. Try again in a moment.	Karartma kaydedilemedi. Birazdan tekrar deneyin.
+# context: Button in the Dim the picture dialog that opens the gallery to pick a different background picture.
+Choose another picture	Başka resim seç
+# context: Button in the Dim the picture dialog. It deletes the background picture and turns Picture behind the lists off at once.
+Remove background	Arka planı kaldır
+# context: Toast after Remove background. Must fit two short toast lines.
+Background removed.	Arka plan kaldırıldı.
+# context: Toast when no app on the phone can pick a picture. Must fit two short toast lines.
+This phone has no gallery picker.	Bu telefonda galeri seçici yok.
+# context: Toast when the file picked for a background picture can't be read as a picture. Must fit two short toast lines.
+That file isn't a picture.	Bu dosya bir resim değil.
+# context: Toast when the file picked for a background picture is over 40 MB. Must fit two short toast lines.
+That picture is too large.	Bu resim çok büyük.
+# context: Toast when copying the picked background picture into Telegram's files failed. Must fit two short toast lines.
+Couldn't save the picture. Try again.	Resim kaydedilemedi. Tekrar deneyin.
+# context: Toast once the picked picture is saved and shows behind the lists. Must fit two short toast lines.
+Background picture saved.	Arka plan resmi kaydedildi.
+# context: Label in the settings import preview, as in "Background dim: 40% to 60%". It names how much the background picture is dimmed.
+Background dim	Arka plan karartması
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of AMOLED black that shows a gallery picture behind the list screens.
+a picture behind the lists	listelerin arkasında bir resim
+# context: Row title on the Look and feel page under Your own chat list title (#86), and the label in the settings import preview, as in "Chat list banner: None to Ocean". A tap paints the chat list's top bar with two colors or a picture from the gallery.
+Chat list banner	Sohbet listesi afişi
+# context: Name of a Chat list banner gradient, pink fading into violet. A color mood, not a time of day setting.
+Dusk	Alacakaranlık
+# context: Name of a Chat list banner gradient, blue fading into sea green.
+Ocean	Okyanus
+# context: Name of a Chat list banner gradient, green fading into olive.
+Forest	Orman
+# context: Name of a Chat list banner gradient, orange fading into red, like glowing coals.
+Ember	Kor
+# context: Name of a Chat list banner gradient, two cool grays like slate stone.
+Slate	Arduvaz
+# context: What the Chat list banner row and the import preview call a banner made from a picture the person picked from the gallery.
+Your picture	Resminiz
+# context: Last choice in the Chat list banner list. Picking it opens the phone's gallery when no picture is saved yet.
+Picture from your gallery	Galerinizden resim
+# context: Summary of the Chat list banner row while no banner is set. Must fit two short lines.
+None. Tap to pick colors or a picture.	Yok. Renk ya da resim seçmek için dokunun.
+# context: Toast after None is picked for the Chat list banner. The bar looks like Telegram's own again. Must fit two short toast lines.
+Banner removed.	Afiş kaldırıldı.
+# context: Toast once the picture picked for the Chat list banner is saved and shows on the chat list's top bar. Must fit two short toast lines.
+Banner picture saved.	Afiş resmi kaydedildi.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of New Year look all year that paints the chat list's top bar with colors or a picture.
+the chat list banner	sohbet listesi afişi
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Bookmark in the message menu and the Bookmarks page
+bookmarking messages	mesajlara yer imi ekleme
+# context: Item in a message's long-press menu. It saves a bookmark of that message on this phone only, to open again later from the Bookmarks page
+Bookmark	Yer imi
+# context: Item in a message's long-press menu when that message already has a bookmark. It removes the bookmark from this phone
+Remove bookmark	Yer imini kaldır
+# context: Toast after Bookmark in the message menu saves the message. Must fit two short toast lines
+Bookmarked.	Yer imi eklendi.
+# context: Toast after Remove bookmark in the message menu, or Remove on the Bookmarks page. Must fit two short toast lines
+Bookmark removed.	Yer imi kaldırıldı.
+# context: Toast when a bookmark couldn't be saved or removed on this phone. Must fit two short toast lines
+Couldn't save the bookmark. Try again.	Yer imi kaydedilemedi. Tekrar deneyin.
+# context: Toast when Bookmark is tapped while the Bookmarks page is full. %1$d is the most it keeps (100). Must fit two short toast lines
+You can keep up to %1$d bookmarks.	En fazla %1$d yer imi tutabilirsiniz.
+# context: Sender name on the Bookmarks page for a message you sent yourself, as in "You: see you at 5"
+You	Sen
+# context: Preview on the Bookmarks page for a bookmarked photo with no caption
+Photo	Fotoğraf
+# context: Preview on the Bookmarks page for a bookmarked video with no caption
+Video	Video
+# context: Preview on the Bookmarks page for a bookmarked message with no text, picture or file name (a sticker, poll or location)
+Message	Mesaj
+# context: A bookmark's preview on the Bookmarks page. %1$s is who sent the message, %2$s is the start of its text
+%1$s: %2$s	%1$s: %2$s
+# context: Toast when a bookmark on the Bookmarks page belongs to a Telegram account that's no longer signed in on this phone. Must fit two short toast lines
+That account isn't signed in here.	Bu hesapla burada oturum açılmamış.
+# context: Toast when a bookmark on the Bookmarks page is in a chat this phone no longer has. Must fit two short toast lines
+That chat isn't on this phone anymore.	Bu sohbet artık bu telefonda yok.
+# context: Toast when a bookmark on the Bookmarks page is in a group or channel you've left. Must fit two short toast lines
+You're not in that chat anymore.	Artık bu sohbette değilsiniz.
+# context: Toast when a bookmarked message is no longer stored on this phone. The chat still opens. Must fit two short toast lines
+That message isn't on this phone anymore.	Bu mesaj artık bu telefonda yok.
+# context: Title of the Bookmarks page, its row on the Conversations page and in the side menu, and the line for them in a settings import preview
+Bookmarks	Yer imleri
+# context: What the Bookmarks page shows while it's empty. Bookmark is the message menu item (use its translation)
+No bookmarks yet. Long-press a message and tap Bookmark.	Henüz yer imi yok. Bir mesajı basılı tutun ve Yer imi seçeneğine dokunun.
+# context: Button on each row of the Bookmarks page that removes that bookmark
+Remove	Kaldır
+# context: Title of the switch on the Conversations page that adds Bookmark to a message's long-press menu. Bookmark is the menu item (use its translation)
+Add Bookmark to the message menu	Mesaj menüsüne Yer imi ekle
+# context: Summary of the Add Bookmark to the message menu switch. Bookmark is the menu item and Bookmarks the page (use their translations)
+Adds Bookmark to any message, post, photo, video or file. Bookmarks stay on this phone only. Tap one on the Bookmarks page to open its chat at that message.	Her mesaja, gönderiye, fotoğrafa, videoya ve dosyaya Yer imi ekler. Yer imleri yalnızca bu telefonda kalır. Sohbeti o mesajda açmak için Yer imleri sayfasında birine dokunun.
+# context: Summary of the Bookmarks row on the Conversations page, which opens the Bookmarks page
+Every message you bookmarked, newest first. Tap one to open it, or long-press it to remove it.	Yer imine eklediğiniz her mesaj, en yenisi önce. Açmak için dokunun, kaldırmak için basılı tutun.
+# context: Count of bookmarks in the settings import preview, singular form. %1$d is the number
+%1$d bookmark	%1$d yer imi
+# context: Count of bookmarks in the settings import preview, plural form. %1$d is the number
+%1$d bookmarks	%1$d yer imi
+# context: Chat list page switch title, under Hide Contacts tab. When on, the bar at the bottom of the main screen (Chats, Contacts, Calls or Settings, Profile) gets a thin outline in Telegram's blue.
+Outline the bottom bar	Alt çubuğa kenarlık ekle
+# context: Summary under that switch. Telegram blue is Telegram's own light blue brand color. The black background is AMOLED black or any dark theme.
+Draws a thin Telegram blue line around the bar at the bottom of the main screen, so it stands out on a black background. Restart Telegram to see the change.	Ana ekranın altındaki çubuğun çevresine ince bir Telegram mavisi çizgi çizer, böylece siyah arka planda öne çıkar. Değişikliği görmek için Telegram'ı yeniden başlatın.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that outlines the bottom bar.
+bottom bar outline	alt çubuk kenarlığı
+# context: Title of a switch under Show user and chat IDs (#79). It adds the date and time a forwarded message was originally sent to the header of that message in a chat
+Show when forwards were first sent	İletilen mesajın ilk gönderildiği zamanı göster
+# context: Summary under the Show when forwards were first sent switch. Forwarded from is Telegram's own header on a forwarded message (Telegram key ForwardedFrom); use Telegram's wording for it
+A forwarded message's header also shows the date and time it was first sent, after Forwarded from. The date comes with the message, so nothing more is asked of Telegram.	İletilen bir mesajın başlığı, İletildi yazısından sonra mesajın ilk gönderildiği tarihi ve saati de gösterir. Tarih mesajla birlikte gelir, bu yüzden Telegram'dan başka bir şey istenmez.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Show user and chat IDs that shows when a forwarded message was first sent
+forward dates	iletilen mesaj tarihleri
+# context: Title of a row under the Use system font switch (#79). A tap picks a font file (.ttf or .otf) from the phone, or changes or removes the one picked
+Font file	Yazı tipi dosyası
+# context: Summary under the Font file row when no font file is picked yet. Use system font is the switch above it
+No font file yet. Tap to pick a .ttf or .otf file for all of Telegram's text.	Henüz yazı tipi dosyası yok. Telegram'ın tüm metinleri için bir .ttf veya .otf dosyası seçmek için dokunun.
+# context: Summary under the Font file row once a font file is picked. %1$s is the file's name, such as Inter.ttf. Use system font is the switch above it
+%1$s, used for all of Telegram's text while Use system font is on. Tap to change it.	%1$s, Sistem yazı tipini kullan açıkken Telegram'ın tüm metinlerinde kullanılır. Değiştirmek için dokunun.
+# context: Button in the dialog the Font file row opens once a font is picked. It opens the file picker again
+Choose another font	Başka yazı tipi seç
+# context: Button in the dialog the Font file row opens once a font is picked. It deletes the font file so Telegram's text goes back to its usual font after a restart
+Remove font	Yazı tipini kaldır
+# context: Short message after Remove font
+Font removed.	Yazı tipi kaldırıldı.
+# context: Short message when the file picked for Font file can't be read as a font
+That file isn't a font.	Bu dosya bir yazı tipi değil.
+# context: Short message when the file picked for Font file is over the size HushTelegram copies
+That font file is too large.	Bu yazı tipi dosyası çok büyük.
+# context: Short message when copying the picked font file failed
+Couldn't save the font. Try again.	Yazı tipi kaydedilemedi. Tekrar deneyin.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Use system font that draws Telegram's text in a font file you picked
+a font file of your own	kendi yazı tipi dosyanız
+# context: Item in the menu at the top of a group or channel the user owns or manages, and the title of its switch on the Chats page under My messages. It opens a list of Telegram's admin screens
+Admin tools	Yönetici araçları
+# context: Summary of the Admin tools switch. Recent Actions and Invite Links are Telegram's own screen names; use Telegram's translations of them
+A group or channel you own or manage gets Admin tools in its menu at the top. It opens Recent Actions, the member lists and Invite Links, as far as your rights there go.	Sahibi olduğun veya yönettiğin bir grup ya da kanalın üstteki menüsüne Yönetici araçları eklenir. Buradan, oradaki yetkilerin ölçüsünde Son Eylemler, üye listeleri ve Davet Bağlantıları açılır.
+# context: Toast when Admin tools is tapped in a chat where none of its screens can open
+Couldn't open admin tools here.	Yönetici araçları burada açılamadı.
+# context: Row in the Admin tools list. Telegram's own name for the admin log screen (its key EventLog); Telegram's translation
+Recent Actions	Son Eylemler
+# context: Row in the Admin tools list for a group. Telegram's own name for the member list (its key ChannelMembers); Telegram's translation
+Members	Üyeler
+# context: Row in the Admin tools list for a channel. Telegram's own name for the subscriber list (its key ChannelSubscribers); Telegram's translation
+Subscribers	Aboneler
+# context: Row in the Admin tools list for a group. Telegram's own name for the group permissions screen (its key ChannelPermissions); Telegram's translation
+Permissions	İzinler
+# context: Row in the Admin tools list for a channel. Telegram's own name for the removed users list (its key ChannelBlacklist); Telegram's translation
+Removed Users	Çıkarılan Kullanıcılar
+# context: Row in the Admin tools list. Telegram's own name for the invite links screen (its key InviteLinks); Telegram's translation
+Invite Links	Davet Bağlantıları
+# context: Name of the Telegram chat folder the Admin folder switch makes, shown as a tab above the chat list and on the user's other devices. Telegram allows at most 12 characters
+Admin	Yönetici
+# context: Switch title on the Folders by chat type page, off by default. It makes a Telegram folder named Admin with the chats the user owns or manages
+Admin folder	Yönetici klasörü
+# context: Summary of the Admin folder switch. Admin is the folder's name
+Turning this on makes an Admin folder with the groups and channels you own or manage, and keeps it up to date as that changes. Turning it off removes it, unless you renamed or changed it.	Açınca sahibi olduğun veya yönettiğin grup ve kanallarla bir Yönetici klasörü oluşur ve bunlar değiştikçe güncel kalır. Kapatınca klasör kaldırılır, adını veya içeriğini değiştirmediysen.
+# context: Toast when the Admin folder switch is turned on but the user owns or manages no group or channel; the switch goes back off
+You don't manage any groups or channels yet.	Henüz yönettiğin bir grup veya kanal yok.
+# context: Toast after Telegram made the Admin folder
+Made the Admin folder.	Yönetici klasörü oluşturuldu.
+# context: Toast after Telegram made the Admin folder when the user manages more chats than a folder can hold
+Made the Admin folder. Some chats didn't fit.	Yönetici klasörü oluşturuldu. Bazı sohbetler sığmadı.
+# context: Toast after the Admin folder switch was turned off and Telegram removed the folder
+Removed the Admin folder.	Yönetici klasörü kaldırıldı.
+# context: Toast when the Admin folder switch is turned off but the user renamed or edited the folder, so it isn't removed
+You changed the Admin folder, so it stays.	Yönetici klasörünü değiştirdin, o yüzden kalıyor.
+# context: Toast when Telegram refused to make the Admin folder; the switch goes back off
+Telegram didn't make the folder. Try again later.	Telegram klasörü oluşturmadı. Daha sonra tekrar dene.
+# context: Toast when Telegram refused to remove the Admin folder; the switch goes back on
+Telegram kept the Admin folder. Try again later.	Telegram Yönetici klasörünü tuttu. Daha sonra tekrar dene.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of My messages that adds Admin tools to the menu at the top of a group or channel
+admin tools in a chat's menu	bir sohbetin menüsündeki yönetici araçları
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Folders by chat type that makes the Admin folder
+the Admin folder	Yönetici klasörü
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record
+Voice changer	Ses değiştirici
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record: no change
+Off	Kapalı
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record: a baby's voice
+Baby	Bebek
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record: a woman's voice
+Woman	Kadın
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record: a man's voice
+Man	Erkek
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record: a deep, echoing voice
+Horror movie	Korku filmi
+# context: The Voice changer row on the Playback page and its list of voices for the voice messages you record: a robot's voice
+Robot	Robot
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Play voice messages one at a time that changes how the voice messages you record sound
+the voice changer	ses değiştiriciyi
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Edit a copy in the message menu, which opens a chat photo in Telegram's photo editor
+editing a copy of a photo	bir fotoğrafın kopyasını düzenleme
+# context: Item in a photo message's long-press menu. It opens a copy of the photo in Telegram's photo editor, and sending it sends the edited copy to the chat
+Edit a copy	Kopyasını düzenle
+# context: Switch title in HushTelegram settings that adds Edit a copy to a photo message's long-press menu
+Add Edit a copy to the message menu	Mesaj menüsüne Kopyasını düzenle ekle
+# context: Summary under the Edit a copy switch in HushTelegram settings
+Opens a photo from a chat in Telegram's photo editor, where you can draw, add text or blur parts. Sending it sends the edited copy to the chat. The photo in the chat stays as it was.	Sohbetteki bir fotoğrafı Telegram'ın fotoğraf düzenleyicisinde açar. Orada çizim yapabilir, metin ekleyebilir veya bazı kısımları bulanıklaştırabilirsiniz. Gönderdiğinizde düzenlenmiş kopya sohbete gider. Sohbetteki fotoğraf olduğu gibi kalır.
+# context: Switch title in HushTelegram settings that adds Send photo to the menu of the link preview above the message box
+Add Send photo to the link preview menu	Bağlantı önizleme menüsüne Fotoğraf gönder ekle
+# context: Summary under the Send photo switch for the link preview menu in HushTelegram settings
+When the link preview above the message box has a picture, its menu gets Send photo. The picture goes to the chat with what you typed as its caption, and the preview is removed. Text too long for a caption stays in the box.	Mesaj kutusunun üstündeki bağlantı önizlemesinde resim varsa menüsüne Fotoğraf gönder gelir. Resim, yazdığın metin başlık olarak sohbete gider ve önizleme kaldırılır. Başlık için fazla uzun metin kutuda kalır.
+# context: Row in the menu of the link preview above the message box, beside Telegram's Apply changes and Do not preview. It sends the preview's picture to the chat
+Send photo	Fotoğraf gönder
+# context: Short toast when the link preview's picture can't be downloaded after tapping Send photo
+Couldn't get the photo. Try again.	Fotoğraf alınamadı. Tekrar dene.
+# context: Short toast when the link preview's picture can't be sent after tapping Send photo
+Couldn't send the photo. Try again.	Fotoğraf gönderilemedi. Tekrar dene.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Send photo in the link preview menu.
+sending a link preview's photo	bağlantı önizlemesinin fotoğrafını gönderme
+# context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
+Duress passcode	Acil durum parolası
+# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
+Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Acil durum parolasını Telegram'ın kilit ekranında yazmak, aşağıdaki seçime göre hesaplardan çıkış yapar ya da hesapları siler ve HushTelegram'ın sakladıklarını, örneğin silinen mesajları, düzenleme geçmişini ve arama kayıtlarını temizler. Bir Telegram parolası gerektirir ve kapalı başlar.
+# context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
+Set duress passcode	Acil durum parolasını belirle
+# context: Summary of the Set duress passcode row while no duress passcode is saved
+No duress passcode yet. Tap to pick one.	Henüz acil durum parolası yok. Seçmek için dokun.
+# context: Summary of the Set duress passcode row once a duress passcode is saved. The code itself is never shown
+A duress passcode is set. Tap to change it.	Bir acil durum parolası belirlendi. Değiştirmek için dokun.
+# context: Message at the top of the Set duress passcode dialog, above its two fields
+Typing this on Telegram's lock screen logs out every account on this phone. Pick one that's different from your Telegram passcode.	Bunu Telegram'ın kilit ekranında yazmak bu telefondaki tüm hesaplardan çıkış yapar. Telegram parolandan farklı bir parola seç.
+# context: Message at the top of the Set duress passcode dialog when Log out the open account is picked
+Typing this on Telegram's lock screen logs out the open account. Pick one that's different from your Telegram passcode.	Bunu Telegram'ın kilit ekranında yazmak açık hesaptan çıkış yapar. Telegram parolandan farklı bir parola seç.
+# context: Message at the top of the Set duress passcode dialog when Delete every account is picked
+Typing this twice on Telegram's lock screen deletes every account on this phone for good. Pick one that's different from your Telegram passcode.	Bunu Telegram'ın kilit ekranında iki kez yazmak bu telefondaki tüm hesapları kalıcı olarak siler. Telegram parolandan farklı bir parola seç.
+# context: Message at the top of the Set duress passcode dialog when Delete the open account is picked
+Typing this twice on Telegram's lock screen deletes the open account for good. Pick one that's different from your Telegram passcode.	Bunu Telegram'ın kilit ekranında iki kez yazmak açık hesabı kalıcı olarak siler. Telegram parolandan farklı bir parola seç.
+# context: Hint of the second field in the Set duress passcode dialog, where the code is typed again to confirm it
+Type it again	Tekrar yaz
+# context: Refusal in the Set duress passcode dialog when the two fields differ
+The two passcodes don't match.	İki parola eşleşmiyor.
+# context: Toast once a duress passcode is saved
+Duress passcode saved.	Acil durum parolası kaydedildi.
+# context: Refusal in the Set duress passcode dialog when the first field is empty
+Type a duress passcode.	Bir acil durum parolası yaz.
+# context: Refusal in the Set duress passcode dialog when Telegram's passcode is a 4-digit PIN and the code isn't 4 digits. Telegram's lock screen takes exactly 4 digits
+Use 4 digits, the same length as your Telegram passcode.	Telegram parolanla aynı uzunlukta, 4 rakam kullan.
+# context: Refusal in the Set duress passcode dialog when the code typed is the user's real Telegram passcode
+That's your Telegram passcode. Pick a different one.	Bu senin Telegram parolan. Başka bir tane seç.
+# context: Title of the row under Set duress passcode (#79) that opens a single-choice dialog of what typing the duress passcode does, also that dialog's title
+What the duress passcode does	Acil durum parolası ne yapar
+# context: Choice in the What the duress passcode does dialog, also the row's summary: logs out every account on the phone. The default
+Log out every account	Tüm hesaplardan çıkış yap
+# context: Choice in the What the duress passcode does dialog, also the row's summary: logs out only the account open in Telegram right now, the other accounts stay signed in
+Log out the open account	Açık hesaptan çıkış yap
+# context: Choice in the What the duress passcode does dialog, also the row's summary: permanently deletes every Telegram account on the phone
+Delete every account	Tüm hesapları sil
+# context: Choice in the What the duress passcode does dialog, also the row's summary: permanently deletes only the account open in Telegram right now
+Delete the open account	Açık hesabı sil
+# context: Second line of the summary of the What the duress passcode does row (#79), shown while a deleting choice is picked. The first time the code is typed the lock screen acts as if it was wrong, the second time the accounts are deleted for good. Telegram waits a week before deleting an account that has a cloud password (two-step verification)
+Typed once, the duress passcode looks wrong. Typed again, it deletes for good. If an account has a cloud password, Telegram waits a week first.	Bir kez yazılınca acil durum parolası yanlış görünür. Yeniden yazılınca kalıcı olarak siler. Bir hesabın bulut şifresi varsa Telegram önce bir hafta bekler.
+# context: Short warning toast (#79) when a deleting choice is picked, or the Duress passcode switch turns on with one picked: typing the duress passcode twice deletes the accounts for good. Must fit two toast lines of 28 characters
+Typed twice, the duress passcode deletes for good.	İki kez yazılınca kalıcı olarak siler.
+# context: Lowercase noun phrase naming the Duress passcode switch (#79) in the patch status list
+duress passcode	acil durum parolası
+# context: Title of a switch under Free proxies on the Chat list page, and the feature's name in Export settings and the patch status list. V2Ray is a proxy tool; VMess, VLESS, Trojan and Shadowsocks are its kinds of servers
+V2Ray-style servers	V2Ray tarzı sunucular
+# context: Summary under the V2Ray-style servers switch. The proxy runs inside the app on the phone; Telegram's proxy list is Telegram's own Proxy Settings list
+Telegram connects through your own VMess, VLESS, Trojan and Shadowsocks servers by way of a proxy that runs inside Telegram, with one entry for it in Telegram's proxy list. It's used unless you use a proxy of your own. Calls don't go through it.	Telegram, Telegram'ın içinde çalışan bir proxy aracılığıyla kendi VMess, VLESS, Trojan ve Shadowsocks sunucularınız üzerinden bağlanır ve bu proxy için Telegram'ın proxy listesinde bir kayıt bulunur. Kendi proxy'nizi kullanmıyorsanız bu kullanılır. Aramalar bunun üzerinden geçmez.
+# context: Title of a row under V2Ray-style servers and of its dialog, where the person pastes links to their own servers
+Your V2Ray links	V2Ray bağlantılarınız
+# context: Summary of the Your V2Ray links row when nothing is pasted yet. Your proxy lists is another row on the same page, use its translated title
+Paste vmess://, vless://, trojan:// and ss:// links here. Links in Your proxy lists are read too.	vmess://, vless://, trojan:// ve ss:// bağlantılarını buraya yapıştırın. Proxy listeleriniz içindeki bağlantılar da okunur.
+# context: Summary of the Your V2Ray links row: how many links are saved. Your proxy lists is another row on the same page
+Links saved: %1$s. Links in Your proxy lists are read too.	Kaydedilen bağlantılar: %1$s. Proxy listeleriniz içindeki bağlantılar da okunur.
+# context: Hint in the empty box of the Your V2Ray links dialog
+One link a line	Her satıra bir bağlantı
+# context: Note under the box in the Your V2Ray links dialog. TCP, WebSocket and TLS are network protocol names
+VMess, VLESS, Trojan and Shadowsocks links work, over TCP or WebSocket, with or without TLS. They stay on this phone and out of settings files.	VMess, VLESS, Trojan ve Shadowsocks bağlantıları TCP veya WebSocket üzerinden, TLS ile ya da TLS olmadan çalışır. Bu telefonda kalırlar ve ayar dosyalarına girmezler.
+# context: Short toast and note in the Your V2Ray links dialog when a line isn't a link it reads; the number is the line's number
+Line %1$s isn't a link this can use	%1$s. satır kullanılabilecek bir bağlantı değil
+# context: Short toast and note in the Your V2Ray links dialog when too many links are pasted
+Up to %1$s links	En fazla %1$s bağlantı
+# context: Short toast when the pasted V2Ray links couldn't be saved, at most two short lines
+Couldn't save the links. Try again in a moment.	Bağlantılar kaydedilemedi. Birazdan tekrar deneyin.
+# context: Title of a row under V2Ray-style servers and of its picker, which picks the server Telegram goes through
+V2Ray server	V2Ray sunucusu
+# context: First choice in the V2Ray server picker: no fixed server, the fastest one that answered the last test
+The fastest that answers	Yanıt veren en hızlısı
+# context: A server in the V2Ray server picker: its name, then how many milliseconds it took to answer
+%1$s, %2$s ms	%1$s, %2$s ms
+# context: A server in the V2Ray server picker that didn't answer the last test: its name, then that
+%1$s, no answer	%1$s, yanıt yok
+# context: Name in the V2Ray server picker for a server whose link has no name, with its place in the list
+Server %1$s	Sunucu %1$s
+# context: Button in the V2Ray server picker that times every server again
+Test again	Yeniden test et
+# context: Summary of the V2Ray server row when the proxy inside Telegram couldn't start. The switch is V2Ray-style servers, just above
+The local proxy couldn't start. Turn the switch off and on again.	Yerel proxy başlatılamadı. Anahtarı kapatıp yeniden açın.
+# context: Summary of the V2Ray server row while every server is being timed
+Testing your V2Ray-style servers now.	V2Ray tarzı sunucularınız şimdi test ediliyor.
+# context: Summary of the V2Ray server row before the first test
+Not tested yet. Tap to pick a server or test them now.	Henüz test edilmedi. Bir sunucu seçmek veya şimdi test etmek için dokunun.
+# context: Summary of the V2Ray server row when the last test found no link it can use in the pasted links or the person's own proxy lists
+No V2Ray-style links found in your links or proxy lists.	Bağlantılarınızda veya proxy listelerinizde V2Ray tarzı bağlantı bulunamadı.
+# context: Summary of the V2Ray server row when no server answered the last test
+None of your servers answered last time.	Geçen sefer sunucularınızın hiçbiri yanıt vermedi.
+# context: Summary of the V2Ray server row: how many servers answered the last test, of how many it timed
+Servers that answered last time: %1$s of %2$s.	Geçen sefer yanıt veren sunucular: %2$s sunucudan %1$s.
+# context: Added to the V2Ray server row's summary: the kinds of links that were left out, as a list of names such as REALITY or gRPC
+Skipped, not supported yet: %1$s.	Atlandı, henüz desteklenmiyor: %1$s.
+# context: Added to the V2Ray server row's summary: the server the person picked, by its name
+Using %1$s.	%1$s kullanılıyor.
+# context: Item in the list of skipped link kinds on the V2Ray server row: links that send fake HTTP headers over TCP
+TCP with HTTP headers	HTTP başlıklı TCP
+# context: Item in the list of skipped link kinds on the V2Ray server row: Shadowsocks links that need a plugin
+Shadowsocks plugins	Shadowsocks eklentileri
+# context: Item in the list of skipped link kinds on the V2Ray server row: Shadowsocks links with a cipher it can't use
+other Shadowsocks ciphers	diğer Shadowsocks şifreleri
+# context: Item in the list of skipped link kinds on the V2Ray server row: VLESS links that ask for VLESS's own encryption
+VLESS encryption	VLESS şifrelemesi
+# context: read aloud after a settings row's name when a dot marks it as added since the settings were last opened
+New	Yeni
+
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names one part of a patch that couldn't go in on this Telegram version.
+view-once and timed media shown unblurred	tek görüntülemelik ve süreli medyaların bulanıklaştırılmadan gösterilmesini
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names one part of a patch that couldn't go in on this Telegram version.
+screenshots of view-once and timed media	tek görüntülemelik ve süreli medyaların ekran görüntülerini
+# context: Title of the box that asks for an API ID and hash, and the button on the sign-in refusal that opens it. The two sign-in messages below name this button.
+Enter your API ID	API kimliğinizi girin
+# context: App api_id and App api_hash are the labels on my.telegram.org/apps, which is in English only, so they stay as they are.
+Type App api_id and App api_hash from my.telegram.org/apps. They stay on this phone, and Telegram restarts to sign in with them.	my.telegram.org/apps adresindeki App api_id ve App api_hash değerlerini yazın. Bu telefonda kalırlar ve Telegram onlarla giriş yapmak için yeniden başlar.
+# context: Field label, kept in English: the label on my.telegram.org/apps.
+App api_id	App api_id
+# context: Field label, kept in English: the label on my.telegram.org/apps.
+App api_hash	App api_hash
+# context: Toast and the line under the field when the API ID isn't a number.
+An API ID is only digits, like 1234567.	API kimliği yalnızca rakamdır, örneğin 1234567.
+# context: Toast and the line under the field when the API hash isn't 32 hex characters.
+An API hash is 32 letters and numbers.	API hash değeri 32 harf ve rakamdır.
+# context: Toast after Save, right before the app restarts.
+Saved. Telegram restarts now.	Kaydedildi. Telegram yeniden başlıyor.
+# context: Toast after Remove, right before the app restarts.
+Removed. Telegram restarts now.	Kaldırıldı. Telegram yeniden başlıyor.
+# context: Sign-in refusal for API_ID_PUBLISHED_FLOOD. Names the Enter your API ID button by its translated label.
+Telegram turned down the API ID this app signs in with, so no login code was sent. Register your own app at my.telegram.org/apps, then tap Enter your API ID and type its App api_id and App api_hash. The guide walks you through it.	Telegram bu uygulamanın giriş için kullandığı API kimliğini reddetti, bu yüzden giriş kodu gönderilmedi. my.telegram.org/apps adresinde kendi uygulamanızı kaydedin, ardından API kimliğinizi girin düğmesine dokunup App api_id ve App api_hash değerlerini yazın. Rehber adım adım anlatıyor.
+# context: Sign-in refusal for API_ID_INVALID. Names the Enter your API ID button by its translated label.
+Telegram didn't accept the API ID and hash this app signs in with, so no login code was sent. Copy both again from my.telegram.org/apps and tap Enter your API ID.	Telegram bu uygulamanın giriş için kullandığı API kimliğini ve hash değerini kabul etmedi, bu yüzden giriş kodu gönderilmedi. İkisini my.telegram.org/apps adresinden yeniden kopyalayın ve API kimliğinizi girin düğmesine dokunun.
+# context: Chat list page switch title, under Hide Contacts tab. When on, the Downloads button in the top bar of the chat list (Telegram key DownloadsTabs; use its applied translation) no longer shows.
+Hide Downloads button	İndir düğmesini gizle
+# context: that switch's summary. Downloads is the button (Telegram key DownloadsTabs) and also the tab with the same name in the chat list's search; use its applied translation for both.
+The Downloads button stays out of the bar at the top of the chat list, even while a file downloads. Your downloads are still in the Downloads tab when you search.	İndir düğmesi, bir dosya inerken bile sohbet listesinin üstündeki çubukta görünmez. İndirdikleriniz, arama yaptığınızda İndir sekmesinde durur.
+# context: Lowercase noun phrase in a status line. It names the part of Hide Contacts tab that hides the Downloads button (Telegram key DownloadsTabs) in the chat list's top bar.
+Downloads button	İndir düğmesi
+# context: Chat list page switch title, under Hide Downloads button. When on, the Downloads button in the top bar of the chat list (Telegram key DownloadsTabs; use its applied translation) shows even when nothing downloads.
+Always show Downloads button	İndir düğmesini her zaman göster
+# context: that switch's summary. Downloads is the button (Telegram key DownloadsTabs; use its applied translation). Hide Downloads button is the switch of that name, which overrules this one; use its translation from this table.
+The Downloads button stays in the bar at the top of the chat list even when nothing is downloading, so your downloads are one tap away. Hide Downloads button wins.	İndir düğmesi, hiçbir şey inmezken bile sohbet listesinin üstündeki çubukta kalır, böylece indirdiklerinize tek dokunuşla ulaşırsınız. İndir düğmesini gizle önceliklidir.
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the Downloads button (Telegram key DownloadsTabs) in the chat list's top bar all the time.
+showing the Downloads button all the time	İndir düğmesinin her zaman gösterilmesini
+# context: Look and feel page switch title, under Change sticker size. When on, Telegram's automatic cache cleanup no longer deletes sticker files, so sticker packs don't download again.
+Keep downloaded stickers	İndirilen çıkartmaları sakla
+# context: that switch's summary. The cleanup is the one Telegram runs by itself (Keep media and the cache size limit); clearing the cache by hand is the person's own action.
+Telegram's automatic cache cleanup leaves sticker files alone, so sticker packs you've used don't download again. Clearing the cache yourself still removes them.	Telegram'ın otomatik önbellek temizliği çıkartma dosyalarına dokunmaz, böylece kullandığın çıkartma paketleri yeniden indirilmez. Önbelleği kendin temizlersen yine silinirler.
+# context: Lowercase noun phrase in a status line. It names the part of Change sticker size that keeps sticker files through Telegram's automatic cache cleanup.
+sticker files kept through cache cleanup	önbellek temizliğinde korunan çıkartma dosyaları
+# context: Look and feel page row title and its dialog's title, under Change sticker size. It picks how big stickers show in the sticker panel below the message box, where you pick a sticker to send, and in that panel's search.
+Sticker panel size	Çıkartma paneli boyutu
+# context: A choice in the Sticker panel size dialog and the row's summary: the panel as Telegram ships it.
+Telegram's size	Telegram boyutu
+# context: A choice in the Sticker panel size dialog: bigger stickers than Telegram's, fewer to a row.
+Large	Büyük
+# context: A choice in the Sticker panel size dialog: bigger again than Large.
+Larger	Daha büyük
+# context: The Sticker panel size row's summary. %1$s is the size picked: Telegram's size, Large or Larger.
+%1$s. A bigger size shows fewer, bigger stickers in the sticker panel and its search. A chat picks this up the next time you open it.	%1$s. Daha büyük bir boyut, çıkartma panelinde ve aramasında daha az ama daha büyük çıkartma gösterir. Bir sohbet bunu bir sonraki açışınızda uygular.
+# context: Lowercase noun phrase in a status line. It names the part of Change sticker size that sets how big stickers show in the sticker panel.
+sticker size in the sticker panel	çıkartma panelindeki çıkartma boyutu

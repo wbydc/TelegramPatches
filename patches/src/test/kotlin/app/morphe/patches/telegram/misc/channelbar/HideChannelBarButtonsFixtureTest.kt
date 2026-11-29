@@ -11,6 +11,7 @@ import app.morphe.PatchContexts
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patches.telegram.misc.commerce.COMMERCE
+import app.morphe.patches.telegram.misc.commerce.PROFILE_GIFTS
 import app.morphe.patches.telegram.misc.commerce.hideCommercePatch
 import app.morphe.patches.telegram.misc.extension.PatchLogCapture
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
@@ -59,7 +60,7 @@ class HideChannelBarButtonsFixtureTest {
             val stock = before.filter { it.opcode != Opcode.NOP }
             val calls = plan.calls.map { at -> before.take(at).count { it.opcode != Opcode.NOP } }
             assertEquals("$name: one for one", stock.size, after.size)
-            assertEquals("$name: all four buttons", 4, plan.calls.size)
+            assertEquals("$name: every button of the bar", barButtons(build), plan.calls.size)
             for (i in stock.indices) {
                 if (i in calls) {
                     assertEquals("$name: $i", Opcode.INVOKE_STATIC, after[i].opcode)
@@ -96,13 +97,25 @@ class HideChannelBarButtonsFixtureTest {
             }
             assertEquals("$name: one bubble draw hooked", listOf("dispatchDraw"), drawn.map { it.name })
             val draw = drawn.single().controlBody()
-            val asked = draw.indexOfFirst { it.controlRef() == MUTE_BUBBLE }
             val self = drawn.single().implementation!!.registerCount - 2
-            assertEquals("$name: the flag is read first", Opcode.IGET_BOOLEAN, draw[asked - 1].opcode)
-            val flag = draw[asked - 1].namedRegisters().first()
-            assertEquals("$name: the holder and its flag", listOf(self, flag), draw[asked].namedRegisters())
-            assertEquals("$name: the answer replaces the flag", listOf(Opcode.MOVE_RESULT, Opcode.IF_EQZ), draw.subList(asked + 1, asked + 3).map { it.opcode })
-            assertEquals("$name: the guard tests the answer", listOf(flag, flag), listOf(draw[asked + 1], draw[asked + 2]).map { it.namedRegisters().single() })
+            // 13.3.1 tests the same flag again for what it draws inside the bubble: each test asks.
+            val askedAt = draw.indices.filter { draw[it].controlRef() == MUTE_BUBBLE }
+            val shown = draw[askedAt.first() - 1].controlField()
+            assertEquals("$name: every test of the bubble's flag asks", draw.count { it.opcode == Opcode.IGET_BOOLEAN && it.controlField() == shown },
+                askedAt.size)
+            for (asked in askedAt) {
+                assertEquals("$name: the flag is read first", Opcode.IGET_BOOLEAN, draw[asked - 1].opcode)
+                assertEquals("$name: the same flag", shown, draw[asked - 1].controlField())
+                val (flag, holder) = draw[asked - 1].namedRegisters()
+                assertEquals("$name: the holder and its flag", listOf(holder, flag), draw[asked].namedRegisters())
+                assertTrue("$name: the holder is this or the copy of it made first", holder == self ||
+                    draw.take(asked).any {
+                        it.opcode in setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16) && it.namedRegisters() == listOf(holder, self)
+                    })
+                assertEquals("$name: the answer replaces the flag", listOf(Opcode.MOVE_RESULT, Opcode.IF_EQZ), draw.subList(asked + 1, asked + 3).map { it.opcode })
+                assertEquals("$name: the guard tests the answer", listOf(flag, flag), listOf(draw[asked + 1], draw[asked + 2]).map { it.namedRegisters().single() })
+            }
+            val asked = askedAt.first()
             // 13.2 calls draw on the bubble field's own class rather than on Drawable.
             assertEquals("$name: the guard reads the bubble", Opcode.IGET_OBJECT, draw[asked + 3].opcode)
             assertTrue("$name: the guard keeps the bubble's draw", drawsBubble(draw[asked + 4], draw[asked + 3].controlField()!!))
@@ -136,6 +149,7 @@ class HideChannelBarButtonsFixtureTest {
             val context = PatchContexts.of(ExtensionDex.classes() + hosts(build))
             val plan = context.resolveChannelBarButtons()
             val body = plan.update.controlBody()
+            val placed = body.count { it.controlRef() == plan.place }
             // The update names a joined channel's button Unmute nowhere now.
             for (at in body.indices.filter { body[it].controlRef() == "Lorg/telegram/messenger/R\$string;->ChannelUnmuteNoCaps:I" }) {
                 plan.update.replaceInstruction(at, "const/16 v${body[at].namedRegisters().first()}, 0x0")
@@ -144,7 +158,7 @@ class HideChannelBarButtonsFixtureTest {
             assertEquals("${build.name}: $warnings", 1, warnings.size)
             assertTrue(warnings.single(), warnings.single().endsWith("The patch goes on without the Mute switch."))
             val after = plan.update.controlBody()
-            assertEquals(4, after.count { it.controlRef() == SET_BUTTON })
+            assertEquals("${build.name}: every button", placed, after.count { it.controlRef() == SET_BUTTON })
             assertTrue(after.none { it.controlRef() in setOf(MUTE_BEGIN, MUTE_LABELLED, MUTE_FINISH) })
             val side = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "hideChannelButtons" }.controlBody()
             assertEquals(1L, (side.first() as WideLiteralInstruction).wideLiteral)
@@ -180,12 +194,13 @@ class HideChannelBarButtonsFixtureTest {
                 val name = "${build.name} commerce first=$commerceFirst"
                 val context = PatchContexts.of(ExtensionDex.classes() + commerceReads(build, hosts(build)))
                 val plan = context.resolveChannelBarButtons()
+                val placed = plan.update.controlBody().count { it.controlRef() == plan.place }
                 if (commerceFirst) PatchLogCapture.warnings { hideCommercePatch.execute(context) }
                 assertEquals(emptyList<String>(), PatchLogCapture.warnings { hideChannelBarButtonsPatch.execute(context) })
                 if (!commerceFirst) PatchLogCapture.warnings { hideCommercePatch.execute(context) }
                 val placer = context.tgMutableClassDefBy(plan.bar).methods.single { "${it.definingClass}->${it.name}(IZZ)V" == plan.place }
                 assertTrue("$name: Gift guard", placer.controlBody().take(2).any { it.controlRef() == "$COMMERCE->showChannelGiftButton(IZ)Z" })
-                assertEquals("$name: bar calls", 4, plan.update.controlBody().count { it.controlRef() == SET_BUTTON })
+                assertEquals("$name: bar calls", placed, plan.update.controlBody().count { it.controlRef() == SET_BUTTON })
             }
         }
     }
@@ -207,6 +222,12 @@ class HideChannelBarButtonsFixtureTest {
         val message = FixtureDex.classesWhere(build, { true }) { m -> m.origDefiningClass == SHARE_MESSAGE && m.origName == SHARE_DECISION }
         return (bars + users + views + holder + message).distinctBy { it.type }
     }
+
+    /**
+     * How many buttons the chat screen places on the bar: Search, Gift, Direct messages and Info, and on
+     * Plus Messenger a fifth of its own, 5, for a joined channel's linked discussion group.
+     */
+    private fun barButtons(build: File) = if (build.name.startsWith("plus-")) 5 else 4
 
     private fun shareDecision(context: BytecodePatchContext) =
         context.tgMutableClassDefBy(SHARE_MESSAGE).methods.single { it.origName == SHARE_DECISION }
@@ -232,12 +253,15 @@ class HideChannelBarButtonsFixtureTest {
 
 /**
  * What Hide Premium, gifts and Stars reads beside a slice on 13.2: LocaleController, whose getString wrapper
- * 13.2 inlined into the title sites, and the class 13.2 merges the slice's walletAvailable flag into.
+ * 13.2 inlined into the title sites, the class 13.2 merges the slice's walletAvailable flag into, and the
+ * profile tab strip when the slice carries shared media's Gifts tab builder.
  */
 internal fun commerceReads(build: File, slice: List<ClassDef>): List<ClassDef> {
-    val flags = slice.flatMap { it.methods }.flatMap { it.controlBody() }.mapNotNull { it.controlField() }
+    val body = slice.flatMap { it.methods }.flatMap { it.controlBody() }
+    val flags = body.mapNotNull { it.controlField() }
         .filter { it.origDefiningClass == "Lorg/telegram/messenger/AppGlobalConfig;" && it.origName == "walletAvailable" }
         .map { it.type }.toSet()
-    val found = FixtureDex.classes(build, setOf("Lorg/telegram/messenger/LocaleController;") + flags).values
+    val tabs = if (body.any { it.controlRef() == PROFILE_GIFTS }) setOf("Lorg/telegram/ui/Components/ScrollSlidingTextTabStrip;") else emptySet()
+    val found = FixtureDex.classes(build, setOf("Lorg/telegram/messenger/LocaleController;") + flags + tabs).values
     return (slice + found).distinctBy { it.type }
 }

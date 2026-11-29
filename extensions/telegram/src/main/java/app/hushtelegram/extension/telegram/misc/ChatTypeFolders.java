@@ -439,10 +439,9 @@ public final class ChatTypeFolders {
         }
         SharedPreferences prefs = prefs(context);
         // An id asked for before stays taken, in case Telegram's server has it and the list hasn't caught up.
-        for (String key : prefs.getAll().keySet()) {
-            int id = id(key, user);
-            if (id >= 0) taken.add(id);
-        }
+        taken.addAll(recordedIds(context, user));
+        // So is the Admin folder's.
+        taken.addAll(AdminFolder.recordedIds(context, user));
         int room = telegram.limit(account) - yours;
         Map<Integer, Record> asking = new LinkedHashMap<>();
         SharedPreferences.Editor sent = prefs.edit();
@@ -776,6 +775,16 @@ public final class ChatTypeFolders {
         return user + ":" + id;
     }
 
+    /** The folder ids this has records of for a user, so the Admin folder never asks for one of them. */
+    static Set<Integer> recordedIds(Context context, long user) {
+        Set<Integer> ids = new HashSet<>();
+        for (String key : prefs(context).getAll().keySet()) {
+            int id = id(key, user);
+            if (id >= 0) ids.add(id);
+        }
+        return ids;
+    }
+
     /** The folder id in one of this user's record keys, or -1 for anyone else's. */
     private static int id(String key, long user) {
         String prefix = user + ":";
@@ -858,15 +867,6 @@ public final class ChatTypeFolders {
 
     /** {@code messages.updateDialogFiltersOrder} with every folder id in {@code dialogFilters}, answered through {@code reply}. */
     public static void sendFolderOrder(int account, Object reply) {}
-
-    /**
-     * Called by {@link #sendFolderOrder} with the request, right before it goes out. The local list can
-     * hold All Chats somewhere other than first, so with Hide folder tab counters in the build the
-     * request goes the way Telegram's own order sends do there: All Chats first, its place kept here.
-     */
-    public static void outgoingOrder(Object request) {
-        if (PatchFamily.HIDE_FOLDER_COUNTERS.inBuild()) AllChatsPlace.serverOrder(request);
-    }
 
     /** {@code messages.getDialogFilters}, answered through {@code reply}. */
     public static void fetchFolders(int account, Object reply) {}

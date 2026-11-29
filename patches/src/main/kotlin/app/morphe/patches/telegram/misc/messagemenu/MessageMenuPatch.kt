@@ -41,6 +41,8 @@ import app.morphe.patches.telegram.misc.localcontrols.forEachClassMentioning
 import app.morphe.patches.telegram.misc.settings.settingsPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.definitionReaches
+import app.morphe.util.writesReaching
 import app.morphe.util.call
 import app.morphe.util.namedRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -76,6 +78,10 @@ private const val MEDIA = "Lorg/telegram/tgnet/TLRPC\$MessageMedia;"
 private const val PHOTO = "Lorg/telegram/tgnet/TLRPC\$Photo;"
 private const val PHOTO_SIZE = "Lorg/telegram/tgnet/TLRPC\$PhotoSize;"
 private const val DOCUMENT = "Lorg/telegram/tgnet/TLRPC\$Document;"
+private const val ATTRIBUTE = "Lorg/telegram/tgnet/TLRPC\$DocumentAttribute;"
+private const val VIDEO_ATTRIBUTE = "Lorg/telegram/tgnet/TLRPC\$TL_documentAttributeVideo;"
+private const val AUDIO_ATTRIBUTE = "Lorg/telegram/tgnet/TLRPC\$TL_documentAttributeAudio;"
+private const val NAME_ATTRIBUTE = "Lorg/telegram/tgnet/TLRPC\$TL_documentAttributeFilename;"
 private const val PEER = "Lorg/telegram/tgnet/TLRPC\$Peer;"
 private const val TL_CHAT = "Lorg/telegram/tgnet/TLRPC\$Chat;"
 private const val TL_USER = "Lorg/telegram/tgnet/TLRPC\$User;"
@@ -105,7 +111,7 @@ internal const val APPLICATION_ID = "Lorg/telegram/messenger/ApplicationLoader;-
 private const val NAME = "Add Repeat to the message menu"
 
 /** The extension's option numbers, Repeat, Message details, Copy photo and Quick forward, which Telegram's own may never use. */
-internal val MENU_OPTIONS = listOf(0x48544d01, 0x48544d02, 0x48544d03, 0x48544d04, 0x48544d05, 0x48544d06, 0x48544d07, 0x48544d08, 0x48544d09, 0x48544d0a, 0x48544d0b, 0x48544d0c)
+internal val MENU_OPTIONS = listOf(0x48544d01, 0x48544d02, 0x48544d03, 0x48544d04, 0x48544d05, 0x48544d06, 0x48544d07, 0x48544d08, 0x48544d09, 0x48544d0a, 0x48544d0b, 0x48544d0c, 0x48544d0d, 0x48544d0e, 0x48544d0f)
 private val MOVES = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_WIDE, Opcode.MOVE_WIDE_FROM16)
 
 @Suppress("unused")
@@ -122,8 +128,8 @@ val messageMenuPatch = bytecodePatch(
     execute {
         val site = resolveMessageMenu()
         val selection = resolveSelectionCopy()
-        val story = resolveStorySave()
         val screenshots = resolveScreenshots()
+        val timedViewer = resolveTimedViewer()
         // Assembled on copies first, so a refusal leaves the app untouched.
         site.insertFill(MutableMethod(ImmutableMethod.of(site.fill)))
         site.insertChosen(MutableMethod(ImmutableMethod.of(site.choose)))
@@ -136,15 +142,15 @@ val messageMenuPatch = bytecodePatch(
         } else {
             patchLog.warning("Add Repeat to the message menu: ${selection.missing}. The patch goes on without selecting text in chats that don't allow saving.")
         }
-        if (story.missing == null) {
-            story.apply()
-            enableCapability("storySave")
-        } else {
-            patchLog.warning("Add Repeat to the message menu: ${story.missing}. The patch goes on without Save to Gallery in stories.")
-        }
         if (screenshots.missing == null) {
             screenshots.apply()
             enableCapability("allowScreenshots")
+            if (timedViewer.missing == null) {
+                timedViewer.apply()
+                enableCapability("timedScreenshots")
+            } else {
+                patchLog.warning("Add Repeat to the message menu: ${timedViewer.missing}. The patch goes on without screenshots of view-once and timed media.")
+            }
         } else {
             patchLog.warning("Add Repeat to the message menu: ${screenshots.missing}. The patch goes on without screenshots in chats that don't allow saving.")
         }
@@ -152,8 +158,66 @@ val messageMenuPatch = bytecodePatch(
         if (between.missing == null) {
             between.apply(this)
             enableCapability("selectBetween")
+            // Screenshot rides the same bar hooks, so it can only go in beside Select between.
+            val shot = resolveSelectionScreenshot(site.chat)
+            if (shot.missing == null) {
+                shot.apply(this)
+                enableCapability("selectionScreenshot")
+            } else {
+                patchLog.warning("Add Repeat to the message menu: ${shot.missing}. The patch goes on without the Screenshot button.")
+            }
+            // So does Select all in chats.
+            val all = resolveSelectAll()
+            if (all.missing == null) {
+                all.apply(this)
+                enableCapability("selectAll")
+            } else {
+                patchLog.warning("Add Repeat to the message menu: ${all.missing}. The patch goes on without Select all in chats.")
+            }
         } else {
-            patchLog.warning("Add Repeat to the message menu: ${between.missing}. The patch goes on without the Select between button.")
+            patchLog.warning("Add Repeat to the message menu: ${between.missing}. The patch goes on without the Select between button, Screenshot or Select all in chats.")
+        }
+        val mediaAll = resolveSharedMediaSelectAll()
+        if (mediaAll.missing == null) {
+            mediaAll.apply(this)
+            enableCapability("sharedMediaSelectAll")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${mediaAll.missing}. The patch goes on without Select all in shared media.")
+        }
+        val hide = resolveHideForMe()
+        if (hide.missing == null) {
+            hide.apply(this)
+            enableCapability("hideForMe")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${hide.missing}. The patch goes on without Hide for me.")
+        }
+        val alsoDelete = resolveAlsoDeleteChecked()
+        if (alsoDelete.missing == null) {
+            alsoDelete.apply()
+            enableCapability("alsoDeleteChecked")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${alsoDelete.missing}. The patch goes on without checking Also delete for by default.")
+        }
+        val bookmarks = resolveBookmarks()
+        if (bookmarks.missing == null) {
+            bookmarks.apply(this)
+            enableCapability("bookmarks")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${bookmarks.missing}. The patch goes on without Bookmark.")
+        }
+        val photoEdit = resolvePhotoEdit(site.chat)
+        if (photoEdit.missing == null) {
+            photoEdit.apply(this)
+            enableCapability("photoEdit")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${photoEdit.missing}. The patch goes on without Edit a copy.")
+        }
+        val linkPreviewPhoto = resolveLinkPreviewPhoto(site.chat)
+        if (linkPreviewPhoto.missing == null) {
+            linkPreviewPhoto.apply(this)
+            enableCapability("linkPreviewPhoto")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${linkPreviewPhoto.missing}. The patch goes on without Send photo in the link preview menu.")
         }
         enableStatus("messageMenuRepeat")
     }
@@ -195,12 +259,12 @@ internal class MessageMenuSite(
 internal fun BytecodePatchContext.resolveMessageMenu(): MessageMenuSite {
     requireStatusMethod("messageMenuRepeat")
     requireStatusMethod("copySelection")
-    requireStatusMethod("storySave")
-    controlHook(STORY_SAVE, "shareable", listOf("I"), "Z")
-    controlHook(STORY_SAVE, "premium", listOf("I"), "Z")
     requireStatusMethod("allowScreenshots")
     controlHook(SCREENSHOTS, "protectedContent", listOf("I"), "Z")
     controlHook(SCREENSHOTS, "storyAllowed", listOf("I"), "Z")
+    controlHook(SCREENSHOTS, "secretChat", listOf(OBJECT), OBJECT)
+    requireStatusMethod("timedScreenshots")
+    controlHook(SCREENSHOTS, "timedViewer", listOf("Landroid/view/WindowManager\$LayoutParams;", OBJECT), "V")
     controlHook(MESSAGE_MENU, "selectionCopy", listOf(), "Z")
     controlHook(MESSAGE_MENU, "fill", listOf(OBJECT, OBJECT, LIST, LIST, LIST), "V")
     controlHook(MESSAGE_MENU, "chosen", listOf(OBJECT, "I"), "V")
@@ -218,10 +282,13 @@ internal fun BytecodePatchContext.resolveMessageMenu(): MessageMenuSite {
     controlHook(MESSAGE_MENU, "title", listOf("I", "J"), STRING)
     controlHook(MESSAGE_MENU, "forwardTo", listOf("I", LIST, "J", "Z"), "I")
     for (name in listOf("canSend", "blocked", "premium", "forwarded", "photo", "restricted")) controlHook(MESSAGE_MENU, name, listOf(OBJECT), "Z")
-    for (name in listOf("type", "id", "date", "edited", "forwardDate", "fileDc", "photoSize")) controlHook(MESSAGE_MENU, name, listOf(OBJECT), "I")
+    for (name in listOf("type", "id", "date", "edited", "forwardDate", "fileDc", "photoSize", "photoWidth", "photoHeight",
+        "attributeKind", "attributeWidth", "attributeHeight")) controlHook(MESSAGE_MENU, name, listOf(OBJECT), "I")
     for (name in listOf("dialog", "sender", "forwardFrom", "documentSize")) controlHook(MESSAGE_MENU, name, listOf(OBJECT), "J")
-    for (name in listOf("forwardName", "attachPath", "text", "documentName")) controlHook(MESSAGE_MENU, name, listOf(OBJECT), "Ljava/lang/String;")
+    for (name in listOf("forwardName", "attachPath", "text", "documentName", "mime", "attributeName")) controlHook(MESSAGE_MENU, name, listOf(OBJECT), "Ljava/lang/String;")
+    controlHook(MESSAGE_MENU, "attributeDuration", listOf(OBJECT), "D")
     controlHook(MESSAGE_MENU, "photoSizes", listOf(OBJECT), LIST)
+    controlHook(MESSAGE_MENU, "attributes", listOf(OBJECT), LIST)
     controlHook(MESSAGE_MENU, "photoFile", listOf(OBJECT), FILE)
     controlHook(MESSAGE_MENU, "sending", listOf(), "Z")
     controlHook(MESSAGE_MENU, "sendText", listOf("I", "J", STRING), "Z")
@@ -236,27 +303,9 @@ internal fun BytecodePatchContext.resolveMessageMenu(): MessageMenuSite {
     val (chat, chatClass, fill, built) = messageMenuBuilder(builders, NAME)
     controlShape(built.none { (it as? NarrowLiteralInstruction)?.narrowLiteral in MENU_OPTIONS }, "the message menu already uses the extension's numbers")
 
-    // Forward goes in through a helper taking the label, the option number and two of the lists
-    // (13.2's also takes the icon and hands it back boxed), right after the label and its constants.
+    // Forward goes in with its option number, inline on Plus Messenger, through a helper on Telegram.
     val label = built.indices.filter { built[it].controlRef() == FORWARD_LABEL }.controlSingle("Forward label")
-    val constants = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST)
-    val callAt = (label + 1..minOf(label + 4, built.size - 1)).firstOrNull { built[it].opcode !in constants }
-    val add = callAt?.let { built[it] }
-    val helper = add?.call()
-    controlShape(built[label].loadsInt() && add != null && add.opcode == Opcode.INVOKE_STATIC && helper != null &&
-        helper.origParameterTypes.count { it == LIST } == 2 && helper.origParameterTypes.all { it == "I" || it == LIST },
-        "Forward no longer goes into the menu with its number")
-    val helperMethod = tgClassDefByOrNull(helper!!.origDefiningClass)?.methods?.singleOrNull { signature(it) == helper.origString() }
-    val roles = helperMethod?.let(::labelHelperRoles)
-    controlShape(roles != null, "the menu's label helper changed")
-    val (labelAt, optionAt) = roles!!
-    val passed = add!!.namedRegisters()
-    val optionRegister = passed.getOrNull(optionAt)
-    val option = (label + 1 until callAt!!).lastOrNull { (built[it] as? OneRegisterInstruction)?.registerA == optionRegister }
-        ?.let { built[it] as? NarrowLiteralInstruction }
-    controlShape(passed.getOrNull(labelAt) == (built[label] as OneRegisterInstruction).registerA && option != null,
-        "Forward no longer goes into the menu with its number")
-    val forwardOption = option!!.narrowLiteral
+    val forwardOption = inlineForwardOption(built, label) ?: helperForwardOption(built, label)
 
     // The selected message and its album, as the builder reads them.
     val selected = built.firstOrNull { it.opcode == Opcode.IGET_OBJECT && it.controlField()?.let { f -> f.origDefiningClass == chat && f.origType == MESSAGE } == true }?.controlField()
@@ -276,7 +325,7 @@ internal fun BytecodePatchContext.resolveMessageMenu(): MessageMenuSite {
     controlShape(chosen.firstOrNull { it.opcode == Opcode.IGET_OBJECT && it.controlField()?.origType == MESSAGE }?.controlField().toString() == selected.toString(),
         "the menu choice no longer starts from the selected message")
     controlShape(chosen.any { it.opcode == Opcode.IPUT_OBJECT && it.controlField().toString() == group.toString() }, "the menu choice no longer clears the selected album")
-    val cases = chosen.filterIsInstance<SwitchPayload>().flatMap { it.switchElements.map { e -> e.key } }
+    val cases = chosen.filterIsInstance<SwitchPayload>().flatMap { it.switchElements.map { e -> e.key } } + optionCompares(choose, chosen)
     controlShape(forwardOption in cases && cases.none { it in MENU_OPTIONS }, "the menu choice's numbers changed")
     controlShape(ControlFlow.of(choose).normal.none { 0 in it }, "something jumps back to the start of the menu choice")
 
@@ -293,9 +342,13 @@ internal fun BytecodePatchContext.resolveMessageMenu(): MessageMenuSite {
     val providerOwner = tgClassDefByOrNull(provider.substringBefore("->"))
     // Older builds join the app's ID and ".provider"; newer ones load the joined authority as one string.
     val joined = chosen.any { it.controlRef() == APPLICATION_ID } && chosen.any { it.controlString() == ".provider" }
+    val chosenFlow by lazy { ControlFlow.of(choose) }
     val authority = if (joined) null else chosen.indices.filter { chosen[it].call()?.origString() == provider }.map { at ->
         val register = chosen[at].namedRegisters().getOrNull(1)
-        (at - 1 downTo maxOf(0, at - 3)).firstOrNull { (chosen[it] as? OneRegisterInstruction)?.registerA == register }?.let { chosen[it].controlString() }
+        val near = (at - 1 downTo maxOf(0, at - 3)).firstOrNull { (chosen[it] as? OneRegisterInstruction)?.registerA == register }
+        // Plus Messenger loads the authority once, at the top of the method, and keeps it in its register.
+        if (near != null || register == null) near?.let { chosen[it].controlString() }
+        else chosenFlow.writesReaching(at, register).map { chosen.getOrNull(it)?.controlString() }.distinct().singleOrNull()
     }.distinct().singleOrNull()
     controlShape(providerOwner != null && AccessFlags.PUBLIC.isSet(providerOwner.accessFlags) && providerOwner.methods.any {
         signature(it) == provider && AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags)
@@ -354,6 +407,80 @@ internal fun BytecodePatchContext.messageMenuBuilder(builders: List<Pair<String,
     return MessageMenuBuilder(chat, chatClass, fill, built)
 }
 
+/**
+ * Telegram's Forward: a helper taking the label, the option number and two of the lists (13.2's
+ * also takes the icon and hands it back boxed), right after the label and its constants.
+ */
+private fun BytecodePatchContext.helperForwardOption(built: List<Instruction>, label: Int): Int {
+    val constants = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST)
+    val callAt = (label + 1..minOf(label + 4, built.size - 1)).firstOrNull { built[it].opcode !in constants }
+    val add = callAt?.let { built[it] }
+    val helper = add?.call()
+    controlShape(built[label].loadsInt() && add != null && add.opcode == Opcode.INVOKE_STATIC && helper != null &&
+        helper.origParameterTypes.count { it == LIST } == 2 && helper.origParameterTypes.all { it == "I" || it == LIST },
+        "Forward no longer goes into the menu with its number")
+    val helperMethod = tgClassDefByOrNull(helper!!.origDefiningClass)?.methods?.singleOrNull { signature(it) == helper.origString() }
+    val roles = helperMethod?.let(::labelHelperRoles)
+    controlShape(roles != null, "the menu's label helper changed")
+    val (labelAt, optionAt) = roles!!
+    val passed = add!!.namedRegisters()
+    val optionRegister = passed.getOrNull(optionAt)
+    val option = (label + 1 until callAt!!).lastOrNull { (built[it] as? OneRegisterInstruction)?.registerA == optionRegister }
+        ?.let { built[it] as? NarrowLiteralInstruction }
+    controlShape(passed.getOrNull(labelAt) == (built[label] as OneRegisterInstruction).registerA && option != null,
+        "Forward no longer goes into the menu with its number")
+    return option!!.narrowLiteral
+}
+
+/**
+ * Plus Messenger's Forward, added inline: the label looked up and added to one list, then its
+ * number boxed and added to another, in the seven instructions after the label. Null when Forward
+ * goes in some other way.
+ */
+private fun inlineForwardOption(built: List<Instruction>, label: Int): Int? {
+    val text = (built[label] as? OneRegisterInstruction)?.registerA ?: return null
+    val lookup = built.getOrNull(label + 1) ?: return null
+    if (!built[label].loadsInt() || lookup.controlRef() !in LABEL_LOOKUPS || lookup.namedRegisters().firstOrNull() != text) return null
+    val labels = addedList(built, label + 2) ?: return null
+    val number = built.getOrNull(label + 4)?.takeIf { it.opcode in setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST) } ?: return null
+    val box = built.getOrNull(label + 5) ?: return null
+    if (box.controlRef() != BOX_INT || box.namedRegisters().singleOrNull() != (number as OneRegisterInstruction).registerA) return null
+    val options = addedList(built, label + 6) ?: return null
+    return (number as NarrowLiteralInstruction).narrowLiteral.takeIf { labels != options }
+}
+
+/** The list a call's result goes into: the result moved out at [at] and added to that list right after. */
+private fun addedList(built: List<Instruction>, at: Int): Int? {
+    val result = (built.getOrNull(at)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT } as? OneRegisterInstruction)?.registerA ?: return null
+    val add = built.getOrNull(at + 1)?.takeIf { it.controlRef() == ADD_TO_LIST && it.namedRegisters().getOrNull(1) == result } ?: return null
+    return add.namedRegisters().first()
+}
+
+/**
+ * The numbers the menu choice compares its option with one at a time, as Plus Messenger checks
+ * Forward and its own options ahead of the switch: an if-eq or if-ne of the option, or a straight
+ * copy of it, against a constant that still holds there.
+ */
+private fun optionCompares(choose: Method, chosen: List<Instruction>): List<Int> {
+    val flow = ControlFlow.of(choose)
+    val param = choose.implementation!!.registerCount - 1
+    val moves = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16)
+    fun lastWrite(at: Int, register: Int) = (at - 1 downTo 0).firstOrNull {
+        chosen[it].opcode.setsRegister() && chosen[it].namedRegisters().firstOrNull() == register }
+    val copies = chosen.indices.filter { m -> chosen[m].opcode in moves && chosen[m].namedRegisters()[1] == param &&
+        lastWrite(m, param) == null }
+    fun option(at: Int, register: Int) = register == param && lastWrite(at, param) == null ||
+        copies.any { m -> chosen[m].namedRegisters()[0] == register && flow.definitionReaches(m, at, register) }
+    return chosen.indices.mapNotNull { at ->
+        val test = chosen[at]
+        if (test.opcode != Opcode.IF_EQ && test.opcode != Opcode.IF_NE) return@mapNotNull null
+        val (a, b) = test.namedRegisters()
+        val other = when { option(at, a) -> b; option(at, b) -> a; else -> return@mapNotNull null }
+        val load = lastWrite(at, other) ?: return@mapNotNull null
+        (chosen[load] as? NarrowLiteralInstruction)?.takeIf { flow.definitionReaches(load, at, other) }?.narrowLiteral
+    }
+}
+
 /** LocaleController.getString(res), and the (res, key) form 13.2 left with its arguments swapped. */
 private val LABEL_LOOKUPS = setOf("$LOCALE->getString(I)$STRING", "$LOCALE->getString(I$STRING)$STRING")
 private const val BOX_INT = "Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;"
@@ -393,7 +520,9 @@ private fun labelHelperRoles(helper: Method): Pair<Int, Int>? {
 
 /**
  * The send takes the messages, Hide sender's name, Hide captions, notify, the schedule date and the
- * stars straight from the method's own parameters, each moved in just before the call.
+ * stars straight from the method's own parameters, each moved in just before the call. Plus
+ * Messenger picks the two hide flags itself in some of its own modes (a chat opened to quote, its
+ * captions switch), so each of those may also come from a constant on another branch.
  */
 private fun requireForwardArguments(forward: Method) {
     val body = forward.controlBody()
@@ -402,16 +531,25 @@ private fun requireForwardArguments(forward: Method) {
     controlShape(call != null && call.registerCount == 16, "the forward into the open chat no longer sends in one call")
     val flow = ControlFlow.of(forward)
     val self = forward.implementation!!.registerCount - 8
+    // A boolean the host chose: a const/4, or a move of a register only const/4s reach.
+    fun constant(write: Int): Boolean = write >= 0 && when (body[write].opcode) {
+        Opcode.CONST_4 -> true
+        Opcode.MOVE, Opcode.MOVE_FROM16 -> body[write].namedRegisters()[1].let { from ->
+            flow.writesReaching(write, from).let { reach -> reach.isNotEmpty() && reach.all { it >= 0 && body[it].opcode == Opcode.CONST_4 } }
+        }
+        else -> false
+    }
     // The call's slot, and the declared parameter it must hold.
     for ((slot, parameter) in listOf(1 to 0, 4 to 1, 5 to 2, 6 to 3, 7 to 4, 11 to 5)) {
         val register = call!!.startRegister + slot
-        val write = (at - 1 downTo 0).firstOrNull { i -> body[i].opcode.setsRegister() && (body[i] as? OneRegisterInstruction)?.registerA == register }
         val source = self + 1 + parameter
-        controlShape(write != null && body[write].opcode in MOVES && body[write].namedRegisters() == listOf(register, source) &&
-            (write + 1..at).all { i -> flow.normal.indices.filter { i in flow.normal[it] } == listOf(i - 1) } &&
-            (write + 1 until at).none { j -> body[j].opcode.setsWideRegister() && (body[j] as? OneRegisterInstruction)?.registerA == register - 1 },
+        val writes = flow.writesReaching(at, register)
+        val moves = writes.filter { it >= 0 && body[it].opcode in MOVES && body[it].namedRegisters() == listOf(register, source) }
+        val straight = moves.singleOrNull()?.takeIf { write -> writes.size == 1 &&
+            (write + 1..at).all { i -> flow.normal.indices.filter { i in flow.normal[it] } == listOf(i - 1) } }
+        controlShape(straight != null || slot in setOf(4, 5) && moves.isNotEmpty() && (writes - moves.toSet()).all(::constant),
             "the forward's send no longer takes its argument $slot from the method")
-        forward.requireParameterIntact(NAME, parameter, listOf(write!!))
+        forward.requireParameterIntact(NAME, parameter, moves)
     }
 }
 
@@ -440,8 +578,10 @@ private fun BytecodePatchContext.requireHostMembers(joinsAuthority: Boolean) {
     controlMembers(FWD_HEADER, "date:I", "from_id:$PEER")
     controlMembers(MEDIA, "photo:$PHOTO")
     controlMembers(PHOTO, "dc_id:I", "sizes:$LIST")
-    controlMembers(PHOTO_SIZE, "size:I")
-    controlMembers(DOCUMENT, "dc_id:I", "size:J")
+    controlMembers(PHOTO_SIZE, "size:I", "w:I", "h:I")
+    controlMembers(DOCUMENT, "dc_id:I", "size:J", "mime_type:$STRING", "attributes:$LIST")
+    controlMembers(ATTRIBUTE, "w:I", "h:I", "duration:D", "file_name:$STRING")
+    for (kind in listOf(VIDEO_ATTRIBUTE, AUDIO_ATTRIBUTE, NAME_ATTRIBUTE)) controlMembers(kind)
     controlMembers(PAID_MEDIA)
     controlMembers(ACTION_EMPTY)
     controlMembers(CONTROLLER, "isPeerNoForwards(J)Z", "static getInstance(I)$CONTROLLER", "getChat(Ljava/lang/Long;)$TL_CHAT", "getUser(Ljava/lang/Long;)$TL_USER",
@@ -570,8 +710,9 @@ internal fun BytecodePatchContext.writeMessageMenuStubs(site: MessageMenuSite) {
         move-result-object v0
         invoke-virtual {v0, v1}
     """.trimIndent()
-    writeStub(MESSAGE_MENU, "photoFile", 3, """
+    writeStub(MESSAGE_MENU, "photoFile", 4, """
         check-cast p0, $MESSAGE
+        ${shownDocumentFile()}
         iget-object v1, p0, $MESSAGE->messageOwner:$TL_MESSAGE
         $path, $FILE_LOADER->getPathToMessage($TL_MESSAGE)$FILE
         move-result-object v0
@@ -785,6 +926,57 @@ internal fun BytecodePatchContext.writeMessageMenuStubs(site: MessageMenuSite) {
         check-cast p0, $PHOTO_SIZE
         iget v0, p0, $PHOTO_SIZE->size:I
         return v0
+    """)
+    for (side in listOf("w" to "photoWidth", "h" to "photoHeight")) writeStub(MESSAGE_MENU, side.second, 2, """
+        check-cast p0, $PHOTO_SIZE
+        iget v0, p0, $PHOTO_SIZE->${side.first}:I
+        return v0
+    """)
+    for (read in listOf("$DOCUMENT->mime_type:$STRING" to "mime", "$DOCUMENT->attributes:$LIST" to "attributes")) writeStub(MESSAGE_MENU, read.second, 3, """
+        check-cast p0, $MESSAGE
+        invoke-virtual {p0}, $MESSAGE->getDocument()$DOCUMENT
+        move-result-object v0
+        if-eqz v0, :hush_none
+        iget-object v1, v0, ${read.first}
+        return-object v1
+        :hush_none
+        const/4 v1, 0x0
+        return-object v1
+    """)
+    // The numbers MessageMenu gives each kind: a video, a song or voice message, the file's name, anything else.
+    writeStub(MESSAGE_MENU, "attributeKind", 2, """
+        instance-of v0, p0, $VIDEO_ATTRIBUTE
+        if-eqz v0, :hush_audio
+        const/4 v0, 0x1
+        return v0
+        :hush_audio
+        instance-of v0, p0, $AUDIO_ATTRIBUTE
+        if-eqz v0, :hush_name
+        const/4 v0, 0x2
+        return v0
+        :hush_name
+        instance-of v0, p0, $NAME_ATTRIBUTE
+        if-eqz v0, :hush_other
+        const/4 v0, 0x3
+        return v0
+        :hush_other
+        const/4 v0, 0x0
+        return v0
+    """)
+    for (side in listOf("w" to "attributeWidth", "h" to "attributeHeight")) writeStub(MESSAGE_MENU, side.second, 2, """
+        check-cast p0, $ATTRIBUTE
+        iget v0, p0, $ATTRIBUTE->${side.first}:I
+        return v0
+    """)
+    writeStub(MESSAGE_MENU, "attributeDuration", 3, """
+        check-cast p0, $ATTRIBUTE
+        iget-wide v0, p0, $ATTRIBUTE->duration:D
+        return-wide v0
+    """)
+    writeStub(MESSAGE_MENU, "attributeName", 2, """
+        check-cast p0, $ATTRIBUTE
+        iget-object v0, p0, $ATTRIBUTE->file_name:$STRING
+        return-object v0
     """)
 }
 

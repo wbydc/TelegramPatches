@@ -8,6 +8,7 @@ import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
 import app.morphe.PatchContexts
+import app.morphe.util.names.addInstructions
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -22,14 +23,11 @@ import app.morphe.util.call
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origString
-import app.morphe.util.names.TelegramNames
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -50,26 +48,26 @@ private val downloadExtras = HashMap<String, Set<String>>()
  * The classes the save-downloads resolvers read on [build] besides the named hosts: FileLoader's
  * operation callback, where the build inlines the delegate's call; the delegate, an anonymous class
  * ImageLoader names where it hands FileLoader its delegate; and the classes MediaController creates,
- * where the build moves Save to Gallery's lambdas.
+ * where the build moves Save to Gallery's lambdas; and the file cells whose icons the patch hooks.
  */
 internal fun downloadHosts(build: File): Set<String> = synchronized(downloadExtras) {
     downloadExtras.getOrPut(build.path) {
         val named = FixtureDex.classes(build, setOf(IMAGE_LOADER, GALLERY_MEDIA_CONTROLLER))
         FixtureDex.namedBy(build) {
-            setOf(FILE_LOADER_OPERATIONS) + named.getValue(IMAGE_LOADER).delegateCandidates() +
+            setOf(FILE_LOADER_OPERATIONS) + named.getValue(IMAGE_LOADER).delegateCandidates { FixtureDex.classes(build, setOf(it))[it] } +
                 named.getValue(GALLERY_MEDIA_CONTROLLER).createdTypes()
-        }
+        } + fileIconHosts(build)
     }
 }
 
-/** FileLoader's finished-download callback on both declared builds, and the checks the stubs borrow. */
+/** FileLoader's finished-download callback on every declared build, and the checks the stubs borrow. */
 class SaveDownloadsFixtureTest {
     private val hosts = setOf(IMAGE_LOADER, FILE_LOADER, MESSAGE_OBJECT, TL_MESSAGE, DOCUMENT, DIALOG_OBJECT, MESSAGES_CONTROLLER,
         MESSAGES_STORAGE, GALLERY_MEDIA_CONTROLLER, ANDROID_UTILITIES, LOAD_OPERATION)
 
     private fun context(build: File): BytecodePatchContext {
         val host = FixtureDex.classes(build, hosts + downloadHosts(build)).values.map(ImmutableClassDef::of)
-        assertTrue("${build.name}: Telegram's download classes", host.map { it.origType }.containsAll(hosts))
+        assertEquals("${build.name}: Telegram's download classes", emptySet<String>(), hosts - host.map { it.origType }.toSet())
         return PatchContexts.of(ExtensionDex.classes() + host)
     }
 
@@ -83,31 +81,32 @@ class SaveDownloadsFixtureTest {
             val context = context(build)
             val callback = context.resolveSaveDownloads()
             val method = callback.method
-            assertTrue("$name: ${method.definingClass}", method.origDefiningClass.startsWith("Lorg/telegram/messenger/FileLoader$"))
+            // Plus Messenger keeps the delegate's own fileDidLoaded, where Telegram inlines it into FileLoader.
+            val plus = name.startsWith("plus-")
+            assertTrue("$name: ${method.definingClass}", if (plus) method.origDefiningClass == "Lorg/telegram/messenger/ImageLoader\$5;"
+                else method.origDefiningClass.startsWith("Lorg/telegram/messenger/FileLoader$"))
             val old = ImmutableMethod.of(method)
             val finishing = context.resolveFoundFiles()
             assertEquals("$name: ${finishing.definingClass}", LOAD_OPERATION, finishing.origDefiningClass)
             val oldFinishing = ImmutableMethod.of(finishing)
             assertEquals(emptyList<String>(), PatchLogCapture.warnings { saveDownloadsPatch.execute(context) })
 
-            // Ahead of the state check, the three fields that say whether the finished file was downloaded.
+            // Ahead of the state check, the operation's account, its name and the two fields that say whether the finished file was downloaded.
             val finish = finishing.controlBody()
             val operation = finishing.localRegisterCount()
-            assertTrue("$name: three locals below p0", operation >= 3)
-            assertEquals(listOf(Opcode.MOVE_OBJECT_FROM16, Opcode.IGET_OBJECT, Opcode.IGET_OBJECT, Opcode.IGET_OBJECT, Opcode.INVOKE_STATIC),
-                finish.take(5).map { it.opcode })
-            // 13.2 merges FilePathDatabase.PathData into another class, so that field's type keeps the build's name.
-            val pathData = TelegramNames.of(context).field(LOAD_OPERATION, "pathSaveData", PATH_SAVE_DATA.substringAfter(':'))
-            val saved = (finish[1] as ReferenceInstruction).reference as FieldReference
-            assertTrue("$name: ${finish[1].controlRef()}", finish[1].controlRef() == PATH_SAVE_DATA ||
-                listOf(saved.definingClass, saved.name, saved.type) == listOf(pathData.owner, pathData.name, pathData.descriptor))
-            assertEquals(listOf(CACHE_FILE_TEMP, STORAGE_CACHE_FINAL,
-                "$SAVE_DOWNLOADS->finishing(Ljava/lang/Object;Ljava/io/File;Ljava/io/File;)V"), finish.take(5).drop(2).refs())
-            assertEquals(listOf(listOf(2, operation), listOf(0, 2), listOf(1, 2), listOf(2, 2), listOf(0, 1, 2)),
-                finish.take(5).map { it.namedRegisters() })
+            assertTrue("$name: five locals below p0", operation >= 5)
+            // The last argument is the preload flag, the second of the build's (increment, preload), a boolean in the stock method's last register.
+            assertEquals("$name: the preload flag", "Z", oldFinishing.parameterTypes.last().toString())
+            val preload = oldFinishing.implementation!!.registerCount - 1
+            assertEquals(listOf(Opcode.MOVE_OBJECT_FROM16, Opcode.IGET_BOOLEAN, Opcode.MOVE_FROM16, Opcode.OR_INT_2ADDR, Opcode.IGET,
+                Opcode.IGET_OBJECT, Opcode.IGET_OBJECT, Opcode.IGET_OBJECT, Opcode.INVOKE_STATIC), finish.take(9).map { it.opcode })
+            assertEquals(listOf(PRELOAD_VIDEO, LOAD_ACCOUNT, LOAD_FILE_NAME, CACHE_FILE_TEMP, STORAGE_CACHE_FINAL,
+                "$SAVE_DOWNLOADS->finishing(ILjava/lang/String;Ljava/io/File;Ljava/io/File;I)V"), finish.take(9).refs())
+            assertEquals(listOf(listOf(2, operation), listOf(3, 2), listOf(1, preload), listOf(3, 1), listOf(4, 2), listOf(0, 2),
+                listOf(1, 2), listOf(2, 2), listOf(4, 0, 1, 2, 3)), finish.take(9).map { it.namedRegisters() })
             val stockFinish = oldFinishing.controlBody().filter { it.opcode != Opcode.NOP }
             assertEquals("$name: onFinishLoadingFile's own code", stockFinish.map { it.opcode to it.controlRef() },
-                finish.drop(5).filter { it.opcode != Opcode.NOP }.map { it.opcode to it.controlRef() })
+                finish.drop(9).filter { it.opcode != Opcode.NOP }.map { it.opcode to it.controlRef() })
 
             // The build inlines the delegate's fileDidLoaded: it builds the delegate's runnable, then posts it to the UI.
             val before = old.controlBody()
@@ -121,15 +120,22 @@ class SaveDownloadsFixtureTest {
             val args = runnable.namedRegisters()
             assertEquals(RUN_ON_UI_THREAD, before[at].controlRef())
             assertEquals(listOf(args[0]), before[at].namedRegisters())
-            // The delegate's own account, read off the delegate past its null check.
-            val delegate = args[1]
+            // The delegate's own account, read off the delegate past its null check, or off `this` on Plus
+            // Messenger, which hands the runnable a copy of it.
+            val handed = (at - 2 downTo 0).first { before[it].opcode.setsRegister() && before[it].namedRegisters().first() == args[1] }
+            val delegate = if (plus) before[handed].namedRegisters()[1] else args[1]
             val account = (at - 2 downTo 0).first { before[it].opcode.setsRegister() && before[it].namedRegisters().first() == args[4] }
             assertEquals(Opcode.IGET, before[account].opcode)
             assertEquals("Lorg/telegram/messenger/ImageLoader\$5;->val\$currentAccount:I", before[account].controlRef())
             assertEquals(listOf(args[4], delegate), before[account].namedRegisters())
-            val read = (account - 1 downTo 0).first { before[it].opcode.setsRegister() && before[it].namedRegisters().first() == delegate }
-            assertEquals(Opcode.IGET_OBJECT, before[read].opcode)
-            assertTrue("$name: ${before[read].controlRef()}", before[read].controlRef()!!.startsWith("$FILE_LOADER->delegate:"))
+            if (plus) {
+                assertEquals("$name: the copy", Opcode.MOVE_OBJECT, before[handed].opcode)
+                assertEquals("$name: this", old.implementation!!.registerCount - 5, delegate)
+            } else {
+                val read = (account - 1 downTo 0).first { before[it].opcode.setsRegister() && before[it].namedRegisters().first() == delegate }
+                assertEquals(Opcode.IGET_OBJECT, before[read].opcode)
+                assertTrue("$name: ${before[read].controlRef()}", before[read].controlRef()!!.startsWith("$FILE_LOADER->delegate:"))
+            }
             assertEquals(Opcode.INVOKE_STATIC, after[at].opcode)
             assertEquals("$SAVE_DOWNLOADS->fileLoaded(ILjava/lang/String;Ljava/io/File;Ljava/lang/Object;)V", after[at].controlRef())
             // The account, then the name, the file and the parent the runnable carries.
@@ -154,8 +160,10 @@ class SaveDownloadsFixtureTest {
             assertEquals(listOf(DOCUMENT, DOCUMENT_NAME), context.stub("documentName").refs())
             assertEquals(listOf(MESSAGE_OBJECT, IS_SECRET_MEDIA, IS_GIF, IS_ROUND_VIDEO, IS_PHOTO, IS_VIDEO),
                 context.stub("photoOrVideo").refs())
+            // A profile photo's or a sticker's parent isn't a message: the two asked first check before casting (#27).
             val photo = context.stub("photo")
-            assertEquals(listOf(MESSAGE_OBJECT, PHOTO_THUMBS, PHOTO_SIZE, context.closestPhotoSize()), photo.refs())
+            assertEquals(listOf(MESSAGE_OBJECT, MESSAGE_OBJECT, PHOTO_THUMBS, PHOTO_SIZE, context.closestPhotoSize()), photo.refs())
+            assertEquals(Opcode.INSTANCE_OF, photo.first().opcode)
             if (context.closestPhotoSize() == CLOSEST_PHOTO_SIZE_FULL) {
                 // Where the two-argument form is inlined, the full one gets its defaults: false, null, false.
                 val call = photo.indexOfFirst { it.controlRef() == CLOSEST_PHOTO_SIZE_FULL }
@@ -164,7 +172,8 @@ class SaveDownloadsFixtureTest {
                 assertEquals("$name: the defaults' registers", List(3) { zero.namedRegisters().single() }, photo[call].namedRegisters().drop(2))
             }
             // View-once and timed media in any chat; the extension turns a secret chat's away (#9).
-            assertEquals(listOf(MESSAGE_OBJECT, IS_SECRET_MEDIA), context.stub("timedMedia").refs())
+            assertEquals(listOf(MESSAGE_OBJECT, MESSAGE_OBJECT, IS_SECRET_MEDIA), context.stub("timedMedia").refs())
+            assertEquals(Opcode.INSTANCE_OF, context.stub("timedMedia").first().opcode)
             for (stub in listOf("messageDocument", "fileOrSong", "savingForbidden", "secretChat", "attachName", "documentName",
                 "storedMessage", "photoOrVideo", "photo", "timedMedia")) {
                 val method = context.tgMutableClassDefBy(SAVE_DOWNLOADS).method(stub)
@@ -217,6 +226,26 @@ class SaveDownloadsFixtureTest {
                 }
                 val at = start.controlBody().indexOfFirst { it.opcode == Opcode.IPUT_OBJECT && it.controlRef() == CACHE_FILE_TEMP }
                 start.replaceInstruction(at, "nop")
+            },
+            "FileLoadOperation's name isn't set in setPaths alone" to { context ->
+                val operation = context.tgMutableClassDefBy(LOAD_OPERATION)
+                val loader = context.tgMutableClassDefBy(FILE_LOADER)
+                val paths = (operation.methods + loader.methods).single { method ->
+                    method.controlBody().any { it.opcode == Opcode.IPUT_OBJECT && it.controlRef() == LOAD_FILE_NAME }
+                }
+                val at = paths.controlBody().indexOfFirst { it.opcode == Opcode.IPUT_OBJECT && it.controlRef() == LOAD_FILE_NAME }
+                paths.replaceInstruction(at, "nop")
+            },
+            // A second place that names the operation could give it a name fileDidLoaded never gets.
+            "FileLoadOperation's name isn't set in setPaths alone" to { context ->
+                val operation = context.tgMutableClassDefBy(LOAD_OPERATION)
+                operation.methods.single { it.origName == "setIsPreloadVideoOperation" }.addInstructions(0, """
+                    const/4 v0, 0x0
+                    iput-object v0, p0, $LOAD_FILE_NAME
+                """)
+            },
+            "FileLoadOperation's file fields changed" to { context ->
+                context.tgMutableClassDefBy(LOAD_OPERATION).fields.removeIf { it.origName == "currentAccount" }
             },
         )
         for ((why, change) in shapes) {

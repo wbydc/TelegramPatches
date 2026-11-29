@@ -15,6 +15,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
 import app.morphe.patches.telegram.misc.extension.freeLocalsAt
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
@@ -40,8 +41,12 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origInterfaces
@@ -49,13 +54,16 @@ import app.morphe.util.names.origName
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
+import app.morphe.util.names.tgClassDefByOrNull
 
 internal const val SEND_CONFIRM = "$EXTENSION_PACKAGE/misc/SendConfirm;"
 private const val NAME = "Ask before sending a sticker"
 private const val OBJECT = "Ljava/lang/Object;"
 private const val STRING = "Ljava/lang/String;"
 private const val ACTIVITY = "Landroid/app/Activity;"
+private const val DIALOG_INTERFACE = "Landroid/content/DialogInterface;"
 private const val VIEW = "Landroid/view/View;"
+private const val MOTION_EVENT = "Landroid/view/MotionEvent;"
 private const val DOCUMENT = "Lorg/telegram/tgnet/TLRPC\$Document;"
 private const val USER = "Lorg/telegram/tgnet/TLRPC\$User;"
 private const val USER_FULL = "Lorg/telegram/tgnet/TLRPC\$UserFull;"
@@ -70,13 +78,23 @@ internal const val SEND_HELPER = "Lorg/telegram/messenger/SendMessagesHelper;"
 internal const val CALLBACK = "Lorg/telegram/messenger/Utilities\$Callback;"
 private const val TL_DOCUMENT = "Lorg/telegram/tgnet/TLRPC\$TL_document;"
 private const val VIDEO_INFO = "Lorg/telegram/messenger/VideoEditedInfo;"
+private const val VIDEO_LENGTH = "estimatedDuration"
 private const val LONG = "Ljava/lang/Long;"
 private const val SET_FIELD_TEXT = "$ENTER_VIEW->setFieldText(Ljava/lang/CharSequence;)V"
+private const val CHAR_SEQUENCE = "Ljava/lang/CharSequence;"
+private const val TEXT_LENGTH = "$CHAR_SEQUENCE->length()I"
+private const val BOOLEAN = "Ljava/lang/Boolean;"
+private const val CHAT = "Lorg/telegram/tgnet/TLRPC\$Chat;"
+private const val VOIP_SERVICE = "Lorg/telegram/messenger/voip/VoIPService;"
+private const val FRAGMENT_PACKAGE = "Lorg/telegram/ui/ActionBar/"
 private const val VOICE_PAUSED = "$MEDIA_CONTROLLER->isRecordingPaused()Z"
 private const val PAUSE_VOICE = "$MEDIA_CONTROLLER->toggleRecordingPause(Z)V"
 
-/** How far before a strip's send its sticker and its paid-message answer are cast, and how soon after it the typed emoji is cleared. */
-private const val STRIP_BEFORE = 60
+/**
+ * How far before a strip's send its sticker and its paid-message answer are cast, and how soon after it the typed emoji is cleared.
+ * Plus Messenger asks its own sticker question between the casts and the send, which puts the casts 82 back.
+ */
+private const val STRIP_BEFORE = 100
 private const val STRIP_AFTER = 12
 
 /** What each hook takes, in the order the method it stands in front of takes its arguments. */
@@ -93,6 +111,9 @@ internal val VOICE_TARGET_R8 = listOf("I", "I", "Z", "Z")
 private val VOICE_HOOK = listOf(OBJECT, "I", "Z", "I", "Z", "J")
 private val CALL_TARGET = listOf(USER, "Z", "Z", ACTIVITY, USER_FULL, ACCOUNT_INSTANCE)
 private val CALL_HOOK = listOf(OBJECT, "Z", "Z", OBJECT, OBJECT, OBJECT)
+/** Telegram's join of a voice chat: the chat, its invite hash, whether it starts one, a join-as flag, the window, the screen and the account. */
+private val JOIN_HOOK = listOf(OBJECT, OBJECT, "I", OBJECT, OBJECT, OBJECT, OBJECT)
+private val RESUME_JOIN = listOf(OBJECT, OBJECT, "Z", OBJECT, OBJECT, OBJECT, OBJECT)
 
 /** The chat bar's send of what it holds: date, sound, a flag, whether its paid-message question may ask, stars. */
 private val BAR_SEND = listOf("I", "Z", "I", "Z", "J")
@@ -130,6 +151,8 @@ val sendConfirmPatch = bytecodePatch(
         site.insert { target, apply -> apply(MutableMethod(ImmutableMethod.of(target))) }
         writeSendConfirmStubs(site)
         site.insert { target, apply -> apply(target) }
+        enableCapability("askBeforeText")
+        enableCapability("askBeforeJoin")
         enableStatus("askBeforeSending")
     }
 }
@@ -142,7 +165,11 @@ internal class SendConfirmSite(
     val startCall: String, val launchField: String, val strips: List<StripSite>,
     val barSend: String, val voiceClip: String, val videoClip: String,
     val barSendMethod: MutableMethod, val voicePreview: PreviewSite, val videoPreview: PreviewSite,
+    val text: PreviewSite, val join: MutableMethod, val videoTouch: MutableMethod, val videoTaps: List<TapSite>,
 ) {
+    /** The extension's round video question, which takes the recorder's entry's own arguments after the chat. */
+    val videoHook get() = "$SEND_CONFIRM->${shape.hook}(${listOf(OBJECT).plus(shape.target).joinToString("")})Z"
+
     /** Hands each place that gets code to [change] with the edit that does it, copy or real. */
     fun insert(change: (MutableMethod, (MutableMethod) -> Unit) -> Unit) {
         change(sticker) { gate(it, "$SEND_CONFIRM->sticker(${STICKER_HOOK.joinToString("")})Z") }
@@ -151,14 +178,17 @@ internal class SendConfirmSite(
             val hook = "$SEND_CONFIRM->voice(${VOICE_HOOK.joinToString("")})Z"
             if (voice.origParameterTypes == VOICE_TARGET_R8) reorderedVoiceGate(it, hook) else gate(it, hook)
         }
-        change(video) { gate(it, "$SEND_CONFIRM->${shape.hook}(${listOf(OBJECT).plus(shape.target).joinToString("")})Z") }
+        change(video) { gate(it, videoHook) }
+        // The later one first, so the earlier one's index still holds.
+        change(videoTouch) { method -> videoTaps.sortedByDescending { it.at }.forEach { tapGate(method, it, videoHook) } }
         change(header) { replaceCall(it, headerCall) }
         change(profile) { replaceCall(it, profileCall) }
         strips.forEach { strip -> change(strip.method) { stripGate(it, strip) } }
         // The later one first, so the earlier one's index still holds.
         change(barSendMethod) { method ->
-            listOf(voicePreview, videoPreview).sortedByDescending { it.at }.forEach { previewGate(method, it) }
+            listOf(voicePreview, videoPreview, text).sortedByDescending { it.at }.forEach { previewGate(method, it) }
         }
+        change(join) { staticGate(it, "$SEND_CONFIRM->join(${JOIN_HOOK.joinToString("")})Z") }
     }
 }
 
@@ -188,6 +218,33 @@ private fun previewGate(target: MutableMethod, preview: PreviewSite) {
             return v${preview.answer}
         """,
         ExternalLabel("hush_send", target.getInstruction(preview.at)),
+    )
+}
+
+/**
+ * One of the record button's sends of a round video: the call at [at] that hands the recorder
+ * state 1 through its entry in the chat, with [answer], a local nothing reads from there on.
+ */
+internal class TapSite(val at: Int, val answer: Int)
+
+/**
+ * Asks in front of the record button's send of a round video, with the call's own registers, the
+ * chat and the entry's arguments in the entry's order. On true the call goes on; on false the
+ * extension has paused the recorder and asked, and the touch handler returns true, as Telegram's
+ * own paid-message question does there, so the chat bar keeps the paused clip in its preview.
+ */
+private fun tapGate(target: MutableMethod, tap: TapSite, hook: String) {
+    val call = target.getInstruction(tap.at) as RegisterRangeInstruction
+    target.addInstructionsWithLabels(
+        tap.at,
+        """
+            invoke-static/range {v${call.startRegister} .. v${call.startRegister + call.registerCount - 1}}, $hook
+            move-result v${tap.answer}
+            if-nez v${tap.answer}, :hush_record
+            const/16 v${tap.answer}, 0x1
+            return v${tap.answer}
+        """,
+        ExternalLabel("hush_record", target.getInstruction(tap.at)),
     )
 }
 
@@ -239,6 +296,25 @@ private fun gate(target: MutableMethod, hook: String) {
 }
 
 /**
+ * [gate] for a static method: the extension's question with every parameter, which sit together in
+ * the top registers, in front of its first instruction. On false the method returns at once.
+ */
+private fun staticGate(target: MutableMethod, hook: String) {
+    val words = target.parameterTypes.sumOf { if (it.toString() == "J" || it.toString() == "D") 2 else 1 }
+    val first = target.implementation!!.registerCount - words
+    target.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static/range {v$first .. v${first + words - 1}}, $hook
+            move-result v0
+            if-nez v0, :hush_stock
+            return-void
+        """,
+        ExternalLabel("hush_stock", target.getInstruction(0)),
+    )
+}
+
+/**
  * [gate] for 13.2's end of a recording: this, send, notify, scheduleDate and once go to the
  * extension in 13.1.1's order through the first seven locals, with no stars, which 13.2 never passes.
  */
@@ -262,6 +338,9 @@ private fun reorderedVoiceGate(target: MutableMethod, hook: String) {
     )
 }
 
+/** The chat header's menu: where it calls from itself, and the classes it makes, one of them Plus Messenger's call chooser. */
+private class CallMenu(val type: String, val wanted: String, val calls: List<Int>, val made: Set<String>)
+
 /** The call to Telegram's start of a call, with the same registers, goes to the extension, which makes it or asks first. */
 private fun replaceCall(target: MutableMethod, index: Int) {
     val call = target.getInstruction(index) as RegisterRangeInstruction
@@ -273,13 +352,17 @@ private fun replaceCall(target: MutableMethod, index: Int) {
 }
 
 /**
- * Four places, each a method that does the work only after a person asked for it: the chat bar's
- * sticker send, the GIF panel's listener, Telegram's end of a voice recording and the chat's
- * handling of the round video recorder. The calls come from the chat header's menu and the
- * profile's call buttons, the two places that call by hand.
+ * Five places, each a method that does the work only after a person asked for it: the chat bar's
+ * sticker send, the GIF panel's listener, Telegram's end of a voice recording, the chat's
+ * handling of the round video recorder and Telegram's join of a voice chat. The calls come from
+ * the chat header's menu and the profile's call buttons, the two places that call by hand (Plus
+ * Messenger's header asks how to call first and calls from that chooser). The chat bar's own send gets its questions where it sends a clip from its preview or the text typed
+ * in it.
  */
 internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
     requireStatusMethod("askBeforeSending")
+    requireStatusMethod("askBeforeText")
+    requireStatusMethod("askBeforeJoin")
     controlHook(SEND_CONFIRM, "launchActivity", listOf(), ACTIVITY)
     controlHook(SEND_CONFIRM, "sticker", STICKER_HOOK, "Z")
     controlHook(SEND_CONFIRM, "gif", GIF_HOOK, "Z")
@@ -298,25 +381,36 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
     controlHook(SEND_CONFIRM, "chatBar", listOf(OBJECT), "Z")
     controlHook(SEND_CONFIRM, "voiceClip", listOf(OBJECT), OBJECT)
     controlHook(SEND_CONFIRM, "videoClip", listOf(OBJECT), OBJECT)
+    controlHook(SEND_CONFIRM, "videoLength", listOf(OBJECT), "J")
     controlHook(SEND_CONFIRM, "sendFromBar", listOf(OBJECT), "V")
     controlHook(SEND_CONFIRM, "previewVoice", PREVIEW_HOOK, "Z")
     controlHook(SEND_CONFIRM, "previewVideo", PREVIEW_HOOK, "Z")
     controlHook(SEND_CONFIRM, "previewVoiceReordered", PREVIEW_HOOK_R8, "Z")
     controlHook(SEND_CONFIRM, "previewVideoReordered", PREVIEW_HOOK_R8, "Z")
+    controlHook(SEND_CONFIRM, "text", PREVIEW_HOOK, "Z")
+    controlHook(SEND_CONFIRM, "textReordered", PREVIEW_HOOK_R8, "Z")
+    controlHook(SEND_CONFIRM, "join", JOIN_HOOK, "Z")
+    controlHook(SEND_CONFIRM, "resumeJoin", RESUME_JOIN, "V")
+    controlHook(SEND_CONFIRM, "ongoingCall", listOf(), "Z")
+    controlHook(SEND_CONFIRM, "chatId", listOf(OBJECT), "J")
+    controlHook(SEND_CONFIRM, "channel", listOf(OBJECT), "Z")
     for (shape in VideoShape.values()) {
         controlHook(SEND_CONFIRM, shape.hook, listOf(OBJECT).plus(shape.target), "Z")
         controlHook(SEND_CONFIRM, shape.resume, listOf(OBJECT).plus(shape.target), "V")
     }
 
     // The first pass reads only method headers. It finds Telegram's start of a call, the one static
-    // method taking these six, and the GIF panel's listener, which is known by its parameters alone.
+    // method taking these six, its join of a voice chat, the one static method taking a chat and
+    // these six, and the GIF panel's listener, which is known by its parameters alone.
     val starts = mutableListOf<Pair<String, String>>()
+    val joins = mutableListOf<Pair<String, String>>()
     val gifs = mutableListOf<Pair<String, String>>()
     classDefForEach { cls ->
         if (cls.origType.startsWith("Lapp/hushtelegram/")) return@classDefForEach
         cls.methods.forEach { m ->
             val params = m.origParameterTypes
             if (AccessFlags.STATIC.isSet(m.accessFlags) && m.origReturnType == "V" && params == CALL_TARGET) starts += cls.type to signature(m)
+            if (AccessFlags.STATIC.isSet(m.accessFlags) && m.origReturnType == "V" && joinShape(params)) joins += cls.type to signature(m)
             if (!AccessFlags.STATIC.isSet(m.accessFlags) && m.origReturnType == "V" && params == GIF_TARGET) gifs += cls.type to signature(m)
         }
     }
@@ -329,13 +423,16 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
     // The rest each call something: the strip's sticker send and its text clear, the camera
     // check, or the start of a call. Only classes naming one of those are read.
     val videos = mutableListOf<Triple<String, String, VideoShape>>()
-    val headers = mutableListOf<Triple<String, String, List<Int>>>()
+    val headers = mutableListOf<CallMenu>()
+    val chooserClicks = mutableListOf<Triple<String, String, List<Int>>>()
     val profiles = mutableListOf<Triple<String, String, List<Int>>>()
     val strips = mutableListOf<Triple<String, String, Int>>()
     val stripMention = Mention.member(SEND_HELPER, "sendSticker") and Mention.reference(SET_FIELD_TEXT)
     // 13.2 names a callback's run as the build names the interface's, which the table maps on the interface only.
     val callbackRun = tgMutableClassDefBy(CALLBACK).methods.filter { it.origName == "run" }.map { it.name }.toSet()
-    forEachClassMentioning(stripMention or Mention.reference(CAMERA_ALLOWED) or Mention.reference(startRef)) { cls ->
+    // Plus Messenger's header menu doesn't call itself, so it's found by its own two commands.
+    val menuMention = Mention.string("/help") and Mention.string("/settings")
+    forEachClassMentioning(stripMention or Mention.reference(CAMERA_ALLOWED) or Mention.reference(startRef) or menuMention) { cls ->
         if (cls.origType.startsWith("Lapp/hushtelegram/")) return@forEachClassMentioning
         cls.methods.forEach { m ->
             val params = m.origParameterTypes
@@ -354,11 +451,19 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
                 }
             }
             val calls = body.indices.filter { body[it].controlRef() == startRef }
-            if (instance && m.origReturnType == "V" && calls.isNotEmpty()) {
-                if (params == listOf("I") && body.any { it.controlString() == "/help" } && body.any { it.controlString() == "/settings" }) {
-                    headers += Triple(cls.type, signature(m), calls)
-                }
-                if (params == listOf("Z")) profiles += Triple(cls.type, signature(m), calls)
+            if (instance && m.origReturnType == "V" && params == listOf("I") && body.any { it.controlString() == "/help" } &&
+                body.any { it.controlString() == "/settings" }) {
+                val made = body.filter { it.opcode == Opcode.NEW_INSTANCE }.mapNotNull { ((it as? ReferenceInstruction)?.reference as? TypeReference)?.type }
+                headers += CallMenu(cls.type, signature(m), calls, made.toSet())
+            }
+            // Plus Messenger's header asks how to call first (the phone, a call or a video call), and its chooser's click calls.
+            if (instance && m.origName == "onClick" && m.origReturnType == "V" && params == listOf(DIALOG_INTERFACE, "I") && calls.isNotEmpty()) {
+                chooserClicks += Triple(cls.type, signature(m), calls)
+            }
+            // The profile's call button: an instance method, or on Plus Messenger a static one taking the profile first.
+            if (m.origReturnType == "V" && calls.isNotEmpty() &&
+                (instance && params == listOf("Z") || !instance && params == listOf(cls.origType, "Z"))) {
+                profiles += Triple(cls.type, signature(m), calls)
             }
         }
     }
@@ -419,6 +524,32 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
     val videoPaused = recorderCalls.filter { it.origReturnType == "Z" }.map(::signature).distinct().controlSingle("the round video recorder's paused check")
     val pauseVideo = recorderCalls.filter { it.origReturnType == "V" }.map(::signature).distinct().controlSingle("the round video recorder's pause")
 
+    // The record button's two sends of a round video: its locked send button and its release. Each
+    // hands the recorder state 1 through the entry the chat implements, after which the chat bar
+    // lets go of the recording, so a question in the chat alone leaves nothing to send from. The
+    // question goes in front of those calls, where Telegram's own paid-message question stands.
+    val entryParams = video.parameterTypes.map { it.toString() }
+    val entry = videoClass.interfaces.flatMap { iface ->
+        tgClassDefByOrNull(iface)?.methods?.filter { m ->
+            m.name == video.name && m.returnType == "V" && m.parameterTypes.map { it.toString() } == entryParams
+        } ?: emptyList()
+    }.controlSingle("the round video recorder's entry the chat bar calls")
+    val entryRef = signature(entry)
+    val touches = mutableListOf<Triple<String, String, List<Int>>>()
+    forEachClassMentioning(Mention.reference(entryRef)) { cls ->
+        if (cls.origType.startsWith("Lapp/hushtelegram/")) return@forEachClassMentioning
+        cls.methods.forEach { m ->
+            if (m.implementation == null || AccessFlags.STATIC.isSet(m.accessFlags)) return@forEach
+            if (m.origName != "onTouchEvent" || m.origReturnType != "Z" || m.origParameterTypes != listOf(MOTION_EVENT)) return@forEach
+            val taps = videoTapSites(m, entryRef)
+            if (taps.isNotEmpty()) touches += Triple(cls.type, signature(m), taps)
+        }
+    }
+    val (touchType, touchWanted, tapIndices) = touches.controlSingle("the record button's touch handler")
+    controlShape(tapIndices.size == 2, "the record button no longer sends a round video from both its locked send button and a release")
+    val videoTouch = tgMutableClassDefBy(touchType).methods.single { signature(it) == touchWanted }
+    val videoTaps = tapIndices.map { TapSite(it, videoTouch.freeLocalsAt(NAME, it, 1, highest = 255).single()) }
+
     // That method is also the chat bar's send, the one its send button runs: it sends the voice clip
     // or the round video waiting in its preview, each in a field of its own, and closes the preview.
     // Send from a question in front of a paused recording goes through it. The stubs that read the
@@ -434,6 +565,12 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
             "the chat bar's send no longer sends its paused $what")
         ref
     }
+    // How long the paused round video is: the newer recorder writes its recorded length there, and
+    // its send drops a clip shorter than it keeps, so that clip's question would send nothing.
+    val videoInfo = tgMutableClassDefBy(VIDEO_INFO)
+    controlShape(AccessFlags.PUBLIC.isSet(videoInfo.accessFlags) && videoInfo.fields.any {
+        it.origName == VIDEO_LENGTH && it.origType == "J" && AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags)
+    }, "a round video clip no longer says how long it is")
 
     // Where that send starts sending each clip: right after it tests the field it just read for
     // null. Its own send button runs it there too, which never reaches the end of a recording.
@@ -451,8 +588,39 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
             PreviewSite(at, paidPause.freeLocalsAt(NAME, at, 1, highest = 255).single(), hook, previewParams)
         }
 
+    // Where that send starts sending the text typed in the bar: right after its test that the text,
+    // checked against the account's length limit and trimmed, isn't empty. Everything before it
+    // only reads, so a question there leaves the bar as it was.
+    val textAt = textStarts(paidPause).controlSingle("the chat bar's send of a typed message")
+    controlShape(textAt != voicePreview.at && textAt != videoPreview.at, "the chat bar sends its typed text where it sends a clip")
+    for (register in barTop - 7 until barTop) {
+        controlShape(!writes(pauseBody[0], register) && barFlow.definitionReaches(0, textAt, register),
+            "the chat bar's send changes its arguments before it sends a typed message")
+    }
+    val text = PreviewSite(textAt, paidPause.freeLocalsAt(NAME, textAt, 1, highest = 255).single(), "text$suffix", previewParams)
+
+    // Telegram's join of a voice chat, which every Join button, link and banner goes through.
+    val (joinType, joinWanted) = joins.controlSingle("Telegram's join of a voice chat")
+    val joinOwner = tgMutableClassDefBy(joinType)
+    val join = joinOwner.methods.single { signature(it) == joinWanted }
+    controlShape(AccessFlags.PUBLIC.isSet(joinOwner.accessFlags) && join.controlCallable(true), "Telegram's join of a voice chat is inaccessible")
+    controlShape(join.implementation!!.registerCount - 7 >= 1, "Telegram's join of a voice chat has no local register to ask in")
+    controlShape(ControlFlow.of(join).normal.none { 0 in it }, "something jumps back to the start of Telegram's join of a voice chat")
+    controlShape(AccessFlags.PUBLIC.isSet(tgMutableClassDefBy(join.origParameterTypes[5]).accessFlags),
+        "the screen a voice chat is joined from is inaccessible")
+    val chatClass = tgMutableClassDefBy(CHAT)
+    controlShape(AccessFlags.PUBLIC.isSet(chatClass.accessFlags) && listOf("id" to "J", "broadcast" to "Z").all { (name, type) ->
+        chatClass.fields.any { it.origName == name && it.origType == type && AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags) }
+    }, "a chat no longer gives its id and whether it's a channel")
+    val serviceClass = tgMutableClassDefBy(VOIP_SERVICE)
+    controlShape(AccessFlags.PUBLIC.isSet(serviceClass.accessFlags) && serviceClass.methods.any {
+        it.origName == "getSharedInstance" && it.controlShape(listOf(), VOIP_SERVICE) && it.controlCallable(true)
+    }, "Telegram no longer says which call is going on")
+
     // The header menu's call item, and the profile's call button, each calling once.
-    val (headerType, headerWanted, headerCalls) = headers.controlSingle("the chat header's menu")
+    val menu = headers.controlSingle("the chat header's menu")
+    val (headerType, headerWanted, headerCalls) = if (menu.calls.isNotEmpty()) Triple(menu.type, menu.wanted, menu.calls)
+        else chooserClicks.filter { it.first in menu.made }.controlSingle("the chat header's call chooser")
     val header = tgMutableClassDefBy(headerType).methods.single { signature(it) == headerWanted }
     val headerCall = headerCalls.controlSingle("the chat header's call")
     val (profileType, profileWanted, profileCalls) = profiles.controlSingle("the profile's call button")
@@ -497,7 +665,90 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
 
     return SendConfirmSite(sticker, gif, voice, video, shape, recorder, videoPaused, pauseVideo,
         header, headerCall, profile, profileCall, startRef, own, stripSites, signature(paidPause), voiceClip, videoClip,
-        paidPause, voicePreview, videoPreview)
+        paidPause, voicePreview, videoPreview, text, join, videoTouch, videoTaps)
+}
+
+/**
+ * Where [method], a record button's touch handler, sends a round video: each call of the
+ * recorder's [entry] that only the instruction before it reaches, with a state every path sets to
+ * the literal 1, or to 1 on one path and Plus's stop-for-preview 3 on another. Plus picks between
+ * those two with its own preview switch and moves the pick into the state, so a plain move of a
+ * literal counts as that literal. Neither a start (state 0) nor a cancel (state 2) is one.
+ */
+internal fun videoTapSites(method: Method, entry: String): List<Int> {
+    val body = method.controlBody()
+    val flow = ControlFlow.of(method)
+    val into = Array(body.size) { mutableListOf<Int>() }
+    body.indices.forEach { from -> (flow.normal[from] + flow.exceptional[from]).forEach { into[it] += from } }
+
+    // The literals every definition of [register] reaching [at] loads, through plain moves, or null
+    // when one path loads something else or nothing.
+    fun literals(register: Int, at: Int, depth: Int = 0): Set<Int>? {
+        if (depth > 2 || into[at].isEmpty()) return null
+        val found = mutableSetOf<Int>()
+        val pending = ArrayDeque(into[at])
+        val seen = HashSet<Int>()
+        while (pending.isNotEmpty()) {
+            val i = pending.removeFirst()
+            if (!seen.add(i)) continue
+            val instruction = body[i]
+            if (!writes(instruction, register)) {
+                if (into[i].isEmpty()) return null
+                pending += into[i]
+                continue
+            }
+            when (instruction.opcode) {
+                Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST -> found += (instruction as NarrowLiteralInstruction).narrowLiteral
+                Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16 ->
+                    found += literals((instruction as TwoRegisterInstruction).registerB, i, depth + 1) ?: return null
+                else -> return null
+            }
+        }
+        return found
+    }
+
+    return body.indices.filter { at ->
+        val call = body[at] as? RegisterRangeInstruction
+        if (call == null || body[at].opcode != Opcode.INVOKE_INTERFACE_RANGE || body[at].controlRef() != entry) return@filter false
+        val states = literals(call.startRegister + 1, at) ?: return@filter false
+        into[at] == listOf(at - 1) && 1 in states && states.all { it == 1 || it == 3 }
+    }
+}
+
+/** Telegram's join of a voice chat: the chat, its invite hash, whether it starts one, a join-as flag, the window, the screen and the account. */
+private fun joinShape(params: List<String>) = params.size == 7 && params[0] == CHAT && params[1] == STRING &&
+    params[2] == "Z" && params[3] == BOOLEAN && params[4] == ACTIVITY && params[5].startsWith(FRAGMENT_PACKAGE) &&
+    params[6] == ACCOUNT_INSTANCE
+
+/**
+ * Where [method] goes on to send the text it holds: right after the `if-eqz` on that text's
+ * length, the first length it takes once it has checked the text against the account's length
+ * limit, where nothing but that test leads.
+ */
+internal fun textStarts(method: Method): List<Int> {
+    val body = method.controlBody()
+    val flow = ControlFlow.of(method)
+    val into = Array(body.size) { mutableListOf<Int>() }
+    body.indices.forEach { from -> (flow.normal[from] + flow.exceptional[from]).forEach { into[it] += from } }
+    return body.indices.filter { lengthCheck(body[it]) }.mapNotNull { check ->
+        val length = (check + 1 until body.size).firstOrNull { body[it].controlRef() == TEXT_LENGTH } ?: return@mapNotNull null
+        val result = body.getOrNull(length + 1)
+        val test = body.getOrNull(length + 2)
+        if (result?.opcode != Opcode.MOVE_RESULT || test?.opcode != Opcode.IF_EQZ) return@mapNotNull null
+        if (test.namedRegisters().first() != result.namedRegisters().first()) return@mapNotNull null
+        val at = length + 3
+        if (into[length + 1] != listOf(length) || into[length + 2] != listOf(length + 1)) return@mapNotNull null
+        at.takeIf { it < body.size && into[it] == listOf(it - 1) }
+    }
+}
+
+/** Whether [instruction] is the chat bar's check of a text against the account's length limit: static, an int, a long, a screen and the text. */
+private fun lengthCheck(instruction: Instruction): Boolean {
+    if (instruction.opcode != Opcode.INVOKE_STATIC && instruction.opcode != Opcode.INVOKE_STATIC_RANGE) return false
+    val call = instruction.call() ?: return false
+    val params = call.origParameterTypes
+    return call.origDefiningClass == ENTER_VIEW && call.origReturnType == "Z" && params.size == 4 && params[0] == "I" &&
+        params[1] == "J" && params[2].startsWith(FRAGMENT_PACKAGE) && params[3] == CHAR_SEQUENCE
 }
 
 /**
@@ -635,6 +886,11 @@ internal fun BytecodePatchContext.writeSendConfirmStubs(site: SendConfirmSite) {
             return-object v0
         """)
     }
+    writeStub(SEND_CONFIRM, "videoLength", 3, """
+        check-cast p0, $VIDEO_INFO
+        iget-wide v0, p0, $VIDEO_INFO->$VIDEO_LENGTH:J
+        return-wide v0
+    """)
     // Now, with sound, and with Telegram's own paid-message question free to ask, as the send button sends.
     // 13.2 takes the same five as sound, date, flag, stars and the question.
     val words = if (site.barSendMethod.origParameterTypes == BAR_SEND_R8) """
@@ -669,6 +925,37 @@ $words
         check-cast p0, $CALLBACK
         invoke-interface {p0, p1}, $CALLBACK->run($OBJECT)V
         return-void
+    """)
+    val joinParams = site.join.origParameterTypes
+    writeStub(SEND_CONFIRM, "resumeJoin", 7, """
+        check-cast p0, $CHAT
+        check-cast p1, $STRING
+        check-cast p3, $BOOLEAN
+        check-cast p4, $ACTIVITY
+        check-cast p5, ${joinParams[5]}
+        check-cast p6, $ACCOUNT_INSTANCE
+        invoke-static/range {p0 .. p6}, ${signature(site.join)}
+        return-void
+    """)
+    writeStub(SEND_CONFIRM, "ongoingCall", 1, """
+        invoke-static {}, $VOIP_SERVICE->getSharedInstance()$VOIP_SERVICE
+        move-result-object v0
+        if-eqz v0, :hush_none
+        const/4 v0, 0x1
+        return v0
+        :hush_none
+        const/4 v0, 0x0
+        return v0
+    """)
+    writeStub(SEND_CONFIRM, "chatId", 3, """
+        check-cast p0, $CHAT
+        iget-wide v0, p0, $CHAT->id:J
+        return-wide v0
+    """)
+    writeStub(SEND_CONFIRM, "channel", 2, """
+        check-cast p0, $CHAT
+        iget-boolean v0, p0, $CHAT->broadcast:Z
+        return v0
     """)
 }
 

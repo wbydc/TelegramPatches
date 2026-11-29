@@ -55,6 +55,8 @@ val hideFolderCountersPatch = bytecodePatch(
     execute {
         val counter = resolveHideFolderCounters()
         requireLaunchFolderRuntime()
+        requireTabIconsRuntime()
+        requireBottomTabsRuntime()
         // The folder at launch switch rides along while the catalog is held. A build without its shape
         // keeps the counters and leaves the switch out.
         val launch = resolveLaunchFolder()
@@ -155,6 +157,34 @@ val hideFolderCountersPatch = bytecodePatch(
             launch.apply()
             enableCapability("launchFolder")
             if (launch.refs!!.range != null) enableCapability("fitTabs")
+            // The tab icons ride on the same strip, where it makes a tab and where a tab takes a new title.
+            val icons = resolveTabIcons(launch.refs!!.tabs.substringBefore("->"))
+            val noIcons = icons.missing ?: try {
+                writeTabIconsStubs(icons)
+                null
+            } catch (failed: Exception) {
+                "the folder tab icons' stubs don't build (${failed.javaClass.simpleName}: ${failed.message})"
+            }
+            if (noIcons == null) {
+                icons.apply()
+                enableCapability("tabIcons")
+            } else {
+                patchLog.warning("Hide folder tab counters: $noIcons. The patch goes on without folder tab icons.")
+            }
+            // Moving the strip above the bottom bar rides on it too, and a chat list without the shape keeps it on top.
+            val bottom = resolveBottomTabs(launch.refs!!)
+            val notMoved = bottom.missing ?: try {
+                writeBottomTabsStubs(bottom.refs!!)
+                null
+            } catch (failed: Exception) {
+                "the moved folder tabs' stubs don't build (${failed.javaClass.simpleName}: ${failed.message})"
+            }
+            if (notMoved == null) {
+                bottom.apply()
+                enableCapability("bottomTabs")
+            } else {
+                patchLog.warning("Hide folder tab counters: $notMoved. The patch goes on without moving the folder tabs.")
+            }
             if (launch.refs!!.scrollTo == null) {
                 patchLog.warning("Hide folder tab counters: the folder tabs can't be scrolled. A picked folder past the screen's edge opens out of view.")
             }
@@ -210,19 +240,29 @@ val hideFolderCountersPatch = bytecodePatch(
         } else {
             patchLog.warning("Hide folder tab counters: $unhidden. The patch goes on without hiding chats.")
         }
-        // Moving All Chats goes last, since Hide All Chats hooks one of the same methods and would move the indices.
-        val place = resolveAllChatsPlace()
-        val unplaced = place.missing ?: try {
-            writeAllChatsPlaceStubs()
+        // The avatar size touches only the chat row's layout, so it stands alone: found, assembled on a
+        // copy, its stubs built, and only then Telegram's layout changed.
+        val unsized = try {
+            val avatar = resolveChatListAvatar()
+            avatar.apply(MutableMethod(ImmutableMethod.of(avatar.method)))
+            writeChatListAvatarStubs(avatar)
+            avatar.apply()
             null
         } catch (failed: Exception) {
-            "the All Chats place's stubs don't build (${failed.javaClass.simpleName}: ${failed.message})"
+            "the chat list's avatar size doesn't fit (${failed.javaClass.simpleName}: ${failed.message})"
         }
-        if (unplaced == null) {
-            place.apply()
-            enableCapability("allChatsPlace")
+        if (unsized == null) {
+            enableCapability("chatListAvatar")
         } else {
-            patchLog.warning("Hide folder tab counters: $unplaced. The patch goes on with All Chats first.")
+            patchLog.warning("Hide folder tab counters: $unsized. The patch goes on without Change avatar size.")
+        }
+        // Saved Messages on its media (#103) asks the extension at the chat list's two reads of View as Chats.
+        val (savedMedia, noSavedMedia) = resolveSavedMediaFirst()
+        if (savedMedia != null) {
+            savedMedia.apply()
+            enableCapability("savedMediaFirst")
+        } else {
+            patchLog.warning("Hide folder tab counters: $noSavedMedia. The patch goes on without Open Saved Messages on its media.")
         }
     }
 }

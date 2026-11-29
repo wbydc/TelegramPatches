@@ -10,11 +10,19 @@ public final class TLRPC {
 
     /** A group, as Telegram keeps a basic one. */
     public static class Chat {
+        public long id;
         public String title;
+        public String username;
+        public java.util.ArrayList<TL_username> usernames = new java.util.ArrayList<>();
+        public boolean broadcast;
+        public boolean megagroup;
     }
 
     /** A channel or supergroup. */
     public static class TL_channel extends Chat { }
+
+    /** A channel that banned you: Telegram sends its ID and title, and no public name. */
+    public static class TL_channelForbidden extends Chat { }
 
     public static class TL_boolTrue { }
 
@@ -37,6 +45,72 @@ public final class TLRPC {
 
     /** Leaving a channel, which a block on new chats lets through. */
     public static class TL_channels_leaveChannel { }
+
+    public static class InputChannel {
+        public long channel_id;
+        public long access_hash;
+    }
+
+    public static class TL_inputChannel extends InputChannel { }
+
+    /** Marks a channel or supergroup read up to max_id. */
+    public static class TL_channels_readHistory {
+        public InputChannel channel;
+        public int max_id;
+    }
+
+    /** Telegram declares every input peer's IDs on this one class. */
+    public static class InputPeer {
+        public long user_id;
+        public long chat_id;
+        public long channel_id;
+        public long access_hash;
+    }
+
+    public static class TL_inputPeerUser extends InputPeer { }
+
+    public static class TL_inputPeerChat extends InputPeer { }
+
+    public static class TL_inputPeerChannel extends InputPeer { }
+
+    /** Saved Messages, which names no one. */
+    public static class TL_inputPeerSelf extends InputPeer { }
+
+    /** Marks a private chat or basic group read up to max_id. */
+    public static class TL_messages_readHistory {
+        public InputPeer peer;
+        public int max_id;
+    }
+
+    /** Fetches posts' view counts; increment also counts a view on each. */
+    public static class TL_messages_getMessagesViews {
+        public InputPeer peer;
+        public boolean increment;
+    }
+
+    public static class TL_messages_sendMessage {
+        public InputPeer peer;
+        public String message;
+    }
+
+    public static class TL_messages_sendMedia {
+        public InputPeer peer;
+    }
+
+    public static class TL_inputEncryptedChat {
+        public int chat_id;
+        public long access_hash;
+    }
+
+    /** Marks a secret chat read up to max_date. */
+    public static class TL_messages_readEncryptedHistory {
+        public TL_inputEncryptedChat peer;
+        public int max_date;
+    }
+
+    public static class TL_messages_sendEncrypted {
+        public TL_inputEncryptedChat peer;
+    }
 
     public static class Peer {
         public long user_id;
@@ -117,10 +191,20 @@ public final class TLRPC {
     }
 
     /** The typing, recording or uploading status shown in a chat. */
-    public static class TL_messages_setTyping { }
+    public static class TL_messages_setTyping {
+        public InputPeer peer;
+        public SendMessageAction action;
+    }
+
+    /** Marks voice messages and mentions as played or seen, by message id alone. */
+    public static class TL_messages_readMessageContents {
+        public java.util.ArrayList<Integer> id = new java.util.ArrayList<>();
+    }
 
     /** The same status in a secret chat. */
-    public static class TL_messages_setEncryptedTyping { }
+    public static class TL_messages_setEncryptedTyping {
+        public TL_inputEncryptedChat peer;
+    }
 
     /** A person, with the fields Special contacts compares. */
     public static class User {

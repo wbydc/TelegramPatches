@@ -56,12 +56,16 @@ class MessageMenuFixtureTest {
         "Lorg/telegram/messenger/SendMessagesHelper;", "Lorg/telegram/messenger/AccountInstance;", "Lorg/telegram/tgnet/TLRPC\$Dialog;", "Lorg/telegram/tgnet/TLRPC\$Chat;",
         "Lorg/telegram/messenger/LocaleController;", "Lorg/telegram/messenger/R\$string;",
         "Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/messenger/ImageLocation;", "Lorg/telegram/messenger/NotificationCenter;",
+        "Lorg/telegram/tgnet/TLRPC\$DocumentAttribute;", "Lorg/telegram/tgnet/TLRPC\$TL_documentAttributeVideo;",
+        "Lorg/telegram/tgnet/TLRPC\$TL_documentAttributeAudio;", "Lorg/telegram/tgnet/TLRPC\$TL_documentAttributeFilename;",
     )
 
     private fun Instruction.shape() = listOf(opcode, namedRegisters(), origRef())
     private fun signature(m: Method) = "${m.definingClass}->${m.name}(${m.parameterTypes.joinToString("")})${m.returnType}"
 
-    internal fun hosts(build: File): List<ClassDef> = baseHosts(build).let { it + selectBetweenHosts(build, it) }
+    internal fun hosts(build: File): List<ClassDef> = baseHosts(build).let { it + selectBetweenHosts(build, it) }.let { it + hideForMeHosts(build, it) }
+        .let { it + sharedMediaSelectAllHosts(build, it) }.let { it + alsoDeleteHosts(build, it) }.let { it + photoEditHosts(build, it) }
+        .let { it + linkPreviewHosts(build, it) }
 
     private fun baseHosts(build: File): List<ClassDef> {
         val found = FixtureDex.classesWhere(build, { true }) { m ->
@@ -70,7 +74,7 @@ class MessageMenuFixtureTest {
                 AccessFlags.STATIC.isSet(m.accessFlags) && params == listOf("I", "I", list, list) && m.origReturnType == "V" ||
                 // 13.2's label helper also takes the icon and returns it boxed.
                 AccessFlags.STATIC.isSet(m.accessFlags) && params == listOf("I", list, "I", list, "I") && m.origReturnType == "Ljava/lang/Integer;" ||
-                m.origName == "getParentActivity" && params.isEmpty() || m.isSelectionCanCopy() || m.isStorySaveMenu() || m.isScreenshotSlice() ||
+                m.origName == "getParentActivity" && params.isEmpty() || m.isSelectionCanCopy() || m.isScreenshotSlice() || m.isLinkPreviewMenu() ||
                 m.controlBody().map { it.controlRef() }.let { IS_PREMIUM in it && FORWARDS in it && NAME_HIDE in it }
         }
         return (FixtureDex.classes(build, fixed).values + found).distinctBy { it.type }.map(ImmutableClassDef::of)
@@ -81,11 +85,14 @@ class MessageMenuFixtureTest {
             val name = build.name
             val context = PatchContexts.of(ExtensionDex.classes() + hosts(build))
             val site = context.resolveMessageMenu()
-            assertEquals("$name: Forward is option 2", 2, site.forwardOption)
+            // Plus Messenger gives Forward its own number, 150.
+            assertEquals("$name: Forward's option", if (name.startsWith("plus-")) 150 else 2, site.forwardOption)
             assertEquals("$name: articles are type 36", 36, site.article)
             val oldFill = ImmutableMethod.of(site.fill)
             val oldChoose = ImmutableMethod.of(site.choose)
             assertEquals(emptyList<String>(), PatchLogCapture.warnings { messageMenuPatch.execute(context) })
+            assertEquals("$name: the timed viewer's hook went in", 1, context.tgMutableClassDefBy(SECRET_VIEWER).methods
+                .count { m -> m.controlBody().any { it.controlRef() == SCREENSHOTS_TIMED } })
 
             // The builder: the call sits where its one return was, and every branch to that return lands on the call.
             val before = oldFill.controlBody()
@@ -125,7 +132,7 @@ class MessageMenuFixtureTest {
             assertEquals("$name: sender hidden", 1, (stub("send")[3] as NarrowLiteralInstruction).narrowLiteral)
             assertTrue("$name: forward sends through the helper", site.forward.controlBody().any { it.controlRef() == FORWARD_SEND })
             assertTrue("$name: the chat's activity", stub("activity").any { it.controlRef()?.contains("->getParentActivity()Landroid/app/Activity;") == true })
-            assertEquals(2, (stub("forwardOption").first() as NarrowLiteralInstruction).narrowLiteral)
+            assertEquals(site.forwardOption, (stub("forwardOption").first() as NarrowLiteralInstruction).narrowLiteral)
             assertEquals(36, (stub("article").first() as NarrowLiteralInstruction).narrowLiteral)
             assertEquals("Lorg/telegram/messenger/R\$drawable;->msg_retry:I", stub("repeatIcon").first().controlRef())
             assertEquals("Lorg/telegram/messenger/R\$drawable;->msg_copy:I", stub("copyIcon").first().controlRef())
@@ -187,7 +194,30 @@ class MessageMenuFixtureTest {
                 assertEquals("$name: the stub's authority", site.authority, stub("uri").first().controlString())
             }
             assertTrue("$name: Telegram's downloaded copy", stub("photoFile").any { it.controlRef() == "Lorg/telegram/messenger/FileLoader;->getPathToMessage(Lorg/telegram/tgnet/TLRPC\$Message;)Ljava/io/File;" })
+            val photoFile = stub("photoFile").mapNotNull { it.controlRef() }
+            assertTrue("$name: a video's chosen quality is looked for first: $photoFile",
+                photoFile.indexOf("Lorg/telegram/messenger/FileLoader;->getPathToAttach(Lorg/telegram/tgnet/TLObject;Z)Ljava/io/File;") in
+                    0 until photoFile.indexOf("Lorg/telegram/messenger/FileLoader;->getPathToMessage(Lorg/telegram/tgnet/TLRPC\$Message;)Ljava/io/File;"))
             assertTrue("$name: no photo behind the age filter", stub("photo").any { it.controlRef() == "Lorg/telegram/messenger/MessageObject;->isHiddenSensitive()Z" })
+            // Message details: the file's type, name, picture size and length, each from Telegram's own field.
+            val document = "Lorg/telegram/tgnet/TLRPC\$Document;"
+            val attribute = "Lorg/telegram/tgnet/TLRPC\$DocumentAttribute;"
+            val tl = "Lorg/telegram/tgnet/TLRPC\$TL_documentAttribute"
+            fun reads(n: String) = stub(n).mapNotNull { it.controlRef() }
+            assertEquals("$name: MIME type", listOf("Lorg/telegram/messenger/MessageObject;->getDocument()$document", "$document->mime_type:Ljava/lang/String;"),
+                reads("mime").drop(1))
+            assertEquals("$name: the file's attributes", "$document->attributes:Ljava/util/ArrayList;", reads("attributes").last())
+            assertEquals("$name: a video, a song or voice message, a file name", listOf("${tl}Video;", "${tl}Audio;", "${tl}Filename;"),
+                stub("attributeKind").filter { it.opcode == Opcode.INSTANCE_OF }.map { it.controlRef() })
+            assertEquals("$name: the numbers MessageMenu reads", listOf(1, 2, 3, 0),
+                stub("attributeKind").filter { it.opcode == Opcode.CONST_4 }.map { (it as NarrowLiteralInstruction).narrowLiteral })
+            assertEquals(listOf(attribute, "$attribute->w:I"), reads("attributeWidth"))
+            assertEquals(listOf(attribute, "$attribute->h:I"), reads("attributeHeight"))
+            assertEquals(listOf(attribute, "$attribute->duration:D"), reads("attributeDuration"))
+            assertEquals(Opcode.RETURN_WIDE, stub("attributeDuration").last().opcode)
+            assertEquals(listOf(attribute, "$attribute->file_name:Ljava/lang/String;"), reads("attributeName"))
+            assertEquals(listOf("Lorg/telegram/tgnet/TLRPC\$PhotoSize;", "Lorg/telegram/tgnet/TLRPC\$PhotoSize;->w:I"), reads("photoWidth"))
+            assertEquals(listOf("Lorg/telegram/tgnet/TLRPC\$PhotoSize;", "Lorg/telegram/tgnet/TLRPC\$PhotoSize;->h:I"), reads("photoHeight"))
             assertTrue("$name: secret chats refused", stub("canSend").any { it.controlRef() == "Lorg/telegram/messenger/DialogObject;->isEncryptedDialog(J)Z" })
             assertTrue("$name: the chat's own send rights", stub("canSend").any { it.controlRef()?.endsWith("->canSendMessages(Lorg/telegram/tgnet/TLRPC\$Chat;)Z") == true })
             assertTrue("$name: paid media refused", stub("blocked").any { it.controlRef() == "Lorg/telegram/tgnet/TLRPC\$TL_messageMediaPaidMedia;" })

@@ -54,18 +54,22 @@ val keepVideosMutedPatch = bytecodePatch(
     default = true,
 ) {
     category("Playback")
-    dependsOn(settingsPatch, telegramExtensionPatch)
+    dependsOn(settingsPatch, telegramExtensionPatch, externalVideoManifestPatch)
     compatibleWith(*AppCompatibilities.telegram())
     execute {
         val site = resolveKeepVideosMuted()
         val turn = resolveFullScreenTurn()
         val upright = resolveVideoUpright(turn)
         val sound = resolveVideoSound()
+        val tracks = resolveVideoTracks()
+        requireExternalVideoRuntime()
+        val external = resolveExternalVideo()
         // Assembled on a copy first, so a refusal leaves the app untouched.
         site.replace(MutableMethod(ImmutableMethod.of(site.dispatch)))
         turn.rehearse()
         upright.rehearse(this)
         sound.rehearse(this)
+        tracks.rehearse(this)
         writeStub(VOLUME_KEYS, "stockChatTakesKey", 1, """
             check-cast p0, ${site.handler.definingClass}
             invoke-virtual {p0}, ${site.handler}
@@ -91,6 +95,20 @@ val keepVideosMutedPatch = bytecodePatch(
             enableCapability("videoStartsSilent")
         } else {
             patchLog.warning("Keep videos muted on volume keys: ${sound.missing}. The patch goes on without the switch that starts videos without sound.")
+        }
+        if (tracks.missing == null) {
+            tracks.apply(this)
+            enableCapability("videoTracks")
+        } else {
+            patchLog.warning("Keep videos muted on volume keys: ${tracks.missing}. The patch goes on without the audio and subtitle track choice.")
+        }
+        // Last: it goes in at the top of a method the edits above may also reach further down.
+        if (external.missing == null) {
+            writeExternalVideoStubs(external.refs!!)
+            external.apply()
+            enableCapability("externalPlayer")
+        } else {
+            patchLog.warning("Keep videos muted on volume keys: ${external.missing}. The patch goes on without opening videos in another app.")
         }
     }
 }

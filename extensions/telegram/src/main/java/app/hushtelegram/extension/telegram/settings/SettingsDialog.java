@@ -42,6 +42,8 @@ import androidx.annotation.Nullable;
 import app.hushtelegram.extension.shared.L10n;
 import app.hushtelegram.extension.shared.Logger;
 import app.hushtelegram.extension.shared.ui.ShimmerTitle;
+import app.hushtelegram.extension.telegram.misc.MainTabs;
+import app.hushtelegram.extension.telegram.misc.TranslateBar;
 
 /**
  * The HushTelegram screen: a full screen, black dialog with a title bar and the preference list.
@@ -200,9 +202,15 @@ public final class SettingsDialog extends DialogFragment {
         pageTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
         pageTitle.setMaxLines(1);
-        pageTitle.setAutoSizeTextTypeUniformWithConfiguration(12, 22, 1, TypedValue.COMPLEX_UNIT_SP);
         pageTitle.setAccessibilityHeading(true);
         pageTitle.setPaddingRelative(dp(8), dp(8), dp(8), dp(8));
+        // Autosize shrinks a long title only after its height is measured, so the bar kept a shrunk
+        // title's height once "HushTelegram" came back at full size, and the list under it moved.
+        // The title keeps the height of one full-size line, with a shrunk one centred in it.
+        pageTitle.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        pageTitle.setMinHeight(pageTitle.getMeasuredHeight());
+        pageTitle.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        pageTitle.setAutoSizeTextTypeUniformWithConfiguration(12, 22, 1, TypedValue.COMPLEX_UNIT_SP);
 
         pauseAction = new Button(getContext());
         pauseAction.setTag(PAUSE_ACTION);
@@ -418,6 +426,13 @@ public final class SettingsDialog extends DialogFragment {
     public void onStart() {
         super.onStart();
         SettingsEntry.onDialogShown(getActivity());
+    }
+
+    @Override
+    public void onDismiss(android.content.DialogInterface dialog) {
+        super.onDismiss(dialog);
+        TranslateBar.settingsClosed();
+        MainTabs.settingsClosed();
     }
 
     @Override

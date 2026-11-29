@@ -16,7 +16,9 @@ import app.morphe.patches.telegram.misc.extension.PatchLogCapture
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.patches.telegram.misc.localcontrols.controlBody
 import app.morphe.patches.telegram.misc.localcontrols.controlRef
+import app.morphe.util.ControlFlow
 import app.morphe.util.namedRegisters
+import app.morphe.util.writesReaching
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -49,7 +51,8 @@ import app.morphe.util.names.tgMutableClassDefBy
 class ChatTypeFoldersFixtureTest {
     private val hosts = setOf(MESSAGES_CONTROLLER, LOCAL_FILTER, USER_CONFIG, CONNECTIONS, SERVER_FILTER, NEW_FILTER, TITLE,
         UPDATE_FILTER, UPDATE_ORDER, STORAGE, NOTIFICATIONS, "Lorg/telegram/messenger/support/LongSparseIntArray;",
-        REQUEST_DELEGATE, TL_ERROR, GET_FILTERS, SERVER_FILTERS)
+        REQUEST_DELEGATE, TL_ERROR, GET_FILTERS, SERVER_FILTERS, CHAT, DIALOG, "Lorg/telegram/tgnet/TLRPC\$InputPeer;",
+        "Lorg/telegram/tgnet/TLRPC\$TL_chatAdminRights;")
     private val stubs = listOf("selectedAccount", "signedIn", "userId", "foldersLoaded", "folderCount", "folderId",
         "folderFlags", "folderName", "folderChanges", "folderColor", "folderLimit", "requestDelegate", "errorText",
         "serverFolderColor", "createFolder", "addFolder", "deleteFolder", "dropFolder", "sendFolderOrder", "fetchFolders",
@@ -93,7 +96,7 @@ class ChatTypeFoldersFixtureTest {
      * Each of those is checked against Telegram's own post of that lambda with that case, and the case
      * against the storage's own [internal] save or delete.
      */
-    private fun BytecodePatchContext.storageRefs(name: String, stub: String, kept: String, internal: List<String>,
+    private fun BytecodePatchContext.storageRefs(name: String, stub: String, kept: String, internal: Set<List<String>>,
         storage: Int, folder: Int, savers: List<ClassDef>): List<String> {
         val body = stub(stub)
         if (tgMutableClassDefBy(STORAGE).methods.any { it.origString() == kept }) {
@@ -106,11 +109,14 @@ class ChatTypeFoldersFixtureTest {
         assertEquals("$name: $stub lambda", Opcode.NEW_INSTANCE, body[read + 1].opcode)
         val lambda = ((body[read + 1] as ReferenceInstruction).reference as TypeReference).type
         val made = (body[read + 1] as OneRegisterInstruction).registerA
-        val key = (body[read + 2] as NarrowLiteralInstruction).narrowLiteral
-        val keyRegister = (body[read + 2] as OneRegisterInstruction).registerA
-        val init = body[read + 3].call()!!
-        val passed = body[read + 3].namedRegisters()
-        val posted = body[read + 4]
+        val (call, copies, literals) = checkNotNull(posting(body, read)) { "$name: $stub has no lambda constructor" }
+        val init = body[call].call()!!
+        val passed = body[call].namedRegisters().map { copies[it] ?: it }
+        val ints = init.parameterTypes.map { it.toString() }
+        assertEquals("$name: $stub takes one case", 1, ints.count { it == "I" })
+        val keyAt = ints.indexOf("I") + 1
+        val key = checkNotNull(literals[passed[keyAt]]) { "$name: $stub case isn't a literal" }
+        val posted = body[call + 1]
         assertEquals("$name: $stub init", lambda, init.definingClass)
         assertEquals("$name: $stub init", made, passed.first())
         assertEquals("$name: $stub post", listOf(queue.registerA, made), posted.namedRegisters())
@@ -119,17 +125,18 @@ class ChatTypeFoldersFixtureTest {
         val telegram = savers.flatMap { it.methods }.flatMap { m ->
             val b = m.controlBody()
             b.indices.filter { b[it].readsStorageQueue() &&
-                ((b.getOrNull(it + 1) as? ReferenceInstruction)?.reference as? TypeReference)?.type == lambda }.map { b to it }
+                ((b.getOrNull(it + 1) as? ReferenceInstruction)?.reference as? TypeReference)?.type == lambda }.map { Triple(m, b, it) }
         }
-        assertTrue("$name: $stub posts what Telegram posts", telegram.any { (b, at) ->
-            val call = (at + 2..minOf(at + 4, b.lastIndex)).firstOrNull { b[it].opcode == Opcode.INVOKE_DIRECT } ?: return@any false
-            val args = b[call].namedRegisters()
-            val constants = (at + 2 until call).mapNotNull { i ->
-                (b[i] as? NarrowLiteralInstruction)?.let { (b[i] as OneRegisterInstruction).registerA to it.narrowLiteral }
-            }.toMap()
-            b[call].call().toString() == init.toString() && b.getOrNull(call + 1)?.call().toString() == posted.call().toString() &&
+        assertTrue("$name: $stub posts what Telegram posts", telegram.any { (m, b, at) ->
+            val (theirCall, theirCopies, theirLiterals) = posting(b, at) ?: return@any false
+            val args = b[theirCall].namedRegisters().map { theirCopies[it] ?: it }
+            // 13.3.1 loads the case once, further up, and reuses it: the one constant every path brings counts too.
+            val theirKey = theirLiterals[args[keyAt]] ?: ControlFlow.of(m).writesReaching(theirCall, b[theirCall].namedRegisters()[keyAt])
+                .map { w -> b.getOrNull(w)?.takeIf { it.opcode in CONSTANTS }?.let { (it as NarrowLiteralInstruction).narrowLiteral } }
+                .distinct().singleOrNull()
+            b[theirCall].call().toString() == init.toString() && b.getOrNull(theirCall + 1)?.call().toString() == posted.call().toString() &&
                 args.size == passed.size && args.indices.all { n -> (args[n] == (b[at] as TwoRegisterInstruction).registerB) == (passed[n] == storage) } &&
-                constants[args[passed.indexOf(keyRegister)]] == key
+                theirKey == key
         })
         // The folder goes in at the one object place left.
         val objects = init.parameterTypes.indices.filter { init.parameterTypes[it].startsWith("L") && passed[it + 1] != storage }
@@ -143,16 +150,83 @@ class ChatTypeFoldersFixtureTest {
             ?.takeIf { it.definingClass == lambda }
         val case = if (own == null) opened else lambdaClass.methods.single { it.name == own.name && it.parameterTypes.isEmpty() }.controlBody().take(12)
         assertTrue("$name: $stub case $key", case.any { c ->
-            c.call()?.let { it.origDefiningClass == STORAGE && it.origParameterTypes == internal } == true })
-        return listOf(read, read + 1, read + 3, read + 4).map { body[it].controlRef()!! }
+            c.call()?.let { it.origDefiningClass == STORAGE && it.origParameterTypes in internal } == true })
+        return listOf(read, read + 1, call, call + 1).map { body[it].controlRef()!! }
     }
+
+    /**
+     * Where the storage queue post read at [read] calls its lambda's constructor, with what each register
+     * filled on the way holds: the register a move copied, or a literal. Plus copies the arguments into a
+     * range first, so its constructor comes up to six on, and a stub filling five roles there comes seven on.
+     */
+    private fun posting(body: List<Instruction>, read: Int): Triple<Int, Map<Int, Int>, Map<Int, Int>>? {
+        val call = (read + 2..minOf(read + 8, body.lastIndex)).firstOrNull {
+            body[it].opcode == Opcode.INVOKE_DIRECT || body[it].opcode == Opcode.INVOKE_DIRECT_RANGE } ?: return null
+        val copies = mutableMapOf<Int, Int>()
+        val literals = mutableMapOf<Int, Int>()
+        for (i in read + 2 until call) {
+            val filled = body[i]
+            if (filled is NarrowLiteralInstruction) literals[(filled as OneRegisterInstruction).registerA] = filled.narrowLiteral
+            else if (filled.opcode in MOVES) (filled as TwoRegisterInstruction).let { copies[it.registerA] = copies[it.registerB] ?: it.registerB }
+        }
+        return Triple(call, copies, literals)
+    }
+
+    private val MOVES = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16, Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16)
+    private val CONSTANTS = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST)
+
+    /** The storage's internal save, with Plus's second flag or without. */
+    private val SAVE_INTERNAL = setOf(listOf(LOCAL_FILTER, "Z"), listOf(LOCAL_FILTER, "Z", "Z"))
 
     private fun ClassDef.method(name: String) = methods.single { it.origName == name }
     private fun BytecodePatchContext.method(name: String) = tgMutableClassDefBy(CHAT_TYPE_FOLDERS).method(name)
     private fun BytecodePatchContext.stub(name: String) = method(name).controlBody()
     private fun List<Instruction>.refs() = mapNotNull { it.controlRef() }
-    private fun BytecodePatchContext.status() =
-        (tgMutableClassDefBy(SETTINGS_STATUS).method("chatTypeFolders").controlBody().first() as WideLiteralInstruction).wideLiteral
+    private fun BytecodePatchContext.status(name: String = "chatTypeFolders") =
+        (tgMutableClassDefBy(SETTINGS_STATUS).method(name).controlBody().first() as WideLiteralInstruction).wideLiteral
+    private fun BytecodePatchContext.admin(name: String) = tgMutableClassDefBy(ADMIN_FOLDER).method(name)
+
+    /** The Admin folder's stubs: Telegram's loaded chats, your role in each, a folder's chats, its save and reload. */
+    private fun BytecodePatchContext.assertAdminFolder(name: String) {
+        val allDialogs = "$MESSAGES_CONTROLLER->allDialogs:Ljava/util/ArrayList;"
+        fun refs(stub: String) = admin(stub).controlBody().refs()
+        assertEquals("$name: dialogCount", listOf(CONTROLLER_INSTANCE, allDialogs, size), refs("dialogCount"))
+        assertEquals("$name: dialogId", listOf(CONTROLLER_INSTANCE, allDialogs, get, DIALOG, "$DIALOG->id:J"), refs("dialogId"))
+        // The chat by its id, which is the dialog id turned positive, then whether you left, made it or have rights there.
+        val role = admin("chatRole").controlBody()
+        assertEquals("$name: chatRole", listOf(CONTROLLER_INSTANCE, "Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;",
+            "$MESSAGES_CONTROLLER->getChat(Ljava/lang/Long;)$CHAT", "$CHAT->left:Z", "$CHAT->deactivated:Z", "$CHAT->monoforum:Z",
+            "$CHAT->creator:Z", "$CHAT->admin_rights:Lorg/telegram/tgnet/TLRPC\$TL_chatAdminRights;"), role.refs())
+        val negate = role.single { it.opcode == Opcode.NEG_LONG } as TwoRegisterInstruction
+        // The id is a long, so it takes the last two registers.
+        assertEquals("$name: chatRole id", admin("chatRole").implementation!!.registerCount - 2, negate.registerB)
+        assertEquals("$name: chatLimit", listOf(CONTROLLER_INSTANCE, USER_CONFIG_INSTANCE, IS_PREMIUM,
+            "$MESSAGES_CONTROLLER->dialogFiltersChatsLimitPremium:I", "$MESSAGES_CONTROLLER->dialogFiltersChatsLimitDefault:I"),
+            refs("chatLimit"))
+        assertEquals("$name: folderChats", listOf(CONTROLLER_INSTANCE, FILTERS_BY_ID, sparseGet, LOCAL_FILTER, LOCAL_ALWAYS),
+            refs("folderChats"))
+        // Each chat goes in as Telegram's input peer for it, then the update goes out with the reply handed in.
+        val save = admin("saveAdminFolder")
+        val body = save.controlBody()
+        assertEquals("$name: saveAdminFolder", listOf(NEW_FILTER, NEW_FILTER_INIT, FILTER_ID, TITLE, "$TITLE-><init>()V",
+            TITLE_TEXT, FILTER_TITLE, "$SERVER_FILTER->include_peers:Ljava/util/ArrayList;", CONTROLLER_INSTANCE,
+            "$MESSAGES_CONTROLLER->getInputPeer(J)Lorg/telegram/tgnet/TLRPC\$InputPeer;", "Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            UPDATE_FILTER, UPDATE_INIT, UPDATE_ID, UPDATE_FLAGS, UPDATE_FLAGS, UPDATE_FILTER_FIELD, CONNECTIONS_INSTANCE,
+            REQUEST_DELEGATE, SEND_REQUEST), body.refs())
+        val read = body.single { it.opcode == Opcode.AGET_WIDE } as com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
+        assertEquals("$name: saveAdminFolder chats", save.param(3), read.registerB)
+        assertEquals("$name: saveAdminFolder callback", save.param(4), body.single { it.controlRef() == SEND_REQUEST }.namedRegisters()[2])
+        // The Play build's reload takes a callback type R8 merged into a class the name table doesn't cover.
+        val reload = tgMutableClassDefBy(MESSAGES_CONTROLLER).methods.single { it.origName == "loadRemoteFilters" &&
+            it.parameterTypes.size == 2 && it.parameterTypes[0].toString() == "Z" }.origString()
+        assertEquals("$name: reloadFolders", listOf(CONTROLLER_INSTANCE, reload), refs("reloadFolders"))
+        for (stub in ADMIN_STUBS) {
+            val method = admin(stub)
+            for (instruction in method.controlBody()) {
+                assertTrue("$name: $stub ${instruction.opcode}", instruction.namedRegisters().all { it < method.implementation!!.registerCount })
+            }
+        }
+    }
 
     /** The register each parameter arrives in; none of these stubs takes a long. */
     private fun Method.param(index: Int) = implementation!!.registerCount - parameters.size + index
@@ -243,7 +317,7 @@ class ChatTypeFoldersFixtureTest {
 
             val posters = savers(build)
             val add = context.stub("addFolder").refs()
-            val saved = context.storageRefs(name, "addFolder", SAVE_FILTER, listOf(LOCAL_FILTER, "Z"), 1, 0, posters)
+            val saved = context.storageRefs(name, "addFolder", SAVE_FILTER, SAVE_INTERNAL, 1, 0, posters)
             assertEquals(listOf(LOCAL_FILTER, LOCAL_INIT, LOCAL_ID, LOCAL_NAME, LOCAL_FLAGS, LOCAL_COLOR, LOCAL_UNREAD,
                 LOCAL_PENDING_UNREAD, CONTROLLER_INSTANCE, ADD_FILTER, STORAGE_INSTANCE) + saved + listOf(NOTIFICATIONS_INSTANCE,
                 FILTERS_UPDATED, "[Ljava/lang/Object;"), add.dropLast(1))
@@ -264,25 +338,22 @@ class ChatTypeFoldersFixtureTest {
             assertTrue(name, delete.none { it.controlRef() == UPDATE_FILTER_FIELD })
 
             assertEquals(listOf(CONTROLLER_INSTANCE, FILTERS_BY_ID, sparseGet, LOCAL_FILTER, REMOVE_FILTER, STORAGE_INSTANCE) +
-                context.storageRefs(name, "dropFolder", DELETE_FILTER, listOf(LOCAL_FILTER), 0, 1, posters),
+                context.storageRefs(name, "dropFolder", DELETE_FILTER, setOf(listOf(LOCAL_FILTER)), 0, 1, posters),
                 context.stub("dropFolder").refs())
             context.assertParams(name, "dropFolder", listOf(CONTROLLER_INSTANCE to 0, STORAGE_INSTANCE to 0))
             assertEquals(name, context.method("dropFolder").param(1),
                 context.stub("dropFolder").single { it.controlRef() == sparseGet }.namedRegisters()[1])
 
-            // Every folder id in the list, All chats too, goes into the order request, which the extension
-            // sees right before it is sent, so a moved All Chats can go out first.
+            // Every folder id in the list, All chats too, goes into the order request.
             val order = context.stub("sendFolderOrder")
-            val outgoing = "$CHAT_TYPE_FOLDERS->outgoingOrder(Ljava/lang/Object;)V"
             assertEquals(listOf(UPDATE_ORDER, ORDER_INIT, ORDER_IDS, CONTROLLER_INSTANCE, FILTERS, size,
                 get, LOCAL_FILTER, LOCAL_ID, "Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;",
-                "Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z", outgoing, CONNECTIONS_INSTANCE, REQUEST_DELEGATE, SEND_REQUEST),
+                "Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z", CONNECTIONS_INSTANCE, REQUEST_DELEGATE, SEND_REQUEST),
                 order.refs())
             context.assertParams(name, "sendFolderOrder", listOf(CONTROLLER_INSTANCE to 0, CONNECTIONS_INSTANCE to 0))
             context.assertSentWith(name, "sendFolderOrder", 1)
             val request = order.first { it.controlRef() == UPDATE_ORDER }.namedRegisters().first()
             assertEquals(name, request, order.single { it.controlRef() == SEND_REQUEST }.namedRegisters()[1])
-            assertEquals(name, listOf(request), order.single { it.controlRef() == outgoing }.namedRegisters())
             assertEquals(name, order.single { it.controlRef() == ORDER_IDS }.namedRegisters()[0],
                 order.single { it.controlRef() == "Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z" }.namedRegisters()[0])
             assertTrue(name, order.any { it.opcode == Opcode.GOTO } && order.any { it.opcode == Opcode.IF_GE })
@@ -298,7 +369,7 @@ class ChatTypeFoldersFixtureTest {
             val recolor = context.stub("setFolderColor").refs()
             val folder = context.stub("setFolderColor").single { it.controlRef() == LOCAL_FILTER }.namedRegisters().single()
             assertEquals(listOf(CONTROLLER_INSTANCE, FILTERS_BY_ID, sparseGet, LOCAL_FILTER, LOCAL_COLOR, STORAGE_INSTANCE) +
-                context.storageRefs(name, "setFolderColor", SAVE_FILTER, listOf(LOCAL_FILTER, "Z"), 1, folder, posters) +
+                context.storageRefs(name, "setFolderColor", SAVE_FILTER, SAVE_INTERNAL, 1, folder, posters) +
                 listOf(NOTIFICATIONS_INSTANCE, FILTERS_UPDATED, "[Ljava/lang/Object;"), recolor.dropLast(1))
             assertEquals(name, post, recolor.last())
             context.assertParams(name, "setFolderColor", listOf(CONTROLLER_INSTANCE to 0, LOCAL_COLOR to 2,
@@ -317,7 +388,24 @@ class ChatTypeFoldersFixtureTest {
                 }
             }
             assertEquals(1L, context.status())
+            context.assertAdminFolder(name)
+            assertEquals(name, 1L, context.status("adminFolder"))
         }
+    }
+
+    @Test fun `a build the Admin folder doesn't fit keeps Folders by chat type and says why`() {
+        val build = Fixtures.declaredBuilds().first()
+        val context = context(build)
+        val reload = context.tgMutableClassDefBy(MESSAGES_CONTROLLER).methods.single {
+            it.origName == "loadRemoteFilters" && it.origParameterTypes.size == 2
+        }
+        reload.accessFlags = reload.accessFlags and AccessFlags.PUBLIC.value.inv() or AccessFlags.PRIVATE.value
+        val untouched = ADMIN_STUBS.associateWith { stub -> context.admin(stub).controlBody().map { it.opcode } }
+        val warnings = PatchLogCapture.warnings { chatTypeFoldersPatch.execute(context) }
+        assertTrue(warnings.toString(), warnings.single().contains("loadRemoteFilters") && warnings.single().contains("without the Admin folder"))
+        assertEquals(1L, context.status())
+        assertEquals(0L, context.status("adminFolder"))
+        assertEquals(untouched, ADMIN_STUBS.associateWith { stub -> context.admin(stub).controlBody().map { it.opcode } })
     }
 
     /** Makes the bots bit something else, wherever this build keeps its starting value. */
@@ -383,5 +471,8 @@ class ChatTypeFoldersFixtureTest {
 
     private companion object {
         val saverCache = mutableMapOf<String, List<ClassDef>>()
+        const val CHAT = "Lorg/telegram/tgnet/TLRPC\$Chat;"
+        const val DIALOG = "Lorg/telegram/tgnet/TLRPC\$Dialog;"
+        val ADMIN_STUBS = listOf("dialogCount", "dialogId", "chatRole", "chatLimit", "folderChats", "saveAdminFolder", "reloadFolders")
     }
 }

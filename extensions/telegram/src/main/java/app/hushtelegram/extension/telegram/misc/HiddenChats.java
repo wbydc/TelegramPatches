@@ -61,7 +61,7 @@ public final class HiddenChats {
     /** What the report counts each hidden chat an unread count skipped as. */
     static final String UNCOUNTED = "unread count skipped a hidden chat";
 
-    private static final String PREFS = "hushtelegram_hidden_chats";
+    static final String PREFS = "hushtelegram_hidden_chats";
 
     static Function<Context, SharedPreferences> store = context -> context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 
@@ -112,6 +112,8 @@ public final class HiddenChats {
         HookStatus.invoked(FamilyNames.HIDE_FOLDER_COUNTERS);
         pruneHidden(controller);
         AdminChats.prune(controller);
+        // Only asks for the Admin folder's chats to be put right, at most once a minute, after this sort.
+        AdminFolder.refresh();
         // After the hidden chats left, so the order only covers what shows.
         ChatSort.sortLists(controller);
     }
@@ -468,7 +470,9 @@ public final class HiddenChats {
 
     /**
      * Injected in DialogsActivity.createActionMode right after the more menu's Block item: adds
-     * Hide from chat list under it.
+     * Hide from chat list under it, then {@link GhostChats}' Ghost mode exception,
+     * {@link FakeTyping}'s Fake typing, {@link RecordChats}' Record calls here and
+     * {@link LocalNames}' Rename on this phone under that.
      */
     public static void menuItem(Object list, Object more) {
         try {
@@ -482,13 +486,22 @@ public final class HiddenChats {
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.HIDE_FOLDER_COUNTERS, "hide from chat list item", failure);
         }
+        GhostChats.menuItem(list, more);
+        FakeTyping.menuItem(list, more);
+        RecordChats.menuItem(list, more);
+        LocalNames.menuItem(list, more);
     }
 
     /**
      * Injected at the start of DialogsActivity.updateCounters, which runs each time the selection
-     * changes: the item shows while Hide picked chats is on.
+     * changes: the item shows while Hide picked chats is on, and Ghost mode exception, Fake typing,
+     * Record calls here and Rename on this phone follow their own switches.
      */
     public static void menuShown(Object list) {
+        GhostChats.menuShown(list);
+        FakeTyping.menuShown(list);
+        RecordChats.menuShown(list);
+        LocalNames.menuShown(list);
         try {
             WeakReference<View> held = MENU_ITEMS.get(list);
             View item = held == null ? null : held.get();
@@ -502,9 +515,15 @@ public final class HiddenChats {
     /**
      * Injected at the start of DialogsActivity's action bar click handler. A tap on Hide from chat
      * list adds the selected chats to the account's hidden ones and hands Telegram its back arrow,
-     * which closes the selection; any other id goes on as it came.
+     * which closes the selection; a tap on Ghost mode exception goes to {@link GhostChats}, one on
+     * Fake typing to {@link FakeTyping}, one on Record calls here to {@link RecordChats}, one on
+     * Rename on this phone to {@link LocalNames}, and any other id goes on as it came.
      */
     public static int menuChoice(Object listener, int id) {
+        if (id == GhostChats.MENU_ID) return GhostChats.menuChoice(listener, id);
+        if (id == FakeTyping.MENU_ID) return FakeTyping.menuChoice(listener);
+        if (id == RecordChats.MENU_ID) return RecordChats.menuChoice(listener, id);
+        if (id == LocalNames.MENU_ID) return LocalNames.menuChoice(listener, id);
         if (id != MENU_ID) return id;
         try {
             if (SettingsLock.refuses()) return id;
@@ -587,6 +606,9 @@ public final class HiddenChats {
 
         @Nullable
         List<?> selectedChats(Object listener);
+
+        @Nullable
+        List<?> selectedOf(Object list);
     }
 
     private static final class Stubs implements Telegram {
@@ -626,6 +648,7 @@ public final class HiddenChats {
         }
         @Override public Object addMenuItem(Object more, int id, int icon, String text) { return HiddenChats.addMenuItem(more, id, icon, text); }
         @Override public List<?> selectedChats(Object listener) { return HiddenChats.selectedChats(listener); }
+        @Override public List<?> selectedOf(Object list) { return HiddenChats.selectedOf(list); }
     }
 
     // Stubs. The patch gives each one Telegram's code; until then they do nothing.
@@ -703,4 +726,8 @@ public final class HiddenChats {
     /** {@code listener.this$0.selectedDialogs}, the chat ids the long press picked. */
     @Nullable
     public static ArrayList<?> selectedChats(Object listener) { return null; }
+
+    /** {@code list.selectedDialogs}, the same ids read straight off the chat list the menu hooks hand over. */
+    @Nullable
+    public static ArrayList<?> selectedOf(Object list) { return null; }
 }

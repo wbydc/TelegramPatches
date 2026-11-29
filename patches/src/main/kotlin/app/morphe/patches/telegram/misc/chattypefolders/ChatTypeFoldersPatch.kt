@@ -7,10 +7,13 @@ package app.morphe.patches.telegram.misc.chattypefolders
 import app.morphe.util.names.origString
 import app.morphe.util.names.origDescriptor
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
+import app.morphe.patches.telegram.misc.extension.patchLog
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.telegramExtensionPatch
 import app.morphe.patches.telegram.misc.extension.writeStub
@@ -33,6 +36,8 @@ import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefByOrNull
 import app.morphe.util.namedRegisters
+import app.morphe.util.ControlFlow
+import app.morphe.util.writesReaching
 import app.morphe.patches.telegram.misc.localcontrols.Mention
 import app.morphe.patches.telegram.misc.localcontrols.forEachClassMentioning
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -58,6 +63,8 @@ internal const val NOTIFICATIONS = "Lorg/telegram/messenger/NotificationCenter;"
 private const val PINS = "Lorg/telegram/messenger/support/LongSparseIntArray;"
 private const val LIST = "Ljava/util/ArrayList;"
 private const val OBJECT = "Ljava/lang/Object;"
+/** How a storage lambda's case key gets loaded. */
+private val KEY_LOADS = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST)
 internal const val REQUEST_DELEGATE = "Lorg/telegram/tgnet/RequestDelegate;"
 internal const val TL_ERROR = "Lorg/telegram/tgnet/TLRPC\$TL_error;"
 internal const val GET_FILTERS = "Lorg/telegram/tgnet/TLRPC\$TL_messages_getDialogFilters;"
@@ -137,14 +144,37 @@ internal const val STORAGE_QUEUE = "$STORAGE->storageQueue:Lorg/telegram/messeng
  * and post one of R8's merged lambdas there, its case [key] running the internal save or delete. A stub
  * posts the same lambda with the same case. [roles] says what each constructor parameter gets:
  * "storage", "filter", "flag" (false, as the stubs save) or "key". Every reference is the build's own,
- * as read: the queue's class has no name of its own in every table.
+ * as read: the queue's class has no name of its own in every table. Plus's save lambda takes two flags,
+ * one argument more than a plain invoke-direct holds, so that post passes its arguments as a range.
  */
 internal data class PostedFolderStorage(val queue: String, val lambda: String, val init: String, val post: String,
     val key: Int, val roles: List<String>) {
-    /** The post, with the storage and folder in [storage] and [filter], false in [zero], and three free registers from [free]. */
+    /** How many registers from the post's first free one it uses. */
+    val span get() = if (roles.size < 5) 3 else roles.size + 2
+
+    /** The post, with the storage and folder in [storage] and [filter], false in [zero], and [span] free registers from [free]. */
     fun smali(storage: Int, filter: Int, zero: Int, free: Int): String {
-        val passed = roles.map { when (it) { "storage" -> storage; "filter" -> filter; "flag" -> zero; else -> free + 2 } }
         val load = if (key in Short.MIN_VALUE..Short.MAX_VALUE) "const/16" else "const"
+        if (roles.size >= 5) {
+            // The lambda and its arguments in a row after the queue, as invoke-direct/range takes them.
+            val fill = roles.mapIndexed { n, role ->
+                val at = free + 2 + n
+                when (role) {
+                    "storage" -> "move-object/from16 v$at, v$storage"
+                    "filter" -> "move-object/from16 v$at, v$filter"
+                    "flag" -> "const/4 v$at, 0x0"
+                    else -> "$load v$at, $key"
+                }
+            }
+            return """
+                iget-object v$free, v$storage, $queue
+                new-instance v${free + 1}, $lambda
+                ${fill.joinToString("\n")}
+                invoke-direct/range {v${free + 1} .. v${free + 1 + roles.size}}, $init
+                invoke-virtual {v$free, v${free + 1}}, $post
+            """
+        }
+        val passed = roles.map { when (it) { "storage" -> storage; "filter" -> filter; "flag" -> zero; else -> free + 2 } }
         return """
             iget-object v$free, v$storage, $queue
             new-instance v${free + 1}, $lambda
@@ -156,7 +186,10 @@ internal data class PostedFolderStorage(val queue: String, val lambda: String, v
 }
 
 /** How the stubs save and delete a folder: Telegram's own storage methods where [save] and [delete] are null. */
-internal class ChatTypeFoldersSite(val post: String, val save: PostedFolderStorage?, val delete: PostedFolderStorage?)
+internal class ChatTypeFoldersSite(val post: String, val save: PostedFolderStorage?, val delete: PostedFolderStorage?) {
+    /** How many registers from its first free one a save takes. */
+    val saveSpan get() = save?.span ?: 1
+}
 
 /** A read of MessagesStorage's storage queue, whatever the queue's class is called. */
 internal fun Instruction.readsStorageQueue() = opcode == Opcode.IGET_OBJECT &&
@@ -177,20 +210,23 @@ internal fun switchCaseStart(body: List<Instruction>, key: Int): Int? {
 
 /**
  * Null where MessagesStorage keeps [method]; else the one lambda Telegram posts on the storage queue in
- * its place, whose case calls the storage's internal [what] with [internal] as its parameters.
+ * its place, whose case calls the storage's internal [what] with one of [internal] as its parameters.
  */
-private fun BytecodePatchContext.postedFolderStorage(method: String, what: String, internal: List<String>): PostedFolderStorage? {
+private fun BytecodePatchContext.postedFolderStorage(method: String, what: String, internal: Set<List<String>>): PostedFolderStorage? {
     if (tgClassDefByOrNull(STORAGE)?.methods?.any { it.origString() == method } != false) return null
     val found = mutableSetOf<PostedFolderStorage>()
     forEachClassMentioning(Mention.reference(STORAGE_QUEUE) and Mention.type(LOCAL_FILTER)) { cls ->
         cls.methods.forEach { m ->
             val body = m.controlBody()
+            val flow by lazy { ControlFlow.of(m) }
             for (i in body.indices) {
                 if (!body[i].readsStorageQueue()) continue
                 val (queue, storage) = (body[i] as TwoRegisterInstruction).let { it.registerA to it.registerB }
                 val made = body.getOrNull(i + 1)?.takeIf { it.opcode == Opcode.NEW_INSTANCE } ?: continue
                 val lambda = ((made as ReferenceInstruction).reference as TypeReference).type
-                val build = (i + 2..minOf(i + 4, body.lastIndex)).firstOrNull { body[it].opcode == Opcode.INVOKE_DIRECT } ?: continue
+                // Plus fills a range of six registers first, so its constructor comes as late as six on.
+                val build = (i + 2..minOf(i + 6, body.lastIndex))
+                    .firstOrNull { body[it].opcode == Opcode.INVOKE_DIRECT || body[it].opcode == Opcode.INVOKE_DIRECT_RANGE } ?: continue
                 val init = body[build].call() ?: continue
                 val passed = body[build].namedRegisters()
                 val lambdaRegister = (made as OneRegisterInstruction).registerA
@@ -198,8 +234,12 @@ private fun BytecodePatchContext.postedFolderStorage(method: String, what: Strin
                 val posted = body.getOrNull(build + 1) ?: continue
                 if (posted.opcode != Opcode.INVOKE_VIRTUAL || posted.namedRegisters() != listOf(queue, lambdaRegister) ||
                     posted.call()?.parameterTypes?.map { it.toString() } != listOf("Ljava/lang/Runnable;")) continue
-                val constants = (i + 2 until build).mapNotNull { at ->
-                    (body[at] as? NarrowLiteralInstruction)?.let { (body[at] as OneRegisterInstruction).registerA to it.narrowLiteral }
+                // 13.3.1's R8 loads the case key once, well before the post, and reuses it: what counts is
+                // the one constant every path brings to the constructor.
+                val constants = passed.drop(1).distinct().mapNotNull { register ->
+                    flow.writesReaching(build, register).map { at ->
+                        body.getOrNull(at)?.takeIf { it.opcode in KEY_LOADS }?.let { (it as NarrowLiteralInstruction).narrowLiteral }
+                    }.distinct().singleOrNull()?.let { register to it }
                 }.toMap()
                 val roles = init.parameterTypes.mapIndexed { n, type ->
                     val register = passed.getOrNull(n + 1)
@@ -211,7 +251,7 @@ private fun BytecodePatchContext.postedFolderStorage(method: String, what: Strin
                         else -> "filter"
                     }
                 }
-                if (listOf("storage", "filter", "key").any { role -> roles.count { it == role } != 1 } || roles.count { it == "flag" } > 1 || "?" in roles) continue
+                if (listOf("storage", "filter", "key").any { role -> roles.count { it == role } != 1 } || "?" in roles) continue
                 val key = constants.getValue(passed[roles.indexOf("key") + 1])
                 // The case for that key calls the storage's internal save or delete, itself or, on Play's 13.2,
                 // through a method of the lambda's own that the case calls alone.
@@ -224,7 +264,7 @@ private fun BytecodePatchContext.postedFolderStorage(method: String, what: Strin
                         case = lambdaClass.methods.singleOrNull { it.name == own.name && it.parameterTypes.isEmpty() }?.controlBody().orEmpty().take(12)
                     }
                 if (case.none { c -> c.opcode == Opcode.INVOKE_VIRTUAL && c.call()?.let { call ->
-                        call.origDefiningClass == STORAGE && call.origParameterTypes == internal && call.returnType == "V" } == true }) continue
+                        call.origDefiningClass == STORAGE && call.origParameterTypes in internal && call.returnType == "V" } == true }) continue
                 found += PostedFolderStorage((body[i] as ReferenceInstruction).reference.toString(), lambda, init.toString(),
                     posted.call().toString(), key, roles)
             }
@@ -252,6 +292,15 @@ val chatTypeFoldersPatch = bytecodePatch(
     execute {
         writeChatTypeFolderStubs(resolveChatTypeFolders())
         enableStatus("chatTypeFolders")
+        // The Admin folder sends the same requests with a few stubs of its own, and a build they don't fit
+        // keeps Folders by chat type.
+        try {
+            resolveAdminFolder()
+            writeAdminFolderStubs()
+            enableCapability("adminFolder")
+        } catch (unfit: PatchException) {
+            patchLog.warning("Folders by chat type: ${unfit.message}. The patch goes on without the Admin folder.")
+        }
     }
 }
 
@@ -429,7 +478,7 @@ private fun BytecodePatchContext.writeChatTypeFolderStubs(site: ChatTypeFoldersS
     """)
     // What Telegram's folder screen does with a new folder, called here once the server has it: into
     // the list at the end and the database, with its unread count to be worked out, then the tabs redrawn.
-    writeStub(CHAT_TYPE_FOLDERS, "addFolder", 10, """
+    writeStub(CHAT_TYPE_FOLDERS, "addFolder", 4 + maxOf(6, 3 + site.saveSpan), """
         new-instance v0, $LOCAL_FILTER
         invoke-direct {v0}, $LOCAL_INIT
         iput p1, v0, $LOCAL_ID
@@ -504,7 +553,6 @@ private fun BytecodePatchContext.writeChatTypeFolderStubs(site: ChatTypeFoldersS
         add-int/lit8 v4, v4, 0x1
         goto :hush_next
         :hush_send
-        invoke-static {v0}, $CHAT_TYPE_FOLDERS->outgoingOrder(Ljava/lang/Object;)V
         invoke-static {p0}, $CONNECTIONS_INSTANCE
         move-result-object v2
         check-cast p1, $REQUEST_DELEGATE
@@ -523,7 +571,7 @@ private fun BytecodePatchContext.writeChatTypeFolderStubs(site: ChatTypeFoldersS
     """)
     // What loading the server's list does to a folder's color: set, saved as Telegram's folder screen saves
     // an edit, and the tabs redrawn.
-    writeStub(CHAT_TYPE_FOLDERS, "setFolderColor", 9, """
+    writeStub(CHAT_TYPE_FOLDERS, "setFolderColor", 3 + maxOf(6, 3 + site.saveSpan), """
         invoke-static {p0}, $CONTROLLER_INSTANCE
         move-result-object v0
         iget-object v0, v0, $FILTERS_BY_ID
@@ -577,7 +625,6 @@ internal fun BytecodePatchContext.resolveChatTypeFolders(): ChatTypeFoldersSite 
     controlHook(CHAT_TYPE_FOLDERS, "deleteFolder", listOf("I", "I", OBJECT), "V")
     controlHook(CHAT_TYPE_FOLDERS, "dropFolder", listOf("I", "I"), "V")
     controlHook(CHAT_TYPE_FOLDERS, "sendFolderOrder", listOf("I", OBJECT), "V")
-    controlHook(CHAT_TYPE_FOLDERS, "outgoingOrder", listOf(OBJECT), "V")
     controlHook(CHAT_TYPE_FOLDERS, "fetchFolders", listOf("I", OBJECT), "V")
     controlHook(CHAT_TYPE_FOLDERS, "setFolderColor", listOf("I", "I", "I"), "V")
 
@@ -644,9 +691,9 @@ internal fun BytecodePatchContext.resolveChatTypeFolders(): ChatTypeFoldersSite 
         SERVER_FILTERS_LIST to false, FILTER_FLAGS to false, FILTER_COLOR to false)) {
         requireReachable(reference, static)
     }
-    val save = postedFolderStorage(SAVE_FILTER, "save", listOf(LOCAL_FILTER, "Z"))
+    val save = postedFolderStorage(SAVE_FILTER, "save", setOf(listOf(LOCAL_FILTER, "Z"), listOf(LOCAL_FILTER, "Z", "Z")))
     if (save == null) requireReachable(SAVE_FILTER, false)
-    val delete = postedFolderStorage(DELETE_FILTER, "delete", listOf(LOCAL_FILTER))
+    val delete = postedFolderStorage(DELETE_FILTER, "delete", setOf(listOf(LOCAL_FILTER)))
     if (delete == null) requireReachable(DELETE_FILTER, false)
     return ChatTypeFoldersSite(post.toString(), save, delete)
 }

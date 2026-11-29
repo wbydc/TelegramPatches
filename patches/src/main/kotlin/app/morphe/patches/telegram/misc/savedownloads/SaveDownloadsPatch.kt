@@ -8,7 +8,6 @@ import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
-import app.morphe.util.names.TelegramNames
 import app.morphe.util.names.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
@@ -37,6 +36,7 @@ import app.morphe.patches.telegram.misc.settings.settingsPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.call
 import app.morphe.util.namedRegisters
+import app.morphe.util.numberOfParameterRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -94,8 +94,13 @@ internal const val PHOTO_SIZE = "$ANDROID_UTILITIES->getPhotoSize()I"
 internal const val CLOSEST_PHOTO_SIZE = "$FILE_LOADER->getClosestPhotoSizeWithSize(Ljava/util/ArrayList;I)Lorg/telegram/tgnet/TLRPC\$PhotoSize;"
 /** What the two-argument form forwards to with (false, null, false); 13.2 inlines the short forms into their callers. */
 internal const val CLOSEST_PHOTO_SIZE_FULL = "$FILE_LOADER->getClosestPhotoSizeWithSize(Ljava/util/ArrayList;IZLorg/telegram/tgnet/TLRPC\$PhotoSize;Z)Lorg/telegram/tgnet/TLRPC\$PhotoSize;"
-internal const val PATH_SAVE_DATA = "$LOAD_OPERATION->pathSaveData:Lorg/telegram/messenger/FilePathDatabase\$PathData;"
+/** The downloader's name for the file, which FileLoader also hands fileDidLoaded. */
+internal const val LOAD_FILE_NAME = "$LOAD_OPERATION->fileName:$STRING"
 internal const val CACHE_FILE_TEMP = "$LOAD_OPERATION->cacheFileTemp:$FILE"
+/** The account FileLoader made the operation for, which its fileDidLoaded hands the delegate. */
+internal const val LOAD_ACCOUNT = "$LOAD_OPERATION->currentAccount:I"
+/** Set for a video preload, which like a finish told it's a preload never reaches fileDidLoaded. */
+internal const val PRELOAD_VIDEO = "$LOAD_OPERATION->isPreloadVideoOperation:Z"
 private const val SET_TYPE = "setType"
 private const val MESSAGE_TYPE = "$MESSAGE_OBJECT->type:I"
 private const val IS_VOICE_MESSAGE = "$MESSAGE_OBJECT->isVoiceMessage(${TL_MESSAGE})Z"
@@ -124,6 +129,13 @@ val saveDownloadsPatch = bytecodePatch(
         val storage = resolveStorageFolder()
         val older = resolveOlderFiles()
         val olderLoads = resolveOlderLoads()
+        requireKnownFilesRuntime()
+        val known = resolveKnownFiles(older)
+        requireStatusMethod("fileIconsChat")
+        requireStatusMethod("fileIconsShared")
+        requireFileIconsRuntime()
+        val chatIcons = resolveChatFileIcons()
+        val sharedIcons = resolveSharedFileIcons()
         // Assembled on copies first, so a refusal leaves the app untouched.
         insertSaveDownloadsHook(MutableMethod(ImmutableMethod.of(callback.method)), callback)
         insertFoundFileHook(MutableMethod(ImmutableMethod.of(finishing)))
@@ -131,6 +143,7 @@ val saveDownloadsPatch = bytecodePatch(
         if (storage.missing == null) storage.rehearse()
         if (storage.missing == null && older.missing == null) older.rehearse()
         if (storage.missing == null && olderLoads.missing == null) olderLoads.rehearse()
+        if (known.missing == null) known.rehearse()
         insertSaveDownloadsHook(callback.method, callback)
         insertFoundFileHook(finishing)
         if (storage.missing == null) {
@@ -146,10 +159,18 @@ val saveDownloadsPatch = bytecodePatch(
                 patchLog.warning("Save downloaded files: ${olderLoads.missing}. Photos and videos from before the storage folder moved download again.")
             }
             enableCapability("storageFolder")
-        } else {
+        } else if (!storage.ownFolder) {
             patchLog.warning("Save downloaded files: ${storage.missing}. The patch goes on without the storage folder.")
         }
+        // After the storage folder's hook, so it sees the path that hook settled on.
+        if (known.missing == null) {
+            known.apply()
+            enableCapability("knownFiles")
+        } else {
+            patchLog.warning("Save downloaded files: ${known.missing}. The patch goes on without recognizing files you already have.")
+        }
         writeSaveDownloadsStubs()
+        writeKnownFilesStubs()
         if (gallery.missing == null) {
             gallery.apply()
             enableCapability("galleryFolder")
@@ -158,6 +179,18 @@ val saveDownloadsPatch = bytecodePatch(
             }
         } else {
             patchLog.warning("Save downloaded files: ${gallery.missing}. The patch goes on without the gallery folder choice.")
+        }
+        val chatIconsLeft = chatIcons.missing ?: chatIcons.apply(this)
+        if (chatIconsLeft == null) {
+            enableCapability("fileIconsChat")
+        } else {
+            patchLog.warning("Save downloaded files: $chatIconsLeft. The patch goes on without file icons in chats.")
+        }
+        val sharedIconsLeft = sharedIcons.missing ?: sharedIcons.apply(this)
+        if (sharedIconsLeft == null) {
+            enableCapability("fileIconsShared")
+        } else {
+            patchLog.warning("Save downloaded files: $sharedIconsLeft. The patch goes on without file icons in Shared media.")
         }
         enableStatus("saveDownloads")
     }
@@ -182,42 +215,57 @@ internal fun insertSaveDownloadsHook(method: MutableMethod, callback: DownloadCa
 }
 
 /**
- * Ahead of anything in onFinishLoadingFile, the extension sees whether Telegram stores the document
- * under its own name with no path saved, the file a download went into, and the finished file.
- * v0 to v2 are locals the method writes before it reads, below p0.
+ * Ahead of anything in onFinishLoadingFile, the extension sees the operation's account, the
+ * downloader's name for the file, the file a download went into, the finished file, and whether
+ * it's a preload: the operation's flag or the method's last argument, either of which skips
+ * fileDidLoaded. v0 to v4 are locals the method writes before it reads, below p0.
  */
 internal fun insertFoundFileHook(method: MutableMethod) {
     method.addInstructions(0, """
         move-object/from16 v2, p0
-        iget-object v0, v2, $PATH_SAVE_DATA
+        iget-boolean v3, v2, $PRELOAD_VIDEO
+        move/from16 v1, p${method.parameterTypes.size}
+        or-int/2addr v3, v1
+        iget v4, v2, $LOAD_ACCOUNT
+        iget-object v0, v2, $LOAD_FILE_NAME
         iget-object v1, v2, $CACHE_FILE_TEMP
         iget-object v2, v2, $STORAGE_CACHE_FINAL
-        invoke-static {v0, v1, v2}, $SAVE_DOWNLOADS->finishing($OBJECT$FILE$FILE)V
+        invoke-static {v4, v0, v1, v2, v3}, $SAVE_DOWNLOADS->finishing(I$STRING$FILE${FILE}I)V
     """)
 }
 
 /**
  * FileLoadOperation.start counts a file as downloaded when one is already at its path at the size
- * Telegram expects, and for a document with no path saved that path is its own name in Telegram
- * Files, which another document of that name and size can have. It then calls
- * onFinishLoadingFile(increment, code, preload) with nothing in cacheFileTemp, which only start
- * sets, to the file a download goes into. The extension keeps such a file out of Downloads when
- * fileDidLoaded comes for it, since it may be another document's.
+ * Telegram expects. For a document with no path saved that path is its own name in Telegram Files,
+ * which another document of that name and size can have, and Telegram then saves that file as the
+ * other document's path. It calls onFinishLoadingFile(increment, code, preload) with nothing in
+ * cacheFileTemp, which only start sets, to the file a download goes into. An operation started
+ * again after a video preload still holds the preload's cacheFileTemp, so the extension also counts
+ * a finish whose file is already there, since a download is moved into it only after this. It keeps
+ * such a file out of Downloads when fileDidLoaded comes for it under the same account and name,
+ * since it may be another document's. The next download starts before that fileLoaded, so the name
+ * tells each finish's own fileLoaded apart. FileLoader hands fileDidLoaded the name it gave
+ * setPaths, the one place the operation's name is set (13.2 inlines it into loadFileInternal). A
+ * preload's finish has no fileLoaded, so it isn't counted.
  */
 internal fun BytecodePatchContext.resolveFoundFiles(): MutableMethod {
-    controlHook(SAVE_DOWNLOADS, "finishing", listOf(OBJECT, FILE, FILE), "V")
+    controlHook(SAVE_DOWNLOADS, "finishing", listOf("I", STRING, FILE, FILE, "I"), "V")
     val owner = tgMutableClassDefByOrNull(LOAD_OPERATION)
     controlShape(owner != null, "FileLoadOperation is missing")
-    val fields = owner!!.instanceFields.map { "${it.origDefiningClass}->${it.origName}:${it.origType}" }.toSet()
-    // The build merges FilePathDatabase.PathData into another class, so its field keeps only the
-    // table's own name for it.
-    val pathData = TelegramNames.of(this).field(LOAD_OPERATION, "pathSaveData", PATH_SAVE_DATA.substringAfter(':'))
-    val pathSaved = PATH_SAVE_DATA in fields || owner.instanceFields.any { field ->
-        field.name == pathData.name && field.type == pathData.descriptor &&
-            field.origDefiningClass == LOAD_OPERATION && field.origName == "pathSaveData"
+    val fields = owner!!.fields.filter { !AccessFlags.STATIC.isSet(it.accessFlags) }
+        .map { "${it.origDefiningClass}->${it.origName}:${it.origType}" }.toSet()
+    controlShape(LOAD_FILE_NAME in fields && CACHE_FILE_TEMP in fields && STORAGE_CACHE_FINAL in fields &&
+        PRELOAD_VIDEO in fields && LOAD_ACCOUNT in fields, "FileLoadOperation's file fields changed")
+    // setPaths(account, name, ...), which the build doesn't name, or loadFileInternal when it's inlined there.
+    val loader = tgMutableClassDefByOrNull(FILE_LOADER)
+    controlShape(loader != null, "FileLoader is missing")
+    val namers = (owner.methods + loader!!.methods).filter { method ->
+        method.controlBody().any { it.opcode == Opcode.IPUT_OBJECT && it.controlRef() == LOAD_FILE_NAME }
     }
-    controlShape(pathSaved && CACHE_FILE_TEMP in fields && STORAGE_CACHE_FINAL in fields,
-        "FileLoadOperation's file fields changed")
+    controlShape(namers.size == 1 && namers[0].let {
+        if (it.origDefiningClass == FILE_LOADER) it.origName == "loadFileInternal"
+        else it.parameterTypes.take(2).map(CharSequence::toString) == listOf("I", STRING)
+    }, "FileLoadOperation's name isn't set in setPaths alone")
     // The build drops onFinishLoadingFile's unused result code: (increment, code, preload) or (increment, preload).
     val finishing = owner.methods.filter {
         it.origName == "onFinishLoadingFile" && it.origReturnType == "V" &&
@@ -225,7 +273,7 @@ internal fun BytecodePatchContext.resolveFoundFiles(): MutableMethod {
     }.controlSingle("FileLoadOperation.onFinishLoadingFile")
     controlShape(!AccessFlags.STATIC.isSet(finishing.accessFlags) && finishing.controlBody().isNotEmpty(),
         "FileLoadOperation.onFinishLoadingFile has no body of its own")
-    controlShape(finishing.localRegisterCount() >= 3, "FileLoadOperation.onFinishLoadingFile's registers changed")
+    controlShape(finishing.localRegisterCount() >= 5, "FileLoadOperation.onFinishLoadingFile's registers changed")
     val writers = owner.methods.filter { method ->
         method.controlBody().any { it.opcode == Opcode.IPUT_OBJECT && it.controlRef() == CACHE_FILE_TEMP }
     }
@@ -239,9 +287,10 @@ private fun Instruction.loaderDelegate(): FieldReference? =
 
 /**
  * The types ImageLoader hands FileLoader as its delegate: each one it creates and writes straight
- * into FileLoader's delegate field.
+ * into FileLoader's delegate field. [classOf] finds a created class by its source name, for a
+ * build that keeps the field at FileLoader's delegate interface, which the class implements.
  */
-internal fun ClassDef.delegateCandidates(): List<String> = methods.flatMap { method ->
+internal fun ClassDef.delegateCandidates(classOf: (String) -> ClassDef? = { null }): List<String> = methods.flatMap { method ->
     val body = method.controlBody()
     body.indices.filter { body[it].opcode == Opcode.IPUT_OBJECT && body[it].loaderDelegate() != null }.mapNotNull { at ->
         val value = body[at].namedRegisters().first()
@@ -249,7 +298,8 @@ internal fun ClassDef.delegateCandidates(): List<String> = methods.flatMap { met
             ?: return@mapNotNull null
         val created = body[write].takeIf { it.opcode == Opcode.NEW_INSTANCE } ?: return@mapNotNull null
         val type = (created as ReferenceInstruction).reference.toString()
-        created.controlRef().takeIf { type == body[at].loaderDelegate()!!.type }
+        val field = body[at].loaderDelegate()!!.type
+        created.controlRef()?.takeIf { source -> type == field || classOf(source)?.interfaces?.contains(field) == true }
     }
 }.distinct()
 
@@ -356,10 +406,15 @@ private fun BytecodePatchContext.writeSaveDownloadsStubs() {
         return v0
     """)
     // View-once and timed media, in any chat; the extension keeps secret chats out itself (#9).
+    // These two are asked about every finished download, and a profile photo's or a sticker's
+    // parent isn't a message, so like messageDocument they answer no for anything else (#27).
     writeStub(SAVE_DOWNLOADS, "timedMedia", 2, """
+        instance-of v0, p0, $MESSAGE_OBJECT
+        if-eqz v0, :hush_no
         check-cast p0, $MESSAGE_OBJECT
         invoke-virtual {p0}, $IS_SECRET_MEDIA
         move-result v0
+        :hush_no
         return v0
     """)
     // The size a chat shows and Save to Gallery saves, the way ChatMessageCell picks it.
@@ -367,12 +422,17 @@ private fun BytecodePatchContext.writeSaveDownloadsStubs() {
     val closestCall = if (closest == CLOSEST_PHOTO_SIZE) "invoke-static {v0, v1}, $closest"
         else "const/4 p0, 0x0\n        invoke-static {v0, v1, p0, p0, p0}, $closest"
     writeStub(SAVE_DOWNLOADS, "photo", 3, """
+        instance-of v0, p0, $MESSAGE_OBJECT
+        if-eqz v0, :hush_none
         check-cast p0, $MESSAGE_OBJECT
         iget-object v0, p0, $PHOTO_THUMBS
         invoke-static {}, $PHOTO_SIZE
         move-result v1
         $closestCall
         move-result-object v0
+        return-object v0
+        :hush_none
+        const/4 v0, 0x0
         return-object v0
     """)
     // A document, or a photo's size: FileLoader names both the same way.
@@ -433,11 +493,12 @@ internal fun BytecodePatchContext.resolveSaveDownloads(): DownloadCallback {
 
     val images = tgMutableClassDefByOrNull(IMAGE_LOADER)
     controlShape(images != null, "ImageLoader is missing")
-    val delegate = images!!.delegateCandidates()
+    val delegate = images!!.delegateCandidates { tgClassDefByOrNull(it) }
         .filter { it.startsWith(IMAGE_LOADER.removeSuffix(";") + "\$") }
         .controlSingle("ImageLoader's download callback")
     val accounts = tgMutableClassDefByOrNull(delegate)?.instanceFields?.filter { it.origType == "I" }.orEmpty()
         .controlSingle("the download callback's account")
+    val account = "${accounts.definingClass}->${accounts.name}:I"
     val found = mutableListOf<DownloadCallback>()
     forEachClassMentioning(Mention.member(FILE_LOADER, "delegate")) { cls ->
         if (cls.origType.startsWith("Lapp/hushtelegram/")) return@forEachClassMentioning
@@ -445,7 +506,7 @@ internal fun BytecodePatchContext.resolveSaveDownloads(): DownloadCallback {
             val body = method.controlBody()
             for (read in body.indices) {
                 if (body[read].opcode != Opcode.IGET_OBJECT || body[read].loaderDelegate() == null) continue
-                val site = delegateSite(body, read, delegate, "${accounts.definingClass}->${accounts.name}:I") ?: continue
+                val site = delegateSite(body, read, delegate, account) ?: continue
                 val owner = tgMutableClassDefBy(cls.type)
                 val mutable = owner.methods.single { it.name == method.name && it.parameterTypes == method.parameterTypes &&
                     it.returnType == method.returnType }
@@ -453,9 +514,14 @@ internal fun BytecodePatchContext.resolveSaveDownloads(): DownloadCallback {
             }
         }
     }
+    // Plus Messenger keeps the delegate's fileDidLoaded, which FileLoader calls through its delegate interface.
+    if (found.isEmpty()) for (method in tgMutableClassDefBy(delegate).methods) {
+        val site = ownDelegateSite(method, delegate, account) ?: continue
+        found += DownloadCallback(method, site.first, site.second)
+    }
     val callback = found.controlSingle("the finished-download callback")
-    controlShape(callback.method.origDefiningClass.startsWith(FILE_LOADER.removeSuffix(";") + "\$"),
-        "the finished-download callback moved out of FileLoader")
+    controlShape(callback.method.origDefiningClass.startsWith(FILE_LOADER.removeSuffix(";") + "\$") ||
+        callback.method.origDefiningClass == delegate, "the finished-download callback moved out of FileLoader")
 
     // Telegram's own Save to Downloads rules read the same three facts the stubs do.
     val loader = tgMutableClassDefByOrNull(FILE_LOADER)
@@ -495,21 +561,49 @@ private fun delegateSite(body: List<Instruction>, read: Int, delegate: String, a
     val held = body[read].namedRegisters().first()
     val check = body.getOrNull(read + 1)
     if (check?.opcode != Opcode.IF_EQZ || check.namedRegisters() != listOf(held)) return null
-    var index = read + 2
+    return runnableSite(body, read + 2, held, delegate, account)
+}
+
+/**
+ * The same runnable built in the delegate's own fileDidLoaded(name, file, parent, type), where the
+ * delegate is the method's `this`.
+ */
+private fun ownDelegateSite(method: Method, delegate: String, account: String): Pair<Int, List<Int>>? {
+    if (AccessFlags.STATIC.isSet(method.accessFlags) || method.returnType != "V" ||
+        method.origParameterTypes != listOf(STRING, FILE, OBJECT, "I")) return null
+    val self = method.implementation?.let { it.registerCount - method.numberOfParameterRegisters } ?: return null
+    return runnableSite(method.controlBody(), 0, self, delegate, account)
+}
+
+private val MOVE_OBJECTS = setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16)
+
+/**
+ * From [from] on, with the delegate in [held]: straight-line code that builds the delegate's
+ * runnable from the delegate (or a copy of it), the file, the name, the account, the parent and
+ * the type, then posts it.
+ */
+private fun runnableSite(body: List<Instruction>, from: Int, held: Int, delegate: String, account: String): Pair<Int, List<Int>>? {
+    val copies = mutableSetOf(held)
+    var index = from
     while (index < body.size) {
         val instruction = body[index]
         if (!instruction.opcode.canContinue() || instruction is OffsetInstruction) return null
-        if (instruction.opcode.setsRegister() && instruction.namedRegisters().firstOrNull().let {
-                it == held || instruction.opcode.setsWideRegister() && it?.plus(1) == held }) return null
+        val written = instruction.namedRegisters().firstOrNull()?.takeIf { instruction.opcode.setsRegister() }
+        if (written != null) {
+            if (written == held || instruction.opcode.setsWideRegister() && written + 1 == held) return null
+            copies -= written
+            if (instruction.opcode.setsWideRegister()) copies -= written + 1
+            if (instruction.opcode in MOVE_OBJECTS && instruction.namedRegisters()[1] in copies) copies += written
+        }
         val call = instruction.call()
         val args = instruction.namedRegisters()
         if ((instruction.opcode == Opcode.INVOKE_DIRECT || instruction.opcode == Opcode.INVOKE_DIRECT_RANGE) &&
             call?.name == "<init>" && call.origParameterTypes == listOf(delegate, FILE, STRING, "I", OBJECT, "I") &&
-            args.getOrNull(1) == held) {
+            args.getOrNull(1) in copies) {
             val post = body.getOrNull(index + 1)
             if (post?.opcode != Opcode.INVOKE_STATIC || post.controlRef() != RUN_ON_UI_THREAD ||
                 post.namedRegisters() != listOf(args[0])) return null
-            val accountRead = (index - 1 downTo read + 2).firstOrNull { body[it].opcode.setsRegister() &&
+            val accountRead = (index - 1 downTo from).firstOrNull { body[it].opcode.setsRegister() &&
                 body[it].namedRegisters().first() == args[4] } ?: return null
             if (body[accountRead].opcode != Opcode.IGET || body[accountRead].namedRegisters() != listOf(args[4], held) ||
                 (body[accountRead] as ReferenceInstruction).reference.toString() != account) return null

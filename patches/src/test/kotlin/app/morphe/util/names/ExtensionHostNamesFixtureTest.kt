@@ -23,15 +23,20 @@ private const val USER_CONFIG = "Lorg/telegram/messenger/UserConfig;"
 class ExtensionHostNamesFixtureTest {
     /** Per build: the row lines the extension needs for MessagesController, UserConfig and one inlined string. */
     private val expected = mapOf(
-        "72809" to listOf(
-            "m org.telegram.messenger.lp getInstance (I) r1",
-            "f org.telegram.messenger.w10 selectedAccount r0",
-            "r string PushReactText 7f0fdee2",
+        "73469" to listOf(
+            "m org.telegram.messenger.pp getInstance (I) u1",
+            "f org.telegram.messenger.a20 selectedAccount t0",
+            "r string PushReactText 7f0fde12",
         ),
-        "72911" to listOf(
-            "m org.telegram.messenger.vp getInstance (I) s1",
-            "f org.telegram.messenger.c20 selectedAccount t0",
-            "r string PushReactText 7f0fded5",
+        "73461" to listOf(
+            "m org.telegram.messenger.tp getInstance (I) u1",
+            "f org.telegram.messenger.y10 selectedAccount t0",
+            "r string PushReactText 7f0fde12",
+        ),
+        "22710" to listOf(
+            "m org.telegram.messenger.br getInstance (I) I1",
+            "f org.telegram.messenger.e50 selectedAccount N0",
+            "r string PushReactText 7f0fd93b",
         ),
     )
 
@@ -64,7 +69,7 @@ class ExtensionHostNamesFixtureTest {
             }
             assertEquals("$name: no class name the build renamed is left in the extension", emptyList<String>(), stale)
             assertTrue("$name: the extension names MessagesController by the build's name",
-                "org.telegram.messenger.${if (table.build == "72809") "lp" else "vp"}" in strings)
+                table.type(MESSAGES_CONTROLLER).removePrefix("L").removeSuffix(";").replace('/', '.') in strings)
         }
     }
 

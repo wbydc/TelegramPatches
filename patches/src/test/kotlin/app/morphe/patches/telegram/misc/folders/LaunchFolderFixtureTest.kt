@@ -96,11 +96,11 @@ class LaunchFolderFixtureTest {
     @Test fun `the whole patch fills every stub and turns the switch on`() {
         for (build in Fixtures.declaredBuilds()) {
             val name = build.name
-            val context = PatchContexts.of((ExtensionDex.classes() + folderCounterHosts(build) + menuHosts(build) + allChatsPlaceHosts(build) + accountListHosts(build)).distinctBy { it.type })
+            val context = PatchContexts.of((ExtensionDex.classes() + folderCounterHosts(build) + menuHosts(build) + accountListHosts(build) + chatListAvatarHosts(build) + bottomTabsHosts(build)).distinctBy { it.type })
             val launch = context.resolveLaunchFolder()
             val refs = launch.refs!!
             val all = context.resolveAllChats(launch).refs!!
-            assertEquals(name, emptyList<String>(), PatchLogCapture.warnings { hideFolderCountersPatch.execute(context) })
+            assertEquals(name, stockWarnings(build), PatchLogCapture.warnings { hideFolderCountersPatch.execute(context) })
             val stubs = context.tgMutableClassDefBy(LAUNCH_FOLDER).methods.associateBy { it.name }
             // Each one whole: smali drops what it can't build, and the count shows it.
             val expected = mapOf(
@@ -327,11 +327,19 @@ class LaunchFolderFixtureTest {
         for (build in Fixtures.declaredBuilds()) {
             val context = PatchContexts.of((ExtensionDex.classes() + folderCounterHosts(build)).distinctBy { it.type })
             val warnings = PatchLogCapture.warnings { hideFolderCountersPatch.execute(context) }
-            // Without Telegram's MessagesController the hidden chats and the All Chats place are left out too, each with its own warning.
-            assertEquals(build.name, 3, warnings.size)
+            // Without Telegram's MessagesController the hidden chats are left out too, with their own warning, and
+            // without ImageReceiver so is the avatar size, refused before the chat row is touched. Saved Messages on
+            // its media has no chat list to ask in.
+            assertEquals(build.name, 4, warnings.size)
+            val savedMedia = warnings.single { it.contains("without Open Saved Messages on its media") }
+            assertTrue(savedMedia, savedMedia.contains("the chat list's open of Saved Messages is missing or ambiguous (0 found)"))
+            assertEquals(0, statusOf(context, "savedMediaFirst"))
             val launch = warnings.single { it.contains("without opening a folder at launch") }
             assertTrue(launch, launch.contains("the folder tabs' build is missing or ambiguous"))
             assertTrue(warnings.toString(), warnings.any { it.contains("without hiding chats") })
+            val avatar = warnings.single { it.contains("without Change avatar size") }
+            assertTrue(avatar, avatar.contains("ImageReceiver;->getRoundRadius()[I isn't reachable from the extension (before editing)"))
+            assertEquals(0, statusOf(context, "chatListAvatar"))
             assertEquals(1, statusOf(context, "hideFolderCounters"))
             assertEquals(0, statusOf(context, "launchFolder"))
             assertEquals(0, statusOf(context, "hideAllChats"))
@@ -398,6 +406,15 @@ internal fun launchFolderHosts(build: File): List<ClassDef> = LAUNCH_FOLDER_HOST
         }
     }
     chains.filter { it.last() == TAB_LIST_BASE }.forEach { wanted += it }
+    // The tabs the strip makes, whose titles take the folder tab icons.
+    for (method in FixtureDex.classes(build, setOf(strip)).getValue(strip).methods) {
+        for (instruction in method.body()) {
+            val made = (instruction as? ReferenceInstruction)?.reference as? com.android.tools.smali.dexlib2.iface.reference.MethodReference ?: continue
+            if (instruction.opcode == Opcode.INVOKE_DIRECT && made.name == "<init>" && made.parameterTypes.firstOrNull()?.toString() == strip) {
+                wanted += made.definingClass
+            }
+        }
+    }
     // Parents up to Telegram's BaseFragment and FilterTabsView, so inherited members resolve.
     var loaded = FixtureDex.classes(build, wanted)
     repeat(6) {

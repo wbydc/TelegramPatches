@@ -14,7 +14,9 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
+import app.morphe.patches.telegram.misc.extension.patchLog
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.telegramExtensionPatch
 import app.morphe.patches.telegram.misc.extension.writeStub
@@ -47,15 +49,23 @@ private const val GROUPED = "Lorg/telegram/messenger/MessageObject\$GroupedMessa
 private const val PHONE_SHARE = 0x3f000000
 private const val TABLET_SHARE = 0x3ecccccd
 
-/** How far before the size the animated-emoji test sits, and how soon after it the emoji and dice tests come. */
+/**
+ * How far before the size the animated-emoji test sits, and how soon after it the emoji and dice
+ * tests come (Plus Messenger's dice test is 19 on). And how far back from the tablet's jump its
+ * shorter side is asked for (8 on Plus Messenger, which divides its own size setting there).
+ */
 private const val BEFORE = 40
-private const val AFTER = 16
+private const val AFTER = 24
+private const val TABLET_LOADS = 8
 
 @Suppress("unused")
 val stickerSizePatch = bytecodePatch(
     name = "Change sticker size",
     description = "Shows stickers in chats smaller or larger than Telegram does, at a size you pick. Animated emoji " +
-        "and dice keep their size. Starts off. Turn it on in HushTelegram settings > Look and feel.",
+        "and dice keep their size. A second switch, Keep downloaded stickers, keeps sticker files out of Telegram's " +
+        "automatic cache cleanup, so packs you've used don't download again. A Sticker panel size row shows fewer, " +
+        "bigger stickers in the sticker panel and its search. All three start off. Change them in HushTelegram " +
+        "settings > Look and feel.",
     default = true,
 ) {
     category("Interface")
@@ -75,8 +85,36 @@ val stickerSizePatch = bytecodePatch(
             :hush_emoji
             return v0
         """)
+        // Keep downloaded stickers rides along, and a cleanup without its shape leaves only that switch out.
+        val cache = resolveStickerCache()
+        val uncached = cache.missing ?: try {
+            cache.rehearse()
+            null
+        } catch (failed: Exception) {
+            "the cache cleanup's hook doesn't build (${failed.javaClass.simpleName}: ${failed.message})"
+        }
+        // So does Sticker panel size, and a panel without its shape leaves only that row out.
+        val panel = resolveStickerPanel()
+        val unpanelled = panel.missing ?: try {
+            panel.rehearse()
+            null
+        } catch (failed: Exception) {
+            "the sticker panel's hooks don't build (${failed.javaClass.simpleName}: ${failed.message})"
+        }
         insertStickerSize(plan.method, plan)
         enableStatus("stickerSize")
+        if (uncached == null) {
+            cache.apply()
+            enableCapability("keepStickerCache")
+        } else {
+            patchLog.warning("Change sticker size: $uncached. The patch goes on without Keep downloaded stickers.")
+        }
+        if (unpanelled == null) {
+            panel.apply()
+            enableCapability("stickerPanelSize")
+        } else {
+            patchLog.warning("Change sticker size: $unpanelled. The patch goes on without Sticker panel size.")
+        }
     }
 }
 
@@ -141,18 +179,24 @@ internal fun BytecodePatchContext.resolveStickerSize(): StickerSizePlan {
 /**
  * `mul-float/2addr size, share` right after the phone's 0.5 is loaded into share, and the jump
  * target of the tablet's path, which loads 0.4 into the same register after asking for the
- * tablet's shorter side.
+ * tablet's shorter side. Plus Messenger adds its own sticker size setting to the share first: the
+ * 0.5 goes into an `add-float/2addr` right before the multiply, the tablet's path jumps to that
+ * add, and the multiply leaves the size in the share's register.
  */
 private fun shareMultiply(body: List<Instruction>, flow: ControlFlow, at: Int): Boolean {
-    if (body[at].opcode != Opcode.MUL_FLOAT_2ADDR || at == 0) return false
-    val (_, share) = body[at].namedRegisters()
-    val phone = body[at - 1]
+    if (body[at].opcode != Opcode.MUL_FLOAT_2ADDR || at < 2) return false
+    val (product, factor) = body[at].namedRegisters()
+    val added = body[at - 1].opcode == Opcode.ADD_FLOAT_2ADDR && body[at - 1].namedRegisters()[0] == product
+    val entry = if (added) at - 1 else at
+    val share = if (added) body[at - 1].namedRegisters()[1] else factor
+    val phone = body[entry - 1]
     if (phone.opcode != Opcode.CONST_HIGH16 || (phone as NarrowLiteralInstruction).narrowLiteral != PHONE_SHARE ||
         phone.namedRegisters() != listOf(share)) return false
-    val jumps = flow.normal.indices.filter { it != at - 1 && at in flow.normal[it] }
+    if (added && flow.normal.indices.any { it != entry && at in flow.normal[it] }) return false
+    val jumps = flow.normal.indices.filter { it != entry - 1 && entry in flow.normal[it] }
     if (jumps.size != 1) return false
     val tablet = jumps.single()
-    val loads = body.subList(maxOf(0, tablet - 4), tablet + 1)
+    val loads = body.subList(maxOf(0, tablet - TABLET_LOADS), tablet + 1)
     return loads.any { it.opcode == Opcode.CONST && (it as NarrowLiteralInstruction).narrowLiteral == TABLET_SHARE && it.namedRegisters() == listOf(share) } &&
         loads.any { it.controlRef() == "$UTILITIES->getMinTabletSide()I" }
 }

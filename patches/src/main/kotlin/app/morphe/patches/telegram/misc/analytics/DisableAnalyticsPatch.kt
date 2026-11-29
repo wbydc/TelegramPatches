@@ -23,9 +23,12 @@ import app.morphe.patches.telegram.misc.extension.patchLog
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.resolveSendRequestGate
 import app.morphe.patches.telegram.misc.extension.telegramExtensionPatch
+import app.morphe.patches.telegram.misc.extension.writeStub
 import app.morphe.patches.telegram.misc.localcontrols.Mention
 import app.morphe.patches.telegram.misc.localcontrols.controlHook
+import app.morphe.patches.telegram.misc.localcontrols.controlShape
 import app.morphe.patches.telegram.misc.localcontrols.forEachClassMentioning
+import app.morphe.patches.telegram.misc.localcontrols.requireReachable
 import app.morphe.patches.telegram.misc.settings.settingsPatch
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.ControlFlow
@@ -51,6 +54,8 @@ import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origString
 import app.morphe.util.names.origType
+import app.morphe.util.names.origDescriptor
+import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefBy
 
 private const val PATCH = "Disable analytics"
@@ -64,12 +69,30 @@ private const val ANALYTICS = "$EXTENSION_PACKAGE/misc/Analytics;"
 internal const val GHOST_MODE = "$EXTENSION_PACKAGE/misc/GhostMode;"
 internal const val GHOST_MODE_DROP = "$GHOST_MODE->drop(Ljava/lang/Object;Ljava/lang/Object;)Z"
 
+/** How a held read goes out: ConnectionsManager.getInstance(account).sendRequest(request, callback, 0). */
+private const val CONNECTIONS = "Lorg/telegram/tgnet/ConnectionsManager;"
+private const val CONNECTIONS_INSTANCE = "$CONNECTIONS->getInstance(I)$CONNECTIONS"
+private const val CONNECTIONS_SEND =
+    "$CONNECTIONS->sendRequest(Lorg/telegram/tgnet/TLObject;Lorg/telegram/tgnet/RequestDelegate;I)I"
+
 /**
  * Power off account and Receive only mode: the connection manager, the request and its callback, and
  * true keeps the request on the phone, with the callback told it failed.
  */
 internal const val ACCOUNT_GUARD = "$EXTENSION_PACKAGE/misc/AccountGuard;"
 internal const val ACCOUNT_GUARD_DROP = "$ACCOUNT_GUARD->drop(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z"
+
+/**
+ * Delete account (#71): account.deleteAccount, built and sent the way a held read goes out, with
+ * Telegram's request callback for the answer and its error's text for a refusal.
+ */
+internal const val DELETE_ACCOUNT = "$EXTENSION_PACKAGE/misc/DeleteAccount;"
+internal const val DELETE_ACCOUNT_REQUEST = "Lorg/telegram/tgnet/tl/TL_account\$deleteAccount;"
+internal const val DELETE_REASON = "$DELETE_ACCOUNT_REQUEST->reason:Ljava/lang/String;"
+internal const val REQUEST_CALLBACK = "Lorg/telegram/tgnet/RequestDelegate;"
+internal const val REQUEST_ERROR = "Lorg/telegram/tgnet/TLRPC\$TL_error;"
+private const val REQUEST_ERROR_TEXT = "$REQUEST_ERROR->text:Ljava/lang/String;"
+private const val CALLBACK_RUN = "run(Lorg/telegram/tgnet/TLObject;$REQUEST_ERROR)V"
 
 /** A channel's batch of read metrics: how long each post stayed on screen as you scrolled. */
 internal const val REPORT_READ_METRICS = "Lorg/telegram/tgnet/TLRPC\$TL_messages_reportReadMetrics;"
@@ -111,7 +134,8 @@ val disableAnalyticsPatch = bytecodePatch(
     description = "Stops Telegram from reporting how you use the app, like how long you read channel posts and what you" +
         " tap on Premium screens, and keeps the camera from reporting your phone's maker and model. " +
         "Messages, calls and notifications work as before. On by default. Turn it off in " +
-        "HushTelegram settings > Privacy, where Receive only mode and Power off accounts also live, both off by default.",
+        "HushTelegram settings > Privacy, where Receive only mode, Power off accounts, Instant lock, Don't notify " +
+        "contacts and Duress passcode also live, all off by default.",
     default = true,
 ) {
     category("Privacy")
@@ -125,8 +149,22 @@ val disableAnalyticsPatch = bytecodePatch(
         requireStatusMethod("ghostMode")
         requireStatusMethod("receiveOnly")
         requireStatusMethod("powerOff")
+        requireStatusMethod("instantLock")
+        controlHook(INSTANT_LOCK, "autoLockIn", listOf("I"), "I")
+        requireStatusMethod("quietSignUp")
+        requireStatusMethod("sessionDevice")
+        controlHook(QUIET_SIGN_UP, "noJoinedNotifications", listOf("I"), "Z")
         controlHook(GHOST_MODE, "drop", listOf("Ljava/lang/Object;", "Ljava/lang/Object;"), "Z")
+        controlHook(GHOST_MODE, "sendRequest", listOf("I", "Ljava/lang/Object;", "Ljava/lang/Object;"), "Z")
         controlHook(ACCOUNT_GUARD, "drop", listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;"), "Z")
+        requireStatusMethod("deleteAccount")
+        controlHook(DELETE_ACCOUNT, "request", listOf("Ljava/lang/String;"), "Ljava/lang/Object;")
+        controlHook(DELETE_ACCOUNT, "requestDelegate", emptyList(), "Ljava/lang/Class;")
+        controlHook(DELETE_ACCOUNT, "sendRequest", listOf("I", "Ljava/lang/Object;", "Ljava/lang/Object;"), "Z")
+        controlHook(DELETE_ACCOUNT, "errorText", listOf("Ljava/lang/Object;"), "Ljava/lang/String;")
+        requireStatusMethod("duressWipe")
+        controlHook(DURESS_WIPE, "enter", listOf("Ljava/lang/String;"), "V")
+        controlHook(DURESS_WIPE, "afterCheck", listOf("I"), "Z")
 
         val metrics = SendReadMetricsFingerprint.methodOrNull
         val metricsMissing = metrics?.skipReadMetricsWhen("$ANALYTICS->skipReadMetrics(Ljava/util/List;)Z", dryRun = true)
@@ -167,6 +205,10 @@ val disableAnalyticsPatch = bytecodePatch(
         if (ghost.missing == null) {
             ghost.apply(GHOST_MODE_DROP)
             enableCapability("ghostMode")
+            if (writeHeldReadSend()) {
+                writeReadsMenu()
+                writeFolderReads()
+            }
         } else {
             patchLog.warning("$PATCH: ${ghost.missing}. The patch goes on without Ghost mode.")
         }
@@ -181,8 +223,156 @@ val disableAnalyticsPatch = bytecodePatch(
             patchLog.warning("$PATCH: ${guard.missing}. The patch goes on without Receive only mode and Power off accounts.")
         }
 
+        // Instant lock stands on its own as well: a build whose lock checks moved keeps the rest.
+        val lock = try {
+            resolveInstantLock()
+        } catch (unfit: PatchException) {
+            patchLog.warning("$PATCH: ${unfit.message}. The patch goes on without Instant lock.")
+            null
+        }
+        if (lock != null) {
+            lock.forEach { it.apply() }
+            enableCapability("instantLock")
+        }
+
+        // So does Don't notify contacts, which only touches the sign-up request.
+        val quiet = try {
+            resolveQuietSignUp()
+        } catch (unfit: PatchException) {
+            patchLog.warning("$PATCH: ${unfit.message}. The patch goes on without Don't notify contacts.")
+            null
+        }
+        if (quiet != null) {
+            quiet.apply()
+            enableCapability("quietSignUp")
+        }
+
+        // The device in Active sessions too, which only touches ConnectionsManager.init.
+        val device = try {
+            resolveSessionDevice()
+        } catch (unfit: PatchException) {
+            patchLog.warning("$PATCH: ${unfit.message}. The patch goes on without the device in Active sessions.")
+            null
+        }
+        if (device != null) {
+            device.apply()
+            enableCapability("sessionDevice")
+        }
+
+        // And Delete account, which needs only the request and the send.
+        if (writeDeleteAccount()) enableCapability("deleteAccount")
+
+        // Duress passcode only wraps Telegram's passcode check, so a build where that moved keeps the rest.
+        val duress = try {
+            resolveDuressWipe()
+        } catch (unfit: PatchException) {
+            patchLog.warning("$PATCH: ${unfit.message}. The patch goes on without Duress passcode.")
+            null
+        }
+        if (duress != null) {
+            applyDuressWipe(duress)
+            enableCapability("duressWipe")
+        }
+
         enableStatus("disableAnalytics")
     }
+}
+
+/**
+ * Lets Ghost mode send a read it held back, after a reply or from the read receipts button (#69).
+ * A build whose send can't be reached keeps Ghost mode, with held reads staying held: false then.
+ */
+private fun BytecodePatchContext.writeHeldReadSend(): Boolean {
+    return try {
+        requireReachable(CONNECTIONS_INSTANCE, true)
+        requireReachable(CONNECTIONS_SEND, false)
+        writeStub(GHOST_MODE, "sendRequest", 5, """
+            invoke-static { p0 }, $CONNECTIONS_INSTANCE
+            move-result-object v0
+            check-cast p1, Lorg/telegram/tgnet/TLObject;
+            check-cast p2, Lorg/telegram/tgnet/RequestDelegate;
+            const/4 v1, 0x0
+            invoke-virtual { v0, p1, p2, v1 }, $CONNECTIONS_SEND
+            const/4 v0, 0x1
+            return v0
+        """)
+        true
+    } catch (unreachable: PatchException) {
+        patchLog.warning("$PATCH: ${unreachable.message}. Ghost mode keeps held reads on the phone.")
+        false
+    }
+}
+
+/**
+ * Puts Send read receipts in each chat's menu at the top, for that chat's held read (#69). A build
+ * whose chat menu moved keeps Ghost mode and the chat list's button.
+ */
+private fun BytecodePatchContext.writeReadsMenu() {
+    val site = try {
+        resolveReadsMenu(PATCH)
+    } catch (unfit: PatchException) {
+        patchLog.warning("$PATCH: ${unfit.message}. Ghost mode goes on without Send read receipts in the chat menu.")
+        return
+    }
+    installReadsMenu(site)
+}
+
+/** Send read receipts under Mark all as read in a folder tab's long-press menu (#65). */
+private fun BytecodePatchContext.writeFolderReads() {
+    val site = try {
+        resolveFolderReads()
+    } catch (unfit: PatchException) {
+        patchLog.warning("$PATCH: ${unfit.message}. Ghost mode goes on without Send read receipts in the folder tab menu.")
+        return
+    }
+    installFolderReads(site)
+}
+
+/**
+ * Gives Delete account its request, callback type, send and error text (#71). The request is the
+ * old account.deleteAccount, a reason and nothing else, which Telegram 13.2 still sends from its
+ * sign-in screen. False, with a warning, for a build that moved any of it.
+ */
+private fun BytecodePatchContext.writeDeleteAccount(): Boolean = try {
+    // The extension answers with a Proxy that knows only the callback's one method.
+    val callback = tgClassDefByOrNull(REQUEST_CALLBACK)
+    controlShape(callback != null && AccessFlags.PUBLIC.isSet(callback.accessFlags) &&
+        AccessFlags.INTERFACE.isSet(callback.accessFlags) &&
+        callback.methods.map { "${it.origName}${it.origDescriptor}" } == listOf(CALLBACK_RUN),
+        "Telegram's request callback changed")
+    for ((reference, static) in listOf(CONNECTIONS_INSTANCE to true, CONNECTIONS_SEND to false,
+        "$DELETE_ACCOUNT_REQUEST-><init>()V" to false, DELETE_REASON to false, REQUEST_ERROR_TEXT to false)) {
+        requireReachable(reference, static)
+    }
+    writeStub(DELETE_ACCOUNT, "request", 2, """
+        new-instance v0, $DELETE_ACCOUNT_REQUEST
+        invoke-direct { v0 }, $DELETE_ACCOUNT_REQUEST-><init>()V
+        iput-object p0, v0, $DELETE_REASON
+        return-object v0
+    """)
+    writeStub(DELETE_ACCOUNT, "requestDelegate", 1, """
+        const-class v0, $REQUEST_CALLBACK
+        return-object v0
+    """)
+    writeStub(DELETE_ACCOUNT, "sendRequest", 5, """
+        invoke-static { p0 }, $CONNECTIONS_INSTANCE
+        move-result-object v0
+        check-cast p1, Lorg/telegram/tgnet/TLObject;
+        check-cast p2, $REQUEST_CALLBACK
+        const/4 v1, 0x0
+        invoke-virtual { v0, p1, p2, v1 }, $CONNECTIONS_SEND
+        const/4 v0, 0x1
+        return v0
+    """)
+    writeStub(DELETE_ACCOUNT, "errorText", 1, """
+        check-cast p0, $REQUEST_ERROR
+        iget-object p0, p0, $REQUEST_ERROR_TEXT
+        return-object p0
+    """)
+    true
+} catch (unfit: PatchException) {
+    patchLog.warning("$PATCH: ${unfit.message}. The patch goes on without Delete account.")
+    false
 }
 
 /** The reports Telegram sends about how the app is used. */

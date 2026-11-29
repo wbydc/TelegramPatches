@@ -11,8 +11,10 @@
  */
 package app.morphe
 
+import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patches.shared.compat.AppCompatibilities
 import java.io.File
+import java.util.zip.ZipFile
 import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
 
@@ -51,14 +53,14 @@ internal object Fixtures {
 
     /** Every retained APK of a declared Telegram distribution. */
     fun apks(): List<File> = files { file -> file.extension == "apk" &&
-        AppCompatibilities.telegram().any { file.name.startsWith("${prefix(it.packageName)}-") } }
+        distributions().any { file.name.startsWith("${prefix(it.packageName)}-") } }
 
     /**
      * The exact universal APK of every declared package, version and code. A web fixture cannot
      * stand in for the Play build, and a different code of the same version cannot prove either build.
      */
     fun declaredBuilds(): List<File> =
-        AppCompatibilities.telegram().flatMap { compatibility ->
+        distributions().flatMap { compatibility ->
             compatibility.targets.flatMap { target ->
                 val version = checkNotNull(target.version)
                 val codes = checkNotNull(target.versionCodes).values.toSet()
@@ -70,6 +72,40 @@ internal object Fixtures {
     fun prefix(packageName: String?): String = when (packageName) {
         AppCompatibilities.TELEGRAM_PACKAGE -> "telegram-play"
         AppCompatibilities.TELEGRAM_WEB_PACKAGE -> "telegram-web"
+        AppCompatibilities.PLUS_PACKAGE -> "plus"
         else -> error("No vendor fixture naming rule for $packageName")
     }
+
+    /**
+     * The file that carries the vendor's signature. An `.apkm` fixture is its splits merged into one
+     * APK, as Manager merges them, and merging drops the signature, so the base APK comes out of the
+     * vendor's `.apkm` kept beside it, into a temporary file the caller deletes.
+     */
+    fun vendorSigned(fixture: File): File {
+        val compatibility = AppCompatibilities.telegram().single { fixture.name.startsWith("${prefix(it.packageName)}-") }
+        if (compatibility.apkFileType != ApkFileType.APKM) return fixture
+        val bundle = File(fixture.parentFile, fixture.nameWithoutExtension + ".apkm")
+        if (!bundle.isFile) fail("${fixture.name} needs the vendor's ${bundle.name} beside it")
+        val base = File.createTempFile("vendor-base", ".apk")
+        ZipFile(bundle).use { zip ->
+            val entry = checkNotNull(zip.getEntry("base.apk")) { "${bundle.name} holds no base.apk" }
+            zip.getInputStream(entry).use { input -> base.outputStream().use { input.copyTo(it) } }
+        }
+        return base
+    }
+
+    private val callers = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE)
+
+    /** Every declared distribution, less Plus Messenger when a [PlusPending] test class is asking. */
+    private fun distributions() = if (callers.walk { frames -> frames.anyMatch { frame ->
+            generateSequence(frame.declaringClass) { it.enclosingClass }.last().isAnnotationPresent(PlusPending::class.java) } })
+        AppCompatibilities.telegramOnly() else AppCompatibilities.telegram()
 }
+
+/**
+ * A fixture test of patches that are still `telegramOnly()`, whose sites Plus Messenger lays out
+ * another way. [Fixtures] leaves the Plus build out of it until those patches are read against Plus.
+ */
+@Target(AnnotationTarget.CLASS)
+@Retention(AnnotationRetention.RUNTIME)
+internal annotation class PlusPending

@@ -17,6 +17,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.Executor;
 import org.junit.After;
 import org.junit.Before;
@@ -34,7 +36,7 @@ import org.robolectric.shadows.ShadowToast;
 
 /** Save to Downloads in the long-press menu of a downloaded file in a chat that doesn't allow saving (#29). */
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 30, shadows = {MessageMenuSaveTest.Native.class}, instrumentedPackages = "app.hushtelegram.extension.telegram.misc")
+@Config(sdk = 30, shadows = {MessageMenuSaveTest.Native.class, MessageMenuSaveTest.Timed.class}, instrumentedPackages = "app.hushtelegram.extension.telegram.misc")
 public class MessageMenuSaveTest {
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
     @Rule public final TemporaryFolder folder = new TemporaryFolder();
@@ -48,14 +50,27 @@ public class MessageMenuSaveTest {
         static boolean restricted;
         static String attachPath;
         static String documentName;
+        static ArrayList<Object> album;
+        static final Map<Object, String> paths = new HashMap<>();
 
         @Implementation protected static Object selected(Object chat) { return message; }
         @Implementation protected static Activity activity(Object chat) { return host; }
-        @Implementation protected static ArrayList<?> grouped(Object chat) { return null; }
+        @Implementation protected static ArrayList<?> grouped(Object chat) { return album; }
         @Implementation protected static boolean restricted(Object message) { return restricted; }
-        @Implementation protected static String attachPath(Object message) { return attachPath; }
-        @Implementation protected static File photoFile(Object message) { return null; }
+        @Implementation protected static String attachPath(Object message) { return paths.getOrDefault(message, attachPath); }
+        @Implementation protected static File photoFile(Object message) { return photo; }
         @Implementation protected static String documentName(Object message) { return documentName; }
+        @Implementation protected static long dialog(Object message) { return 7L; }
+        @Implementation protected static boolean secret(long dialog) { return secret; }
+        static boolean secret;
+        static File photo;
+    }
+
+    @Implements(value = SaveDownloads.class, isInAndroidSdk = false)
+    public static class Timed {
+        static boolean timed;
+
+        @Implementation protected static boolean timedMedia(Object message) { return timed; }
     }
 
     @Before public void setUp() throws IOException {
@@ -71,9 +86,18 @@ public class MessageMenuSaveTest {
 
     @After public void restore() {
         SaveDownloads.work = realWork;
+        Native.album = null;
+        Native.paths.clear();
+        Native.secret = false;
+        Native.photo = null;
+        Timed.timed = false;
         PauseForTests.resume();
         SettingReadsForTests.mend(Settings.MESSAGE_MENU_SAVE_PROTECTED);
         Settings.MESSAGE_MENU_SAVE_PROTECTED.resetToDefault();
+        SettingReadsForTests.mend(Settings.SAVE_SECRET_CHATS);
+        Settings.SAVE_SECRET_CHATS.resetToDefault();
+        SettingReadsForTests.mend(Settings.SAVE_TIMED_MEDIA);
+        Settings.SAVE_TIMED_MEDIA.resetToDefault();
         HookStatus.clear();
         ShadowToast.reset();
     }
@@ -135,6 +159,20 @@ public class MessageMenuSaveTest {
         assertEquals("Already in Downloads", ShadowToast.getTextOfLatestToast());
     }
 
+    @Test public void anAlbumSavesEveryDownloadedPhotoNotJustTheOneTelegramHandsOver() throws IOException {
+        // #46: Telegram selects one message of an album, and only that one used to be saved.
+        Settings.MESSAGE_MENU_SAVE_PROTECTED.save(true);
+        Object first = new Object();
+        Object third = new Object();
+        Native.paths.put(first, folder.newFile("2_52.jpg").getPath());
+        Native.paths.put(third, folder.newFile("2_53.jpg").getPath());
+        Native.album = new ArrayList<>(Arrays.asList(first, Native.message, third));
+        MessageMenu.chosen(new Object(), MessageMenu.SAVE_DOWNLOAD);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals("Already in Downloads", ShadowToast.getTextOfLatestToast());
+        assertTrue(String.join("\n", HookStatus.report()), String.join("\n", HookStatus.report()).contains("file already in shared storage 3"));
+    }
+
     @Test public void choosingItDoesNothingWhenOffOrPaused() {
         MessageMenu.chosen(new Object(), MessageMenu.SAVE_DOWNLOAD);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
@@ -152,5 +190,33 @@ public class MessageMenuSaveTest {
         MessageMenu.chosen(new Object(), MessageMenu.SAVE_DOWNLOAD);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertEquals("Couldn't save that. Try again.", ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test public void aSecretChatGetsTheItemOnlyWithAlsoSaveFromSecretChatsOn() {
+        // #82: the chat check behind the item leaves secret chats out on its own.
+        Settings.MESSAGE_MENU_SAVE_PROTECTED.save(true);
+        Native.restricted = false;
+        Native.secret = true;
+        ArrayList<ArrayList<Object>> menu = menu(1);
+        fill(menu);
+        assertEquals(Arrays.<Object>asList(1), menu.get(2));
+
+        Settings.SAVE_SECRET_CHATS.save(true);
+        menu = menu(1);
+        fill(menu);
+        assertEquals(Arrays.<Object>asList(1, MessageMenu.SAVE_DOWNLOAD), menu.get(2));
+
+        // An ordinary chat that allows saving still gets none.
+        Native.secret = false;
+        menu = menu(1);
+        fill(menu);
+        assertEquals(Arrays.<Object>asList(1), menu.get(2));
+
+        // A secret chat's view-once or timed media stays encrypted on the phone, so it gets none either.
+        Native.secret = true;
+        Timed.timed = true;
+        menu = menu(1);
+        fill(menu);
+        assertEquals(Arrays.<Object>asList(1), menu.get(2));
     }
 }
