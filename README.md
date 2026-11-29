@@ -1,7 +1,7 @@
 ![HushTelegram. Keep the chat. Cut the noise.](assets/readme-hero.png)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-7CE6C4" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.1.1-7CE6C4" alt="Version 0.1.1">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
   <img src="https://img.shields.io/badge/Telegram-13.3.1%20Play-2AABEE" alt="Telegram 13.3.1 from Google Play">
