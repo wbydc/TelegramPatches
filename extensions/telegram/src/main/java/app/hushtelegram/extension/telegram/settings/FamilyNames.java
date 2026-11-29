@@ -99,6 +99,7 @@ public final class FamilyNames {
     public static final String TEXT_DIRECTION = "Text direction";
     public static final String LYRICS = "Lyrics and song dates";
     public static final String PROFILE_TAB_SWITCH = "Double tap to switch accounts";
+    public static final String CHANNEL_PREVIEW = "Preview private channels";
 
     private FamilyNames() {
     }
