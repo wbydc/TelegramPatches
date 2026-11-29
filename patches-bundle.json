@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T17:57:39",
-  "description": "wbydc's Telegram patches v0.1.0 targets the Google Play build of Telegram 13.3.1 (org.telegram.messenger, version code 73461), with 83 patches. It's a fork of HushTelegram, signed with its own key. Needs Morphe Manager 2.7.0 or newer.\n\n### What's new\n\n* **Telegram:** **Double tap to switch accounts** is a new switch in HushTelegram settings > Chat list, off by default. A double tap on the Profile tab switches to your next signed-in account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.\n* **Telegram:** **Preview private channels** is a new switch in HushTelegram settings > Privacy, off by default. A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it, and going back leaves it again. The channel's admins can see you join and leave. Groups, links that need approval and paid channels ask as before.\n* **Telegram:** Hide accounts can keep hidden accounts quiet: a hidden account posts no notifications while it isn't the one in use.\n* **Telegram:** Only the Google Play build of Telegram 13.3.1 is supported now. telegram.org's build and Plus Messenger are no longer offered.",
-  "download_url": "https://github.com/wbydc/TelegramPatches/releases/download/v0.1.0/patches-0.1.0.mpp",
+  "created_at": "2026-11-29T23:23:41",
+  "description": "wbydc's Telegram patches v0.1.1 targets the Google Play build of Telegram 13.3.1 (org.telegram.messenger, version code 73461), with 83 patches. It's a fork of HushTelegram, signed with its own key. Needs Morphe Manager 2.7.0 or newer.\n\n### What's new\n\n* **Telegram:** **Preview private channels** works on Telegram 13.3.1. A channel link used to join the channel, say it couldn't be opened for a preview and leave you joined; it now opens the channel with its Join bar, and going back leaves it.",
+  "download_url": "https://github.com/wbydc/TelegramPatches/releases/download/v0.1.1/patches-0.1.1.mpp",
   "signature_download_url": "",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "public_key": "MS3CTI49UZaOI+4oXdfPmA5Z14H2UHrA9Yphz1230T8="
 }
