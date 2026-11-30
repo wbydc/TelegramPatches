@@ -42,6 +42,15 @@ public final class ChannelPreview {
 
     private static final String BAR_TAG = "hushtelegram_channel_preview_join";
 
+    /**
+     * ConnectionsManager.RequestFlagFailOnServerErrors, which Telegram's own Join button sends. Without
+     * it a FLOOD_WAIT_X answer is held back and the join re-sent X seconds later, so the tap seems dead.
+     */
+    static final int JOIN_FLAGS = 2;
+
+    /** No flags: the leave on start is retried in the background until Telegram takes it. */
+    static final int LEAVE_FLAGS = 0;
+
     /** What an invite says about its chat. */
     static final class Invite {
         final boolean channel;
@@ -338,7 +347,7 @@ public final class ChannelPreview {
             ClassLoader loader = ChannelPreview.class.getClassLoader();
             Object request = Class.forName(TLRPC + "TL_messages_importChatInvite", true, loader).getConstructor().newInstance();
             HostNames.field(request.getClass(), "hash").set(request, hash);
-            send(account, request, (response, code) -> {
+            send(account, request, JOIN_FLAGS, (response, code) -> {
                 long[] chat = null;
                 if (response != null) {
                     try {
@@ -384,7 +393,7 @@ public final class ChannelPreview {
             HostNames.field(channel.getClass(), "access_hash").setLong(channel, preview.accessHash);
             Object request = Class.forName(TLRPC + "TL_channels_leaveChannel", true, loader).getConstructor().newInstance();
             HostNames.field(request.getClass(), "channel").set(request, channel);
-            send(preview.account, request, (response, code) -> {
+            send(preview.account, request, LEAVE_FLAGS, (response, code) -> {
                 if (response == null) return;
                 try {
                     processUpdates(preview.account, response);
@@ -453,7 +462,7 @@ public final class ChannelPreview {
             void answer(@Nullable Object response, @Nullable String code);
         }
 
-        private void send(int account, Object request, Answer answer) {
+        private void send(int account, Object request, int flags, Answer answer) {
             Class<?> delegate = requestDelegate();
             if (delegate == null) throw new IllegalStateException("Telegram's request callback isn't patched in");
             Object callback = Proxy.newProxyInstance(delegate.getClassLoader(), new Class<?>[]{delegate}, (proxy, method, args) -> {
@@ -469,7 +478,7 @@ public final class ChannelPreview {
                 answer.answer(error == null ? response : null, error == null ? null : errorText(error));
                 return null;
             });
-            if (!sendRequest(account, request, callback)) throw new IllegalStateException("Telegram's request sender isn't patched in");
+            if (!sendRequest(account, request, callback, flags)) throw new IllegalStateException("Telegram's request sender isn't patched in");
         }
 
         private static Object controller(int account) throws ReflectiveOperationException {
@@ -531,6 +540,6 @@ public final class ChannelPreview {
     @Nullable
     public static Class<?> requestDelegate() { return null; }
 
-    /** {@code ConnectionsManager.getInstance(account).sendRequest(request, callback, 0)}, true once it's sent. */
-    public static boolean sendRequest(int account, Object request, Object callback) { return false; }
+    /** {@code ConnectionsManager.getInstance(account).sendRequest(request, callback, flags)}, true once it's sent. */
+    public static boolean sendRequest(int account, Object request, Object callback, int flags) { return false; }
 }

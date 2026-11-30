@@ -140,7 +140,7 @@ internal fun BytecodePatchContext.resolveChannelPreview(): ChannelPreviewSite {
     controlHook(CHANNEL_PREVIEW, "chatClosed", listOf(OBJECT), "V")
     controlHook(CHANNEL_PREVIEW, "started", emptyList(), "V")
     controlHook(CHANNEL_PREVIEW, "requestDelegate", emptyList(), "Ljava/lang/Class;")
-    controlHook(CHANNEL_PREVIEW, "sendRequest", listOf("I", OBJECT, OBJECT), "Z")
+    controlHook(CHANNEL_PREVIEW, "sendRequest", listOf("I", OBJECT, OBJECT, "I"), "Z")
     for ((reference, static) in listOf(CONNECTIONS_INSTANCE to true, CONNECTIONS_SEND to false, MESSAGES_INSTANCE to true,
         "$MESSAGES_CONTROLLER->processUpdates(Lorg/telegram/tgnet/TLRPC\$Updates;Z)V" to false,
         "$MESSAGES_CONTROLLER->deleteParticipantFromChat(JLorg/telegram/tgnet/TLRPC\$User;)V" to false)) {
@@ -248,8 +248,7 @@ internal fun BytecodePatchContext.writeChannelPreviewStubs(install: Boolean = tr
         move-result-object v0
         check-cast p1, $TL_OBJECT
         check-cast p2, $REQUEST_CALLBACK
-        const/4 v1, 0x0
-        invoke-virtual { v0, p1, p2, v1 }, $CONNECTIONS_SEND
+        invoke-virtual { v0, p1, p2, p3 }, $CONNECTIONS_SEND
         const/4 v0, 0x1
         return v0
     """, install)
