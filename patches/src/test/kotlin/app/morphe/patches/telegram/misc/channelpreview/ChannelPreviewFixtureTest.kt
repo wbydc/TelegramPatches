@@ -103,7 +103,8 @@ class ChannelPreviewFixtureTest {
             val runtime = context.tgMutableClassDefBy(CHANNEL_PREVIEW).methods
             fun stub(method: String) = runtime.single { it.origName == method }.controlBody()
             assertEquals("Lorg/telegram/tgnet/RequestDelegate;", stub("requestDelegate").first().controlRef())
-            assertTrue(name, stub("sendRequest").any { it.controlRef()?.startsWith("Lorg/telegram/tgnet/ConnectionsManager;->sendRequest(") == true })
+            val send = stub("sendRequest").single { it.controlRef()?.startsWith("Lorg/telegram/tgnet/ConnectionsManager;->sendRequest(") == true }
+            assertEquals("$name: the caller's flags reach sendRequest", 4, send.namedRegisters().last())
             assertEquals(1L, (status(context).first() as WideLiteralInstruction).wideLiteral)
         }
     }
