@@ -2,6 +2,16 @@
 
 Every HushTelegram release, newest first.
 
+## 0.3.0 (2026-11-30)
+
+### Changed
+
+* **Telegram:** wbydc patches settings look like Telegram's own settings pages: the same rows, section headers, gaps, switches and title bar, in the colors of the theme you use, light, dark or custom. Dialogs, editors and choice lists opened from there match. Where a theme's text would be hard to read, it's made just dark or light enough to read.
+
+### Removed
+
+* **Telegram:** The Settings look row on Look and feel, with the card look it switched to. A settings file that names it still imports.
+
 ## 0.2.0 (2026-11-30)
 
 ### Added
