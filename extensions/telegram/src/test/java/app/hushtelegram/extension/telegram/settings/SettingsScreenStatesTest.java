@@ -159,9 +159,9 @@ public class SettingsScreenStatesTest {
 
             row.setEnabled(false);
             android.view.View off = row.getView(null, list);
-            assertEquals(ScreenColors.DISABLED_TEXT, ((android.widget.TextView) off.findViewById(android.R.id.title)).getCurrentTextColor());
-            assertEquals(ScreenColors.DISABLED_TEXT, ((android.widget.TextView) off.findViewById(android.R.id.summary)).getCurrentTextColor());
-            assertTrue(ScreenColorsTest.contrast(ScreenColors.DISABLED_TEXT, ScreenColors.DEFAULT.card) >= 4.5);
+            assertEquals(ScreenColors.current().disabled, ((android.widget.TextView) off.findViewById(android.R.id.title)).getCurrentTextColor());
+            assertEquals(ScreenColors.current().disabled, ((android.widget.TextView) off.findViewById(android.R.id.summary)).getCurrentTextColor());
+            assertTrue(ScreenColorsTest.contrast(ScreenColors.current().disabled, ScreenColors.current().card) >= 4.5);
 
             row.setEnabled(true);
             android.view.View on = row.getView(null, list);
@@ -191,8 +191,8 @@ public class SettingsScreenStatesTest {
             ListView list = page.getView().findViewById(android.R.id.list);
             assertEquals("the recovery page has a message and two actions", 3,
                     page.getPreferenceScreen().getPreferenceCount());
-            assertEquals("ff000000", Integer.toHexString(ScreenColors.DEFAULT.background));
-            assertEquals(Integer.toHexString(ScreenColors.DEFAULT.background),
+            assertEquals("ff000000", Integer.toHexString(ScreenColors.current().background));
+            assertEquals(Integer.toHexString(ScreenColors.current().background),
                     Integer.toHexString(((ColorDrawable) list.getBackground()).getColor()));
         }
     }

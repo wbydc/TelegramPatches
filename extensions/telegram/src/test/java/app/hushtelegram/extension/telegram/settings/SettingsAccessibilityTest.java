@@ -322,7 +322,7 @@ public class SettingsAccessibilityTest {
     public void onlyTheKeyboardsRowWearsTheRing() {
         View row = new View(controller.get());
         SwitchPreference preference = new SwitchPreference(controller.get());
-        ScreenColors.DEFAULT.paintSurface(row, preference, true, true);
+        ScreenColors.current().paintSurface(row, preference, true, true);
         android.graphics.drawable.Drawable background = row.getBackground();
         background.setState(new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled});
         assertFalse("a finger's press shows the ring", ringShows(background));
@@ -378,7 +378,7 @@ public class SettingsAccessibilityTest {
     public void aReportChoiceIsAButtonThatADoubleTapPicks() {
         Activity activity = controller.get();
         ListView list = new ListView(activity);
-        list.setAdapter(new ChoiceCards(ScreenColors.DEFAULT, new CharSequence[]{"Copy quick report", "Save full report"},
+        list.setAdapter(new ChoiceCards(ScreenColors.current(), new CharSequence[]{"Copy quick report", "Save full report"},
                 new CharSequence[]{"Copy a short report.", "Save the full report."}));
         int[] picked = {-1};
         list.setOnItemClickListener((parent, view, position, id) -> picked[0] = position);
@@ -397,7 +397,7 @@ public class SettingsAccessibilityTest {
 
     @Test
     public void aKeyboardOnAReportChoiceSeesARingAndAFingerDoesNot() {
-        android.graphics.drawable.Drawable selector = ChoiceCards.Card.focusRing(controller.get(), ScreenColors.DEFAULT);
+        android.graphics.drawable.Drawable selector = ChoiceCards.Card.focusRing(controller.get(), ScreenColors.current());
         selector.setState(new int[]{android.R.attr.state_focused});
         assertTrue(selector.getCurrent() instanceof android.graphics.drawable.InsetDrawable);
         selector.setState(new int[]{android.R.attr.state_pressed});

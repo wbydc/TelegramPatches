@@ -78,43 +78,23 @@ final class ChoiceCards extends BaseAdapter {
         Card card = convertView instanceof Card ? (Card) convertView : new Card(parent.getContext(), colors);
         card.name.setText(names[position]);
         card.detail.setText(details[position]);
-        if (card.plain) card.plainBackground(colors, position + 1 == getCount());
         return card;
     }
 
-    /** One choice on a card set in from the dialog's edges. */
+    /** One choice, a row of the dialog's list as Telegram draws one: no card, a ripple edge to edge. */
     static final class Card extends LinearLayout {
-        /** How far the card sits in from the list's sides, and from the next card. */
-        static final int SIDE_INSET_DP = 16;
-        static final int GAP_INSET_DP = 4;
-
         final TextView name;
         final TextView detail;
-        /** Drawn in the plain look (#18): no card, a thin line between choices. */
-        final boolean plain = ScreenColors.plainRows();
 
         Card(Context context, ScreenColors colors) {
             super(context);
             setOrientation(HORIZONTAL);
             setGravity(Gravity.CENTER_VERTICAL);
-            int side = dp(context, SIDE_INSET_DP);
-            int gap = dp(context, GAP_INSET_DP);
-            if (plain) {
-                plainBackground(colors, true);
-            } else {
-                GradientDrawable surface = new GradientDrawable();
-                // The shared row surface, with its outline separating it from the dialog.
-                surface.setColor(colors.card);
-                surface.setStroke(dp(context, 1), colors.outline);
-                surface.setCornerRadius(dp(context, ScreenColors.CARD_RADIUS));
-                setBackground(new RippleDrawable(ColorStateList.valueOf(ScreenColors.half(colors.accent)),
-                        new InsetDrawable(surface, side, gap, side, gap), null));
-                // Set after the background, which puts its insets in as the padding.
-                setPaddingRelative(side + dp(context, 16), gap + dp(context, 12),
-                        side + dp(context, 16), gap + dp(context, 12));
-                // 48 dp of card to tap at the least, at any text size.
-                setMinimumHeight(2 * gap + dp(context, 48));
-            }
+            setBackground(new RippleDrawable(ColorStateList.valueOf(colors.ripple), null,
+                    new ColorDrawable(android.graphics.Color.WHITE)));
+            // Set after the background, so a background's padding can't move the text.
+            setPaddingRelative(dp(context, 24), dp(context, 12), dp(context, 24), dp(context, 12));
+            setMinimumHeight(dp(context, 56));
 
             LinearLayout text = new LinearLayout(context);
             text.setOrientation(VERTICAL);
@@ -122,7 +102,6 @@ final class ChoiceCards extends BaseAdapter {
 
             name = new TextView(context);
             name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             name.setTextColor(colors.title);
             L10n.hyphenate(name);
             ScreenColors.Chevron chevron = new ScreenColors.Chevron(colors.summary, dp(context, 2));
@@ -153,33 +132,16 @@ final class ChoiceCards extends BaseAdapter {
          * since the card's surface is opaque.
          */
         static Drawable focusRing(Context context, ScreenColors colors) {
-            boolean plain = ScreenColors.plainRows();
             GradientDrawable ring = new GradientDrawable();
             ring.setColor(android.graphics.Color.TRANSPARENT);
             ring.setStroke(dp(context, 2), colors.accent);
-            ring.setCornerRadius(plain ? 0 : dp(context, ScreenColors.CARD_RADIUS));
-            int side = dp(context, plain ? 2 : SIDE_INSET_DP);
-            int gap = dp(context, plain ? 2 : GAP_INSET_DP);
+            int side = dp(context, 2);
+            int gap = dp(context, 2);
             StateListDrawable selector = new StateListDrawable();
             selector.addState(new int[]{android.R.attr.state_pressed}, new ColorDrawable(android.graphics.Color.TRANSPARENT));
             selector.addState(new int[]{android.R.attr.state_focused}, new InsetDrawable(ring, side, gap, side, gap));
             selector.addState(new int[]{}, new ColorDrawable(android.graphics.Color.TRANSPARENT));
             return selector;
-        }
-
-        /**
-         * The plain look's background: the ripple over the whole choice, and a thin line under it
-         * from where its text starts, unless it's the last one.
-         */
-        void plainBackground(ScreenColors colors, boolean last) {
-            Context context = getContext();
-            Drawable line = last ? new ColorDrawable(android.graphics.Color.TRANSPARENT)
-                    : new ScreenColors.Divider(colors.outline, dp(context, 1), dp(context, 24));
-            setBackground(new RippleDrawable(ColorStateList.valueOf(ScreenColors.half(colors.accent)), line,
-                    new ColorDrawable(android.graphics.Color.WHITE)));
-            // Set after the background, so a background's padding can't move the text.
-            setPaddingRelative(dp(context, 24), dp(context, 14), dp(context, 24), dp(context, 14));
-            setMinimumHeight(dp(context, 56));
         }
 
         private static int dp(Context context, int value) {

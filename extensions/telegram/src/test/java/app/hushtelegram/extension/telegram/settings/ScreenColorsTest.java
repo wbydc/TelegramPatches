@@ -12,6 +12,7 @@ package app.hushtelegram.extension.telegram.settings;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -38,6 +39,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLooper;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -47,18 +49,49 @@ import app.hushtelegram.extension.shared.SettingsContextRule;
 import app.hushtelegram.extension.shared.ui.ShimmerTitle;
 
 /**
- * WCAG 2.2 AA for what HushTelegram draws itself: the settings screen, its dialogs and its
- * switches, on the black page. Text needs 4.5:1 against what it sits on, a switch 3:1 against the
- * page (success criteria 1.4.3 and 1.4.11).
+ * WCAG 2.2 AA and Telegram's measures for what wbydc patches draws itself: the settings screen, its
+ * dialogs and its switches, in Telegram's own themes and in the screen's dark colors for a theme it
+ * can't read. Text needs 4.5:1 against what it sits on, a switch 3:1 (success criteria 1.4.3 and 1.4.11).
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
 @SuppressWarnings("deprecation")
 public class ScreenColorsTest {
-    /** WCAG 2.2 AA for text smaller than 18pt, or 14pt bold. */
-    static final double TEXT = 4.5;
-    /** WCAG 2.2 AA for large text and for the parts of a control that show its state. */
-    static final double NON_TEXT = 3.0;
+    static final double TEXT = ScreenColors.TEXT;
+    static final double NON_TEXT = ScreenColors.NON_TEXT;
+
+    /** Telegram 13.3.1's assets/night.attheme, the keys the screen reads. */
+    static final Map<String, Integer> NIGHT = theme(
+            "windowBackgroundWhite", 0xFF181819, "windowBackgroundGray", 0xFF000000,
+            "windowBackgroundWhiteBlackText", 0xFFFFFFFF, "windowBackgroundWhiteGrayText2", 0x6EFDFDFF,
+            "windowBackgroundWhiteBlueHeader", 0xFF6CB6F8, "switchTrack", 0xFF606060, "switchTrackChecked", 0xFF459CE3,
+            "divider", 0xFF000000, "actionBarDefault", 0xFF232326, "actionBarDefaultTitle", 0xFFFFFFFF,
+            "actionBarDefaultIcon", 0xFFFFFFFF, "dialogBackground", 0xFF1E1E1E, "dialogButton", 0xFF64B5EF,
+            "windowBackgroundWhiteInputField", 0xFF505050, "text_RedRegular", 0xFFEE686F,
+            "listSelectorSDK21", 0x0DFFFFFF, "windowBackgroundWhiteGrayIcon", 0xFF7D7D7D);
+
+    /** Telegram 13.3.1's assets/darkblue.attheme. */
+    static final Map<String, Integer> DARK_BLUE = theme(
+            "windowBackgroundWhite", 0xFF1D2733, "windowBackgroundGray", 0xFF151E27,
+            "windowBackgroundWhiteBlackText", 0xFFFFFFFF, "windowBackgroundWhiteGrayText2", 0x6FF1FDFF,
+            "windowBackgroundWhiteBlueHeader", 0xFF79C4FC, "switchTrack", 0xFF5D7484, "switchTrackChecked", 0xFF61A3D7,
+            "divider", 0x95000000, "actionBarDefault", 0xFF242D39, "actionBarDefaultTitle", 0xFFFFFFFF,
+            "actionBarDefaultIcon", 0xFFFFFFFF, "dialogBackground", 0xFF212D3B, "dialogButton", 0xFF64B5EF,
+            "windowBackgroundWhiteInputField", 0xFF485B6F, "text_RedRegular", 0xFFEE686F,
+            "listSelectorSDK21", 0x14E6F7FF, "windowBackgroundWhiteGrayIcon", 0xFF7D8B99);
+
+    /**
+     * Telegram 13.3.1's assets/day.attheme, with white rows, a light gray page and gray summaries
+     * where the file leaves a key to Telegram's built-in defaults, which live in code.
+     */
+    static final Map<String, Integer> DAY = theme(
+            "windowBackgroundWhite", 0xFFFFFFFF, "windowBackgroundGray", 0xFFF0F0F0,
+            "windowBackgroundWhiteBlackText", 0xFF333333, "windowBackgroundWhiteGrayText2", 0xFF8A8A8A,
+            "windowBackgroundWhiteBlueHeader", 0xFF298ACF, "switchTrack", 0xFFB0B5BA, "switchTrackChecked", 0xFF229AF0,
+            "divider", 0xFFE6E6E6, "actionBarDefault", 0xFFFFFFFF, "actionBarDefaultTitle", 0xFF333333,
+            "actionBarDefaultIcon", 0xFF404E56, "dialogBackground", 0xFFFFFFFF, "dialogButton", 0xFF2A90EC,
+            "featuredStickers_buttonText", 0xFFFFFFFF, "windowBackgroundWhiteInputField", 0xFFDBDBDB,
+            "text_RedRegular", 0xFFCF3030, "listSelectorSDK21", 0x0F000000, "windowBackgroundWhiteGrayIcon", 0xFF1A1D21);
 
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 
@@ -67,60 +100,53 @@ public class ScreenColorsTest {
         PatchFamily.inBuildForTests = null;
     }
 
-    /** WCAG's relative luminance of an opaque sRGB colour, 0 for black to 1 for white. */
-    static double luminance(int color) {
-        double[] channels = new double[3];
-        for (int shift = 16, i = 0; i < 3; shift -= 8, i++) {
-            double value = ((color >> shift) & 0xFF) / 255.0;
-            channels[i] = value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
-        }
-        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    private static Map<String, Integer> theme(Object... pairs) {
+        Map<String, Integer> colors = new LinkedHashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) colors.put((String) pairs[i], (Integer) pairs[i + 1]);
+
+        return colors;
     }
 
-    /** The WCAG contrast ratio of two opaque colours, 1 to 21. */
+    static ScreenColors palette(Map<String, Integer> theme) {
+        return new ScreenColors(theme::get);
+    }
+
     static double contrast(int one, int two) {
-        double a = luminance(one) + 0.05;
-        double b = luminance(two) + 0.05;
-        return Math.max(a, b) / Math.min(a, b);
+        return ScreenColors.contrast(one, two);
     }
 
     /** Every pair on the screen and in its dialogs, by where it's drawn. */
     static Map<String, int[]> pairs(ScreenColors c) {
         Map<String, int[]> text = new LinkedHashMap<>();
-        text.put("row title on its card", new int[]{c.title, c.card});
-        text.put("title of a row a tap acts on, on its card", new int[]{c.heading, c.card});
-        text.put("row summary on its card", new int[]{c.summary, c.card});
-        text.put("section title on the page", new int[]{c.heading, c.background});
-        text.put("title bar and back arrow on the page", new int[]{c.title, c.background});
-        text.put("dialog title on the dialog", new int[]{c.title, c.dialog});
-        text.put("dialog message on the dialog", new int[]{c.summary, c.dialog});
-        // A dialog's choice cards are outlined cards in the card tone (ChoiceCards), so their text
-        // is read against that.
-        text.put("dialog choice's name on its card", new int[]{c.title, c.card});
-        text.put("dialog choice's detail on its card", new int[]{c.summary, c.card});
-        text.put("primary action text on its fill", new int[]{c.onAccent, c.accent});
-        text.put("secondary action on the dialog", new int[]{c.secondaryActionText(), c.dialog});
-        text.put("secondary recovery action on its card", new int[]{c.secondaryActionText(), c.card});
-        // The checked choice in a list dialog draws its name on the selection fill (DialogChoices).
-        text.put("checked choice's name on its fill", new int[]{c.title, c.selection});
+        text.put("row title on its row", new int[]{c.title, c.card});
+        text.put("row summary on its row", new int[]{c.summary, c.card});
+        text.put("section title on its row", new int[]{c.heading, c.card});
+        text.put("support link on the page", new int[]{c.heading, c.background});
+        text.put("title bar's title on the bar", new int[]{c.actionBarTitle, c.actionBar});
+        text.put("dialog title and message on the dialog", new int[]{c.title, c.dialog});
+        text.put("dialog detail on the dialog", new int[]{c.summary, c.dialog});
+        text.put("primary action text on its fill", new int[]{c.onAccent, c.actionFill});
+        text.put("dialog button on the dialog", new int[]{c.secondaryActionText(), c.dialog});
+        text.put("secondary recovery action on the page", new int[]{c.secondaryActionText(), c.background});
         text.put("a refused field's reason on the dialog", new int[]{c.error, c.dialog});
         // WCAG lets disabled text off, but a row out of reach during a run says why, so it's read.
-        text.put("a row out of reach, on its card", new int[]{ScreenColors.DISABLED_TEXT, c.card});
-        text.put("a button out of reach, on the dialog", new int[]{ScreenColors.DISABLED_TEXT, c.dialog});
+        text.put("a row out of reach, on its row", new int[]{c.disabled, c.card});
+        text.put("a button out of reach, on the dialog", new int[]{c.disabled, c.dialog});
         return text;
     }
 
     static Map<String, int[]> controls(ScreenColors c) {
         Map<String, int[]> parts = new LinkedHashMap<>();
-        parts.put("switch on, against its card", new int[]{c.accent, c.card});
-        parts.put("switch off, against its card", new int[]{c.switchOff, c.card});
-        // The thumb shows where the switch is, so it needs 3:1 against the track it sits on.
-        parts.put("switch off's thumb, against its track", new int[]{c.offThumb(), c.switchOff});
-        parts.put("chevron of a row a tap opens something from, against its card", new int[]{c.summary, c.card});
-        parts.put("text field's border, against the dialog", new int[]{c.fieldBorder, c.dialog});
-        parts.put("a refused field's border, against the dialog", new int[]{c.error, c.dialog});
-        // Past the fill, the accent radio is what marks a choice as the checked one.
-        parts.put("checked choice's radio, against its fill", new int[]{c.accent, c.selection});
+        parts.put("switch on, against its row", new int[]{c.accent, c.card});
+        parts.put("switch off, against its row", new int[]{c.switchOff, c.card});
+        // The knob's dot shows where the switch is, so it needs 3:1 against the track ringing it.
+        parts.put("switch's dot, against its track", new int[]{c.offThumb(), c.switchOff});
+        parts.put("row icon, against its row", new int[]{c.icon, c.card});
+        parts.put("back arrow, against the bar", new int[]{c.actionBarIcon, c.actionBar});
+        parts.put("chevron of a row a tap opens something from, against its row", new int[]{c.summary, c.card});
+        parts.put("text field's line, against the dialog", new int[]{c.fieldBorder, c.dialog});
+        parts.put("a refused field's line, against the dialog", new int[]{c.error, c.dialog});
+        parts.put("checked choice's radio, against the dialog", new int[]{c.accent, c.dialog});
         return parts;
     }
 
@@ -135,22 +161,77 @@ public class ScreenColorsTest {
         }
     }
 
-    /** The black page. Its dialogs' Cancel once read at 3.4:1, accent blue on the dialog's grey. */
+    /** Telegram's Day, Night and Dark Blue themes, and the screen's own colors, all read at AA. */
     @Test
-    public void theBlackPageMeetsAa() {
-        assertMeets("black page", pairs(ScreenColors.DEFAULT), TEXT);
-        assertMeets("black page", controls(ScreenColors.DEFAULT), NON_TEXT);
+    public void everyThemeMeetsAa() {
+        Map<String, ScreenColors> palettes = new LinkedHashMap<>();
+        palettes.put("Day", palette(DAY));
+        palettes.put("Night", palette(NIGHT));
+        palettes.put("Dark Blue", palette(DARK_BLUE));
+        palettes.put("own colors", palette(new LinkedHashMap<>()));
+
+        for (Map.Entry<String, ScreenColors> palette : palettes.entrySet()) {
+            assertMeets(palette.getKey(), pairs(palette.getValue()), TEXT);
+            assertMeets(palette.getKey(), controls(palette.getValue()), NON_TEXT);
+        }
     }
 
-    /** What the ratios actually are, so a reader of a failure elsewhere knows the margin. */
+    /** Telegram's Day theme gives a light screen on the light framework theme, Night a dark one on the dark. */
     @Test
-    public void theBlackPagesRatios() {
-        ScreenColors page = ScreenColors.DEFAULT;
-        assertEquals(19.22, contrast(page.title, page.background), 0.01);
-        assertEquals(10.20, contrast(page.summary, page.background), 0.01);
-        assertEquals(8.16, contrast(page.heading, page.background), 0.01);
-        assertEquals(7.26, contrast(page.onAccent, page.accent), 0.01);
-        assertEquals(4.76, contrast(page.offThumb(), page.switchOff), 0.01);
+    public void aLightThemeGivesALightScreenAndADarkOneADarkScreen() {
+        ScreenColors day = palette(DAY);
+        ScreenColors night = palette(NIGHT);
+
+        assertEquals(Arrays.asList(false, android.R.style.Theme_Material_Light_NoActionBar, Color.WHITE, 0xFFF0F0F0, Color.WHITE),
+                Arrays.asList(day.dark, day.theme, day.card, day.background, day.actionBar));
+        assertEquals(Arrays.asList(true, android.R.style.Theme_Material_NoActionBar, 0xFF181819, Color.BLACK, 0xFF232326),
+                Arrays.asList(night.dark, night.theme, night.card, night.background, night.actionBar));
+    }
+
+    /** A theme's colors go on as they are where they read: Night's header blue, switch and title. */
+    @Test
+    public void aThemeColorThatReadsIsKeptAsItIs() {
+        ScreenColors night = palette(NIGHT);
+
+        assertEquals(Arrays.asList(0xFF6CB6F8, 0xFF459CE3, Color.WHITE, Color.WHITE),
+                Arrays.asList(night.heading, night.accent, night.title, night.actionBarTitle));
+    }
+
+    /** Dark Blue's divider is translucent black: it goes on laid over the row it's drawn on, as Telegram shows it. */
+    @Test
+    public void aTranslucentThemeColorIsLaidOverWhatItsDrawnOn() {
+        int blueDivider = palette(DARK_BLUE).outline;
+
+        assertEquals(ScreenColors.opaque(0x95000000, 0xFF1D2733), blueDivider);
+        assertEquals(255, Color.alpha(blueDivider));
+    }
+
+    /**
+     * Day's summary gray, #8A8A8A, reads at 3.45:1 on white. It's moved toward black just far
+     * enough to make 4.5:1, so it stays a gray rather than becoming the title's near black.
+     */
+    @Test
+    public void aThemeColorTooFaintIsMovedJustFarEnoughToRead() {
+        int moved = palette(DAY).summary;
+
+        assertTrue(contrast(0xFF8A8A8A, Color.WHITE) < TEXT);
+        assertTrue(contrast(moved, Color.WHITE) >= TEXT);
+        assertTrue("it went too far: " + Integer.toHexString(moved), contrast(moved, Color.WHITE) < 5.0);
+        assertTrue("it's still a gray", Color.red(moved) == Color.green(moved) && Color.green(moved) == Color.blue(moved));
+    }
+
+    /** A theme Telegram can't answer, or one that throws, leaves the screen its own dark colors. */
+    @Test
+    public void anUnreadableThemeLeavesTheScreenItsOwnColors() {
+        ScreenColors missing = palette(new LinkedHashMap<>());
+        ScreenColors throwing = new ScreenColors(key -> { throw new IllegalStateException(key); });
+
+        for (ScreenColors own : new ScreenColors[]{missing, throwing}) {
+            assertEquals(Arrays.asList(Color.BLACK, 0xFF0A111C, 0xFFEEF6FC, 0xFF2AABEE, true),
+                    Arrays.asList(own.background, own.card, own.title, own.accent, own.dark));
+        }
+        assertEquals("unpatched, the stubs answer nothing and the screen keeps its own colors",
+                Color.BLACK, ScreenColors.refresh().background);
     }
 
     /**
@@ -180,17 +261,16 @@ public class ScreenColorsTest {
     }
 
     /**
-     * The screen is black, built on the dark Material theme, and every row it draws takes the
-     * page's colours: titles and summaries that read on it, and switches in the accent.
+     * Unpatched, the screen is drawn in its own colors on the dark Material theme: the page behind
+     * the rows, titles and summaries that read on the rows, and switches in the accent.
      */
     @Test
-    public void theScreenIsBlackAndEveryRowTakesItsColours() {
+    public void theScreenAndEveryRowTakeThePalettesColours() {
         PatchFamily.inBuildForTests = EnumSet.allOf(PatchFamily.class);
-        assertEquals(android.R.style.Theme_Material_NoActionBar, ScreenColors.THEME);
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.refresh();
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             SettingsDialog dialog = show(controller.get());
-            assertEquals(Color.BLACK, ((ColorDrawable) dialog.getView().getBackground()).getColor());
+            int page = ((ColorDrawable) dialog.getView().getBackground()).getColor();
 
             int titles = 0;
             int switches = 0;
@@ -198,34 +278,35 @@ public class ScreenColorsTest {
                 TextView title = row.findViewById(android.R.id.title);
                 if (title == null) continue;
                 int drawn = title.getCurrentTextColor();
-                int enabledColor = drawn | 0xFF000000;
                 assertTrue("\"" + title.getText() + "\" is " + Integer.toHexString(drawn),
-                        enabledColor == colors.title || enabledColor == colors.heading
-                                || enabledColor == colors.summary || enabledColor == ScreenColors.DISABLED_TEXT);
-                assertEquals(title.getText().toString(), 255, Color.alpha(drawn));
-                assertTrue(contrast(enabledColor, colors.background) >= TEXT);
+                        drawn == colors.title || drawn == colors.heading || drawn == colors.summary || drawn == colors.disabled);
                 titles++;
                 TextView summary = row.findViewById(android.R.id.summary);
                 if (summary != null && summary.getVisibility() == View.VISIBLE) {
-                    int expected = summary.isEnabled() ? colors.summary : ScreenColors.DISABLED_TEXT;
-                    assertEquals(expected, summary.getCurrentTextColor());
+                    assertEquals(summary.isEnabled() ? colors.summary : colors.disabled, summary.getCurrentTextColor());
                 }
                 View widget = row.findViewById(android.R.id.switch_widget);
                 if (widget instanceof Switch) {
-                    assertNotNull(((Switch) widget).getThumbTintList());
-                    assertEquals(colors.onAccent, ((Switch) widget).getThumbTintList()
-                            .getColorForState(new int[]{android.R.attr.state_enabled, android.R.attr.state_checked}, 0));
-                    assertEquals(colors.accent, ((Switch) widget).getTrackTintList()
-                            .getColorForState(new int[]{android.R.attr.state_enabled, android.R.attr.state_checked}, 0));
-                    assertEquals(ScreenColors.half(colors.accent), ((Switch) widget).getTrackTintList()
-                            .getColorForState(new int[]{android.R.attr.state_checked}, 0));
+                    assertEquals(colors.accent, trackColor((Switch) widget, android.R.attr.state_enabled, android.R.attr.state_checked));
+                    assertEquals(colors.switchOff, trackColor((Switch) widget, android.R.attr.state_enabled));
                     switches++;
                 }
             }
+
+            assertEquals(android.R.style.Theme_Material_NoActionBar, colors.theme);
+            assertEquals(colors.background, page);
             assertTrue("only " + titles + " row titles were painted", titles > 10);
             // Hide ads, the two privacy switches, the release check, Pause and Debug logging.
             assertTrue("only " + switches + " switches were painted", switches >= 6);
         }
+    }
+
+    /** The color a switch's track takes in [state]. */
+    private static int trackColor(Switch toggle, int... state) {
+        android.graphics.drawable.InsetDrawable inset = (android.graphics.drawable.InsetDrawable) toggle.getTrackDrawable();
+        android.graphics.drawable.GradientDrawable bar = (android.graphics.drawable.GradientDrawable) inset.getDrawable();
+
+        return bar.getColor().getColorForState(state, 0);
     }
 
     /**
@@ -240,7 +321,7 @@ public class ScreenColorsTest {
                     .setTitle("Import settings").setPositiveButton("Import", null).setNegativeButton("Cancel", null).create();
             dialog.show();
             try {
-                ScreenColors.DEFAULT.paint(dialog);
+                ScreenColors.current().paint(dialog);
                 for (int which : new int[]{android.app.AlertDialog.BUTTON_POSITIVE, android.app.AlertDialog.BUTTON_NEGATIVE}) {
                     Button button = dialog.getButton(which);
                     RippleDrawable background = (RippleDrawable) button.getBackground();
@@ -281,24 +362,20 @@ public class ScreenColorsTest {
         assertTrue("the message keeps its own colour", !ShimmerTitle.wears(summary));
     }
 
-    /**
-     * Every HushTelegram title wears Telegram's blues, so every stop reads at 7:1 on the black
-     * screen and on the dialogs' panel, and a painted dialog's title wears them.
-     */
+    /** A painted dialog's title is plain, in the theme's title color, as Telegram's dialogs are. */
     @Test
-    public void everyTitleStopReadsOnTheScreenAndItsDialogs() {
-        assertTrue("on the screen", ShimmerTitle.readsOn(ScreenColors.DEFAULT.background));
-        assertTrue("on a dialog", ShimmerTitle.readsOn(ScreenColors.DEFAULT.dialog));
+    public void aDialogsTitleTakesTheThemesTitleColor() {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(controller.get())
                     .setTitle("Reset all settings?").setPositiveButton("Reset", null).create();
             dialog.show();
             try {
-                ScreenColors.DEFAULT.paint(dialog);
+                ScreenColors.current().paint(dialog);
                 int titleId = dialog.getContext().getResources().getIdentifier("alertTitle", "id", "android");
                 TextView title = dialog.findViewById(titleId);
                 assertNotNull(title);
-                assertTrue("dialog titles wear Telegram's blues", ShimmerTitle.wears(title));
+                assertEquals(Arrays.asList(false, ScreenColors.current().title),
+                        Arrays.asList(ShimmerTitle.wears(title), title.getCurrentTextColor()));
             } finally {
                 dialog.dismiss();
             }
@@ -310,7 +387,7 @@ public class ScreenColorsTest {
      * end padding on the icon itself and leaves out the -4dp start margin preference_material gives
      * the icon's frame, which it nests in a line of its own. On an S25 the padding squeezed the
      * glyph to a third of its box and the text started 11px right of its neighbors'. Painted, both
-     * shapes draw a full 24dp glyph in a 40dp tile and start their text at the same place.
+     * shapes draw Telegram's full 24dp glyph and start their text at the same place.
      */
     @Test
     public void samsungsLargeTextSwitchRowKeepsItsIconAndTextEdge() {
@@ -354,16 +431,15 @@ public class ScreenColorsTest {
                 row.addView(toggle);
             }
 
-            ScreenColors.DEFAULT.paintRow(row, preference);
+            ScreenColors.current().paintRow(row, preference);
             row.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             row.layout(0, 0, 1080, row.getMeasuredHeight());
 
             String which = samsungLarge ? "the large-text row" : "the standard row";
-            assertEquals(which + " pads its icon tile", 28 * dp, icon.getPaddingStart() + icon.getPaddingEnd()
+            assertEquals(which + " pads its icon", 0, icon.getPaddingStart() + icon.getPaddingEnd()
                     + icon.getPaddingTop() + icon.getPaddingBottom());
-            assertEquals(which + "'s icon tile", 36 * dp, icon.getWidth());
-            assertEquals(which + "'s glyph", 22 * dp, icon.getWidth() - icon.getPaddingLeft() - icon.getPaddingRight());
+            assertEquals(which + "'s glyph", 24 * dp, icon.getWidth());
             assertTrue(which + " moves its icon past the edge of the line that clips it", frame.getLeft() >= 0);
             int x = 0;
             for (View at = title; at != row; at = (View) at.getParent()) x += at.getLeft();
@@ -373,73 +449,79 @@ public class ScreenColorsTest {
     }
 
     /**
-     * The plain look (#18): no card behind a row, a thin line under it from where its text starts,
-     * none under a group's last row, the text 16 dp from the edge and still a 48 dp target. The
-     * status and restart rows stay cards, section titles take the accent, and a dialog's choices
-     * lose their cards too.
+     * Rows are Telegram's cells: text 21 dp from the edge, a thin line under a row from where its
+     * text starts (past the icon's 50 dp column when it has one), no line under a group's last row
+     * but the page's 12 dp gray band, and 50 dp, or 64 dp with a summary, to tap at the least.
      */
     @Test
-    public void thePlainLookDrawsRowsWithAThinLineInsteadOfCards() {
+    public void rowsAreDrawnAsTelegramsSettingsCells() {
         android.content.Context context = RuntimeEnvironment.getApplication();
         int dp = Math.round(context.getResources().getDisplayMetrics().density);
         android.preference.Preference preference = new android.preference.Preference(context);
         preference.setTitle("Hide ads");
         preference.setSummary("Removes sponsored messages.");
         View row = new android.widget.LinearLayout(context);
-        ScreenColors colors = ScreenColors.DEFAULT;
-        SettingsNavigation.PLAIN_ROWS.save(true);
-        try {
-            colors.paintSurface(row, preference, true, false);
-            ScreenColors.Divider line = divider(row);
-            assertNotNull("no line under a row inside its group", line);
-            assertEquals(colors.outline, line.color);
-            assertEquals(16 * dp, line.start);
-            line.setBounds(0, 0, 1080, 200);
-            assertEquals(new android.graphics.Rect(16 * dp, 200 - dp, 1080, 200), line.line());
-            assertEquals(16 * dp, row.getPaddingStart());
-            assertTrue(row.getMinimumHeight() >= 48 * dp);
+        ScreenColors colors = ScreenColors.current();
 
-            preference.setIcon(new ColorDrawable(Color.WHITE));
-            colors.paintSurface(row, preference, false, false);
-            assertEquals("the line starts at the text past the icon", 64 * dp, divider(row).start);
-
-            colors.paintSurface(row, preference, false, true);
-            assertEquals("a group's last row has a line under it", null, divider(row));
-
-            colors.paintSurface(row, preference, true, true, true, false);
-            assertEquals("the status row isn't a card", 26 * dp, row.getPaddingStart());
-
-            android.widget.LinearLayout heading = new android.widget.LinearLayout(context);
-            TextView title = new TextView(context);
-            title.setId(android.R.id.title);
-            heading.addView(title);
-            colors.paintHeading(heading);
-            assertEquals(colors.heading, title.getCurrentTextColor());
-            assertEquals(20 * dp, heading.getPaddingStart());
-
-            ChoiceCards choices = new ChoiceCards(colors, new CharSequence[]{"Quiet", "Privacy"}, new CharSequence[]{"a", "b"});
-            android.widget.ListView list = new android.widget.ListView(context);
-            View first = choices.getView(0, null, list);
-            assertTrue(((RippleDrawable) first.getBackground()).getDrawable(0) instanceof ScreenColors.Divider);
-            assertEquals(24 * dp, first.getPaddingStart());
-            View last = choices.getView(1, null, list);
-            assertTrue(((RippleDrawable) last.getBackground()).getDrawable(0) instanceof ColorDrawable);
-        } finally {
-            SettingsNavigation.PLAIN_ROWS.resetToDefault();
-        }
-        preference.setIcon(null);
         colors.paintSurface(row, preference, true, false);
-        assertEquals("the cards came back without the switch", 26 * dp, row.getPaddingStart());
-        assertEquals(null, divider(row));
+        ScreenColors.Divider inside = divider(row);
+        inside.setBounds(0, 0, 1080, 200);
+        int insideStart = row.getPaddingStart();
+        int insideHeight = row.getMinimumHeight();
+        preference.setIcon(new ColorDrawable(Color.WHITE));
+        colors.paintSurface(row, preference, false, false);
+        int iconedStart = divider(row).start;
+        colors.paintSurface(row, preference, false, true);
+        ScreenColors.Divider underLast = divider(row);
+        int lastBottom = row.getPaddingBottom();
+
+        assertEquals(colors.outline, inside.color);
+        assertEquals(new android.graphics.Rect(21 * dp, 200 - 1, 1080, 200), inside.line());
+        assertEquals(21 * dp, insideStart);
+        assertEquals(64 * dp, insideHeight);
+        assertEquals("the line starts at the text past the icon", 71 * dp, iconedStart);
+        assertNull("a group's last row has a line under it", underLast);
+        assertEquals("the gray band under a group", 12 * dp + 12 * dp, lastBottom);
     }
 
-    /** The plain look's line under a row, or null when its background has none. */
+    /** A section title is Telegram's header: the header color on the row, 15 sp, at the rows' 21 dp. */
+    @Test
+    public void aSectionTitleIsTelegramsHeader() {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        int dp = Math.round(context.getResources().getDisplayMetrics().density);
+        android.widget.LinearLayout heading = new android.widget.LinearLayout(context);
+        TextView title = new TextView(context);
+        title.setId(android.R.id.title);
+        heading.addView(title);
+        ScreenColors colors = ScreenColors.current();
+
+        colors.paintHeading(heading);
+
+        assertEquals(Arrays.asList(colors.heading, colors.card, 21 * dp),
+                Arrays.asList(title.getCurrentTextColor(), ((ColorDrawable) heading.getBackground()).getColor(), heading.getPaddingStart()));
+    }
+
+    /** A dialog's choices are plain rows with Telegram's ripple, no card behind them. */
+    @Test
+    public void aDialogsChoicesArePlainRows() {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        int dp = Math.round(context.getResources().getDisplayMetrics().density);
+        ScreenColors colors = ScreenColors.current();
+        ChoiceCards choices = new ChoiceCards(colors, new CharSequence[]{"Quiet", "Privacy"}, new CharSequence[]{"a", "b"});
+
+        View first = choices.getView(0, null, new android.widget.ListView(context));
+
+        RippleDrawable background = (RippleDrawable) first.getBackground();
+        assertEquals(Arrays.asList(0, 24 * dp), Arrays.asList(background.getNumberOfLayers() - 1, first.getPaddingStart()));
+    }
+
+    /** The line under a row, or null when its background has none. */
     private static ScreenColors.Divider divider(View row) {
         android.graphics.drawable.Drawable background = row.getBackground();
         if (background instanceof RippleDrawable) background = ((RippleDrawable) background).getDrawable(0);
         if (!(background instanceof android.graphics.drawable.LayerDrawable)) return null;
-        android.graphics.drawable.Drawable first = ((android.graphics.drawable.LayerDrawable) background).getDrawable(0);
-        return first instanceof ScreenColors.Divider ? (ScreenColors.Divider) first : null;
+        android.graphics.drawable.Drawable line = ((android.graphics.drawable.LayerDrawable) background).getDrawable(1);
+        return line instanceof ScreenColors.Divider ? (ScreenColors.Divider) line : null;
     }
 
     private static SettingsDialog show(Activity activity) {
@@ -478,7 +560,7 @@ public class ScreenColorsTest {
     @Config(sdk = 28)
     public void aTextFieldIsPaintedOnAndroid9WithoutTheCursorCalls() {
         android.widget.EditText field = new android.widget.EditText(org.robolectric.RuntimeEnvironment.getApplication());
-        ScreenColors.DEFAULT.paintField(field);
-        assertEquals(ScreenColors.DEFAULT.title, field.getCurrentTextColor());
+        ScreenColors.current().paintField(field);
+        assertEquals(ScreenColors.current().title, field.getCurrentTextColor());
     }
 }

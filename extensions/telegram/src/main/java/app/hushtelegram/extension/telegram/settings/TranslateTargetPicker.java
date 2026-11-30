@@ -117,11 +117,11 @@ public final class TranslateTargetPicker {
         search.setHint(L10n.t("Search languages"));
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        ScreenColors.DEFAULT.paintField(search);
+        ScreenColors.current().paintField(search);
         ListView list = new ListView(context);
         list.setTag(LIST);
         list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-        list.setAdapter(new DialogChoices(adapter, ScreenColors.DEFAULT));
+        list.setAdapter(new DialogChoices(adapter, ScreenColors.current()));
         list.setDivider(null);
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
