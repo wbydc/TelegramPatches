@@ -38,7 +38,7 @@ import app.hushtelegram.extension.telegram.settings.Settings;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
 public class NewChatsBlockTest {
-    private static final String TOAST = "New chats are blocked in HushTelegram settings.";
+    private static final String TOAST = "New chats are blocked in wbydc patches settings.";
 
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 

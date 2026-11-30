@@ -575,13 +575,13 @@ public final class ReleaseCheck {
         boolean otherTarget = againstTelegram != null && againstTelegram != 0;
         Integer againstRunning = compare(newest, running);
         if (againstRunning != null && againstRunning > 0) {
-            String out = L10n.f("HushTelegram %1$s is out. Update it in Morphe Manager.", L10n.isolate(newest));
+            String out = L10n.f("wbydc patches %1$s is out. Update it in Morphe Manager.", L10n.isolate(newest));
             return otherTarget ? out + " " + L10n.f("It's made for Telegram %1$s.", L10n.isolate(target)) : out;
         }
         // Running a build newer than the last check knew about: the stored target is stale, say nothing.
         if (againstRunning != null && againstRunning < 0) return null;
         if (!otherTarget) return null;
-        return L10n.f("HushTelegram %1$s is made for Telegram %2$s.", L10n.isolate(newest), L10n.isolate(target));
+        return L10n.f("wbydc patches %1$s is made for Telegram %2$s.", L10n.isolate(newest), L10n.isolate(target));
     }
 
     /** What the Check now row says: a try on its way, the last one's answer, or what a tap does. */
@@ -609,11 +609,11 @@ public final class ReleaseCheck {
             case OK:
                 if (newest == null || newest.isEmpty()) return idleSummary();
                 Integer order = compare(newest, running);
-                if (order == null) return L10n.f("The newest HushTelegram release is %1$s.", L10n.isolate(newest));
+                if (order == null) return L10n.f("The newest wbydc patches release is %1$s.", L10n.isolate(newest));
                 if (order > 0) {
-                    return L10n.f("HushTelegram %1$s is out. Update it in Morphe Manager.", L10n.isolate(newest));
+                    return L10n.f("wbydc patches %1$s is out. Update it in Morphe Manager.", L10n.isolate(newest));
                 }
-                return L10n.t("You have the newest HushTelegram release.");
+                return L10n.t("You have the newest wbydc patches release.");
             case TIMEOUT:
             case OFFLINE:
                 return L10n.t("Couldn't reach GitHub. Try again later.");
@@ -621,9 +621,9 @@ public final class ReleaseCheck {
                 return L10n.t("GitHub is blocking checks from this network for now. Try again later.");
             case NO_RELEASE:
                 // "Try again later" would send the reader back for an answer that hasn't changed.
-                return L10n.t("No HushTelegram release is out yet.");
+                return L10n.t("No wbydc patches release is out yet.");
             default:
-                return L10n.t("GitHub sent a reply HushTelegram couldn't read. Try again later.");
+                return L10n.t("GitHub sent a reply wbydc patches couldn't read. Try again later.");
         }
     }
 

@@ -75,7 +75,7 @@ public class SettingsLockTest {
         assertEquals(0L, SettingsLock.remaining());
         assertFalse(SettingsLock.refuses());
         assertNull("an unlocked change said something", ShadowToast.getTextOfLatestToast());
-        assertEquals("Lock HushTelegram settings", SettingsLock.title(State.OFF));
+        assertEquals("Lock wbydc patches settings", SettingsLock.title(State.OFF));
     }
 
     @Test public void lockedStaysLockedHoweverLongPassesUntilAnUnlockStarts() {

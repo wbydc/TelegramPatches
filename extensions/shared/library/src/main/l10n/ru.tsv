@@ -2926,3 +2926,63 @@ Keep the search field showing	Не скрывать поле поиска
 The search field at the top of the chat list stays in place while you scroll, and so do the folder tabs under it. The story bar still folds away as you scroll.	Поле поиска вверху списка чатов остаётся на месте при прокрутке, как и вкладки папок под ним. Панель историй по-прежнему сворачивается при прокрутке.
 # context: Lowercase-start noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the chat list's search field showing while the list scrolls
 keeping the search field showing	постоянный показ поля поиска
+%1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.	%1$d элемент в этом файле не является настройкой, известной этой версии wbydc patches, поэтому он будет пропущен.
+%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	%1$d элемента в этом файле не являются настройками, известными этой версии wbydc patches, поэтому они будут пропущены.
+%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.|few	%1$d элемента в этом файле не являются настройками, известными этой версии wbydc patches, поэтому они будут пропущены.
+%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.|many	%1$d элементов в этом файле не являются настройками, известными этой версии wbydc patches, поэтому они будут пропущены.
+A file named %1$s in %2$s paused wbydc patches.	Файл с именем %1$s в %2$s приостановил wbydc patches.
+Couldn't turn wbydc patches back on. Try again.	Не удалось снова включить wbydc patches. Повторите попытку.
+The GPL-3.0 license, and credits for the projects wbydc patches is built on	Лицензия GPL-3.0 и благодарности проектам, на которых основан wbydc patches
+wbydc patches is on	wbydc patches включён
+wbydc patches is paused	wbydc patches на паузе
+wbydc patches settings	Настройки wbydc patches
+wbydc patches settings couldn't open	Не удалось открыть настройки wbydc patches
+Pause wbydc patches	Приостановить wbydc patches
+Check for new wbydc patches releases	Проверять новые выпуски wbydc patches
+Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	Раз в день при запуске Telegram проверяет GitHub на наличие более новой версии wbydc patches и показывает её вверху этих настроек. Ничего не скачивается.
+wbydc patches %1$s is out. Update it in Morphe Manager.	Вышел wbydc patches %1$s. Обновите его в Morphe Manager.
+You have the newest wbydc patches release.	У вас новейший выпуск wbydc patches.
+The newest wbydc patches release is %1$s.	Новейший выпуск wbydc patches: %1$s.
+GitHub sent a reply wbydc patches couldn't read. Try again later.	GitHub прислал ответ, который wbydc patches не смог прочитать. Повторите попытку позже.
+That isn't a wbydc patches settings file. Nothing was changed.	Это не файл настроек wbydc patches. Ничего не изменено.
+Update wbydc patches to read that file. Nothing was changed.	Обновите wbydc patches, чтобы прочитать этот файл. Ничего не изменено.
+The file %1$s couldn't be removed. Delete it from %2$s to turn wbydc patches back on.	Файл %1$s не удалось удалить. Удалите его из %2$s, чтобы снова включить wbydc patches.
+Records what wbydc patches does and shows error messages, to help with a bug report. Leave it off for everyday use.	Записывает действия wbydc patches и показывает сообщения об ошибках, чтобы помочь с отчётом об ошибке. Для повседневного использования оставьте выключенным.
+You paused wbydc patches.	Вы приостановили wbydc patches.
+wbydc patches %1$s on Telegram %2$s	wbydc patches %1$s на Telegram %2$s
+wbydc patches %1$s is made for Telegram %2$s.	wbydc patches %1$s создан для Telegram %2$s.
+wbydc patches pauses when Telegram restarts.	wbydc patches приостанавливается при перезапуске Telegram.
+wbydc patches turns back on when Telegram restarts.	wbydc patches снова включается при перезапуске Telegram.
+Telegram crashed or froze within a minute of starting three times in a row, so wbydc patches paused itself.	Telegram три раза подряд завис или упал в течение минуты после запуска, поэтому wbydc patches приостановился.
+No wbydc patches release is out yet.	Пока не выпущено ни одного выпуска wbydc patches.
+Based on HushTelegram	На основе HushTelegram
+wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches является форком HushTelegram от SysAdminDoc.
+wbydc patches is paused, so your folders stay as they are.	wbydc patches на паузе, поэтому ваши папки остаются как есть.
+There were no folders from wbydc patches to remove.	Не было папок wbydc patches для удаления.
+Removed the folders wbydc patches made. Changed ones stay.	Удалены папки, созданные wbydc patches. Изменённые остаются.
+Lock wbydc patches settings	Заблокировать настройки wbydc patches
+APP_PUSH_APIKEY_MISSING means Telegram's servers have no push key set up for this app. That's configured on Telegram's side, so no setting on this phone fixes it.	APP_PUSH_APIKEY_MISSING означает, что у серверов Telegram не настроен push-ключ для этого приложения. Это настраивается на стороне Telegram, поэтому никакая настройка на этом телефоне это не исправит.
+Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	Запрещает вступать в каналы и группы из поиска, по ссылке или из общей папки, а также открывать те, в которых вы не состоите. Чаты, в которых вы уже состоите, остаются. Чтобы это оставалось включённым, также включите «Заблокировать настройки wbydc patches».
+New chats are blocked in wbydc patches settings.	Новые чаты заблокированы в настройках wbydc patches.
+Adds a wbydc patches row to Telegram's Settings page.	Добавляет строку wbydc patches на страницу настроек Telegram.
+Adds a wbydc patches row to the side menu, which has its own switch.	Добавляет строку wbydc patches в боковое меню, у которого есть собственный переключатель.
+Adds wbydc patches to the menu you get from holding Telegram's icon.	Добавляет wbydc patches в меню, которое появляется при удержании значка Telegram.
+Keep one way into wbydc patches settings	Оставлять один способ входа в настройки wbydc patches
+%1$s. Icons show beside folder names in wbydc patches' own lists. Telegram's folder tabs stay as they are.	%1$s. Значки показываются рядом с названиями папок в собственных списках wbydc patches. Вкладки папок Telegram остаются как есть.
+%1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Значки показываются рядом с названиями папок в собственных списках wbydc patches и на вкладках папок, если включено «Значки папок на вкладках».
+At least one account has to stay shown.	Хотя бы один аккаунт должен оставаться видимым.
+%1$s is hidden.	%1$s скрыт.
+%1$s shows again.	%1$s снова показан.
+Mute hidden accounts	Отключить уведомления скрытых аккаунтов
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Скрытый аккаунт не показывает уведомлений, если только он не тот, которым вы пользуетесь. Выключите это, и его уведомления будут следовать собственным настройкам Telegram.
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Выбранные ниже аккаунты исчезают из списков аккаунтов Telegram, но только оттуда. Каждый остаётся в системе и продолжает синхронизироваться. Ничего не выходит из системы и не удаляется, а аккаунт, которым вы пользуетесь, показывается всегда. В переключателе аккаунтов удерживайте аккаунт, чтобы скрыть или показать его, и смахните список вверх, чтобы увидеть скрытые, пока он не закроется.
+muting hidden accounts	отключение уведомлений скрытых аккаунтов
+Tap a rule to remove it	Нажмите на правило, чтобы удалить его
+Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Ввод кода-пароля принуждения на экране блокировки Telegram выполняет выход или удаление аккаунтов, как выбрано ниже, и очищает то, что сохранил wbydc patches, например удалённые сообщения, историю правок и записи звонков. Для этого нужен код-пароль Telegram, и изначально это выключено.
+Double tap to switch accounts	Двойное нажатие для смены аккаунта
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойное нажатие на вкладке «Профиль» переключает на следующий аккаунт и возвращает на вкладку, где вы были. При включённом «Скрыть аккаунты» скрытые аккаунты пропускаются.
+No other account to switch to.	Нет другого аккаунта для переключения.
+Preview private channels	Просматривать приватные каналы
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Пригласительная ссылка приватного канала открывает канал для чтения вместо предложения вступить. «Войти» внизу оставляет вас в нём; возврат назад снова выводит. Администраторы канала видят, как вы вступаете и выходите. Группы и ссылки, требующие одобрения, спрашивают как раньше.
+Join channel	Войти в канал
+The channel couldn't be opened for a preview.	Канал не удалось открыть для просмотра.

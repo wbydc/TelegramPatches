@@ -33,7 +33,7 @@ val useNormalPastePatch = bytecodePatch(
     name = "Use normal paste",
     description = "Pastes text exactly as you copied it, without Telegram adding formatting, tables or code styling. " +
         "A second switch, Mention by ID, turns @ and a user ID typed in the message box into a real mention of " +
-        "people the app has already seen. Both start off. Turn them on in HushTelegram settings > Conversations.",
+        "people the app has already seen. Both start off. Turn them on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Writing")

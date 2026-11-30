@@ -86,13 +86,13 @@ public class ReleaseCheckTest {
     private static final long DAY = TimeUnit.DAYS.toMillis(1);
 
     /** Release notes in the shape the 0.1.8 release's took on GitHub. */
-    private static final String NOTES_0_1_8 = "HushTelegram 0.1.8 fixes the known issue from 0.1.7: Hide ads now "
+    private static final String NOTES_0_1_8 = "wbydc patches 0.1.8 fixes the known issue from 0.1.7: Hide ads now "
             + "finds sponsored posts in the Following feed too.\n\nChecked on a signed-in test phone (Galaxy S22, "
             + "Android 16) before release.\n\nAll 6 patches applied without force to Telegram 449.0.0.54.82 and "
             + "447.0.0.50.72, with no manifest changes. Local checks passed: 471 extension tests, 171 patch tests and "
             + "both Android lints.\n\nRequires Morphe Manager 1.32.0 or newer.\n";
 
-    private static final String NEWER = "HushTelegram " + L10n.isolate("0.2.0") + " is out. Update it in Morphe Manager.";
+    private static final String NEWER = "wbydc patches " + L10n.isolate("0.2.0") + " is out. Update it in Morphe Manager.";
 
     private final ReleaseCheck.Transport original = ReleaseCheck.transport;
     private final long originalDeadline = ReleaseCheck.deadlineMs;
@@ -128,7 +128,7 @@ public class ReleaseCheckTest {
 
     @Test
     public void aNewerReleaseIsNamedOnTheCardWithTheThreadsItTargets() {
-        github.then(Reply.release("v0.2.0", "HushTelegram v0.2.0 targets Telegram 451.0.0.40.70 "
+        github.then(Reply.release("v0.2.0", "wbydc patches v0.2.0 targets Telegram 451.0.0.40.70 "
                 + "(com.instagram.barcelona), and 449.0.0.54.82 still works.\n\nMore notes."));
         ReleaseCheck.run(NOW);
 
@@ -141,9 +141,9 @@ public class ReleaseCheckTest {
 
         // Once HushTelegram is 0.2.0 the line goes, with no new try, and only the other Telegram stays.
         ReleaseCheck.versionForTests = "0.2.0";
-        assertEquals("HushTelegram " + L10n.isolate("0.2.0") + " is made for Telegram " + L10n.isolate("451.0.0.40.70") + ".",
+        assertEquals("wbydc patches " + L10n.isolate("0.2.0") + " is made for Telegram " + L10n.isolate("451.0.0.40.70") + ".",
                 ReleaseCheck.statusLine());
-        assertEquals("You have the newest HushTelegram release.", ReleaseCheck.checkNowSummary());
+        assertEquals("You have the newest wbydc patches release.", ReleaseCheck.checkNowSummary());
         ReleaseCheck.telegramForTests = "451.0.0.40.70";
         assertNull(ReleaseCheck.statusLine());
         assertEquals(1, github.asked.size());
@@ -157,7 +157,7 @@ public class ReleaseCheckTest {
         assertEquals("0.1.8", Stored.NEWEST.get());
         assertEquals("the notes' first target sentence, its newest version", "449.0.0.54.82", Stored.TARGET.get());
         assertNull(ReleaseCheck.statusLine());
-        assertEquals("You have the newest HushTelegram release.", ReleaseCheck.checkNowSummary());
+        assertEquals("You have the newest wbydc patches release.", ReleaseCheck.checkNowSummary());
     }
 
     @Test
@@ -167,7 +167,7 @@ public class ReleaseCheckTest {
 
         assertEquals("0.1.7", Stored.NEWEST.get());
         assertNull("a build newer than the latest release, as a test build is", ReleaseCheck.statusLine());
-        assertEquals("You have the newest HushTelegram release.", ReleaseCheck.checkNowSummary());
+        assertEquals("You have the newest wbydc patches release.", ReleaseCheck.checkNowSummary());
     }
 
     @Test
@@ -175,7 +175,7 @@ public class ReleaseCheckTest {
         // The last check only knew of 0.1.5, made for an older Telegram, but a newer HushTelegram is
         // already installed and running a newer Telegram. The stored target is stale: the card stays
         // empty rather than claiming the running build "is made for" a Telegram it isn't.
-        github.then(Reply.release("v0.1.5", "HushTelegram 0.1.5.\n\nAll 6 patches applied without force to "
+        github.then(Reply.release("v0.1.5", "wbydc patches 0.1.5.\n\nAll 6 patches applied without force to "
                 + "Telegram 447.0.0.50.72, with no manifest changes.\n\nRequires Morphe Manager 1.32.0 or newer.\n"));
         ReleaseCheck.run(NOW);
 
@@ -191,7 +191,7 @@ public class ReleaseCheckTest {
         github.then(Reply.release("v0.1.8", NOTES_0_1_8));
         ReleaseCheck.run(NOW);
 
-        assertEquals("HushTelegram " + L10n.isolate("0.1.8") + " is made for Telegram " + L10n.isolate("449.0.0.54.82") + ".",
+        assertEquals("wbydc patches " + L10n.isolate("0.1.8") + " is made for Telegram " + L10n.isolate("449.0.0.54.82") + ".",
                 ReleaseCheck.statusLine());
         // Notes that name no Telegram build say nothing about one.
         ReleaseCheckForTests.forget();
@@ -212,7 +212,7 @@ public class ReleaseCheckTest {
         github.then(Reply.release("v0.2.0", null));
         ReleaseCheck.run(NOW);
 
-        assertEquals("The newest HushTelegram release is " + L10n.isolate("0.2.0") + ".", ReleaseCheck.checkNowSummary());
+        assertEquals("The newest wbydc patches release is " + L10n.isolate("0.2.0") + ".", ReleaseCheck.checkNowSummary());
         assertNull("no newer release it can be sure of", ReleaseCheck.statusLine());
     }
 
@@ -247,7 +247,7 @@ public class ReleaseCheckTest {
         ReleaseCheck.run(NOW + DAY);
         assertEquals("UNREADABLE", Stored.RESULT.get());
         assertEquals("what the last good answer found stays", "0.2.0", Stored.NEWEST.get());
-        assertEquals("GitHub sent a reply HushTelegram couldn't read. Try again later.", ReleaseCheck.checkNowSummary());
+        assertEquals("GitHub sent a reply wbydc patches couldn't read. Try again later.", ReleaseCheck.checkNowSummary());
         assertEquals(NEWER, ReleaseCheck.statusLine());
     }
 
@@ -308,7 +308,7 @@ public class ReleaseCheckTest {
         github.then(Reply.release("v0.2.0", null).announcing(ReleaseCheck.MAX_BODY_BYTES + 1L));
         ReleaseCheck.run(NOW);
         assertEquals("TOO_LARGE", Stored.RESULT.get());
-        assertEquals("GitHub sent a reply HushTelegram couldn't read. Try again later.", ReleaseCheck.checkNowSummary());
+        assertEquals("GitHub sent a reply wbydc patches couldn't read. Try again later.", ReleaseCheck.checkNowSummary());
     }
 
     /** Before the first release, Check now says so instead of asking for another try. */
@@ -317,7 +317,7 @@ public class ReleaseCheckTest {
         github.then(Reply.status(404));
         ReleaseCheck.run(NOW);
         assertEquals("NO_RELEASE", Stored.RESULT.get());
-        assertEquals("No HushTelegram release is out yet.", ReleaseCheck.checkNowSummary());
+        assertEquals("No wbydc patches release is out yet.", ReleaseCheck.checkNowSummary());
         assertNull("nothing newer goes on the card", ReleaseCheck.statusLine());
     }
 
@@ -664,7 +664,7 @@ public class ReleaseCheckTest {
         PauseForTests.pause(HushTelegramPause.Reason.SWITCH);
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Preference card = rows(open(controller)).get(0);
-            assertEquals("HushTelegram is paused", String.valueOf(card.getTitle()));
+            assertEquals("wbydc patches is paused", String.valueOf(card.getTitle()));
             assertTrue(String.valueOf(card.getSummary()).endsWith("\n" + NEWER));
         }
         assertEquals(1, github.asked.size());
@@ -720,7 +720,7 @@ public class ReleaseCheckTest {
     @Test
     public void targetsAreReadTheWaysReleaseNotesSayThem() {
         // The bundle index's description, the GitHub release's notes and the changelog.
-        assertEquals("449.0.0.54.82", ReleaseCheck.targetIn("HushTelegram v0.1.8 targets Telegram 449.0.0.54.82 "
+        assertEquals("449.0.0.54.82", ReleaseCheck.targetIn("wbydc patches v0.1.8 targets Telegram 449.0.0.54.82 "
                 + "(com.instagram.barcelona), and 447.0.0.50.72 still works.\n\nHide ads now covers the Following feed."));
         assertEquals("449.0.0.54.82", ReleaseCheck.targetIn(NOTES_0_1_8));
         assertEquals("449.0.0.54.82", ReleaseCheck.targetIn("* **Telegram:** The 6 patches target Telegram "

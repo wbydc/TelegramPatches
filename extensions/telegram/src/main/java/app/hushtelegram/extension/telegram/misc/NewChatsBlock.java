@@ -101,7 +101,7 @@ public final class NewChatsBlock {
         }
         HookStatus.counted(FamilyNames.HIDE_POPULAR_APPS, counted);
         try {
-            Utils.showToastShort(L10n.t("New chats are blocked in HushTelegram settings."));
+            Utils.showToastShort(L10n.t("New chats are blocked in wbydc patches settings."));
         } catch (Throwable t) {
             // The block holds without the toast.
             HookStatus.threw(FamilyNames.HIDE_POPULAR_APPS, "new chats block toast", t);

@@ -67,7 +67,7 @@ public class SettingsPolishTest {
             assertEquals("Search settings", title.getText().toString());
             assertTrue("the bar's title wears Telegram's blues", ShimmerTitle.wears(title));
             search.setText("");
-            assertEquals("HushTelegram", ((TextView) dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE)).getText().toString());
+            assertEquals("wbydc patches", ((TextView) dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE)).getText().toString());
             assertTrue("Deleting the last character must keep editing focus", search.hasFocus());
         }
     }
@@ -119,7 +119,7 @@ public class SettingsPolishTest {
             settle(bar, probe);
             int around = probe - (title.getWidth() - title.getTotalPaddingLeft() - title.getTotalPaddingRight());
             // Room for "HushTelegram" at its home size, but not for the search heading.
-            float brand = title.getPaint().measureText("HushTelegram");
+            float brand = title.getPaint().measureText("wbydc patches");
             float searching = title.getPaint().measureText("Search settings");
             assertTrue("the search heading must be the wider title, or this proves nothing", searching > brand + 4);
             int width = around + Math.round((brand + searching) / 2);
@@ -135,7 +135,7 @@ public class SettingsPolishTest {
             search.setText("");
             ShadowLooper.idleMainLooper();
             settle(bar, width);
-            assertEquals("HushTelegram", title.getText().toString());
+            assertEquals("wbydc patches", title.getText().toString());
             assertEquals(before, title.getTextSize(), 0.01f);
             assertEquals("the title must keep a full-size line's height", height, title.getHeight());
             assertEquals("and the bar with it, so the list under it stays put", barHeight, bar.getHeight());

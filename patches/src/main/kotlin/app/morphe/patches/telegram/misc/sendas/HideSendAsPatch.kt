@@ -47,7 +47,7 @@ internal const val SHOW_SEND_AS = "$SEND_AS->show(Ljava/lang/Object;Z)Z"
 val hideSendAsPatch = bytecodePatch(
     name = PATCH,
     description = "Hides your picture next to the message box in groups and channels where you could post as a channel, " +
-        "while you're posting as yourself. Starts off. Turn it on in HushTelegram settings > Look and feel.",
+        "while you're posting as yourself. Starts off. Turn it on in wbydc patches settings > Look and feel.",
     default = true,
 ) {
     category("Interface")

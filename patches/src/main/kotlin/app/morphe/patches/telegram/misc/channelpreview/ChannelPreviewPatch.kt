@@ -73,7 +73,7 @@ val channelPreviewPatch = bytecodePatch(
     description = "A private channel's invite link opens the channel to read instead of asking you to join: it joins " +
         "quietly, a Join bar at the bottom keeps the channel, and going back leaves it again. The channel's admins can see " +
         "you join and leave. Groups, links that need approval and paid channels ask as before. Starts off. Turn it on in " +
-        "HushTelegram settings > Privacy.",
+        "wbydc patches settings > Privacy.",
     default = true,
 ) {
     category("Privacy")

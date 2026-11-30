@@ -100,7 +100,7 @@ private fun ClassDef.sendsAppUpdateRequest() = methods.any { method ->
 val disableUpdateChecksPatch = bytecodePatch(
     name = PATCH,
     description = "Stops Telegram from offering its own updates from telegram.org, which can't install over a patched " +
-        "app. Patch each new version in Morphe Manager instead. On by default. Turn it off in HushTelegram " +
+        "app. Patch each new version in Morphe Manager instead. On by default. Turn it off in wbydc patches " +
         "settings > More settings > Updates.",
     default = true,
 ) {

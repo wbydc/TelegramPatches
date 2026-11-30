@@ -2,6 +2,18 @@
 
 Every HushTelegram release, newest first.
 
+## 0.2.0 (2026-11-30)
+
+### Added
+
+* **Telegram:** The settings speak Russian. Switch Telegram to Russian and every page, switch, search result and message follows, with Russian's own plural forms.
+* **Telegram:** The About page says the project is based on HushTelegram by SysAdminDoc.
+
+### Changed
+
+* **Telegram:** HushTelegram is now **wbydc's Telegram patches** in Morphe Manager and **wbydc patches** inside Telegram, in every language. Your settings stay as they are after an update.
+* **Telegram:** The icon patch is now **Custom icon and name**, and its default style **wbydc colors** draws a new icon: a chat bubble wearing the wbydc mascot's hood, with a paper plane and a sticking plaster, on a dark ground. The plain styles and the themed icon on Android 13 and up use its outline. A saved icon style keeps working.
+
 ## 0.1.1 (2026-11-30)
 
 ### Fixed

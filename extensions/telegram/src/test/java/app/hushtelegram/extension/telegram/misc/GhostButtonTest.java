@@ -196,7 +196,7 @@ public class GhostButtonTest {
         PauseForTests.pause(HushTelegramPause.Reason.SWITCH);
         ghost.follow();
 
-        assertEquals("the ghost stayed while HushTelegram was paused", View.GONE, ghost.getVisibility());
+        assertEquals("the ghost stayed while wbydc patches was paused", View.GONE, ghost.getVisibility());
     }
 
     @Test public void theGhostStepsAsideWhileTheBarsSearchIsOpen() {

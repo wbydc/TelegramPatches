@@ -70,7 +70,7 @@ val autoForwardingPatch = bytecodePatch(
     name = PATCH,
     description = "Forwards new messages others send in one chat to another by rules you set, every message or only " +
         "messages with media. A forward from any account you're signed in to is never forwarded again, so rules can't loop, " +
-        "and at most 20 go out a minute. Starts off. Turn it on and add rules in HushTelegram settings > Privacy.",
+        "and at most 20 go out a minute. Starts off. Turn it on and add rules in wbydc patches settings > Privacy.",
     default = true,
 ) {
     category("Privacy")

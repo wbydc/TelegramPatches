@@ -49,7 +49,7 @@ public class FolderIconsTest {
         Settings.FOLDER_ICON_PACK.save(FolderIcons.BOLD);
         assertEquals(FolderIcons.BOLD, FolderIcons.pack());
         PauseForTests.pause(HushTelegramPause.Reason.SWITCH);
-        assertEquals("a paused HushTelegram draws none", "", FolderIcons.pack());
+        assertEquals("a paused wbydc patches draws none", "", FolderIcons.pack());
         PauseForTests.resume();
         Settings.FOLDER_ICON_PACK.save("neon");
         assertEquals("", FolderIcons.pack());

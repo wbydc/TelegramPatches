@@ -148,7 +148,7 @@ final class V2RayFakes {
             generator.initialize(new ECGenParameterSpec("secp256r1"));
             KeyPair pair = generator.generateKeyPair();
             byte[] algorithm = der(0x30, oid(1, 2, 840, 10045, 4, 3, 2));
-            byte[] name = der(0x30, der(0x31, der(0x30, oid(2, 5, 4, 3), der(0x0c, ascii("HushTelegram test")))));
+            byte[] name = der(0x30, der(0x31, der(0x30, oid(2, 5, 4, 3), der(0x0c, ascii("wbydc patches test")))));
             byte[] validity = der(0x30, der(0x17, ascii("250101000000Z")), der(0x17, ascii("491231235959Z")));
             byte[] altNames = der(0x30, der(0x82, ascii(NAME)), der(0x87, new byte[]{127, 0, 0, 1}));
             byte[] extensions = der(0xa3, der(0x30, der(0x30, oid(2, 5, 29, 17), der(0x04, altNames))));

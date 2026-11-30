@@ -226,7 +226,7 @@ public class DiagnosticRedactorTest {
                 "at org.telegram.messenger.web.ui.LaunchActivity.onCreate(LaunchActivity.java:12)",
                 "at org.telegram.messenger.web.Thread.run(Thread.java:1012)",
                 "nottelegram.org/page and t.media/page and mytelegram.company",
-                "HushTelegram: hid 3 sponsored messages",
+                "wbydc patches: hid 3 sponsored messages",
         };
         for (String line : lines) assertEquals(line, DiagnosticRedactor.redact(line));
     }

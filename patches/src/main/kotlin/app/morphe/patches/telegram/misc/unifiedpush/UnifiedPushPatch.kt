@@ -96,7 +96,7 @@ internal val unifiedPushManifestPatch = resourcePatch {
                 if ((0 until declared.length).any {
                         (declared.item(it) as Element).getAttribute("android:name") in setOf(UNIFIED_PUSH_RECEIVER, UNIFIED_PUSH_RAISE)
                     }) {
-                    throw PatchException("AndroidManifest.xml already declares HushTelegram's UnifiedPush $tag")
+                    throw PatchException("AndroidManifest.xml already declares wbydc patches' UnifiedPush $tag")
                 }
             }
             val existing = document.getElementsByTagName("queries")
@@ -127,7 +127,7 @@ val unifiedPushPatch = bytecodePatch(
         "notifications don't arrive. Telegram's servers wake it through the app, and the messages still come from " +
         "Telegram. It also turns on Telegram's own Keep-Alive Service and Background Connection, unless you've set " +
         "either one yourself, so messages keep coming while Telegram is closed. Starts off. Turn it on in " +
-        "HushTelegram settings > Notifications.",
+        "wbydc patches settings > Notifications.",
     default = true,
 ) {
     category("Notifications")

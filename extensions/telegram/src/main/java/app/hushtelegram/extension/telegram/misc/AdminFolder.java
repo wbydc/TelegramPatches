@@ -228,7 +228,7 @@ public final class AdminFolder {
         try {
             if (!Utils.settingsReady()) return null;
             on = Settings.ADMIN_FOLDER.savedValue();
-            if (HushTelegramPause.isPaused()) return switchBack(on, L10n.t("HushTelegram is paused, so your folders stay as they are."));
+            if (HushTelegramPause.isPaused()) return switchBack(on, L10n.t("wbydc patches is paused, so your folders stay as they are."));
             ChatTypeFolders.Telegram folders = ChatTypeFolders.telegram;
             int account = folders.account();
             if (!folders.signedIn(account)) return switchBack(on, L10n.t("Sign in to Telegram first."));

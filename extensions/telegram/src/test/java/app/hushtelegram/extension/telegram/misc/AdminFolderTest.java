@@ -352,7 +352,7 @@ public class AdminFolderTest {
     @Test public void pausedOrNotInTheBuildLeavesYourFoldersAlone() {
         manageSome();
         PauseForTests.pause(HushTelegramPause.Reason.SWITCH);
-        assertEquals("HushTelegram is paused, so your folders stay as they are.", turn(true));
+        assertEquals("wbydc patches is paused, so your folders stay as they are.", turn(true));
         assertFalse(Settings.ADMIN_FOLDER.savedValue());
         assertTrue(server.saved.isEmpty());
         PauseForTests.resume();

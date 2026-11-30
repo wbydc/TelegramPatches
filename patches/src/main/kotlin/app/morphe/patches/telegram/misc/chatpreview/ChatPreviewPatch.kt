@@ -52,7 +52,7 @@ private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
 val chatPreviewButtonsPatch = bytecodePatch(
     name = "Chat preview buttons",
     description = "Adds Open chat and Close preview to the menu under a chat you press and hold, so the preview opens fully or " +
-        "goes away with one tap. Starts off. Turn it on in HushTelegram settings > Chat list.",
+        "goes away with one tap. Starts off. Turn it on in wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

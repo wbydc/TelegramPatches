@@ -112,18 +112,18 @@ public class SettingsScreenStatesTest {
     public void theCardSaysPauseTakesHoldAtTheNextStart() {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             HushTelegramPreferenceFragment page = open(controller.get());
-            Preference card = titled(page.getPreferenceScreen(), L10n.t("HushTelegram is on"));
+            Preference card = titled(page.getPreferenceScreen(), L10n.t("wbydc patches is on"));
             SwitchPreference pause = (SwitchPreference) page.findPreference(BaseSettings.PAUSED.key);
             assertNotNull(card);
             assertNotNull(pause);
 
             pause.setChecked(true);
             ShadowLooper.idleMainLooper();
-            assertTrue(summary(card), summary(card).endsWith(L10n.t("HushTelegram pauses when Telegram restarts.")));
+            assertTrue(summary(card), summary(card).endsWith(L10n.t("wbydc patches pauses when Telegram restarts.")));
 
             pause.setChecked(false);
             ShadowLooper.idleMainLooper();
-            assertFalse(summary(card), summary(card).contains(L10n.t("HushTelegram pauses when Telegram restarts.")));
+            assertFalse(summary(card), summary(card).contains(L10n.t("wbydc patches pauses when Telegram restarts.")));
         }
     }
 
@@ -134,13 +134,13 @@ public class SettingsScreenStatesTest {
         BaseSettings.PAUSED.save(true);
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             HushTelegramPreferenceFragment page = open(controller.get());
-            Preference card = titled(page.getPreferenceScreen(), L10n.t("HushTelegram is paused"));
+            Preference card = titled(page.getPreferenceScreen(), L10n.t("wbydc patches is paused"));
             assertNotNull(card);
             assertTrue(summary(card), summary(card).endsWith(L10n.t("Tap to turn it back on.")));
 
             card.getOnPreferenceClickListener().onPreferenceClick(card);
             ShadowLooper.idleMainLooper();
-            assertEquals(L10n.t("HushTelegram turns back on when Telegram restarts."), summary(card));
+            assertEquals(L10n.t("wbydc patches turns back on when Telegram restarts."), summary(card));
 
             ((SwitchPreference) page.findPreference(BaseSettings.PAUSED.key)).setChecked(true);
             ShadowLooper.idleMainLooper();

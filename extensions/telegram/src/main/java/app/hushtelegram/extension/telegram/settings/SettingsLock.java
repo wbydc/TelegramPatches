@@ -229,7 +229,7 @@ public final class SettingsLock {
     /** The lock row's title. */
     static String title(State state) {
         switch (state) {
-            case OFF: return L10n.t("Lock HushTelegram settings");
+            case OFF: return L10n.t("Lock wbydc patches settings");
             case JUST_LOCKED: return L10n.t("Unlock now");
             case LOCKED: return L10n.t("Start unlock");
             default: return L10n.t("Cancel unlock");

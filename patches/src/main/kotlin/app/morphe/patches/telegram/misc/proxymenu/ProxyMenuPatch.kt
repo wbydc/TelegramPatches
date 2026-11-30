@@ -60,7 +60,7 @@ private const val PROXY_ROW_LABEL = "hush_proxy_row"
 val proxyMenuPatch = bytecodePatch(
     name = PATCH,
     description = "Keeps Proxy in the chat list's menu, which Telegram only shows while a proxy is on or where " +
-        "Telegram is blocked. Starts off. Turn it on in HushTelegram settings > Chat list.",
+        "Telegram is blocked. Starts off. Turn it on in wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")
