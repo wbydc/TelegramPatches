@@ -221,7 +221,7 @@ final class AssistantEditor {
         ListView list = new ListView(context);
         list.setTag(MODELS);
         list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-        list.setAdapter(new DialogChoices(adapter, ScreenColors.DEFAULT));
+        list.setAdapter(new DialogChoices(adapter, ScreenColors.current()));
         list.setDivider(null);
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -366,12 +366,12 @@ final class AssistantEditor {
         TextView button = new TextView(context);
         button.setTag(tag);
         button.setText(label);
-        button.setTextColor(ScreenColors.DEFAULT.accent);
+        button.setTextColor(ScreenColors.current().buttonText);
         button.setTextSize(16);
         button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         button.setMinHeight(dp(context, 48));
-        button.setBackground(new RippleDrawable(ScreenColors.interactionRipple(ScreenColors.DEFAULT.accent), null, new ColorDrawable(0xFFFFFFFF)));
+        button.setBackground(new RippleDrawable(ScreenColors.interactionRipple(ScreenColors.current().buttonText), null, new ColorDrawable(0xFFFFFFFF)));
         button.setFocusable(true);
         button.setClickable(true);
         button.setAccessibilityDelegate(new View.AccessibilityDelegate() {

@@ -174,10 +174,6 @@ Restart Telegram to apply %1$d changes|many	Перезапустите Telegram,
 Report a problem	Сообщить о проблеме
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Открывает отчёт на GitHub с уже заполненными версиями и настройками. Добавьте, что произошло.
-# context: Row on the Look and feel page that switches how the HushTelegram settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
-Settings look	Вид настроек
-Cards. Tap for plain rows.	Карточки. Нажмите для простых строк.
-Plain rows. Tap for cards.	Простые строки. Нажмите для карточек.
 Ads in channels and search	Реклама в каналах и поиске
 Ads in channels	Реклама в каналах
 Ads in search	Реклама в поиске

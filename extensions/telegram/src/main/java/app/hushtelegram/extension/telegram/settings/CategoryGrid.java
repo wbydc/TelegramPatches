@@ -149,7 +149,7 @@ final class CategoryGrid extends Preference {
     }
 
     private View tile(Context context, Tile category) {
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
         int pad = dp(context, PADDING_DP);
         TileView tile = new TileView(context, category);
         tile.setTag(TILE_TAG);
@@ -163,7 +163,7 @@ final class CategoryGrid extends Preference {
         surface.setColor(colors.card);
         surface.setCornerRadius(dp(context, ScreenColors.CARD_RADIUS));
         // The card's own color until focus outlines it, as the rows' cards are.
-        surface.setStroke(dp(context, 1), colors.rowOutline());
+        surface.setStroke(dp(context, 1), colors.interactionOutline(colors.card));
         tile.setBackground(new RippleDrawable(ScreenColors.interactionRipple(colors.heading), surface, null));
 
         // The same colored tile and white glyph the category's row wears.

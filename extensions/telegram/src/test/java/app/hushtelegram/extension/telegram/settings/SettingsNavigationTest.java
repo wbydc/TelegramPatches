@@ -85,7 +85,6 @@ public class SettingsNavigationTest {
         Settings.HIDE_ADS.resetToDefault();
         Settings.REVEAL_SPOILERS.resetToDefault();
         Settings.DISABLE_UPDATE_CHECKS.resetToDefault();
-        SettingsNavigation.PLAIN_ROWS.resetToDefault();
         BaseSettings.PAUSED.resetToDefault();
         app.hushtelegram.extension.shared.settings.preference.AbstractPreferenceFragment.restartPending.remove(
                 Settings.HIDE_ADS.key);
@@ -292,8 +291,6 @@ public class SettingsNavigationTest {
                     }
                     continue;
                 }
-                // Settings look is about the settings screen, not a patch, so it heads Look and feel on its own.
-                if (i == first && split == PatchFamily.Page.LOOK && SettingsNavigation.SETTINGS_LOOK.equals(item.getKey())) continue;
                 assertNotNull(item.getTitle() + " comes before any heading", current);
                 PatchFamily owner = item.hasKey() ? PatchFamily.Group.owner(item.getKey()) : null;
                 if (owner != null) assertSame(item.getTitle() + " is under " + current, current, PatchFamily.Group.of(owner));
@@ -522,14 +519,14 @@ public class SettingsNavigationTest {
         row.getBackground().setBounds(0, 0, 780, 96);
         Bitmap idle = Bitmap.createBitmap(780, 96, Bitmap.Config.ARGB_8888);
         row.getBackground().draw(new Canvas(idle));
-        // The ring runs along the card's inset from the row's edge.
-        int ringX = Math.round(ScreenColors.CARD_INSET * list().getResources().getDisplayMetrics().density) + 1;
-        assertEquals("the row isn't a card of its own", ScreenColors.DEFAULT.card, idle.getPixel(390, 48));
-        assertNotEquals("the ring shows before a keyboard selects the row", ScreenColors.DEFAULT.accent, idle.getPixel(ringX, 48));
+        // The ring runs along the row's edge.
+        int ringX = 1;
+        assertEquals("the row isn't a cell of its own", ScreenColors.current().card, idle.getPixel(390, 48));
+        assertNotEquals("the ring shows before a keyboard selects the row", ScreenColors.current().accent, idle.getPixel(ringX, 48));
         row.setSelected(true);
         Bitmap selected = Bitmap.createBitmap(780, 96, Bitmap.Config.ARGB_8888);
         row.getBackground().draw(new Canvas(selected));
-        assertEquals("keyboard selection must be visible", ScreenColors.DEFAULT.accent,
+        assertEquals("keyboard selection must be visible", ScreenColors.current().accent,
                 selected.getPixel(ringX, 48));
         idle.recycle();
         selected.recycle();
@@ -905,17 +902,16 @@ public class SettingsNavigationTest {
     }
 
     /**
-     * Tap to apply changes is green in every look with white bold text in its middle, which reads
-     * at 4.5:1 or better, and a screen reader calls it a button.
+     * Tap to apply changes is filled as a primary action, with bold text in its middle that
+     * everyThemeMeetsAa reads, and a screen reader calls it a button.
      */
     @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
-    public void theRestartBarIsAGreenButtonWithReadableText() {
+    public void theRestartBarIsAFilledButtonWithReadableText() {
         TextView bar = dialog.getView().findViewWithTag(SettingsDialog.RESTART_BAR);
         assertEquals("Tap to apply changes", String.valueOf(bar.getText()));
-        assertEquals(android.graphics.Color.WHITE, bar.getCurrentTextColor());
+        assertEquals(ScreenColors.current().onAccent, bar.getCurrentTextColor());
         assertTrue(bar.getTypeface() != null && bar.getTypeface().isBold());
         assertEquals(android.view.Gravity.CENTER, bar.getGravity() & android.view.Gravity.CENTER);
-        assertTrue(ScreenColorsTest.contrast(android.graphics.Color.WHITE, SettingsDialog.RESTART_GREEN) >= 4.5);
         float density = bar.getResources().getDisplayMetrics().density;
         assertTrue(bar.getMinHeight() >= Math.round(56 * density));
         assertEquals(android.widget.Button.class.getName(), String.valueOf(bar.createAccessibilityNodeInfo().getClassName()));
@@ -1472,47 +1468,14 @@ public class SettingsNavigationTest {
         }
     }
 
-    /**
-     * Settings look heads Look and feel, says which look is on, and a tap redraws every page in the
-     * other one (#18). The choice is the screen's own.
-     */
-    @Test public void theSettingsLookRowSwitchesThePagesBetweenCardsAndPlainRows() throws Exception {
+    /** The card look and its switch are gone (D-042): Look and feel starts with its patches, at Telegram's 21 dp. */
+    @Test public void lookAndFeelHasNoSettingsLookRowAndRowsSitAtTelegramsSide() {
         int dp = Math.round(list().getResources().getDisplayMetrics().density);
-        page.navigation.navigate("Look and feel");
-        int at = position(SettingsNavigation.SETTINGS_LOOK);
-        assertTrue("no Settings look row on Look and feel", at >= 0);
-        for (int i = 0; i < at; i++) {
-            Preference before = (Preference) list().getItemAtPosition(i);
-            assertFalse("a switch came before Settings look", before instanceof android.preference.TwoStatePreference);
-        }
-        Preference look = (Preference) list().getItemAtPosition(at);
-        assertEquals("Settings look", String.valueOf(look.getTitle()));
-        assertEquals("Cards. Tap for plain rows.", String.valueOf(look.getSummary()));
-        // Cards keep the text clear of the card's edge and its inset.
-        assertEquals((ScreenColors.CARD_INSET + ScreenColors.CARD_TEXT) * dp,
-                list().getAdapter().getView(position(Settings.AMOLED_BLACK.key), null, list()).getPaddingStart());
-
-        tap(SettingsNavigation.SETTINGS_LOOK);
-        assertTrue(SettingsNavigation.PLAIN_ROWS.savedValue());
-        assertEquals("Plain rows. Tap for cards.", String.valueOf(look.getSummary()));
-        assertTrue("the page left Look and feel", contains(Settings.AMOLED_BLACK.key));
-        View plain = list().getAdapter().getView(position(Settings.AMOLED_BLACK.key), null, list());
-        assertEquals(16 * dp, plain.getPaddingStart());
-        assertTrue(plain.getBackground() instanceof android.graphics.drawable.RippleDrawable);
-
-        page.navigation.search("plain rows");
-        assertTrue("search lost the look row", contains(SettingsNavigation.SETTINGS_LOOK));
-        page.navigation.search("");
-
-        assertTrue("the look has to hold while paused", SettingsNavigation.PLAIN_ROWS.isKeptWhenPaused());
-        assertFalse(SettingsBackup.create().contains(SettingsNavigation.PLAIN_ROWS.key));
 
         page.navigation.navigate("Look and feel");
-        tap(SettingsNavigation.SETTINGS_LOOK);
-        assertFalse(SettingsNavigation.PLAIN_ROWS.savedValue());
-        assertEquals("Cards. Tap for plain rows.", String.valueOf(look.getSummary()));
-        assertEquals((ScreenColors.CARD_INSET + ScreenColors.CARD_TEXT) * dp,
-                list().getAdapter().getView(position(Settings.AMOLED_BLACK.key), null, list()).getPaddingStart());
+
+        assertFalse(contains("action_settings_look"));
+        assertEquals(21 * dp, list().getAdapter().getView(position(Settings.AMOLED_BLACK.key), null, list()).getPaddingStart());
     }
 
     private static final String LOCKED_NOTE = "Settings are locked. Tap Start unlock, then wait 24 hours.";

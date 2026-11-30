@@ -117,7 +117,7 @@ final class ProxyOrderEditor {
                 : L10n.t("Drag a proxy by its handle to move it, and pin the ones you want on top. Telegram's proxy "
                         + "screen shows them in this order. Once you've moved one, proxies added later go below "
                         + "in Telegram's order."));
-        note.setTextColor(ScreenColors.DEFAULT.summary);
+        note.setTextColor(ScreenColors.current().summary);
         note.setTextSize(14);
         note.setLineSpacing(dp(2), 1);
         note.setPadding(0, 0, 0, dp(12));
@@ -134,7 +134,7 @@ final class ProxyOrderEditor {
      */
     @SuppressLint("ClickableViewAccessibility")
     private View item(ProxyOrder.Row proxy) {
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
         LinearLayout item = new LinearLayout(context);
         item.setTag(proxy);
         item.setOrientation(LinearLayout.HORIZONTAL);
@@ -171,7 +171,7 @@ final class ProxyOrderEditor {
         pin.setTag(PIN);
         pin.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         pin.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        pin.setTextColor(colors.accent);
+        pin.setTextColor(colors.buttonText);
         pin.setGravity(Gravity.CENTER);
         pin.setMinWidth(dp(64));
         pin.setMinHeight(dp(48));

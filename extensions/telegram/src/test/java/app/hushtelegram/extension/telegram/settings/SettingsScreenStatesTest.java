@@ -159,13 +159,14 @@ public class SettingsScreenStatesTest {
 
             row.setEnabled(false);
             android.view.View off = row.getView(null, list);
-            // The title at 60% and its line at 75%, so the line saying why still reads.
-            ScreenColors colors = ScreenColors.DEFAULT;
-            assertEquals((colors.title & 0x00FFFFFF) | 0x99000000,
-                    ((android.widget.TextView) off.findViewById(android.R.id.title)).getCurrentTextColor());
-            assertEquals((colors.summary & 0x00FFFFFF) | 0xBF000000,
-                    ((android.widget.TextView) off.findViewById(android.R.id.summary)).getCurrentTextColor());
-            assertTrue(ScreenColorsTest.contrast(ScreenColorsTest.over(colors.summary, 0xBF, colors.card), colors.card) >= 4.5);
+            // The title stays over its line, and the line saying why still reads.
+            ScreenColors colors = ScreenColors.current();
+            int title = ((android.widget.TextView) off.findViewById(android.R.id.title)).getCurrentTextColor();
+            int line = ((android.widget.TextView) off.findViewById(android.R.id.summary)).getCurrentTextColor();
+            assertEquals(colors.titleWhenDisabled().getColorForState(new int[0], 0), title);
+            assertEquals(colors.summaryWhenDisabled().getColorForState(new int[0], 0), line);
+            assertTrue(ScreenColorsTest.contrast(line, colors.card) >= 4.5);
+            assertTrue(ScreenColorsTest.contrast(title, colors.card) > ScreenColorsTest.contrast(line, colors.card));
 
             row.setEnabled(true);
             android.view.View on = row.getView(null, list);
@@ -195,8 +196,8 @@ public class SettingsScreenStatesTest {
             ListView list = page.getView().findViewById(android.R.id.list);
             assertEquals("the recovery page has a message and two actions", 3,
                     page.getPreferenceScreen().getPreferenceCount());
-            assertEquals("ff000000", Integer.toHexString(ScreenColors.DEFAULT.background));
-            assertEquals(Integer.toHexString(ScreenColors.DEFAULT.background),
+            assertEquals("ff000000", Integer.toHexString(ScreenColors.current().background));
+            assertEquals(Integer.toHexString(ScreenColors.current().background),
                     Integer.toHexString(((ColorDrawable) list.getBackground()).getColor()));
         }
     }

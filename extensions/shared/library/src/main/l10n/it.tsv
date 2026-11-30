@@ -164,10 +164,6 @@ Restart Telegram to apply %1$d changes	Riavvia Telegram per applicare %1$d modif
 Report a problem	Segnala un problema
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Apre una segnalazione su GitHub con le tue versioni e impostazioni già compilate. Aggiungi cosa è successo.
-# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
-Settings look	Aspetto delle impostazioni
-Cards. Tap for plain rows.	Schede. Tocca per righe semplici.
-Plain rows. Tap for cards.	Righe semplici. Tocca per schede.
 Ads in channels and search	Annunci nei canali e nella ricerca
 Ads in channels	Annunci nei canali
 Ads in search	Annunci nella ricerca

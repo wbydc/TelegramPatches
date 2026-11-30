@@ -164,10 +164,6 @@ Restart Telegram to apply %1$d changes	Mulai ulang Telegram untuk menerapkan %1$
 Report a problem	Laporkan masalah
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Membuka laporan GitHub dengan versi dan pengaturan Anda yang sudah terisi. Tambahkan apa yang terjadi.
-# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
-Settings look	Tampilan pengaturan
-Cards. Tap for plain rows.	Kartu. Ketuk untuk baris polos.
-Plain rows. Tap for cards.	Baris polos. Ketuk untuk kartu.
 Ads in channels and search	Iklan di saluran dan pencarian
 Ads in channels	Iklan di saluran
 Ads in search	Iklan di pencarian

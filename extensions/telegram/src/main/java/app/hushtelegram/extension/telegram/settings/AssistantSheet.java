@@ -47,8 +47,9 @@ public final class AssistantSheet {
 
     /** Opens the sheet over [activity] and asks, unless the person has to be told first. */
     public static AlertDialog show(Activity activity, Assistant.Question question) {
+        // Opened from a chat, so Telegram's theme may have changed since the settings last read it.
+        ScreenColors colors = ScreenColors.refresh();
         Context themed = HushTelegramPreferenceFragment.themed(activity);
-        ScreenColors colors = ScreenColors.DEFAULT;
         LinearLayout column = column(themed, question.title(), colors);
 
         TextView from = line(themed, FROM, 14, colors.summary);
@@ -240,9 +241,9 @@ public final class AssistantSheet {
         pill.setMinimumHeight(dp(context, 48));
         pill.setPaddingRelative(dp(context, 16), dp(context, 12), dp(context, 16), dp(context, 12));
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(colors.accent);
+        shape.setColor(colors.actionFill);
         shape.setCornerRadius(dp(context, 24));
-        shape.setStroke(dp(context, 2), colors.interactionOutline(colors.accent));
+        shape.setStroke(dp(context, 2), colors.interactionOutline(colors.actionFill));
         pill.setBackground(new RippleDrawable(ScreenColors.interactionRipple(colors.onAccent), shape, null).mutate());
         button(pill);
         return pill;

@@ -45,8 +45,9 @@ public final class TranslateTypedSheet {
 
     /** Opens the sheet over [activity] and asks the service. */
     public static AlertDialog show(Activity activity, TranslateTyped.Draft draft) {
+        // Opened from a chat, so Telegram's theme may have changed since the settings last read it.
+        ScreenColors colors = ScreenColors.refresh();
         Context themed = HushTelegramPreferenceFragment.themed(activity);
-        ScreenColors colors = ScreenColors.DEFAULT;
         String title = L10n.t("Your text, translated");
         LinearLayout column = AssistantSheet.column(themed, title, colors);
 
@@ -54,7 +55,7 @@ public final class TranslateTypedSheet {
         from.setText(L10n.f("From %1$s. Your text changes only if you tap Use this.", L10n.isolate(draft.serviceName())));
         column.addView(from, AssistantSheet.wide(themed, 4));
 
-        TextView language = AssistantSheet.line(themed, LANGUAGE, 14, colors.accent);
+        TextView language = AssistantSheet.line(themed, LANGUAGE, 14, colors.buttonText);
         language.setMinHeight(AssistantSheet.dp(themed, 48));
         language.setGravity(Gravity.CENTER_VERTICAL);
         AssistantSheet.button(language);
@@ -121,7 +122,7 @@ public final class TranslateTypedSheet {
         });
         AssistantSheet.dock(activity, dialog, column, colors, draft::cancel);
         from.setTextColor(colors.summary);
-        language.setTextColor(colors.accent);
+        language.setTextColor(colors.buttonText);
         ask.run();
         return dialog;
     }
@@ -132,7 +133,7 @@ public final class TranslateTypedSheet {
      */
     public static void offerPutBack(Activity activity, EditText box, Runnable putBack) {
         Context themed = HushTelegramPreferenceFragment.themed(activity);
-        TextView pill = AssistantSheet.pill(themed, PUT_BACK, L10n.t("Put back my text"), ScreenColors.DEFAULT);
+        TextView pill = AssistantSheet.pill(themed, PUT_BACK, L10n.t("Put back my text"), ScreenColors.current());
         pill.setTextSize(14);
         PopupWindow bar = new PopupWindow(pill, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false);
         Runnable close = bar::dismiss;

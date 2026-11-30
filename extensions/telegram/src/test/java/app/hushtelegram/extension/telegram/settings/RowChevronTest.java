@@ -205,7 +205,7 @@ public class RowChevronTest {
     public void aRowOutOfReachDimsItsChevron() {
         SettingsDialog dialog = show();
         Preference importRow = SettingsL10nTest.pageOf(dialog).findPreference("action_import_settings");
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
 
         importRow.setEnabled(false);
         ImageView chevron = chevronOf(rowTitled(rows(dialog), "Import settings"));

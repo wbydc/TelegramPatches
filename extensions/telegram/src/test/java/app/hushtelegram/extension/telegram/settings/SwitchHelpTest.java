@@ -19,8 +19,6 @@ import android.content.pm.ApplicationInfo;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.TwoStatePreference;
@@ -114,12 +112,12 @@ public class SwitchHelpTest {
             Spanned spans = (Spanned) text;
             ForegroundColorSpan[] red = spans.getSpans(words.length() - 1, words.length(), ForegroundColorSpan.class);
             assertEquals(row.getKey(), 1, red.length);
-            assertEquals(row.getKey(), ScreenColors.DEFAULT.danger, red[0].getForegroundColor());
+            assertEquals(row.getKey(), ScreenColors.current().danger, red[0].getForegroundColor());
             int start = words.length() - LINE.length() - 2;
             assertEquals("only the line is red on " + row.getKey(), start, spans.getSpanStart(red[0]));
             TelegramSees.BangSpan[] bang = spans.getSpans(start, start + 1, TelegramSees.BangSpan.class);
             assertEquals(row.getKey() + " has no red ! leading its line", 1, bang.length);
-            assertEquals(ScreenColors.DEFAULT.danger, bang[0].color);
+            assertEquals(ScreenColors.current().danger, bang[0].color);
             View icon = view.findViewById(android.R.id.icon);
             boolean iconShows = icon != null;
             for (View at = icon; iconShows && at != view; at = (View) at.getParent()) iconShows = at.getVisibility() == View.VISIBLE;
@@ -283,24 +281,6 @@ public class SwitchHelpTest {
         } finally {
             app.flags = flags;
         }
-    }
-
-    /** A switch is a 52 by 32 dp pill with a round 24 dp knob, green under the knob while on. */
-    @Test public void aSwitchIsAPillWithARoundKnob() {
-        View view = bound(page.findPreference(Settings.HIDE_ADS.key));
-        Switch toggle = view.findViewById(android.R.id.switch_widget);
-        assertNotNull("no switch on the row", toggle);
-        assertEquals(dp(52), toggle.getSwitchMinWidth());
-        GradientDrawable pill = (GradientDrawable) ((LayerDrawable) toggle.getTrackDrawable()).getDrawable(0);
-        assertEquals(dp(52), pill.getIntrinsicWidth());
-        assertEquals(dp(32), pill.getIntrinsicHeight());
-        assertEquals(dp(16), pill.getCornerRadius(), 0.5f);
-        LayerDrawable thumb = (LayerDrawable) toggle.getThumbDrawable();
-        assertEquals(dp(24), thumb.getLayerWidth(0));
-        assertEquals(dp(24), thumb.getLayerHeight(0));
-        assertEquals(GradientDrawable.OVAL, ((GradientDrawable) thumb.getDrawable(0)).getShape());
-        int[] on = {android.R.attr.state_enabled, android.R.attr.state_checked};
-        assertEquals(ScreenColors.DEFAULT.switchOn, toggle.getTrackTintList().getColorForState(on, Color.TRANSPARENT));
     }
 
     /** The pair for AMOLED black laid out in [direction] and drawn. */

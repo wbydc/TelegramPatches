@@ -57,10 +57,8 @@ final class DialogChoices extends BaseAdapter {
             for (android.graphics.drawable.Drawable drawable : choice.getCompoundDrawablesRelative()) {
                 if (drawable != null) drawable.mutate().setTintList(indicator);
             }
-            StateListDrawable background = new StateListDrawable();
-            background.addState(new int[]{android.R.attr.state_checked}, colors.control(row, colors.selection, ScreenColors.BUTTON_RADIUS, false));
-            background.addState(new int[]{}, colors.control(row, colors.dialog, ScreenColors.BUTTON_RADIUS, false));
-            choice.setBackground(background);
+            // Telegram marks the checked choice by its radio alone, with no fill behind the row.
+            choice.setBackground(colors.control(row, colors.dialog, ScreenColors.BUTTON_RADIUS, false));
             // Rounding both sides up at densities such as 450dpi exceeds the measured 48dp row.
             int verticalPadding = (int) (8 * density);
             choice.setPaddingRelative(Math.round(20 * density), verticalPadding,

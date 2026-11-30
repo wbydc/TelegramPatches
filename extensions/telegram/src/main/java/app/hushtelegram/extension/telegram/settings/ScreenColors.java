@@ -52,70 +52,252 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+
 import app.hushtelegram.extension.shared.L10n;
 import app.hushtelegram.extension.shared.settings.Setting;
 import app.hushtelegram.extension.shared.settings.preference.ImmediateAction;
 import app.hushtelegram.extension.shared.ui.ShimmerTitle;
 
 /**
- * The colours of the HushTelegram screen, its rows and its dialogs: a black page with dark Material
- * rows, whatever the host activity's theme is. Every pair meets WCAG 2.2 AA, which ScreenColorsTest
- * works out.
+ * The colours and measures of the wbydc patches screen, its rows and its dialogs, taken from
+ * Telegram's own settings (T-010): the theme's colors, read from Telegram each time the screen
+ * opens, with this screen's own dark ones for any it can't read, and the sizes of Telegram's
+ * settings cells. A theme color whose text would read under WCAG 2.2 AA on what it's drawn on is
+ * moved toward black or white just far enough to read, which ScreenColorsTest works out.
  */
 final class ScreenColors {
-    /** The page, behind the title bar and every row. */
+    /** WCAG 2.2 AA for text, and for the parts of a control that show its state. */
+    static final double TEXT = 4.5;
+    static final double NON_TEXT = 3.0;
+
+    /** The page between groups of rows (windowBackgroundGray), and the window behind the bar. */
     final int background;
+    /** A row's fill, a section title's too (windowBackgroundWhite). */
+    final int card;
     /** A dialog's surface. */
     final int dialog;
-    /** Row and dialog titles, the title bar and its back arrow. */
+    /** Row and dialog titles, and a dialog's message. */
     final int title;
-    /** Row summaries and a dialog's message. */
+    /** Row summaries and secondary text. */
     final int summary;
+    /** Secondary text on the page itself: a tab that isn't open, a note, the search's count. */
+    final int pageText;
     /** A field's hint and a row's "?" mark: a step quieter than a summary. */
     final int hint;
     /** Section titles. */
     final int heading;
-    /** A switch that's on, and the buttons of a dialog. */
+    /** A row's icon. */
+    final int icon;
+    /** A switch that's on, a choice's radio and a field in focus. */
     final int accent;
-    /** A switch that's off: its track, which its lighter knob reads on at 3:1. */
+    /** A switch that's off. */
     final int switchOff;
-    /** The track of a switch that's on: a green the white knob reads on at 3.4:1. */
-    final int switchOn;
-    /** The line between two rows of one card, and the pinned chips' lower edge. */
+    /** The dot inside a switch's knob. */
+    final int thumb;
+    /** The thin line between rows, and the edge of what floats over the page. */
+    final int outline;
+    /** The same line under the name upstream's sheets and tabs use. */
     final int divider;
+    /** Text on a primary action's fill. */
+    final int onAccent;
+    /**
+     * A primary action's fill: the accent, darkened or lightened as far as its text needs. Telegram's
+     * own switch blue holds white text at only 3:1.
+     */
+    final int actionFill;
+    /** A dialog's text buttons. */
+    final int buttonText;
+    final int fieldBorder;
+    final int error;
     /** The red of the ! a switch Telegram can see wears, and its line. */
     final int danger;
-    /** Grouped preference rows and their edge. */
-    final int card;
-    final int outline;
-    /** Text on the filled primary dialog action. */
-    final int onAccent;
-    /** Low-emphasis fill behind navigation glyphs. */
-    final int iconTile;
-    final int fieldBorder;
-    final int selection;
-    final int error;
+    /** Text out of reach, which still says why. */
+    final int disabled;
     final int ripple;
-    /** A card's outer corners. The rows inside one meet square, with a hairline between them. */
+    /** The title bar, its title, its back arrow and Pause. */
+    final int actionBar;
+    final int actionBarTitle;
+    final int actionBarIcon;
+    /** Whether the rows are dark, so the framework theme behind what this doesn't paint is too. */
+    final boolean dark;
+    /** The framework theme rows and dialogs are built with, so what this class doesn't paint still reads. */
+    final int theme;
+
+    /** Telegram's text start in a settings cell, from the screen's side. */
+    static final int ROW_SIDE = 21;
+    /** A cell's height with one line, and with a line under its title. */
+    static final int ROW_HEIGHT = 50;
+    static final int ROW_HEIGHT_SUMMARY = 64;
+    /** The gray band between groups of cells (ShadowSectionCell). */
+    static final int SECTION_GAP = 12;
+    /** A row icon, and the column it sits in with the gap before the text: text starts at 71 dp. */
+    static final int ICON_SIZE = 24;
+    static final int ICON_COLUMN = 50;
+    static final int BUTTON_RADIUS = 8;
+    static final int FIELD_RADIUS = 8;
+    static final int DIALOG_RADIUS = 12;
+    /** What floats over the page, the grid's tiles and the restart and undo bars: its corners and its room from the screen's sides. */
     static final int CARD_RADIUS = 12;
+    static final int CARD_INSET = 16;
     /** The widest a dialog or a sheet gets. A line of text runs on too long past it on a tablet or an unfolded phone. */
     static final int WIDEST = 560;
-    /** How far a card sits in from the screen's sides. */
-    static final int CARD_INSET = 16;
-    /** How far a row's text keeps from its card's edge. */
-    static final int CARD_TEXT = 16;
-    /** The least a row inside a card is tall, on the main page and a category's alike. */
-    static final int ROW_MIN_DP = 52;
-    /** Every row's name, on the main page and a category's alike: one size, one weight. */
-    static final int TITLE_SP = 17;
-    /** The line under a name. */
-    static final int SUMMARY_SP = 14;
-    /** The main page's glyphs, drawn in the summary grey with no tile behind them. */
-    static final int GLYPH_DP = 22;
+    /** Every row's name and the line under it, in a settings cell's sizes. */
+    static final int TITLE_SP = 16;
+    static final int SUMMARY_SP = 13;
+
+    /**
+     * This screen's own colors under the key names Telegram's theme files use: a black page with
+     * dark rows in Telegram blue, for a key Telegram can't answer.
+     */
+    private static final Map<String, Integer> OWN = new HashMap<>();
+
+    static {
+        OWN.put("windowBackgroundGray", Color.BLACK);
+        OWN.put("windowBackgroundWhite", 0xFF0A111C);
+        OWN.put("dialogBackground", 0xFF0A111C);
+        OWN.put("windowBackgroundWhiteBlackText", 0xFFEEF6FC);
+        OWN.put("windowBackgroundWhiteGrayText2", 0xFFA5B7C7);
+        OWN.put("windowBackgroundWhiteBlueHeader", 0xFF2AABEE);
+        OWN.put("windowBackgroundWhiteGrayIcon", 0xFFA5B7C7);
+        OWN.put("switchTrackChecked", 0xFF2AABEE);
+        OWN.put("switchTrack", 0xFF60758A);
+        OWN.put("divider", 0xFF223044);
+        OWN.put("featuredStickers_buttonText", 0xFF03141F);
+        OWN.put("dialogButton", 0xFF2AABEE);
+        OWN.put("windowBackgroundWhiteInputField", 0xFF607C92);
+        OWN.put("text_RedRegular", 0xFFFFB4A8);
+        OWN.put("listSelectorSDK21", 0x332AABEE);
+        OWN.put("actionBarDefault", Color.BLACK);
+        OWN.put("actionBarDefaultTitle", 0xFFEEF6FC);
+        OWN.put("actionBarDefaultIcon", 0xFFEEF6FC);
+    }
+
+    /** The palette the screen draws in now, read from Telegram's theme when it last opened. */
+    private static volatile ScreenColors current;
+
+    /** The palette from [theme], which answers a theme file key with its color or null. */
+    ScreenColors(Function<String, Integer> theme) {
+        background = opaque(read(theme, "windowBackgroundGray"), Color.BLACK);
+        card = opaque(read(theme, "windowBackgroundWhite"), background);
+        dialog = opaque(read(theme, "dialogBackground"), card);
+        title = readable(opaque(read(theme, "windowBackgroundWhiteBlackText"), card), TEXT, card, dialog, background);
+        summary = readable(opaque(read(theme, "windowBackgroundWhiteGrayText2"), card), TEXT, card, dialog);
+        pageText = readable(summary, TEXT, background);
+        hint = readable(mix(summary, card, 0.8), TEXT, card, dialog);
+        heading = readable(opaque(read(theme, "windowBackgroundWhiteBlueHeader"), card), TEXT, card, background, dialog);
+        icon = readable(opaque(read(theme, "windowBackgroundWhiteGrayIcon"), card), NON_TEXT, card);
+        accent = readable(opaque(read(theme, "switchTrackChecked"), card), NON_TEXT, card, dialog);
+        switchOff = readable(opaque(read(theme, "switchTrack"), card), NON_TEXT, card);
+        thumb = readable(card, NON_TEXT, switchOff);
+        outline = opaque(read(theme, "divider"), card);
+        divider = outline;
+        int onFill = opaque(read(theme, "featuredStickers_buttonText"), accent);
+        actionFill = readable(accent, TEXT, onFill);
+        onAccent = readable(onFill, TEXT, actionFill);
+        buttonText = readable(opaque(read(theme, "dialogButton"), dialog), TEXT, dialog, card, background);
+        fieldBorder = readable(opaque(read(theme, "windowBackgroundWhiteInputField"), dialog), NON_TEXT, dialog);
+        error = readable(opaque(read(theme, "text_RedRegular"), dialog), TEXT, dialog);
+        danger = readable(opaque(read(theme, "text_RedRegular"), card), TEXT, card, background, dialog);
+        disabled = readable(mix(title, card, 0.45), TEXT, card, dialog);
+        int selector = read(theme, "listSelectorSDK21");
+        ripple = Color.alpha(selector) == 0 ? (title & 0x00FFFFFF) | 0x1F000000 : selector;
+        actionBar = opaque(read(theme, "actionBarDefault"), background);
+        actionBarTitle = readable(opaque(read(theme, "actionBarDefaultTitle"), actionBar), TEXT, actionBar);
+        actionBarIcon = readable(opaque(read(theme, "actionBarDefaultIcon"), actionBar), NON_TEXT, actionBar);
+        dark = luminance(card) < 0.5;
+        this.theme = dark ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar;
+    }
+
+    /** The palette the screen draws in, read from Telegram's theme the first time it's asked for. */
+    static ScreenColors current() {
+        ScreenColors palette = current;
+
+        return palette != null ? palette : refresh();
+    }
+
+    /** Reads Telegram's theme again, for a screen opening now. */
+    static ScreenColors refresh() {
+        ScreenColors palette = new ScreenColors(TelegramTheme::color);
+        current = palette;
+
+        return palette;
+    }
+
+    private static int read(Function<String, Integer> theme, String key) {
+        Integer found = null;
+        try {
+            found = theme.apply(key);
+        } catch (Throwable unreadable) {
+            // The screen's own color answers.
+        }
+        Integer own = OWN.get(key);
+
+        return found != null ? found : own != null ? own : Color.MAGENTA;
+    }
+
+    /** [color] laid over [under], the way a translucent theme color shows on what it's drawn on. */
+    static int opaque(int color, int under) {
+        double alpha = Color.alpha(color) / 255.0;
+
+        return Color.rgb(blend(Color.red(color), Color.red(under), alpha), blend(Color.green(color), Color.green(under), alpha),
+                blend(Color.blue(color), Color.blue(under), alpha));
+    }
+
+    /** [share] of [color] with the rest [other], opaque. */
+    static int mix(int color, int other, double share) {
+        return Color.rgb(blend(Color.red(color), Color.red(other), share), blend(Color.green(color), Color.green(other), share),
+                blend(Color.blue(color), Color.blue(other), share));
+    }
+
+    private static int blend(int top, int under, double share) {
+        return (int) Math.round(top * share + under * (1 - share));
+    }
+
+    /**
+     * [color], or the nearest step from it toward black or white, whichever reads better on the
+     * first surface, that meets [ratio] on every one of [surfaces].
+     */
+    static int readable(int color, double ratio, int... surfaces) {
+        int pole = luminance(surfaces[0]) < 0.5 ? Color.WHITE : Color.BLACK;
+        for (int step = 0; step <= 20; step++) {
+            int tried = mix(pole, color, step / 20.0);
+            if (meets(tried, ratio, surfaces)) return tried;
+        }
+
+        return pole;
+    }
+
+    private static boolean meets(int color, double ratio, int... surfaces) {
+        for (int surface : surfaces) if (contrast(color, surface) < ratio) return false;
+
+        return true;
+    }
+
+    /** WCAG's relative luminance of an opaque sRGB colour, 0 for black to 1 for white. */
+    static double luminance(int color) {
+        double[] channels = {Color.red(color), Color.green(color), Color.blue(color)};
+        for (int i = 0; i < 3; i++) {
+            double value = channels[i] / 255.0;
+            channels[i] = value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+        }
+
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    }
+
+    /** The WCAG contrast ratio of two opaque colours, 1 to 21. */
+    static double contrast(int one, int two) {
+        double a = luminance(one) + 0.05;
+        double b = luminance(two) + 0.05;
+
+        return Math.max(a, b) / Math.min(a, b);
+    }
 
     /**
      * Whether [preference]'s row may start with a glyph: the main page's own rows do, and the ones
-     * the grid view draws as colored tiles. A category's rows start with their names (2026-12-28).
+     * the grid view draws as colored tiles. A category's rows start with their names.
      */
     static boolean leadsWithGlyph(Preference preference) {
         return CategoryTiles.color(preference) != 0 || !(preference.getParent() instanceof PreferenceCategory);
@@ -264,121 +446,49 @@ final class ScreenColors {
                 && ((RelativeLayout.LayoutParams) summary.getLayoutParams()).getRule(RelativeLayout.ALIGN_BASELINE)
                 == android.R.id.title;
     }
-    /** A section label's size, and how far it keeps from the screen's side: just in from the card's edge. */
-    static final int LABEL_SP = 15;
-    static final int LABEL_SIDE_DP = ScreenColors.CARD_INSET + 4;
-    /** A label's room over it and under it, before the card's own 6 dp edge. */
-    static final int LABEL_ABOVE_DP = 14;
-    static final int LABEL_BELOW_DP = 4;
-    /** A switch: a 52 by 32 pill with a round 24 dp knob 4 dp in from its ends. */
-    static final int TRACK_WIDTH_DP = 52;
-    static final int TRACK_HEIGHT_DP = 32;
-    static final int KNOB_DP = 24;
-    /**
-     * The knob's side padding. Switch slides a thumb its width less this padding, so the knob
-     * counts as 20 wide: two of them and the track's padding fill the 52 pill, and it travels 20.
-     */
-    private static final int KNOB_SIDE_DP = 2;
-    /** A row icon's tile, and the column it sits in with the gap before the text. */
-    static final int ICON_SIZE = 36;
-    static final int ICON_COLUMN = 48;
-    static final int BUTTON_RADIUS = 12;
-    static final int FIELD_RADIUS = 12;
-    static final int ICON_RADIUS = 12;
-    /** A chevron, an icon or a dialog button out of reach: 5.74 on the card, 5.43 on the dialog. */
-    static final int DISABLED_TEXT = 0xFF8E8E93;
 
-    /** The one palette the screen is drawn in. */
-    static final ScreenColors DEFAULT = new ScreenColors();
-
-    /** The framework theme rows and dialogs are built with, so what this class doesn't paint still reads. */
-    static final int THEME = android.R.style.Theme_Material_NoActionBar;
-
-    private ScreenColors() {
-        // WCAG 2.2 ratios on the black page, its card and the dialog, measured 2026-12-28.
-        background = Color.BLACK;
-        // The 2026-12-28 redesign's neutral greys: cards just raised enough off the black page
-        // to show the groups. A dialog stays near black, as it was, so every stop of the blue
-        // its title wears still reads at 7:1 (7.17 for the darkest). Telegram's blue stays the accent.
-        card = 0xFF121214;
-        dialog = 0xFF0E0E10;
-        // 19.29 on the page, 17.18 on the card, 17.71 on the dialog.
-        title = 0xFFF5F5F7;
-        // 8.16, 7.27, 7.50.
-        summary = 0xFFA1A1A6;
-        // 5.74 on the card, 5.91 on the dialog.
-        hint = 0xFF8E8E93;
-        // 8.16 on the page, 7.27 on the card, 7.49 on the dialog.
-        heading = 0xFF2AABEE;
-        accent = 0xFF2AABEE;
-        // 3.97 on the card, 4.46 on the page; the light grey knob reads on it at 3.35.
-        switchOff = 0xFF737379;
-        // 5.45 on the card; the white knob reads on it at 3.4.
-        switchOn = 0xFF2E9E4C;
-        // 5.90 on the card, 6.62 on the page.
-        danger = 0xFFFF5449;
-        // 1.34 on the card: an edge, not a control's boundary. A focused row's ring is the accent.
-        outline = 0xFF2C2C2E;
-        divider = 0xFF2A2A2D;
-        onAccent = 0xFF03141F;
-        iconTile = 0xFF1C1C1F;
-        // 4.09 on the dialog, past the 3:1 a field's edge needs.
-        fieldBorder = 0xFF737379;
-        selection = 0xFF17344A;
-        error = 0xFFFFB4A8;
-        ripple = 0x332AABEE;
-    }
-
-    /**
-     * The knob of a switch that's off, a lighter grey than the white knob of one that's on, read
-     * against its track at the 3:1 a control's state needs.
-     */
+    /** The knob of an off switch: the row's color, ringed in the track's, as Telegram draws it. */
     int offThumb() {
-        return 0xFFD9D9DE;
+        return thumb;
     }
 
-    /**
-     * Disabled explanations stay readable while the unavailable control and its status explain why.
-     */
+    /** Text out of reach stays readable while the unavailable control and its status explain why. */
     static ColorStateList dimmedWhenDisabled(int color) {
-        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{DISABLED_TEXT, color});
+        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{current().disabled, color});
     }
 
     /**
-     * [color] for a disabled row's title, at 60% (the 2026-12-28 redesign): a flat grey read the
-     * same as the line under it, so a resting row's order turned upside down.
+     * A disabled row's title and the line under it, each dimmed by its own share, so the title still
+     * stands over the line that says what to turn on first. Both keep to AA on the row.
      */
-    static ColorStateList titleWhenDisabled(int color) {
-        int dimmed = (color & 0x00FFFFFF) | 0x99000000;
+    ColorStateList titleWhenDisabled() {
+        return restingText(title, 0.6);
+    }
+
+    ColorStateList summaryWhenDisabled() {
+        return restingText(summary, 0.75);
+    }
+
+    private ColorStateList restingText(int color, double share) {
+        int dimmed = readable(mix(color, card, share), TEXT, card);
+
         return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{dimmed, color});
     }
 
-    /**
-     * [color] for a disabled row's summary, at 75%: that line is where a greyed-out row says what
-     * to turn on first, so it still reads at 4.56 on the card.
-     */
-    static ColorStateList summaryWhenDisabled(int color) {
-        int dimmed = (color & 0x00FFFFFF) | 0xBF000000;
-        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{dimmed, color});
-    }
-
-    /**
-     * The text of a dialog's outlined actions, such as Cancel, uses the same Telegram blue as headings.
-     */
+    /** A dialog's text buttons, Cancel among them, and the outlined recovery action. */
     int secondaryActionText() {
-        return heading;
+        return buttonText;
     }
 
     /** A row's title and summary, its switch if it has one, and its chevron if a tap opens something. */
     void paintRow(View row, Preference preference) {
         TextView title = row.findViewById(android.R.id.title);
         if (title != null) {
-            title.setTextColor(titleWhenDisabled(this.title));
             // Reset to defaults is the page's own action: its name alone, in the heading blue.
-            if (SettingsNavigation.RESET.equals(preference.getKey())) title.setTextColor(dimmedWhenDisabled(heading));
+            title.setTextColor(SettingsNavigation.RESET.equals(preference.getKey())
+                    ? dimmedWhenDisabled(heading) : titleWhenDisabled());
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, TITLE_SP);
-            // Every row's name in one regular weight, on the main page and a category's alike.
-            title.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            title.setTypeface(Typeface.DEFAULT);
             // A name starts where the page does, at the right in a right-to-left language, even in
             // English: going by its own letters, an untranslated switch name sat at the left while
             // the rows around it sat at the right (device pass, 2026-12-31, Arabic).
@@ -391,9 +501,9 @@ final class ScreenColors {
         }
         TextView summary = row.findViewById(android.R.id.summary);
         if (summary != null) {
-            summary.setTextColor(summaryWhenDisabled(this.summary));
+            summary.setTextColor(summaryWhenDisabled());
             summary.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUMMARY_SP);
-            summary.setLineSpacing(dp(row, 1), 1);
+            summary.setLineSpacing(dp(row, 2), 1);
             // The line under it too; a short value valueAtEnd puts at the end aligns there instead.
             summary.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
             // A greyed-out switch names the one to turn on first in place of its description, which
@@ -402,8 +512,8 @@ final class ScreenColors {
                 CharSequence line = restingLine(preference);
                 if (line != null && line != preference.getSummary()) summary.setText(line);
             }
-            // Greyed-out rows in a card that rest for the same reason say it once, on the first. A row
-            // of choices among them shows its value instead, which valueAtEnd puts at the end.
+            // Greyed-out rows in a group that rest for the same reason say it once, on the first. A
+            // row of choices among them shows its value instead, which valueAtEnd puts at the end.
             if (!preference.isEnabled() && sameReasonAsAbove(preference)) {
                 CharSequence value = restingValue(preference);
                 if (TextUtils.isEmpty(value)) summary.setVisibility(View.GONE);
@@ -411,56 +521,13 @@ final class ScreenColors {
             }
         }
         View widget = row.findViewById(android.R.id.switch_widget);
-        if (widget instanceof Switch) {
-            int[][] states = {{-android.R.attr.state_enabled, android.R.attr.state_checked},
-                    {-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
-            Switch toggle = (Switch) widget;
-            // A round knob in a 52 by 32 pill: green under a white knob while on, grey under a
-            // lighter one while off.
-            toggle.setThumbDrawable(pillThumb(row));
-            toggle.setTrackDrawable(pillTrack(row));
-            toggle.setSwitchMinWidth(dp(row, TRACK_WIDTH_DP));
-            toggle.setSplitTrack(false);
-            toggle.setThumbTintList(new ColorStateList(states,
-                    new int[]{half(Color.WHITE), half(offThumb()), Color.WHITE, offThumb()}));
-            toggle.setTrackTintList(new ColorStateList(states, new int[]{half(switchOn), half(switchOff), switchOn, switchOff}));
-        }
+        if (widget instanceof Switch) paintSwitch((Switch) widget);
         paintChevron(row, preference);
         ImageView icon = row.findViewById(android.R.id.icon);
-        int tile = CategoryTiles.color(preference);
-        if (icon != null && preference.getIcon() != null && tile != 0) {
-            // The main page's rows lead with their glyph alone, in the summary's grey: the colored
-            // tiles they wore made a column of badges down the page (the 2026-12-28 redesign). The
-            // grid view keeps its tiles.
-            ViewGroup.LayoutParams imageSize = icon.getLayoutParams();
-            imageSize.width = dp(row, GLYPH_DP);
-            imageSize.height = dp(row, GLYPH_DP);
-            icon.setLayoutParams(imageSize);
-            icon.setPadding(0, 0, 0, 0);
-            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            icon.setColorFilter(this.summary);
-            icon.setBackground(null);
-            icon.setImageAlpha(preference.isEnabled() ? 0xFF : 0x80);
-            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            if (icon.getParent() instanceof ViewGroup) {
-                ViewGroup frame = (ViewGroup) icon.getParent();
-                frame.setPaddingRelative(0, 0, dp(row, 16), 0);
-                frame.setMinimumWidth(0);
-                ViewGroup.LayoutParams size = frame.getLayoutParams();
-                size.width = dp(row, GLYPH_DP + 16);
-                if (size instanceof LinearLayout.LayoutParams) ((LinearLayout.LayoutParams) size).gravity = Gravity.CENTER_VERTICAL;
-                frame.setLayoutParams(size);
-                View line = frame;
-                while (line.getParent() instanceof View && line.getParent() != row) line = (View) line.getParent();
-                if (line.getParent() == row) {
-                    startMargin(frame, 0);
-                    startMargin(line, 0);
-                }
-            }
-        } else if (icon != null && !leadsWithGlyph(preference)) {
-            // A category's rows start with their names (the 2026-12-28 redesign): an icon before
-            // each made a column of badges down the page. Gone, not invisible, so the text takes
-            // the room; the row's next bind shows the frame again where it should.
+        if (icon != null && !leadsWithGlyph(preference)) {
+            // A category's rows start with their names: an icon before each made a column of badges
+            // down the page. Gone, not invisible, so the text takes the room; the row's next bind
+            // shows the frame again where it should.
             ViewGroup frame = icon.getParent() instanceof ViewGroup && icon.getParent() != row
                     ? (ViewGroup) icon.getParent() : null;
             if (frame != null && frame.getChildCount() == 1) frame.setVisibility(View.GONE);
@@ -468,22 +535,26 @@ final class ScreenColors {
         } else if (icon != null && preference.getIcon() != null) {
             ViewGroup.LayoutParams imageSize = icon.getLayoutParams();
             // Replace the platform's icon padding and margins, including Samsung's large-text
-            // template, with one consistent tile and a full-size glyph.
-            icon.setColorFilter(heading);
-            icon.setImageAlpha(0xFF);
-            icon.setBackground(rounded(iconTile, dp(row, ICON_RADIUS)));
-            icon.setPadding(dp(row, 7), dp(row, 7), dp(row, 7), dp(row, 7));
+            // template, with Telegram's 24 dp glyph in a 50 dp column.
+            icon.setColorFilter(this.icon);
+            icon.setBackground(null);
+            icon.setPadding(0, 0, 0, 0);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            icon.setImageAlpha(preference.isEnabled() ? 0xFF : 0x80);
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             imageSize.width = dp(row, ICON_SIZE);
             imageSize.height = dp(row, ICON_SIZE);
             icon.setLayoutParams(imageSize);
             if (icon.getParent() instanceof ViewGroup) {
                 ViewGroup frame = (ViewGroup) icon.getParent();
                 frame.setPaddingRelative(0, 0, dp(row, ICON_COLUMN - ICON_SIZE), 0);
+                frame.setMinimumWidth(0);
                 ViewGroup.LayoutParams size = frame.getLayoutParams();
                 size.width = dp(row, ICON_COLUMN);
                 if (!(preference instanceof android.preference.SwitchPreference)
                         && size instanceof LinearLayout.LayoutParams) {
-                    ((LinearLayout.LayoutParams) size).gravity = Gravity.TOP;
+                    ((LinearLayout.LayoutParams) size).gravity =
+                            CategoryTiles.color(preference) != 0 ? Gravity.CENTER_VERTICAL : Gravity.TOP;
                 }
                 frame.setLayoutParams(size);
                 // A nested Samsung frame must not move its glyph past its clipping parent.
@@ -495,93 +566,83 @@ final class ScreenColors {
                 }
             }
         }
+        // Before the surface, whose height follows how many lines the row ends up with.
+        valueAtEnd(row, preference);
         PreferenceGroup parent = preference.getParent();
         boolean grouped = parent instanceof PreferenceCategory;
         boolean first = !grouped || parent.getPreference(0) == preference;
         boolean last = !grouped || parent.getPreference(parent.getPreferenceCount() - 1) == preference;
         paintSurface(row, preference, first, last);
-        valueAtEnd(row, preference);
-    }
-
-    /** Group boundaries follow the visible rows, including a filtered search result. */
-    void paintSurface(View row, Preference preference, boolean first, boolean last) {
-        paintSurface(row, preference, first, last, false, false);
-    }
-
-    void paintSurface(View row, Preference preference, boolean first, boolean last,
-                      boolean emphasized, boolean transparent) {
-        // The status and restart rows stay cards in either look, as panels apart from the rows.
-        if (plainRows() && !emphasized) {
-            paintPlain(row, preference, last);
-            return;
-        }
-        if (!emphasized && note(preference, first, last)) {
-            paintNote(row);
-            return;
-        }
-        float radius = dp(row, CARD_RADIUS);
-        float[] corners = {
-                first ? radius : 0, first ? radius : 0,
-                first ? radius : 0, first ? radius : 0,
-                last ? radius : 0, last ? radius : 0,
-                last ? radius : 0, last ? radius : 0};
-        GradientDrawable surface = new GradientDrawable();
-        surface.setColor(transparent ? Color.TRANSPARENT : card);
-        // No outline (the 2026-12-28 redesign): the card's own color, so a greyed-out row meets
-        // its neighbors without a seam. The status row keeps its blue edge.
-        surface.setStroke(transparent ? 0 : dp(row, 1),
-                emphasized ? ColorStateList.valueOf(heading) : rowOutline());
-        surface.setCornerRadii(corners);
-        // 6 dp above a group and below it, so two cards in a row sit 12 dp apart.
-        int above = first ? 6 : 0;
-        int below = last ? 6 : 0;
-        int top = dp(row, above);
-        int bottom = dp(row, below);
-        // Outside touch mode the list marks the row a keyboard is on as selected. Its selector
-        // draws under this opaque surface, so the row shows the ring itself.
-        GradientDrawable ring = new GradientDrawable();
-        ring.setColor(android.graphics.Color.TRANSPARENT);
-        ring.setStroke(dp(row, 2), accent);
-        ring.setCornerRadii(corners);
-        android.graphics.drawable.StateListDrawable keyboard = new android.graphics.drawable.StateListDrawable();
-        int inset = dp(row, CARD_INSET);
-        keyboard.addState(new int[]{android.R.attr.state_focused},
-                new InsetDrawable(ring, inset, top, inset, bottom));
-        keyboard.addState(new int[]{android.R.attr.state_selected},
-                new InsetDrawable(ring, inset, top, inset, bottom));
-        android.graphics.drawable.LayerDrawable layers = new android.graphics.drawable.LayerDrawable(new Drawable[]{
-                new InsetDrawable(surface, inset, top, inset, bottom), keyboard});
-        // Stacked, so the ring isn't inset a second time by the surface's padding.
-        layers.setPaddingMode(android.graphics.drawable.LayerDrawable.PADDING_MODE_STACK);
-        row.setBackground(preference.isSelectable()
-                ? new RippleDrawable(ColorStateList.valueOf(ripple), layers, null) : layers);
-        // Explicit padding after the inset background prevents its padding from moving the text.
-        int vertical = preference.getSummary() == null ? 8 : 10;
-        // A card keeps its text clear of the card's edge, even among plain rows.
-        int side = dp(row, CARD_INSET + CARD_TEXT);
-        row.setPaddingRelative(side, dp(row, vertical + above), side, dp(row, vertical + below));
-        row.setMinimumHeight(dp(row, ROW_MIN_DP + above + below));
-        // Two rows of one card meet at a hairline that starts where the text does, past an icon,
-        // and stops as far in from the card's other edge, so it never runs into the card's side.
-        if (first || transparent) {
-            row.setForeground(null);
-        } else {
-            int lead = 0;
-            View icon = row.findViewById(android.R.id.icon);
-            if (icon != null && icon.getParent() instanceof View) {
-                View frame = (View) icon.getParent();
-                ViewGroup.LayoutParams size = frame.getLayoutParams();
-                if (frame.getVisibility() == View.VISIBLE && size != null && size.width > 0) lead = size.width;
-            }
-            row.setForeground(new Hairline(divider, side + lead, side, Math.max(1, dp(row, 1) / 2)));
-        }
     }
 
     /**
-     * A plain line a card would hold alone on a category's page, like a note that a part of a patch
-     * isn't in this build, is a note on the page instead of a box of its own (the 2026-12-28 review:
-     * too many boxes). A row a tap does something with, a switch or a row of its own kind keeps its
-     * card.
+     * Telegram's switch: a 14 dp track and a 20 dp knob ringed in the track's color around a dot
+     * in the row's. Framework SwitchPreference still binds and persists it by its usual id.
+     */
+    void paintSwitch(Switch toggle) {
+        int[][] states = {{-android.R.attr.state_enabled, android.R.attr.state_checked},
+                {-android.R.attr.state_enabled}, {android.R.attr.state_checked}, {}};
+        ColorStateList tracks = new ColorStateList(states, new int[]{half(accent), half(switchOff), accent, switchOff});
+        GradientDrawable ring = new GradientDrawable();
+        ring.setShape(GradientDrawable.OVAL);
+        ring.setSize(dp(toggle, 20), dp(toggle, 20));
+        ring.setColor(tracks);
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(thumb);
+        LayerDrawable knob = new LayerDrawable(new Drawable[]{ring, dot});
+        knob.setLayerInset(1, dp(toggle, 3), dp(toggle, 3), dp(toggle, 3), dp(toggle, 3));
+        GradientDrawable bar = new GradientDrawable();
+        bar.setCornerRadius(dp(toggle, 7));
+        bar.setColor(tracks);
+        toggle.setThumbDrawable(knob);
+        toggle.setTrackDrawable(new InsetDrawable(bar, 0, dp(toggle, 3), 0, dp(toggle, 3)));
+        toggle.setThumbTintList(null);
+        toggle.setTrackTintList(null);
+        toggle.setSwitchMinWidth(dp(toggle, 36));
+    }
+
+    /**
+     * A cell in Telegram's settings: the row's color edge to edge, a thin line under it from where
+     * its text starts unless it ends its group, and the page's gray band under the group's last
+     * row. It keeps a ring for a keyboard, a ripple and a 48 dp target. Group boundaries follow
+     * the visible rows, including a filtered search result.
+     */
+    void paintSurface(View row, Preference preference, boolean first, boolean last) {
+        if (note(preference, first, last)) {
+            paintNote(row);
+            return;
+        }
+        int side = rowSide(row);
+        int gap = last ? dp(row, SECTION_GAP) : 0;
+        boolean iconed = preference.getIcon() != null && leadsWithGlyph(preference);
+        Drawable fill = new InsetDrawable(new ColorDrawable(card), 0, 0, 0, gap);
+        Drawable line = last ? new ColorDrawable(Color.TRANSPARENT)
+                : new Divider(outline, 1, side + (iconed ? dp(row, ICON_COLUMN) : 0));
+        GradientDrawable ring = new GradientDrawable();
+        ring.setColor(Color.TRANSPARENT);
+        ring.setStroke(dp(row, 2), accent);
+        StateListDrawable keyboard = new StateListDrawable();
+        keyboard.addState(new int[]{android.R.attr.state_focused}, new InsetDrawable(ring, 0, 0, 0, gap));
+        keyboard.addState(new int[]{android.R.attr.state_selected}, new InsetDrawable(ring, 0, 0, 0, gap));
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{fill, line, keyboard});
+        layers.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
+        row.setBackground(preference.isSelectable()
+                ? new RippleDrawable(ColorStateList.valueOf(ripple), layers, new InsetDrawable(new ColorDrawable(Color.WHITE), 0, 0, 0, gap))
+                : layers);
+        TextView summary = row.findViewById(android.R.id.summary);
+        boolean twoLines = preference.getSummary() != null
+                && (summary == null || (summary.getVisibility() == View.VISIBLE && !atEnd(summary)));
+        int vertical = dp(row, twoLines ? 12 : 14);
+        // Set after the background, so its insets can't move the text.
+        row.setPaddingRelative(side, vertical, side, vertical + gap);
+        row.setMinimumHeight(dp(row, twoLines ? ROW_HEIGHT_SUMMARY : ROW_HEIGHT) + gap);
+    }
+
+    /**
+     * A plain line that would be alone in its group on a category's page, like a note that a part of
+     * a patch isn't in this build, is a note on the page instead, as Telegram's own info cells are.
+     * A row a tap does something with, a switch or a row of its own kind keeps its cell.
      */
     static boolean note(Preference preference, boolean first, boolean last) {
         return first && last && !preference.isSelectable()
@@ -589,79 +650,16 @@ final class ScreenColors {
                 && preference.getParent() instanceof PreferenceCategory;
     }
 
-    /** No card: the title in a section label's grey type, the line under it in the summary grey. */
+    /** No cell: the title and the line under it in the page's grey. */
     private void paintNote(View row) {
         row.setBackground(null);
-        row.setForeground(null);
-        row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),
-                dp(row, LABEL_BELOW_DP));
+        int side = rowSide(row);
+        row.setPaddingRelative(side, dp(row, 10), side, dp(row, 17));
         row.setMinimumHeight(0);
         TextView title = row.findViewById(android.R.id.title);
-        if (title != null) paintLabelText(title, summary);
+        if (title != null) paintHeadingText(title, pageText);
         TextView line = row.findViewById(android.R.id.summary);
-        if (line != null) line.setTextColor(summary);
-    }
-
-    /**
-     * A card row's edge: the card's own color, in every state but focus, which outlines it in the
-     * heading blue. A greyed-out row keeps the card's color too, so it meets its neighbors without
-     * a seam.
-     */
-    ColorStateList rowOutline() {
-        return new ColorStateList(new int[][]{
-                {-android.R.attr.state_enabled}, {android.R.attr.state_focused},
-                {android.R.attr.state_hovered}, {android.R.attr.state_selected}, {}},
-                new int[]{card, heading, heading, heading, card});
-    }
-
-    /**
-     * The line across the top of a row that shares a card with the one above, from [start] in from
-     * the reading start to [end] in from the other side, so it never touches the card's edge.
-     */
-    static final class Hairline extends Drawable {
-        final int color;
-        final int start;
-        final int end;
-        private final int height;
-        private final Paint paint = new Paint();
-
-        Hairline(int color, int start, int end, int height) {
-            this.color = color;
-            this.start = start;
-            this.end = end;
-            this.height = height;
-            paint.setColor(color);
-        }
-
-        @Override
-        public void draw(Canvas canvas) {
-            Rect bounds = getBounds();
-            boolean rtl = getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-            int left = bounds.left + (rtl ? end : start);
-            int right = bounds.right - (rtl ? start : end);
-            if (right > left) canvas.drawRect(left, bounds.top, right, bounds.top + height, paint);
-        }
-
-        @Override
-        public boolean onLayoutDirectionChanged(int layoutDirection) {
-            invalidateSelf();
-            return true;
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter filter) {
-            paint.setColorFilter(filter);
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
-        }
+        if (line != null) line.setTextColor(pageText);
     }
 
     /**
@@ -683,107 +681,12 @@ final class ScreenColors {
                 new int[]{Color.TRANSPARENT, (color & 0x00FFFFFF) | 0x33000000});
     }
 
-    /**
-     * A group's name over its card on the main page: a quiet grey label in sentence case outside
-     * any card (the 2026-12-28 redesign; small capitals before that).
-     */
-    void paintGroupLabel(View row) {
-        TextView title = row.findViewById(android.R.id.title);
-        if (title != null) paintLabelText(title, summary);
-        row.setBackground(null);
-        row.setForeground(null);
-        row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),
-                dp(row, LABEL_BELOW_DP));
-        row.setMinimumHeight(0);
-    }
-
-    private static void paintLabelText(TextView title, int color) {
-        title.setTextColor(color);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        title.setLetterSpacing(0);
-        title.setAllCaps(false);
-        // A section title starts where the page does, at the right in a right-to-left language, even
-        // in English: Android's section title aligns by its own letters, so Look and feel's Theme sat
-        // at the left over rows at the right (device pass 4, 2026-12-31, Arabic).
-        title.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-    }
-
-    /**
-     * The round knob, kept at its own size in the middle of the pill's height so the pill shows
-     * around it. A layer of a set size reports no optical insets, which Switch would trim its track by.
-     */
-    private static Drawable pillThumb(View row) {
-        GradientDrawable knob = new GradientDrawable();
-        knob.setShape(GradientDrawable.OVAL);
-        knob.setColor(Color.WHITE);
-        LayerDrawable thumb = new LayerDrawable(new Drawable[]{knob});
-        int size = dp(row, KNOB_DP);
-        thumb.setLayerSize(0, size, size);
-        thumb.setLayerGravity(0, Gravity.CENTER);
-        int side = dp(row, KNOB_SIDE_DP);
-        thumb.setPadding(side, 0, side, 0);
-        return thumb;
-    }
-
-    /** The pill, with side padding that makes the knob stop 4 dp short of either end. */
-    private static Drawable pillTrack(View row) {
-        GradientDrawable pill = new GradientDrawable();
-        pill.setCornerRadius(dp(row, TRACK_HEIGHT_DP / 2));
-        int width = dp(row, TRACK_WIDTH_DP);
-        pill.setSize(width, dp(row, TRACK_HEIGHT_DP));
-        pill.setColor(Color.WHITE);
-        LayerDrawable track = new LayerDrawable(new Drawable[]{pill});
-        int slid = dp(row, KNOB_DP) - 2 * dp(row, KNOB_SIDE_DP);
-        int side = (width - 2 * slid) / 2;
-        track.setPadding(side, 0, side, 0);
-        return track;
-    }
-
-    /**
-     * Whether the pages draw plain rows with a thin line between them instead of cards (#18). It's
-     * read each time a row is drawn, so the next draw follows a change. The recovery page, drawn
-     * when settings can't be read, gets the cards.
-     */
-    static boolean plainRows() {
-        return app.hushtelegram.extension.shared.Utils.settingsReady() && SettingsNavigation.PLAIN_ROWS.get();
-    }
-
-    /** How far a row's text sits in from the screen's sides: inside the card, or from the edge in the plain look. */
+    /** How far a row's text sits in from the screen's sides. */
     int rowSide(View row) {
-        return dp(row, plainRows() ? 16 : CARD_INSET + CARD_TEXT);
+        return dp(row, ROW_SIDE);
     }
 
-    /**
-     * A row in the plain look: the page's black behind it and a thin line under it, from where its
-     * text starts to the screen's end, unless it ends its group. It keeps the keyboard ring, the
-     * ripple and a 48 dp target.
-     */
-    private void paintPlain(View row, Preference preference, boolean last) {
-        int side = rowSide(row);
-        // A row with an icon has its text past the icon's column, and the line starts there too.
-        Drawable line = last ? new ColorDrawable(Color.TRANSPARENT)
-                : new Divider(outline, dp(row, 1), side + (preference.getIcon() != null ? dp(row, ICON_COLUMN) : 0));
-        GradientDrawable ring = new GradientDrawable();
-        ring.setColor(Color.TRANSPARENT);
-        ring.setStroke(dp(row, 2), accent);
-        StateListDrawable keyboard = new StateListDrawable();
-        keyboard.addState(new int[]{android.R.attr.state_focused}, new InsetDrawable(ring, dp(row, 2)));
-        keyboard.addState(new int[]{android.R.attr.state_selected}, new InsetDrawable(ring, dp(row, 2)));
-        android.graphics.drawable.LayerDrawable layers =
-                new android.graphics.drawable.LayerDrawable(new Drawable[]{line, keyboard});
-        layers.setPaddingMode(android.graphics.drawable.LayerDrawable.PADDING_MODE_STACK);
-        // Nothing here is opaque, so the ripple gets the whole row as its mask.
-        row.setBackground(preference.isSelectable()
-                ? new RippleDrawable(ColorStateList.valueOf(ripple), layers, new ColorDrawable(Color.WHITE)) : layers);
-        // A card row's hairline, from before the look changed.
-        row.setForeground(null);
-        int vertical = preference.getSummary() == null ? 8 : 10;
-        row.setPaddingRelative(side, dp(row, vertical), side, dp(row, vertical));
-        row.setMinimumHeight(dp(row, 48));
-    }
-
-    /** The plain look's line along a row's bottom edge, starting a given distance in from the side the row reads from. */
+    /** The line along a row's bottom edge, starting a given distance in from the side the row reads from. */
     static final class Divider extends Drawable {
         final int color;
         final int start;
@@ -801,6 +704,7 @@ final class ScreenColors {
         Rect line() {
             Rect bounds = getBounds();
             boolean rtl = getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+
             return new Rect(rtl ? bounds.left : bounds.left + start, bounds.bottom - thickness,
                     rtl ? bounds.right - start : bounds.right, bounds.bottom);
         }
@@ -813,6 +717,7 @@ final class ScreenColors {
         @Override
         public boolean onLayoutDirectionChanged(int layoutDirection) {
             invalidateSelf();
+
             return true;
         }
 
@@ -832,27 +737,38 @@ final class ScreenColors {
         }
     }
 
-    /**
-     * A section title over the cards it names: the same quiet grey label as a group's name, in the
-     * accent colour in the plain look, where nothing else marks a group.
-     */
+    /** A section title, as Telegram's HeaderCell draws it: 15 sp medium in the header blue, on the row's color. */
     void paintHeading(View row) {
         TextView title = row.findViewById(android.R.id.title);
-        if (title != null) paintLabelText(title, plainRows() ? heading : summary);
-        row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),
-                dp(row, LABEL_BELOW_DP));
+        if (title != null) paintHeadingText(title, heading);
+        row.setBackground(new ColorDrawable(card));
+        int side = rowSide(row);
+        row.setPaddingRelative(side, dp(row, 15), side, dp(row, 4));
+    }
+
+    private static void paintHeadingText(TextView title, int color) {
+        title.setTextColor(color);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setLetterSpacing(0);
+        title.setAllCaps(false);
+        // A section title starts where the page does, at the right in a right-to-left language, even
+        // in English: Android's section title aligns by its own letters, so Look and feel's Theme sat
+        // at the left over rows at the right (device pass 4, 2026-12-31, Arabic).
+        title.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
     }
 
     static GradientDrawable rounded(int color, float radius) {
         GradientDrawable surface = new GradientDrawable();
         surface.setColor(color);
         surface.setCornerRadius(radius);
+
         return surface;
     }
 
     /** Stateful controls retain a visible outline with a keyboard, D-pad or mouse. */
     RippleDrawable control(View view, int fill, int radius, boolean bordered) {
-        int focus = fill == accent ? onAccent : accent;
+        int focus = fill == actionFill ? onAccent : accent;
         StateListDrawable states = new StateListDrawable();
         for (int state : new int[]{android.R.attr.state_focused, android.R.attr.state_selected, android.R.attr.state_hovered}) {
             GradientDrawable active = rounded(fill, dp(view, radius));
@@ -862,7 +778,8 @@ final class ScreenColors {
         GradientDrawable resting = rounded(fill, dp(view, radius));
         if (bordered) resting.setStroke(dp(view, 1), outline);
         states.addState(new int[]{}, resting);
-        return new RippleDrawable(ColorStateList.valueOf(fill == accent ? half(onAccent) : ripple),
+
+        return new RippleDrawable(ColorStateList.valueOf(fill == actionFill ? half(onAccent) : ripple),
                 states, rounded(Color.WHITE, dp(view, radius)));
     }
 
@@ -1065,14 +982,14 @@ final class ScreenColors {
             size.width = ViewGroup.LayoutParams.MATCH_PARENT;
             title.setLayoutParams(size);
         }
-        row.setBackground(new InsetDrawable(control(row, primary ? accent : background, BUTTON_RADIUS, !primary),
+        row.setBackground(new InsetDrawable(control(row, primary ? actionFill : background, BUTTON_RADIUS, !primary),
                 dp(row, 16), dp(row, 4), dp(row, 16), dp(row, 4)));
         row.setMinimumHeight(dp(row, 56));
         row.setPadding(dp(row, 32), dp(row, 8), dp(row, 32), dp(row, 8));
     }
 
     static void recoveryMessage(View row) {
-        ScreenColors palette = DEFAULT;
+        ScreenColors palette = current();
         HushTelegramPreferenceFragment.showAllText(row);
         TextView title = row.findViewById(android.R.id.title);
         TextView summary = row.findViewById(android.R.id.summary);
@@ -1115,12 +1032,7 @@ final class ScreenColors {
         if (dialog == null) return;
         Window window = dialog.getWindow();
         if (window != null) {
-            GradientDrawable panel = new GradientDrawable();
-            panel.setColor(this.dialog);
-            panel.setCornerRadius(dp(window.getDecorView(), CARD_RADIUS));
-            // Corners and fill with no outline, as the settings template draws every dialog and as
-            // HushTelegram's own dialogs are.
-            window.setBackgroundDrawable(panel);
+            window.setBackgroundDrawable(rounded(this.dialog, dp(window.getDecorView(), DIALOG_RADIUS)));
             int width = Math.min(dialog.getContext().getResources().getDisplayMetrics().widthPixels
                     - dp(window.getDecorView(), 32), dp(window.getDecorView(), WIDEST));
             window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1129,8 +1041,8 @@ final class ScreenColors {
         int titleId = dialog.getContext().getResources().getIdentifier("alertTitle", "id", "android");
         TextView title = titleId == 0 ? null : dialog.findViewById(titleId);
         if (title != null) {
-            // In Telegram's blues, as every HushTelegram title is.
-            ShimmerTitle.wear(title);
+            title.setTextColor(this.title);
+            title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
             title.setSingleLine(false);
             title.setMaxLines(Integer.MAX_VALUE);
@@ -1149,13 +1061,13 @@ final class ScreenColors {
         for (int which : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL}) {
             Button button = dialog.getButton(which);
             if (button == null) continue;
-            boolean primary = which == AlertDialog.BUTTON_POSITIVE;
-            RippleDrawable background = control(button, primary ? accent : this.dialog, BUTTON_RADIUS, false);
-            // The framework button's own insets: the 48dp touch height keeps a 36dp fill, clear of
-            // the dialog's edge like every Material button.
+            // Telegram's dialogs have text buttons. The framework button's own insets keep the
+            // 48dp touch height with a 36dp ripple, clear of the dialog's edge.
+            RippleDrawable background = control(button, this.dialog, BUTTON_RADIUS, false);
             background.setLayerInsetRelative(0, dp(button, 4), dp(button, 6), dp(button, 4), dp(button, 6));
             button.setBackground(background);
-            button.setTextColor(primary ? onAccent : secondaryActionText());
+            button.setTextColor(dimmedWhenDisabled(buttonText));
+            button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             button.setAllCaps(false);
             button.setSingleLine(false);
             button.setMaxLines(Integer.MAX_VALUE);
@@ -1188,25 +1100,31 @@ final class ScreenColors {
     }
 
     /**
-     * A dialog's text field. The framework theme draws its underline, cursor and selection in its
-     * own teal, so they take the accent the buttons have.
+     * A dialog's text field, underlined as Telegram's are: a thin line at rest, a thicker one in
+     * the accent in focus, and the error color on a refused value. The framework theme draws its
+     * cursor and selection in its own teal, so they take the accent too.
      */
     void paintField(EditText field) {
         field.setHintTextColor(hint);
         boolean invalid = field.getError() != null || EditorForm.INVALID.equals(field.getTag());
         StateListDrawable border = new StateListDrawable();
-        GradientDrawable focused = rounded(dialog, dp(field, FIELD_RADIUS));
-        focused.setStroke(dp(field, 2), invalid ? error : accent);
-        border.addState(new int[]{android.R.attr.state_focused}, focused);
-        GradientDrawable resting = rounded(dialog, dp(field, FIELD_RADIUS));
-        resting.setStroke(dp(field, 1), invalid ? error : fieldBorder);
-        border.addState(new int[]{}, resting);
+        border.addState(new int[]{android.R.attr.state_focused}, underline(invalid ? error : accent, dp(field, 2)));
+        border.addState(new int[]{}, underline(invalid ? error : fieldBorder, dp(field, 1)));
         field.setBackgroundTintList(null);
         field.setBackground(border);
         field.setMinimumHeight(dp(field, 48));
-        field.setPaddingRelative(dp(field, 12), dp(field, 10), dp(field, 12), dp(field, 10));
+        field.setPaddingRelative(0, dp(field, 10), 0, dp(field, 10));
         field.setTextColor(title);
         paintSelection(field);
+    }
+
+    /** A line [thickness] tall along the bottom of whatever it's drawn behind. */
+    static LayerDrawable underline(int color, int thickness) {
+        LayerDrawable line = new LayerDrawable(new Drawable[]{new ColorDrawable(color)});
+        line.setLayerGravity(0, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
+        line.setLayerHeight(0, thickness);
+
+        return line;
     }
 
     void paintSelection(EditText field) {
@@ -1244,7 +1162,7 @@ final class ScreenColors {
     }
 
     private void paintMessages(View view) {
-        if (view instanceof TextView && view.getId() == android.R.id.message) ((TextView) view).setTextColor(summary);
+        if (view instanceof TextView && view.getId() == android.R.id.message) ((TextView) view).setTextColor(title);
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int index = 0; index < group.getChildCount(); index++) paintMessages(group.getChildAt(index));
@@ -1253,22 +1171,22 @@ final class ScreenColors {
 
     /** Paints a row in the screen's colours. */
     static void row(View row, Preference preference) {
-        DEFAULT.paintRow(row, preference);
+        current().paintRow(row, preference);
     }
 
     /** Paints a section title in the screen's colours. */
     static void heading(View row) {
-        DEFAULT.paintHeading(row);
+        current().paintHeading(row);
     }
 
     /** Paints both recovery actions even if the ordinary settings page failed to initialize. */
     static void recoveryAction(View row, boolean primary) {
-        DEFAULT.paintRecoveryAction(row, primary);
+        current().paintRecoveryAction(row, primary);
     }
 
     /** Paints a dialog in the screen's colours. */
     static void dialog(@Nullable AlertDialog dialog) {
-        DEFAULT.paint(dialog);
+        current().paint(dialog);
     }
 
     private static void startMargin(View view, int margin) {

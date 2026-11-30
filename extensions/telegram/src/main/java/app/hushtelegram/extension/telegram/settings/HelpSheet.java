@@ -50,7 +50,7 @@ final class HelpSheet {
     /** The sheet for the row whose setting is [key], with its picture between the title and the text. */
     static AlertDialog show(Context context, CharSequence title, @Nullable CharSequence text, @Nullable String key) {
         Context themed = HushTelegramPreferenceFragment.themed(context);
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
         LinearLayout column = new LinearLayout(themed);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPaddingRelative(dp(themed, 24), dp(themed, 10), dp(themed, 24), dp(themed, 20));
@@ -108,9 +108,9 @@ final class HelpSheet {
         gotIt.setMinimumHeight(dp(themed, 48));
         gotIt.setPaddingRelative(dp(themed, 16), dp(themed, 12), dp(themed, 16), dp(themed, 12));
         GradientDrawable pill = new GradientDrawable();
-        pill.setColor(colors.accent);
+        pill.setColor(colors.actionFill);
         pill.setCornerRadius(dp(themed, 24));
-        pill.setStroke(dp(themed, 2), colors.interactionOutline(colors.accent));
+        pill.setStroke(dp(themed, 2), colors.interactionOutline(colors.actionFill));
         gotIt.setBackground(new RippleDrawable(ScreenColors.interactionRipple(colors.onAccent), pill, null).mutate());
         gotIt.setFocusable(true);
         gotIt.setClickable(true);

@@ -164,10 +164,6 @@ Restart Telegram to apply %1$d changes	重启 Telegram 以应用 %1$d 项更改
 Report a problem	报告问题
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	打开一份已填好版本和设置信息的 GitHub 报告。请补充发生了什么.
-# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
-Settings look	设置页外观
-Cards. Tap for plain rows.	卡片。点按切换为普通列表.
-Plain rows. Tap for cards.	普通列表。点按切换为卡片.
 Ads in channels and search	频道和搜索中的广告
 Ads in channels	频道中的广告
 Ads in search	搜索中的广告

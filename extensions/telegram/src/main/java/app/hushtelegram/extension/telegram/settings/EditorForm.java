@@ -47,7 +47,7 @@ final class EditorForm extends ScrollView {
         fields.addView(note(instructions, 0, 16));
         error = new TextView(context);
         error.setTag(ERROR);
-        error.setTextColor(ScreenColors.DEFAULT.error);
+        error.setTextColor(ScreenColors.current().error);
         error.setTextSize(14);
         error.setPadding(0, dp(8), 0, 0);
         error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -59,7 +59,7 @@ final class EditorForm extends ScrollView {
         typed.add(field);
         TextView name = new TextView(getContext());
         name.setText(label);
-        name.setTextColor(ScreenColors.DEFAULT.summary);
+        name.setTextColor(ScreenColors.current().summary);
         name.setTextSize(14);
         name.setLabelFor(field.getId());
         name.setPadding(0, dp(8), 0, dp(6));
@@ -85,7 +85,7 @@ final class EditorForm extends ScrollView {
                 invalid = null;
                 error.setText("");
                 error.setVisibility(GONE);
-                ScreenColors.DEFAULT.paintField(field);
+                ScreenColors.current().paintField(field);
             }
             @Override public void afterTextChanged(Editable s) { }
         });
@@ -99,7 +99,7 @@ final class EditorForm extends ScrollView {
     private TextView note(String words, int above, int below) {
         TextView note = new TextView(getContext());
         note.setText(words);
-        note.setTextColor(ScreenColors.DEFAULT.summary);
+        note.setTextColor(ScreenColors.current().summary);
         note.setTextSize(14);
         note.setLineSpacing(dp(2), 1);
         note.setPadding(0, dp(above), 0, dp(below));
@@ -114,7 +114,7 @@ final class EditorForm extends ScrollView {
     void refuse(EditText field, String reason) {
         if (invalid != null && invalid != field) {
             invalid.setTag(null);
-            ScreenColors.DEFAULT.paintField(invalid);
+            ScreenColors.current().paintField(invalid);
         }
         invalid = field;
         fields.removeView(error);
@@ -123,7 +123,7 @@ final class EditorForm extends ScrollView {
         error.setVisibility(VISIBLE);
         field.setTag(INVALID);
         field.requestFocus();
-        ScreenColors.DEFAULT.paintField(field);
+        ScreenColors.current().paintField(field);
         error.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
             @Override public void onGlobalLayout() {
                 error.getViewTreeObserver().removeOnGlobalLayoutListener(this);
@@ -147,7 +147,7 @@ final class EditorForm extends ScrollView {
     TextView answer() {
         answer = new TextView(getContext());
         answer.setTag(ANSWER);
-        answer.setTextColor(ScreenColors.DEFAULT.summary);
+        answer.setTextColor(ScreenColors.current().summary);
         answer.setTextSize(14);
         answer.setPadding(0, dp(8), 0, 0);
         answer.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);

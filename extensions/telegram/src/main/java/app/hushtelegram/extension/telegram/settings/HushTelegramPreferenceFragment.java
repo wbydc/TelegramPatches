@@ -370,7 +370,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             list.setItemsCanFocus(false);
             // Set here rather than in initialize(), so a page whose initialize() failed, the
             // recovery page, is drawn on the same black.
-            list.setBackgroundColor(ScreenColors.DEFAULT.background);
+            list.setBackgroundColor(ScreenColors.current().background);
         }
     }
 
@@ -2107,7 +2107,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             localNotificationStatus.setPersistent(false);
             localNotificationStatus.setSummary(notificationSummary(FirebasePush.localStatus(context)));
             localNotificationStatus.setKey("local_notification_status");
-            localNotificationStatus.setIcon(SettingsIcons.icon(context, SettingsIcons.ABOUT, ScreenColors.DEFAULT.heading));
+            localNotificationStatus.setIcon(SettingsIcons.icon(context, SettingsIcons.ABOUT, ScreenColors.current().icon));
             localNotificationStatus.setOnPreferenceClickListener(row -> {
                 FirebasePush.LocalStatus status = FirebasePush.localStatus(context);
                 AlertDialog.Builder details = new AlertDialog.Builder(themed(context))
@@ -2203,14 +2203,8 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         }
     }
 
-    /**
-     * The Look and feel page: theme, messages and stickers, profiles, touch, less clutter. Its first
-     * row is the look of these settings themselves, which sits on Settings backup instead in a build
-     * without the page.
-     */
+    /** The Look and feel page: theme, messages and stickers, profiles, touch, less clutter. */
     private void addLookPage(Context context, Map<PatchFamily.Page, PreferenceCategory> pages, Set<PatchFamily> build) {
-        PreferenceCategory look = pages.get(PatchFamily.Page.LOOK);
-        if (look != null) look.addPreference(settingsLookRow(context));
         if (build.contains(PatchFamily.HIDE_RECOMMENDATIONS)) {
             on(pages, PatchFamily.HIDE_RECOMMENDATIONS).addPreference(toggle(context, Settings.HIDE_RECOMMENDATIONS, L10n.t("Hide recommendations"),
                     PatchFamily.HIDE_RECOMMENDATIONS.coverageSummary(L10n.t("Hides suggested similar channels and bots, including ones already saved, and "
@@ -2934,7 +2928,6 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                         + "change before anything is applied. It applies to all accounts.")), SettingsIcons.DOWNLOADS);
         backup.addPreference(load);
         backupRows.add(load);
-        if (!PatchFamily.Page.LOOK.inBuild(build)) backup.addPreference(settingsLookRow(context));
     }
 
     /**
@@ -2944,8 +2937,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
      */
     static String exportSummary(Set<PatchFamily> build) {
         List<String> leftOut = new ArrayList<>(Arrays.asList(L10n.t("Pause wbydc patches"), L10n.t("Debug logging"),
-                L10n.t("Check for new wbydc patches releases"), L10n.t("Lock wbydc patches settings"),
-                L10n.t("Settings look")));
+                L10n.t("Check for new wbydc patches releases"), L10n.t("Lock wbydc patches settings")));
         if (build.contains(PatchFamily.UNIFIED_PUSH)) leftOut.add(L10n.t("UnifiedPush notifications"));
         if (build.contains(PatchFamily.CHAT_TYPE_FOLDERS)) leftOut.add(L10n.t("Folders by chat type"));
         if (build.contains(PatchFamily.CHAT_TYPE_FOLDERS) && PatchFamily.Capability.ADMIN_FOLDER.installed()) {
@@ -2994,29 +2986,6 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
     /** Whether [build] has the capability's patch and that patch found what it needs. */
     private static boolean inBuild(Set<PatchFamily> build, PatchFamily.Capability capability) {
         return build.contains(capability.family) && capability.installed();
-    }
-
-    /**
-     * Switches these pages between cards and plain rows with a thin line between them (#18). The
-     * new summary redraws the list, and every row is painted again as it's drawn.
-     */
-    private static Preference settingsLookRow(Context context) {
-        Row row = new Row(context);
-        row.setKey(SettingsNavigation.SETTINGS_LOOK);
-        row.setTitle(L10n.t("Settings look"));
-        row.setSummary(settingsLookSummary());
-        row.setPersistent(false);
-        row.actsAtOnce = true;
-        row.setOnPreferenceClickListener(p -> {
-            SettingsNavigation.PLAIN_ROWS.save(!SettingsNavigation.PLAIN_ROWS.get());
-            p.setSummary(settingsLookSummary());
-            return true;
-        });
-        return row;
-    }
-
-    static String settingsLookSummary() {
-        return SettingsNavigation.PLAIN_ROWS.get() ? L10n.t("Plain rows. Tap for cards.") : L10n.t("Cards. Tap for plain rows.");
     }
 
     /** Diagnostics: Debug logging, the report, and clearing what a report would hold. */
@@ -3434,7 +3403,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         Row card = new Row(context);
         card.setPersistent(false);
         boolean paused = HushTelegramPause.isPaused();
-        ScreenColors palette = ScreenColors.DEFAULT;
+        ScreenColors palette = ScreenColors.current();
         card.setIcon(SettingsIcons.icon(context, paused ? SettingsIcons.PAUSE : SettingsIcons.PATCHED,
                 paused ? palette.summary : palette.heading));
         statusCard = card;
@@ -7071,7 +7040,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
     static Context themed(Context base) {
         // Telegram mirrors its own widgets and disables framework RTL in its manifest. Only
         // these platform settings views opt in; the host's ApplicationInfo stays untouched.
-        return new ContextThemeWrapper(base, ScreenColors.THEME) {
+        return new ContextThemeWrapper(base, ScreenColors.current().theme) {
             private final android.content.pm.ApplicationInfo info =
                     new android.content.pm.ApplicationInfo(base.getApplicationInfo());
             { info.flags |= android.content.pm.ApplicationInfo.FLAG_SUPPORTS_RTL; }
@@ -7152,7 +7121,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
     }
 
     private static Preference mark(Preference row, String icon) {
-        row.setIcon(SettingsIcons.icon(row.getContext(), icon, ScreenColors.DEFAULT.heading));
+        row.setIcon(SettingsIcons.icon(row.getContext(), icon, ScreenColors.current().icon));
         return row;
     }
 
@@ -7269,7 +7238,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             showAllText(view);
             ScreenColors.row(view, this);
             boolean behind = explained != null && TextUtils.equals(explained, getSummary());
-            if (behind) DescriptionInfo.bind(view, this, ScreenColors.DEFAULT);
+            if (behind) DescriptionInfo.bind(view, this, ScreenColors.current());
             else DescriptionInfo.clear(view);
             view.setAccessibilityDelegate(!isSelectable() ? null
                     : behind ? new DescribedSemantics(this, Button.class) : new RowSemantics(this, Button.class));
@@ -7341,10 +7310,10 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             showAllText(view);
             ScreenColors.row(view, this);
             boolean behind = DescriptionInfo.behindInfo(this);
-            if (behind) DescriptionInfo.bind(view, this, ScreenColors.DEFAULT);
+            if (behind) DescriptionInfo.bind(view, this, ScreenColors.current());
             else DescriptionInfo.clear(view);
             // With the description behind the ?, a marked switch keeps only its red line in sight.
-            TelegramSees.paint(view, this, ScreenColors.DEFAULT, behind && isEnabled()
+            TelegramSees.paint(view, this, ScreenColors.current(), behind && isEnabled()
                     && !DescriptionInfo.descriptionsShown(view.getContext()));
             view.setAccessibilityDelegate(behind ? new DescribedSemantics(this) : new RowSemantics(this, Switch.class));
         }
@@ -7397,7 +7366,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         /** The three choices as cards, each saying what it does under its name. */
         @Override
         protected ListAdapter choices(Context dialogContext) {
-            ScreenColors colors = ScreenColors.DEFAULT;
+            ScreenColors colors = ScreenColors.current();
             return new ChoiceCards(colors,
                     new CharSequence[]{L10n.t(getContext(), "Copy quick report"),
                             L10n.t(getContext(), "Save full report"), L10n.t(getContext(), "Preview the report")},
@@ -7419,13 +7388,13 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             ListView list = dialog.getListView();
             if (list != null) {
                 list.setDivider(null);
-                list.setSelector(ChoiceCards.Card.focusRing(dialog.getContext(), ScreenColors.DEFAULT));
+                list.setSelector(ChoiceCards.Card.focusRing(dialog.getContext(), ScreenColors.current()));
                 list.setDrawSelectorOnTop(true);
             }
             ScreenColors.dialog(dialog);
             View preview = dialog.getWindow() == null ? null
                     : dialog.getWindow().getDecorView().findViewWithTag(ExportDiagnosticReportPreference.PREVIEW_TAG);
-            if (preview instanceof ViewGroup) paintPreview((ViewGroup) preview, ScreenColors.DEFAULT);
+            if (preview instanceof ViewGroup) paintPreview((ViewGroup) preview, ScreenColors.current());
         }
 
         private static void paintPreview(ViewGroup preview, ScreenColors colors) {
@@ -7494,7 +7463,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             showAllText(view);
             ScreenColors.row(view, this);
             boolean behind = isEnabled() && TextUtils.equals(restingSummary(), getSummary());
-            if (behind) DescriptionInfo.bind(view, this, ScreenColors.DEFAULT);
+            if (behind) DescriptionInfo.bind(view, this, ScreenColors.current());
             else DescriptionInfo.clear(view);
             view.setAccessibilityDelegate(behind ? new DescribedSemantics(this, Button.class)
                     : new RowSemantics(this, Button.class));
@@ -7579,7 +7548,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         // blank lines, headings, lists and the generated notice itself intact.
         String notice = LicenseNotice.TEXT.replaceAll("(?<=[\\p{L}.,;])\\n(?=\\p{L})", " ")
                 .replaceAll("(?m)^(  .+?) {2,}(https?://[^\\n]+)$", "$1\n$2\n");
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
         text.setText(noticeForScreen(notice, colors.title));
         text.setTextIsSelectable(true);
         text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);

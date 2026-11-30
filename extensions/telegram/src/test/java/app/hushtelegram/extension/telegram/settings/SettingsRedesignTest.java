@@ -74,8 +74,8 @@ public class SettingsRedesignTest {
         PauseForTests.resume();
     }
 
-    /** The main page's category rows lead with their glyph in the summary's gray, with no colored tile. */
-    @Test public void theMainPageLeadsWithGrayGlyphsAndNoTiles() {
+    /** The main page's category rows lead with their glyph in the theme's icon color, with no colored tile. */
+    @Test public void theMainPageLeadsWithPlainGlyphsAndNoTiles() {
         int categories = 0;
         for (int i = 0; i < list().getCount(); i++) {
             Preference row = (Preference) list().getItemAtPosition(i);
@@ -84,8 +84,8 @@ public class SettingsRedesignTest {
             ImageView icon = shown(i).findViewById(android.R.id.icon);
             assertEquals(row.getTitle() + " has no glyph", View.VISIBLE, icon.getVisibility());
             assertNull(row.getTitle() + " still wears a tile", icon.getBackground());
-            assertEquals(row.getTitle() + "'s glyph isn't gray",
-                    new PorterDuffColorFilter(ScreenColors.DEFAULT.summary, PorterDuff.Mode.SRC_ATOP), icon.getColorFilter());
+            assertEquals(row.getTitle() + "'s glyph isn't in the icon color",
+                    new PorterDuffColorFilter(ScreenColors.current().icon, PorterDuff.Mode.SRC_ATOP), icon.getColorFilter());
         }
         assertTrue("no category rows on the main page", categories > 3);
     }
@@ -147,7 +147,7 @@ public class SettingsRedesignTest {
         TextView title = bound(page.findPreference(Settings.HIDE_ADS.key)).findViewById(android.R.id.title);
         assertTrue(DescriptionInfo.marked(title));
         DescriptionInfo.Mark mark = (DescriptionInfo.Mark) title.getCompoundDrawablesRelative()[2];
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
         assertEquals(colors.hint, mark.color);
         assertTrue(ScreenColorsTest.contrast(colors.hint, colors.card) >= 3);
         int size = mark.getBounds().width();
@@ -180,7 +180,7 @@ public class SettingsRedesignTest {
             // end drawable is only placed once its direction is known.
             view.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
             measure(view);
-            int[] mark = ink(view, view.findViewById(android.R.id.title), ScreenColors.DEFAULT.hint);
+            int[] mark = ink(view, view.findViewById(android.R.id.title), ScreenColors.current().hint);
             assertTrue(key + ": no ? drawn", mark[1] >= mark[0]);
             View widget = view.findViewById(android.R.id.widget_frame);
             Rect frame = new Rect(0, 0, widget.getWidth(), widget.getHeight());
@@ -295,7 +295,7 @@ public class SettingsRedesignTest {
         assertTrue("no Reset to defaults on Privacy", at >= 0);
         assertNull("Reset to defaults has an icon", ((Preference) list().getItemAtPosition(at)).getIcon());
         TextView title = shown(at).findViewById(android.R.id.title);
-        assertEquals(ScreenColors.DEFAULT.heading, title.getTextColors().getDefaultColor());
+        assertEquals(ScreenColors.current().heading, title.getTextColors().getDefaultColor());
     }
 
     /**
@@ -356,7 +356,7 @@ public class SettingsRedesignTest {
         group.addPreference(line);
         View note = line.getView(null, new FrameLayout(context));
         assertNull("a card round it", note.getBackground());
-        assertEquals("its name isn't in the labels' gray", Integer.toHexString(ScreenColors.DEFAULT.summary),
+        assertEquals("its name isn't in the page's gray", Integer.toHexString(ScreenColors.current().pageText),
                 Integer.toHexString(((TextView) note.findViewById(android.R.id.title)).getCurrentTextColor()));
         line.setSelectable(true);
         assertNotNull("a row a tap opens lost its card", line.getView(null, new FrameLayout(context)).getBackground());

@@ -82,7 +82,7 @@ final class CategoryStrip extends HorizontalScrollView {
         row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         // The tabs' own side room lines their names up with the section labels under them.
-        int side = dp(ScreenColors.LABEL_SIDE_DP - TAB_SIDE_DP);
+        int side = dp(ScreenColors.ROW_SIDE - TAB_SIDE_DP);
         row.setPaddingRelative(side, 0, side, 0);
         addView(row, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         pin(false);
@@ -162,7 +162,7 @@ final class CategoryStrip extends HorizontalScrollView {
         TextView name = new TextView(context);
         name.setId(android.R.id.title);
         name.setText(chip.title);
-        name.setTextColor(open ? colors.title : colors.summary);
+        name.setTextColor(open ? colors.title : colors.pageText);
         name.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAB_SP);
         name.setTypeface(Typeface.create(open ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
         name.setSingleLine(true);

@@ -51,7 +51,7 @@ final class SettingPictures {
             CharSequence off = L10n.t("Off");
             CharSequence on = L10n.t("On");
             CharSequence said = L10n.f("Picture: %1$s, %2$s, then %3$s", title, off, on);
-            PicturePair pair = new PicturePair(context, sketch, palette(ScreenColors.DEFAULT), off, on, said,
+            PicturePair pair = new PicturePair(context, sketch, palette(ScreenColors.current()), off, on, said,
                     failure -> failed(key, failure));
             // Drawn once off screen first, so a sketch that throws leaves the sheet without a picture.
             pair.tryDraw();

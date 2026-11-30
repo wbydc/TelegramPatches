@@ -78,30 +78,23 @@ public class HelpMarkTest {
     /**
      * The row hands the ? a finger's 48 dp each way, right up to the switch and none of it past. The
      * 12 dp between the title's end and the switch stayed the row's, so a tap just beside the ?
-     * flipped the switch (device pass, 2026-12-31). Both looks, both directions.
+     * flipped the switch (device pass, 2026-12-31). Both directions.
      */
     @Test public void theMarksReachIsAFingerWideAndRunsUpToTheSwitch() {
-        try {
-            for (boolean plain : new boolean[]{true, false}) {
-                SettingsNavigation.PLAIN_ROWS.save(plain);
-                for (int direction : new int[]{View.LAYOUT_DIRECTION_LTR, View.LAYOUT_DIRECTION_RTL}) {
-                    boolean rtl = direction == View.LAYOUT_DIRECTION_RTL;
-                    String at = (plain ? "plain" : "cards") + (rtl ? ", right to left" : "");
-                    ViewGroup row = bound(false, 780, direction, true);
-                    Rect area = DescriptionInfo.target(row, title(row));
-                    int least = Math.round(DescriptionInfo.TARGET_DP * row.getResources().getDisplayMetrics().density);
-                    assertTrue(at + ": too narrow: " + area, area.width() >= least);
-                    assertTrue(at + ": too short: " + area, area.height() >= least);
-                    View toggle = row.findViewById(android.R.id.switch_widget);
-                    Rect knob = new Rect(0, 0, toggle.getWidth(), toggle.getHeight());
-                    row.offsetDescendantRectToMyCoords(toggle, knob);
-                    assertEquals(at + ": the reach " + area + " against the switch " + knob,
-                            rtl ? knob.right : knob.left, rtl ? area.left : area.right);
-                    assertTrue(row.getTouchDelegate() instanceof DescriptionInfo.Reach);
-                }
-            }
-        } finally {
-            SettingsNavigation.PLAIN_ROWS.resetToDefault();
+        for (int direction : new int[]{View.LAYOUT_DIRECTION_LTR, View.LAYOUT_DIRECTION_RTL}) {
+            boolean rtl = direction == View.LAYOUT_DIRECTION_RTL;
+            String at = rtl ? "right to left" : "left to right";
+            ViewGroup row = bound(false, 780, direction, true);
+            Rect area = DescriptionInfo.target(row, title(row));
+            int least = Math.round(DescriptionInfo.TARGET_DP * row.getResources().getDisplayMetrics().density);
+            assertTrue(at + ": too narrow: " + area, area.width() >= least);
+            assertTrue(at + ": too short: " + area, area.height() >= least);
+            View toggle = row.findViewById(android.R.id.switch_widget);
+            Rect knob = new Rect(0, 0, toggle.getWidth(), toggle.getHeight());
+            row.offsetDescendantRectToMyCoords(toggle, knob);
+            assertEquals(at + ": the reach " + area + " against the switch " + knob,
+                    rtl ? knob.right : knob.left, rtl ? area.left : area.right);
+            assertTrue(row.getTouchDelegate() instanceof DescriptionInfo.Reach);
         }
     }
 
@@ -132,7 +125,7 @@ public class HelpMarkTest {
         return bound(fresh, width, View.LAYOUT_DIRECTION_LTR, false);
     }
 
-    /** A switch row [width] wide in [direction], painted in the chosen look first when [painted], as the page does. */
+    /** A switch row [width] wide in [direction], painted first when [painted], as the page does. */
     private static ViewGroup bound(boolean fresh, int width, int direction, boolean painted) {
         ViewGroup row = (ViewGroup) ScreenColors.switchRow(RuntimeEnvironment.getApplication());
         TextView title = title(row);
@@ -141,7 +134,7 @@ public class HelpMarkTest {
         if (painted) ScreenColors.row(row, preference);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         title.setTextColor(TEXT);
-        DescriptionInfo.bind(row, preference, ScreenColors.DEFAULT);
+        DescriptionInfo.bind(row, preference, ScreenColors.current());
         NewRowDots.dot(row, fresh, DOT);
         // In the list a row takes the page's direction; alone it has none to take, and a title's end
         // drawable is only placed once its direction is known.
@@ -170,7 +163,7 @@ public class HelpMarkTest {
         for (int x = 0; x < bitmap.getWidth(); x++) {
             for (int y = 0; y < bitmap.getHeight(); y++) {
                 int pixel = bitmap.getPixel(x, y);
-                if (pixel == ScreenColors.DEFAULT.hint) {
+                if (pixel == ScreenColors.current().hint) {
                     mark++;
                     right = x;
                 } else if (pixel == DOT) {

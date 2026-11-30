@@ -101,12 +101,8 @@ public final class SettingsDialog extends DialogFragment {
     static final String UNDO_ACTION = "hushtelegram_undo_action";
     static final String VIEW_TOGGLE = "hushtelegram_view_toggle";
     static final String SEARCH_BOX = "hushtelegram_search_box";
-    /** Material green 800 in every look; white bold text reads on it at 5.1:1. */
-    static final int RESTART_GREEN = 0xFF2E7D32;
-    /** The restart glyph's tile and the press ripple on the green. */
-    static final int RESTART_TINT = 0x40FFFFFF;
-    /** The green button's corners, rounder than the 12 dp cards it floats over. */
-    static final int RESTART_RADIUS_DP = 14;
+    /** How far the bar's title starts past the back arrow: 72 dp from the screen's side, as Telegram's does. */
+    private static final int TITLE_START_DP = 20;
     static final int UNDO_SHOWN_MS = 8000;
 
     private HeaderColumn column;
@@ -167,7 +163,8 @@ public final class SettingsDialog extends DialogFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setStyle(STYLE_NO_TITLE, ScreenColors.THEME);
+        // Telegram's theme may have changed since the screen last opened.
+        setStyle(STYLE_NO_TITLE, ScreenColors.refresh().theme);
     }
 
     @Override
@@ -185,15 +182,29 @@ public final class SettingsDialog extends DialogFragment {
         };
         Window window = dialog.getWindow();
         if (window != null) {
-            window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ScreenColors.DEFAULT.background));
+            window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ScreenColors.current().background));
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             // With three-button navigation Android lays a grey scrim under the buttons; the
-            // screen is black edge to edge, so the scrim only shows as a grey band. Android 9 has
+            // page reaches the screen's edges, so the scrim only shows as a grey band. Android 9 has
             // no scrim to turn off.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.setNavigationBarContrastEnforced(false);
+            lightBars(window);
             window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         }
         return dialog;
+    }
+
+    /** Dark status bar icons over a light title bar, and dark navigation icons over a light page. */
+    @SuppressWarnings("deprecation")
+    private static void lightBars(Window window) {
+        ScreenColors palette = ScreenColors.current();
+        boolean lightTop = ScreenColors.luminance(palette.actionBar) > 0.5;
+        boolean lightBottom = ScreenColors.luminance(palette.background) > 0.5;
+        View decor = window.getDecorView();
+        int flags = decor.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        if (lightTop) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (lightBottom) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        decor.setSystemUiVisibility(flags);
     }
 
     /** The settings page this dialog holds, or null before it's attached. */
@@ -205,7 +216,7 @@ public final class SettingsDialog extends DialogFragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup parent, Bundle savedInstanceState) {
-        ScreenColors palette = ScreenColors.DEFAULT;
+        ScreenColors palette = ScreenColors.current();
         // The column scrolls; the restart and undo bars stay under it at the foot of the screen.
         LinearLayout frame = new LinearLayout(getContext());
         frame.setOrientation(LinearLayout.VERTICAL);
@@ -218,16 +229,18 @@ public final class SettingsDialog extends DialogFragment {
         LinearLayout bar = new LinearLayout(getContext());
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackgroundColor(palette.actionBar);
+        bar.setMinimumHeight(dp(56));
         // Start and end, not left and right: in a right-to-left language the bar is mirrored.
-        bar.setPaddingRelative(dp(4), dp(4), dp(4), dp(4));
+        bar.setPaddingRelative(dp(4), 0, dp(4), 0);
 
         android.widget.ImageButton back = new android.widget.ImageButton(getContext());
-        android.graphics.drawable.Drawable arrow = SettingsIcons.icon(getContext(), SettingsIcons.BACK, palette.title);
+        android.graphics.drawable.Drawable arrow = SettingsIcons.icon(getContext(), SettingsIcons.BACK, palette.actionBarIcon);
         arrow.setBounds(0, 0, dp(24), dp(24));
         arrow.setLayoutDirection(rightToLeft() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         back.setImageDrawable(arrow);
         back.setPadding(dp(12), dp(12), dp(12), dp(12));
-        back.setBackground(palette.control(back, palette.background, ScreenColors.BUTTON_RADIUS, false));
+        back.setBackground(palette.control(back, palette.actionBar, 24, false));
         back.setMinimumWidth(dp(48));
         back.setMinimumHeight(dp(48));
         back.setContentDescription(L10n.t(getContext(), "Back"));
@@ -250,7 +263,7 @@ public final class SettingsDialog extends DialogFragment {
         logo = SettingsHeader.logo(getContext(), palette);
         LinearLayout.LayoutParams logoSpace = new LinearLayout.LayoutParams(
                 dp(SettingsHeader.LOGO_DP + 4), dp(SettingsHeader.LOGO_DP));
-        logoSpace.setMarginEnd(dp(SettingsHeader.LOGO_GAP_DP - 8));
+        logoSpace.setMarginEnd(dp(SettingsHeader.LOGO_GAP_DP - TITLE_START_DP));
         bar.addView(logo, logoSpace);
 
         // The bar names what's on show: HushTelegram beside its logo on the main page, a category's
@@ -259,14 +272,14 @@ public final class SettingsDialog extends DialogFragment {
         pageTitle = new TextView(getContext());
         pageTitle.setTag(PAGE_TITLE);
         pageTitle.setText("wbydc patches");
-        pageTitle.setTextColor(palette.title);
+        pageTitle.setTextColor(palette.actionBarTitle);
         pageTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, SettingsHeader.NAME_SP);
         pageTitle.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         pageTitle.setIncludeFontPadding(false);
         pageTitle.setMaxLines(1);
         pageTitle.setAccessibilityHeading(true);
-        pageTitle.setPaddingRelative(dp(8), dp(8), dp(8), dp(8));
+        pageTitle.setPaddingRelative(dp(TITLE_START_DP), dp(8), dp(8), dp(8));
         // Autosize shrinks a long title only after its height is measured, so the bar kept a shrunk
         // title's height once "HushTelegram" came back at full size, and the list under it moved.
         // The title keeps the height of one full-size line, with a shrunk one centred in it.
@@ -282,12 +295,8 @@ public final class SettingsDialog extends DialogFragment {
         searchButton = searchButton(palette);
         bar.addView(searchButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
         root.addView(bar);
-        View divider = new View(getContext());
-        divider.setBackgroundColor(palette.outline);
-        divider.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        root.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
-        // The bar and its line stay put while the notice, the search and the list scroll under them.
-        root.pin(2);
+        // The bar stays put while the notice, the search and the list scroll under it.
+        root.pin(1);
 
         riskNotice = buildRiskNotice(root, palette);
         buildSearch(root);
@@ -302,7 +311,7 @@ public final class SettingsDialog extends DialogFragment {
         // The column gives it the height below the bar.
         root.addView(container, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
-        restartBar = restartBar();
+        restartBar = restartBar(palette);
         LinearLayout.LayoutParams restartSpace = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         restartSpace.setMargins(dp(ScreenColors.CARD_INSET), dp(8), dp(ScreenColors.CARD_INSET), dp(8));
@@ -320,17 +329,22 @@ public final class SettingsDialog extends DialogFragment {
         root.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom)
                 -> showBarTitle());
         // Telegram targets a recent API, so its windows are edge to edge: keep the bars and the
-        // keyboard off the content.
+        // keyboard off the content. The title bar reaches up under the status bar, as Telegram's does.
         frame.setOnApplyWindowInsetsListener((view, insets) -> {
+            int top;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                top = bars.top;
+                view.setPadding(bars.left, 0, bars.right, bars.bottom);
             } else {
                 // Android 9 and 10 have no inset types; their system window insets hold the
                 // keyboard too, with the window set to resize for it.
-                view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                top = insets.getSystemWindowInsetTop();
+                view.setPadding(insets.getSystemWindowInsetLeft(), 0,
                         insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
             }
+            bar.setPaddingRelative(bar.getPaddingStart(), top, bar.getPaddingEnd(), 0);
+            bar.setMinimumHeight(dp(56) + top);
             return insets;
         });
         return frame;
@@ -347,17 +361,14 @@ public final class SettingsDialog extends DialogFragment {
         LinearLayout card = new LinearLayout(context);
         card.setTag(RISK_NOTICE);
         card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setPaddingRelative(dp(16), dp(14), dp(16), dp(6));
-        GradientDrawable surface = new GradientDrawable();
-        surface.setColor(palette.card);
-        surface.setCornerRadius(dp(ScreenColors.CARD_RADIUS));
-        // Borderless, like the groups under it.
-        card.setBackground(surface);
+        card.setPaddingRelative(dp(ScreenColors.ROW_SIDE), dp(14), dp(ScreenColors.ROW_SIDE), dp(6));
+        // Edge to edge in the rows' color, like the groups under it.
+        card.setBackgroundColor(palette.card);
         ImageView bang = new ImageView(context);
         bang.setImageDrawable(new TelegramSees.Bang(palette.danger, getResources().getDisplayMetrics().density));
         bang.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams bangSpace = new LinearLayout.LayoutParams(dp(24), dp(24));
-        bangSpace.setMarginEnd(dp(14));
+        bangSpace.setMarginEnd(dp(ScreenColors.ICON_COLUMN - ScreenColors.ICON_SIZE));
         bangSpace.topMargin = dp(2);
         card.addView(bang, bangSpace);
         LinearLayout texts = new LinearLayout(context);
@@ -398,7 +409,7 @@ public final class SettingsDialog extends DialogFragment {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        place.setMargins(dp(ScreenColors.CARD_INSET), dp(4), dp(ScreenColors.CARD_INSET), dp(10));
+        place.setMargins(0, 0, 0, dp(ScreenColors.SECTION_GAP));
         root.addView(card, place);
         card.setVisibility(riskNoticeDue() ? View.VISIBLE : View.GONE);
         return card;
@@ -409,7 +420,6 @@ public final class SettingsDialog extends DialogFragment {
         TextView action = new TextView(getContext());
         action.setTag(tag);
         action.setText(label);
-        // The heading blue reads at 7:1 on the card.
         action.setTextColor(palette.heading);
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         action.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -489,15 +499,15 @@ public final class SettingsDialog extends DialogFragment {
     }
 
     /**
-     * Tap to apply changes, under the page and off until a change waits on a restart: green in
-     * every look, with white bold text in its middle, the restart glyph on a lighter tile at its
-     * start and a white chevron as wide as the tile at its end.
+     * Tap to apply changes, under the page and off until a change waits on a restart: filled as a
+     * primary action is, with bold text in its middle, the restart glyph on a lighter tile at its
+     * start and a chevron as wide as the tile at its end.
      */
-    private TextView restartBar() {
+    private TextView restartBar(ScreenColors palette) {
         TextView bar = new TextView(getContext());
         bar.setTag(RESTART_BAR);
         bar.setText(L10n.t(getContext(), "Tap to apply changes"));
-        bar.setTextColor(android.graphics.Color.WHITE);
+        bar.setTextColor(palette.onAccent);
         bar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         bar.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         bar.setGravity(Gravity.CENTER);
@@ -506,22 +516,23 @@ public final class SettingsDialog extends DialogFragment {
         bar.setPaddingRelative(dp(16), dp(12), dp(16), dp(12));
         bar.setCompoundDrawablePadding(dp(14));
         android.graphics.drawable.Drawable glyph = SettingsIcons.icon(getContext(), SettingsIcons.UPDATES,
-                android.graphics.Color.WHITE);
+                palette.onAccent);
+        int tint = (palette.onAccent & 0x00FFFFFF) | 0x40000000;
         int inset = dp(CategoryTiles.GLYPH_INSET_DP);
         android.graphics.drawable.LayerDrawable tile = new android.graphics.drawable.LayerDrawable(
                 new android.graphics.drawable.Drawable[]{
-                        CategoryTiles.tile(getContext(), RESTART_TINT, CategoryTiles.RADIUS_DP),
+                        CategoryTiles.tile(getContext(), tint, CategoryTiles.RADIUS_DP),
                         new InsetDrawable(glyph, inset)});
         tile.setBounds(0, 0, dp(CategoryTiles.TILE_DP), dp(CategoryTiles.TILE_DP));
-        ScreenColors.Chevron chevron = new ScreenColors.Chevron(android.graphics.Color.WHITE, dp(2));
+        ScreenColors.Chevron chevron = new ScreenColors.Chevron(palette.onAccent, dp(2));
         // As wide as the tile, so the centred text sits in the middle of the bar.
         chevron.setBounds(0, 0, dp(CategoryTiles.TILE_DP), dp(24));
         chevron.setLayoutDirection(rightToLeft() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         bar.setCompoundDrawablesRelative(tile, null, chevron, null);
         GradientDrawable surface = new GradientDrawable();
-        surface.setColor(RESTART_GREEN);
-        surface.setCornerRadius(dp(RESTART_RADIUS_DP));
-        bar.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(RESTART_TINT), surface, surface));
+        surface.setColor(palette.actionFill);
+        surface.setCornerRadius(dp(ScreenColors.CARD_RADIUS));
+        bar.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(tint), surface, surface));
         bar.setElevation(dp(6));
         bar.setFocusable(true);
         bar.setClickable(true);
@@ -694,11 +705,11 @@ public final class SettingsDialog extends DialogFragment {
     private android.widget.ImageButton searchButton(ScreenColors palette) {
         android.widget.ImageButton find = new android.widget.ImageButton(getContext());
         find.setTag(SEARCH_BUTTON);
-        android.graphics.drawable.Drawable glass = SettingsIcons.icon(getContext(), SettingsIcons.SEARCH, palette.title);
+        android.graphics.drawable.Drawable glass = SettingsIcons.icon(getContext(), SettingsIcons.SEARCH, palette.actionBarIcon);
         glass.setBounds(0, 0, dp(24), dp(24));
         find.setImageDrawable(glass);
         find.setPadding(dp(12), dp(12), dp(12), dp(12));
-        find.setBackground(palette.control(find, palette.background, ScreenColors.BUTTON_RADIUS, false));
+        find.setBackground(palette.control(find, palette.actionBar, 24, false));
         find.setMinimumWidth(dp(48));
         find.setMinimumHeight(dp(48));
         find.setContentDescription(L10n.t(getContext(), "Search settings"));
@@ -751,13 +762,13 @@ public final class SettingsDialog extends DialogFragment {
     }
 
     private void buildSearch(LinearLayout root) {
-        ScreenColors palette = ScreenColors.DEFAULT;
+        ScreenColors palette = ScreenColors.current();
         searchBox = new LinearLayout(getContext());
         searchBox.setTag(SEARCH_BOX);
         searchBox.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable surface = new GradientDrawable();
         surface.setColor(palette.card);
-        surface.setCornerRadius(dp(ScreenColors.CARD_RADIUS));
+        surface.setCornerRadius(dp(ScreenColors.FIELD_RADIUS));
         surface.setStroke(dp(1), palette.fieldBorder);
         searchBox.setBackground(surface);
         searchBox.setPaddingRelative(dp(16), 0, 0, 0);
@@ -819,14 +830,14 @@ public final class SettingsDialog extends DialogFragment {
         });
         LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        // On the line the section cards and the restart bar stand on.
-        layout.setMargins(dp(ScreenColors.CARD_INSET), dp(4), dp(ScreenColors.CARD_INSET), dp(8));
+        // On the line the restart bar stands on.
+        layout.setMargins(dp(ScreenColors.CARD_INSET), dp(8), dp(ScreenColors.CARD_INSET), dp(8));
         root.addView(searchBox, layout);
         buildViewToggle(root, palette);
         // Typed letters alone tell a screen reader nothing about the list below, so the count is
         // spoken from a polite live region, once the typing has settled.
         results = new TextView(getContext());
-        results.setTextColor(palette.summary);
+        results.setTextColor(palette.pageText);
         results.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         results.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         results.setVisibility(View.GONE);
@@ -873,21 +884,20 @@ public final class SettingsDialog extends DialogFragment {
         viewToggle.setTag(VIEW_TOGGLE);
         viewToggle.setOrientation(LinearLayout.HORIZONTAL);
         viewToggle.setGravity(Gravity.CENTER_VERTICAL);
-        viewToggle.setMinimumHeight(dp(52));
-        viewToggle.setPaddingRelative(dp(16), dp(4), dp(16), dp(4));
+        viewToggle.setMinimumHeight(dp(ScreenColors.ROW_HEIGHT));
+        viewToggle.setPaddingRelative(dp(ScreenColors.ROW_SIDE), dp(4), dp(ScreenColors.ROW_SIDE), dp(4));
         GradientDrawable surface = new GradientDrawable();
         surface.setColor(palette.card);
-        surface.setCornerRadius(dp(ScreenColors.CARD_RADIUS));
-        surface.setStroke(dp(1), palette.interactionOutline(palette.card));
+        surface.setStroke(dp(2), palette.interactionOutline(palette.card));
         viewToggle.setBackground(new RippleDrawable(ScreenColors.interactionRipple(palette.heading), surface, null));
         viewToggle.setFocusable(true);
         viewToggle.setClickable(true);
         viewToggleIcon = new ImageView(getContext());
         viewToggleIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        // Its glyph alone in grey, as the main page's rows lead with theirs.
+        // Its glyph alone, as the main page's rows lead with theirs.
         viewToggleIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        LinearLayout.LayoutParams iconSpace = new LinearLayout.LayoutParams(dp(ScreenColors.GLYPH_DP), dp(ScreenColors.GLYPH_DP));
-        iconSpace.setMarginEnd(dp(16));
+        LinearLayout.LayoutParams iconSpace = new LinearLayout.LayoutParams(dp(ScreenColors.ICON_SIZE), dp(ScreenColors.ICON_SIZE));
+        iconSpace.setMarginEnd(dp(ScreenColors.ICON_COLUMN - ScreenColors.ICON_SIZE));
         viewToggle.addView(viewToggleIcon, iconSpace);
         viewToggleLabel = new TextView(getContext());
         viewToggleLabel.setTextColor(palette.title);
@@ -907,11 +917,11 @@ public final class SettingsDialog extends DialogFragment {
             if (page != null && page.navigation != null) page.navigation.showAsList(!page.navigation.listMode());
         });
         viewToggleLabel.setText(L10n.t("Show settings by category"));
-        viewToggleIcon.setImageDrawable(SettingsIcons.icon(getContext(), SettingsIcons.LAYOUT, palette.summary));
+        viewToggleIcon.setImageDrawable(SettingsIcons.icon(getContext(), SettingsIcons.LAYOUT, palette.icon));
         viewToggle.setVisibility(View.GONE);
         LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        place.setMargins(dp(ScreenColors.CARD_INSET), 0, dp(ScreenColors.CARD_INSET), dp(8));
+        place.setMargins(0, 0, 0, dp(ScreenColors.SECTION_GAP));
         root.addView(viewToggle, place);
     }
 

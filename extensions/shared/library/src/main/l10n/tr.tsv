@@ -164,10 +164,6 @@ Restart Telegram to apply %1$d changes	%1$d değişikliği uygulamak için Teleg
 Report a problem	Sorun bildir
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Sürümlerin ve ayarların doldurulmuş bir GitHub raporu açar. Ne olduğunu ekle.
-# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
-Settings look	Ayarların görünümü
-Cards. Tap for plain rows.	Kartlar. Düz satırlar için dokun.
-Plain rows. Tap for cards.	Düz satırlar. Kartlar için dokun.
 Ads in channels and search	Kanallarda ve aramada reklamlar
 Ads in channels	Kanallarda reklamlar
 Ads in search	Aramada reklamlar

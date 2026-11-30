@@ -96,7 +96,7 @@ public class SettingsPagesTest {
     @Test public void theBarNamesTheAppOnTheMainPageAndTheCategoryOnItsPage() {
         TextView name = dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE);
         assertEquals("HushTelegram", name.getText().toString());
-        assertEquals(ScreenColors.DEFAULT.title, name.getCurrentTextColor());
+        assertEquals(ScreenColors.current().actionBarTitle, name.getCurrentTextColor());
         assertFalse("the bar's name still wears a gradient", ShimmerTitle.wears(name));
         ImageView logo = dialog.getView().findViewWithTag(SettingsHeader.ICON);
         assertNotNull("no logo", logo.getDrawable());
