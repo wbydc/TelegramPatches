@@ -116,7 +116,7 @@ class ChatListTitlePressFixtureTest {
                 val warnings = PatchLogCapture.warnings { chatListTitlePressPatch.execute(context) }
                 assertEquals("${build.name} $drift: one warning", 1, warnings.size)
                 assertTrue("${build.name} $drift: says what can't work: $warnings", warnings.single().startsWith(
-                    "HushTelegram settings: a long press on the chat list title can't open the settings (chat list title: "))
+                    "wbydc patches settings: a long press on the chat list title can't open the settings (chat list title: "))
                 assertEquals("${build.name} $drift: the chat list changed", drifted, site.method.body().operations())
             }
         }

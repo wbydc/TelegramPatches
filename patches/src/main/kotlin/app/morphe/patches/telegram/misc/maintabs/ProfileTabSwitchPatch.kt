@@ -54,7 +54,7 @@ val profileTabSwitchPatch = bytecodePatch(
     name = PATCH,
     description = "A double tap on the Profile tab at the bottom of the main screen switches to your next signed-in account and " +
         "comes back to the tab you were on. With Hide accounts on, the accounts it hides are skipped. A single tap works as " +
-        "before. Starts off. Turn it on in HushTelegram settings > Chat list.",
+        "before. Starts off. Turn it on in wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

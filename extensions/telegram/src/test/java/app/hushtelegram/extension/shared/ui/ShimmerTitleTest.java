@@ -112,7 +112,7 @@ public class ShimmerTitleTest {
         scale.invoke(null, 0f);
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
             assertFalse(ValueAnimator.areAnimatorsEnabled());
-            TextView title = title("HushTelegram");
+            TextView title = title("wbydc patches");
             FrameLayout root = new FrameLayout(controller.get());
             root.addView(title);
             controller.get().setContentView(root);

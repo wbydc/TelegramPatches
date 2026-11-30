@@ -1,4 +1,4 @@
-# Simplified Chinese for HushTelegram: the English key, a tab, the translation. One row per string.
+# Simplified Chinese for wbydc patches: the English key, a tab, the translation. One row per string.
 # context: Chat-list-only story controls and immutable hook coverage.
 Hide Stories	隐藏动态
 Removes the story bar above your chats, the rings around profile pictures and the Post Story button. Profile stories and archives stay.	移除聊天列表上方的动态栏、头像外圈的动态圆环和“发布动态”按钮。个人资料中的动态和动态存档不受影响.
@@ -8,14 +8,14 @@ Post Story button	“发布动态”按钮
 avatar story rings	头像上的动态圆环
 avatar story taps	点按头像打开动态
 # After editing, run python scripts/gen-l10n.py from the repository root.
-%1$d item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.	该文件中有 %1$d 项不是此版本 HushTelegram 认识的设置，将被略过.
-%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.	该文件中有 %1$d 项不是此版本 HushTelegram 认识的设置，将被略过.
+%1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.	该文件中有 %1$d 项不是此版本 wbydc patches 认识的设置，将被略过.
+%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	该文件中有 %1$d 项不是此版本 wbydc patches 认识的设置，将被略过.
 %1$d switch will change.	将更改 %1$d 个开关.
 %1$d switches will change.	将更改 %1$d 个开关.
 %1$s. It was set when you patched, so Pause can't turn it off. To get rid of it, patch again without that patch.	%1$s。它是在打补丁时设定的，因此“暂停”无法关闭它。要去掉它，请重新打补丁，并且不要选择该补丁.
 %1$s. They were set when you patched, so Pause can't turn them off. To get rid of one, patch again without the patch named in brackets after it.	%1$s。它们是在打补丁时设定的，因此“暂停”无法关闭它们。要去掉其中一项，请重新打补丁，并且不要选择它后面括号中注明的补丁.
 A diagnostic report is already being saved.	诊断报告已在保存中.
-A file named %1$s in %2$s paused HushTelegram.	%2$s 中名为 %1$s 的文件暂停了 HushTelegram.
+A file named %1$s in %2$s paused wbydc patches.	%2$s 中名为 %1$s 的文件暂停了 wbydc patches.
 About	关于
 Android 11 and older don't say which links open here. Tap to open this app's settings, then Open by default.	Android 11 及更早版本不会说明哪些链接在这里打开。点按以打开此应用的设置，然后选择“默认打开”.
 Back	返回
@@ -32,7 +32,7 @@ Couldn't start that. Try again in a moment.	无法启动该操作。请稍后再
 # context: Toast when the person saves a filter list, translation service, sticker size or chat list emoji while a settings import is still being written. The dialog stays open with what they typed.
 Wait for the settings import to finish, then save again.	请等设置导入完成后再保存.
 Couldn't start the report export. Try again in a moment.	无法开始导出报告。请稍后再试.
-Couldn't turn HushTelegram back on. Try again.	无法重新开启 HushTelegram。请重试.
+Couldn't turn wbydc patches back on. Try again.	无法重新开启 wbydc patches。请重试.
 Debug logging	调试日志
 Diagnostic data cleared. Tap again to put it back.	诊断数据已清除。再次点按可恢复.
 Diagnostic data put back.	诊断数据已恢复.
@@ -52,33 +52,33 @@ The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.	�
 Saved, but the file doesn't match. Save it again as a new file.	已保存，但文件内容不一致。请另存为一个新文件.
 Until you resume, every switch except Debug logging acts as if it were off. Your choices stay saved. Edits made when you patched stay in.	在你恢复之前，除“调试日志”外，所有开关都按关闭处理。你的选择仍会保存。打补丁时做出的修改仍会保留.
 Full report saved to %1$s	完整报告已保存到 %1$s
-The GPL-3.0 license, and credits for the projects HushTelegram is built on	GPL-3.0 许可证，以及 HushTelegram 所基于的各个项目的致谢
-HushTelegram is on	HushTelegram 已开启
-HushTelegram is paused	HushTelegram 已暂停
-HushTelegram settings	HushTelegram 设置
-HushTelegram settings couldn't open	无法打开 HushTelegram 设置
+The GPL-3.0 license, and credits for the projects wbydc patches is built on	GPL-3.0 许可证，以及 wbydc patches 所基于的各个项目的致谢
+wbydc patches is on	wbydc patches 已开启
+wbydc patches is paused	wbydc patches 已暂停
+wbydc patches settings	wbydc patches 设置
+wbydc patches settings couldn't open	无法打开 wbydc patches 设置
 Import	导入
 Import settings	导入设置
 Importing settings	正在导入设置
 Licenses	许可证
 Links	链接
 OK	确定
-Pause HushTelegram	暂停 HushTelegram
+Pause wbydc patches	暂停 wbydc patches
 Reading the settings file	正在读取设置文件
 Retry	重试
 Save full report	保存完整报告
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
-Check for new HushTelegram releases	检查 HushTelegram 新版本
-Once a day, when Telegram starts, checks GitHub for a newer HushTelegram and shows it at the top of these settings. Nothing is downloaded.	每天一次，在 Telegram 启动时到 GitHub 检查有没有更新的 HushTelegram，并显示在这些设置的顶部。不会下载任何内容.
+Check for new wbydc patches releases	检查 wbydc patches 新版本
+Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	每天一次，在 Telegram 启动时到 GitHub 检查有没有更新的 wbydc patches，并显示在这些设置的顶部。不会下载任何内容.
 Check now	立即检查
 Checks GitHub for the newest release right now, even if the switch above is off.	立即到 GitHub 检查最新版本，即使上面的开关已关闭.
 Checking GitHub now.	正在检查 GitHub.
-HushTelegram %1$s is out. Update it in Morphe Manager.	HushTelegram %1$s 已发布。请在 Morphe Manager 中更新.
-You have the newest HushTelegram release.	你使用的已是最新版 HushTelegram.
-The newest HushTelegram release is %1$s.	HushTelegram 的最新版本是 %1$s.
+wbydc patches %1$s is out. Update it in Morphe Manager.	wbydc patches %1$s 已发布。请在 Morphe Manager 中更新.
+You have the newest wbydc patches release.	你使用的已是最新版 wbydc patches.
+The newest wbydc patches release is %1$s.	wbydc patches 的最新版本是 %1$s.
 Couldn't reach GitHub. Try again later.	无法连接 GitHub。请稍后再试.
 GitHub is blocking checks from this network for now. Try again later.	GitHub 暂时阻止了来自此网络的检查。请稍后再试.
-GitHub sent a reply HushTelegram couldn't read. Try again later.	GitHub 返回了 HushTelegram 无法读取的响应。请稍后再试.
+GitHub sent a reply wbydc patches couldn't read. Try again later.	GitHub 返回了 wbydc patches 无法读取的响应。请稍后再试.
 Saving the settings file	正在保存设置文件
 Settings couldn't open	无法打开设置
 Settings couldn't refresh. Reopen settings and try again.	设置无法刷新。请重新打开设置后再试.
@@ -91,21 +91,21 @@ Tap to turn it back on.	点按以重新开启.
 That file is too big for a settings file. Nothing was changed.	该文件太大，不可能是设置文件。没有做任何更改.
 That file isn't readable text. Nothing was changed.	该文件不是可读的文本。没有做任何更改.
 That file lists a setting twice. Nothing was changed.	该文件中有一项设置出现了两次。没有做任何更改.
-That isn't a HushTelegram settings file. Nothing was changed.	这不是 HushTelegram 设置文件。没有做任何更改.
+That isn't a wbydc patches settings file. Nothing was changed.	这不是 wbydc patches 设置文件。没有做任何更改.
 A value in that file can't be read. Nothing was changed.	该文件中有一个值无法读取。没有做任何更改.
 That file is damaged. Download it again. Nothing was changed.	该文件已损坏。请重新下载。没有做任何更改.
-Update HushTelegram to read that file. Nothing was changed.	请先更新 HushTelegram 再读取该文件。没有做任何更改.
+Update wbydc patches to read that file. Nothing was changed.	请先更新 wbydc patches 再读取该文件。没有做任何更改.
 The report couldn't be saved yet. Try again in a moment.	报告暂时无法保存。请稍后再试.
 The diagnostic report couldn't be saved. Try again.	无法保存诊断报告。请重试.
-The file %1$s couldn't be removed. Delete it from %2$s to turn HushTelegram back on.	无法删除文件 %1$s。请从 %2$s 中删除它，以重新开启 HushTelegram.
+The file %1$s couldn't be removed. Delete it from %2$s to turn wbydc patches back on.	无法删除文件 %1$s。请从 %2$s 中删除它，以重新开启 wbydc patches.
 Couldn't remove %1$s. Delete it by hand.	无法删除 %1$s。请手动删除.
 Couldn't save that. It's back to the saved value. Try again.	无法保存。已恢复为之前保存的值。请重试.
 There's no diagnostic data to clear.	没有可清除的诊断数据.
 There's no diagnostic data to put back.	没有可恢复的诊断数据.
 This phone has no file picker, so you can't choose a file here.	这部手机没有文件选择器，因此无法在这里选择文件.
 Version	版本
-Records what HushTelegram does and shows error messages, to help with a bug report. Leave it off for everyday use.	记录 HushTelegram 的操作并显示错误信息，便于提交错误报告。日常使用时请保持关闭.
-You paused HushTelegram.	你已暂停 HushTelegram.
+Records what wbydc patches does and shows error messages, to help with a bug report. Leave it off for everyday use.	记录 wbydc patches 的操作并显示错误信息，便于提交错误报告。日常使用时请保持关闭.
+You paused wbydc patches.	你已暂停 wbydc patches.
 Your switches already match that file, so nothing will change.	你的开关已与该文件一致，因此不会有任何更改.
 Copy a short report to the clipboard.	将简要报告复制到剪贴板.
 Settings imported.	设置已导入.
@@ -140,10 +140,10 @@ Android opens t.me links in this Telegram app only if you select their addresses
 Android verified this app for Telegram's web addresses, so their links open here.	Android 已验证此应用可处理 Telegram 的网址，因此这些链接会在这里打开.
 App settings didn't open. Try App info, then Open by default.	应用设置未能打开。请尝试“应用信息”，然后选择“默认打开”.
 Removes sponsored messages in channels, sponsored accounts in search and ads in videos. They're never loaded, so none count as seen.	移除频道中的赞助消息、搜索中的赞助账号和视频中的广告。它们根本不会加载，因此都不会计为已浏览.
-HushTelegram %1$s on Telegram %2$s	HushTelegram %1$s，运行于 Telegram %2$s
-HushTelegram %1$s is made for Telegram %2$s.	HushTelegram %1$s 是为 Telegram %2$s 制作的.
-HushTelegram pauses when Telegram restarts.	Telegram 重启时 HushTelegram 将暂停.
-HushTelegram turns back on when Telegram restarts.	Telegram 重启时 HushTelegram 将重新开启.
+wbydc patches %1$s on Telegram %2$s	wbydc patches %1$s，运行于 Telegram %2$s
+wbydc patches %1$s is made for Telegram %2$s.	wbydc patches %1$s 是为 Telegram %2$s 制作的.
+wbydc patches pauses when Telegram restarts.	Telegram 重启时 wbydc patches 将暂停.
+wbydc patches turns back on when Telegram restarts.	Telegram 重启时 wbydc patches 将重新开启.
 It's made for Telegram %1$s.	它是为 Telegram %1$s 制作的.
 None of Telegram's web addresses are selected for this app, so their links open elsewhere. Tap to select them in Android's settings.	此应用没有选中任何 Telegram 网址，因此这些链接会在其他地方打开。点按以在 Android 设置中选择.
 Only some of Telegram's web addresses are selected for this app, and links to the rest open elsewhere. Tap to select them in Android's settings.	此应用只选中了部分 Telegram 网址，其余网址的链接会在其他地方打开。点按以在 Android 设置中选择.
@@ -162,7 +162,7 @@ Opens a GitHub report with your versions and settings filled in. Add what happen
 Quick setups	一键设置
 # context: that row's summary
 Turn on a set of switches in one tap, or put every switch back the way it started.	一键开启一组开关，或将所有开关恢复为初始状态.
-# context: Row on the Look and feel page that switches how the HushTelegram settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
+# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
 Settings look	设置页外观
 Cards. Tap for plain rows.	卡片。点按切换为普通列表.
 Plain rows. Tap for cards.	普通列表。点按切换为卡片.
@@ -190,7 +190,7 @@ search ads	搜索广告
 channel read metrics	频道阅读量统计
 This patched app doesn't change %1$s.	这个已打补丁的应用不会更改%1$s.
 This patched app changes %1$s but not %2$s.	这个已打补丁的应用会更改%1$s，但不会更改%2$s.
-Telegram crashed or froze within a minute of starting three times in a row, so HushTelegram paused itself.	Telegram 连续三次在启动后一分钟内崩溃或卡死，因此 HushTelegram 已自动暂停.
+Telegram crashed or froze within a minute of starting three times in a row, so wbydc patches paused itself.	Telegram 连续三次在启动后一分钟内崩溃或卡死，因此 wbydc patches 已自动暂停.
 Telegram's web addresses are selected for this app in Android's settings, so their links open here.	Android 设置中已为此应用选中 Telegram 的网址，因此这些链接会在这里打开.
 Usage reports and call diagnostics	使用情况报告和通话诊断
 Usage reports	使用情况报告
@@ -199,7 +199,7 @@ Try again, or go back to Telegram.	请重试，或返回 Telegram.
 Turn off Telegram's update checks	关闭 Telegram 的更新检查
 Your choices are saved. Tap Resume, then restart Telegram.	你的选择已保存。请点按“恢复”，然后重启 Telegram.
 Telegram stops offering updates from telegram.org. Those can't install over this patched build, so patch each new version in Morphe Manager instead.	Telegram 不再提供来自 telegram.org 的更新。这些更新无法覆盖安装到这个已打补丁的版本上，因此请改为在 Morphe Manager 中为每个新版本打补丁.
-No HushTelegram release is out yet.	HushTelegram 尚未发布任何版本.
+No wbydc patches release is out yet.	wbydc patches 尚未发布任何版本.
 Hide recommendations	隐藏推荐
 Hides suggested similar channels and bots, including ones already saved, and stops asking Telegram for new ones.	隐藏推荐的相似频道和机器人（包括已保存的推荐），并且不再向 Telegram 请求新的推荐.
 similar channels and bots	相似频道和机器人
@@ -289,6 +289,9 @@ Hide online status	隐藏在线状态
 Telegram isn't told that you're online while you use it. Going offline still goes out. Works with Ghost mode on.	你使用 Telegram 时，Telegram 不会得知你在线。离线状态仍会照常发送。在“幽灵模式”开启时生效.
 # context: Lowercase noun phrase naming the part of Stop usage reports that Ghost mode covers, listed in coverage lines with "channel read metrics" and "dual camera reports".
 read receipts and story views	已读回执和动态浏览记录
+# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
+Based on HushTelegram	基于 HushTelegram
+wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches 是 SysAdminDoc 的 HushTelegram 的分支。
 Accounts	账号
 Every switch here applies to all the accounts in this Telegram app, not only the one you have open.	这里的每个开关都作用于此 Telegram 应用中的所有账号，而不只是你当前打开的账号.
 No previews before sending	发送前不生成预览
@@ -462,7 +465,7 @@ Kept messages are removed %1$d days after they were deleted.	保留的消息在�
 Never	从不
 # context: a third switch under Keep deleted messages. Turned on, the text a message had before someone else edited it is kept on the phone.
 Keep edit history	保留编辑历史
-# context: that switch's summary. "Message details" is HushTelegram's own message menu item, translated the same as that row.
+# context: that switch's summary. "Message details" is wbydc patches' own message menu item, translated the same as that row.
 Keeps the text a message had before someone else edited it, on this phone only. Message details in the message's menu shows it.	在这部手机上保留消息被其他人编辑前的文字。可在消息菜单的“消息详情”中查看.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that keeps the text from before an edit.
 earlier text of edited messages	已编辑消息的原先文字
@@ -819,8 +822,8 @@ Groups	群组
 Channels	频道
 # context: a chat folder name for chats with bots. At most 12 characters.
 Bots	机器人
-# context: a toast after flipping the Folders by chat type switch while HushTelegram is paused.
-HushTelegram is paused, so your folders stay as they are.	HushTelegram 已暂停，所以你的文件夹保持不变.
+# context: a toast after flipping the Folders by chat type switch while wbydc patches is paused.
+wbydc patches is paused, so your folders stay as they are.	wbydc patches 已暂停，所以你的文件夹保持不变.
 # context: a toast when the folder switch is flipped before signing in.
 Sign in to Telegram first.	请先登录 Telegram.
 # context: a toast when the folder switch is flipped before Telegram has loaded the folder list.
@@ -836,9 +839,9 @@ Made some folders. The folder limit left no room for the rest.	已创建部分�
 # context: a short toast (two lines at most) after the folders were made. Private, Groups, Channels and Bots are the folder names, use the same words as their own entries.
 Made Private, Groups, Channels and Bots folders.	已创建“私聊”、“群组”、“频道”和“机器人”文件夹.
 # context: a toast after turning the switch off when none of its folders were left to remove.
-There were no folders from HushTelegram to remove.	没有 HushTelegram 创建的文件夹可移除.
+There were no folders from wbydc patches to remove.	没有 wbydc patches 创建的文件夹可移除.
 # context: a short toast (two lines at most) after the switch went off. Folders the person renamed or changed are kept.
-Removed the folders HushTelegram made. Changed ones stay.	已移除 HushTelegram 创建的文件夹。改动过的保留.
+Removed the folders wbydc patches made. Changed ones stay.	已移除 wbydc patches 创建的文件夹。改动过的保留.
 # context: a short toast (two lines at most) when Telegram hasn't answered the new folder requests after two seconds, for example while offline.
 Asking Telegram to make your folders.	正在请求 Telegram 创建你的文件夹.
 # context: a short toast (two lines at most) when Telegram hasn't answered the folder delete requests after two seconds, for example while offline.
@@ -891,7 +894,7 @@ Search only my chats	只搜索我的聊天
 Search finds your chats, contacts and messages from chats you're in, and nothing public. The Channels, Apps and Posts tabs go away, and a hashtag's public posts don't load.	搜索只查找你的聊天、联系人以及你所在聊天中的消息，不查找任何公开内容。“频道”、“应用”和“帖子”标签页会消失，标签的公开帖子也不会加载.
 public search lookups	公开搜索查询
 # context: Settings lock row on the Pause page, its notes, and what a refused change says (#17). For the first minutes after locking the row reads Unlock now and one tap takes the lock off (#23); %1$d is minutes.
-Lock HushTelegram settings	锁定 HushTelegram 设置
+Lock wbydc patches settings	锁定 wbydc patches 设置
 Makes every setting here read-only. A tap within %1$d min unlocks them again. After that, unlocking takes 24 hours.	让这里的所有设置变为只读。在 %1$d 分钟内点按可再次解锁。之后解锁需要 24 小时.
 Unlock now	立即解锁
 Locked just now. Tap within %1$d min to unlock right away. After that, unlocking takes 24 hours.	刚刚已锁定。在 %1$d 分钟内点按可立即解锁。之后解锁需要 24 小时.
@@ -909,7 +912,7 @@ Settings are locked. Tap Start unlock, then wait 24 hours.	设置已锁定。请
 Settings are locked. Tap Unlock now within %1$d min.	设置已锁定。请在 %1$d 分钟内点按“立即解锁”.
 # context: Export settings row, its first sentence: what a settings file holds. The sentence after it lists what the file leaves out.
 Saves your switches, filter lists, sticker size and chat list emoji to a file, for all the accounts in this Telegram app. Your chats, drafts and kept messages aren't in it.	将你的开关、过滤列表、贴纸大小和聊天列表标题旁的表情保存到文件，适用于此 Telegram 应用中的所有账号。你的聊天、草稿和保留的消息不包含在内.
-# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause HushTelegram, Debug logging, Check for new HushTelegram releases, Lock HushTelegram settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
+# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause wbydc patches, Debug logging, Check for new wbydc patches releases, Lock wbydc patches settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
 Left out of the file: %1$s.	文件中不包含：%1$s.
 the translation service, its key and the chats you turned translation on for	翻译服务、其密钥以及你开启了翻译的聊天
 # context: Sentences added after a description to say which account it works on. "Both" is turning Folders by chat type on and turning it off. The last one closes the About page's Accounts row.
@@ -1010,10 +1013,10 @@ Searching your chats and contacts also finds names written in letters like 𝐁�
 styled names in search	搜索中的花式字母名称
 # context: Switch on the Ads page under Hide popular apps, off by default. A parental control: with it on, joining channels and groups and opening ones you aren't a member of are blocked
 Block new channels and groups	阻止加入新的频道和群组
-# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock HushTelegram settings is the settings lock row on the Pause page: use that row's translation exactly
-Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram settings.	阻止通过搜索、链接或分享的文件夹加入频道和群组，也阻止打开你没有加入的频道和群组。你已加入的聊天保留。要让此开关保持开启，请同时开启“锁定 HushTelegram 设置”.
-# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. HushTelegram settings is this app's settings page
-New chats are blocked in HushTelegram settings.	新聊天已在 HushTelegram 设置中被阻止.
+# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock wbydc patches settings is the settings lock row on the Pause page: use that row's translation exactly
+Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	阻止通过搜索、链接或分享的文件夹加入频道和群组，也阻止打开你没有加入的频道和群组。你已加入的聊天保留。要让此开关保持开启，请同时开启“锁定 wbydc patches 设置”.
+# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. wbydc patches settings is this app's settings page
+New chats are blocked in wbydc patches settings.	新聊天已在 wbydc patches 设置中被阻止.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide popular apps that blocks joining channels and groups
 joining new channels and groups	加入新的频道和群组
 # context: Toast after Save in the report preview when some parts were left out, so it isn't the full report. %1$s is where the file went, like Download/Morphe/name.txt. Match the wording of Full report saved to %1$s
@@ -1028,11 +1031,11 @@ The chat list opens on the folder you pick below instead of All Chats. Each acco
 Folder to open	要打开的文件夹
 # context: Switch on the Chat list page under Open a folder at launch, off by default, and it restarts Telegram. All Chats is Telegram's name for the first folder tab (FilterAllChats): use Telegram's translation
 Hide All Chats	隐藏“所有聊天”
-# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's menu that slides in from the left
+# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' menu that slides in from the left
 The folder tabs leave out All Chats, so the chat list opens on the folder picked above or your first one. Archived Chats moves to the chat list's menu, and to the side menu when that's on. Tabs can't be dragged into a new order while this is on. Restart Telegram to see the change.	文件夹标签页不再包含“所有聊天”，因此聊天列表会打开上方选择的文件夹或你的第一个文件夹。“已归档的聊天”会移到聊天列表的菜单中，侧边菜单开启时也会出现在侧边菜单中。开启期间无法拖动标签页调整顺序。重启 Telegram 后生效.
 # context: Toast when someone starts dragging folder tabs while Hide All Chats is on. Keep it to two short lines
 Turn off Hide All Chats to drag tabs	关闭“隐藏‘所有聊天’”才能拖动标签页
-# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's Side menu switch
+# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' Side menu switch
 All Chats is still showing because it holds your only way to Archived Chats. Turn on the side menu to give the archive another way in.	“所有聊天”仍会显示，因为它是你进入“已归档的聊天”的唯一途径。开启侧边菜单，就能通过另一种方式进入归档.
 # context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive and the build has no side menu. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. Disable pull to archive is a patch name: use its own row's translation
 All Chats is still showing because it holds your only way to Archived Chats. Patch again with Disable pull to archive to give the archive another way in.	“所有聊天”仍会显示，因为它是你进入“已归档的聊天”的唯一途径。请用“关闭下拉查看归档”重新打补丁，就能通过另一种方式进入归档.
@@ -1172,19 +1175,19 @@ Forward as copy	作为副本转发
 Open it first to download it	请先打开以下载
 Downloading it first. It'll send when it's done.	正在先下载，完成后就会发送.
 Couldn't download that. Try again.	无法下载。请重试.
-# context: Ways in section (#29): four switches for the ways that open the HushTelegram settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
+# context: Ways in section (#29): four switches for the ways that open the wbydc patches settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
 Ways in	入口
 Ways to open these settings	打开这些设置的方式
 One way always stays on, so you can always get back here.	至少会保留一种方式，确保你随时都能回到这里.
 Row in Telegram's Settings	Telegram“设置”中的一行
-Adds a HushTelegram row to Telegram's Settings page.	在 Telegram 的“设置”页面中添加 HushTelegram 一行.
+Adds a wbydc patches row to Telegram's Settings page.	在 Telegram 的“设置”页面中添加 wbydc patches 一行.
 Long press on the chat list title	长按聊天列表标题
 Hold the Telegram title at the top of your chats.	按住聊天列表顶部的 Telegram 标题.
 Row in the side menu	侧边菜单中的一行
-Adds a HushTelegram row to the side menu, which has its own switch.	在侧边菜单中添加 HushTelegram 一行。侧边菜单有自己的开关.
+Adds a wbydc patches row to the side menu, which has its own switch.	在侧边菜单中添加 wbydc patches 一行。侧边菜单有自己的开关.
 Home screen shortcut	主屏幕快捷方式
-Adds HushTelegram to the menu you get from holding Telegram's icon.	将 HushTelegram 添加到长按 Telegram 图标时出现的菜单中.
-Keep one way into HushTelegram settings	至少保留一种进入 HushTelegram 设置的方式
+Adds wbydc patches to the menu you get from holding Telegram's icon.	将 wbydc patches 添加到长按 Telegram 图标时出现的菜单中.
+Keep one way into wbydc patches settings	至少保留一种进入 wbydc patches 设置的方式
 # context: a third switch under UnifiedPush notifications on the Notifications page, off by default. Telegram keeps every reaction notification silent; turned on, a reaction's notification plays the sound and vibration chosen for reactions in Telegram's own settings. "Reaction" is Telegram's word for an emoji reaction to a message.
 Sound for reaction notifications	表情回应通知的声音
 # context: that switch's summary. "Notifications and Sounds > Reactions" is the path in Telegram's own Settings, written with Telegram's applied labels for this language (keys NotificationsAndSounds and NotificationReactions on translations.telegram.org; Bulgarian has no applied NotificationReactions, so Telegram shows the English "Reactions" there).
@@ -1417,9 +1420,9 @@ None	无
 # context: Toast when the folder icon choice couldn't be saved.
 Couldn't save the choice. Try again in a moment.	无法保存选择。请稍后再试.
 # context: Summary of the Folder icons row. %1$s is the chosen pack (Regular, Bold, Filled or None).
-%1$s. Icons show beside folder names in HushTelegram's own lists. Telegram's folder tabs stay as they are.	%1$s。图标会显示在 HushTelegram 自己的列表中的文件夹名称旁。Telegram 的文件夹标签页保持不变.
+%1$s. Icons show beside folder names in wbydc patches' own lists. Telegram's folder tabs stay as they are.	%1$s。图标会显示在 wbydc patches 自己的列表中的文件夹名称旁。Telegram 的文件夹标签页保持不变.
 # context: Summary of the Folder icons row in a build that can put icons on the folder tabs. %1$s is the chosen pack (Regular, Bold, Filled or None). Folder icons on tabs is the switch above it
-%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs with Folder icons on tabs on.	%1$s。图标会显示在 HushTelegram 自己的列表中的文件夹名称旁；开启“标签页上的文件夹图标”后，也会显示在文件夹标签页上.
+%1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs with Folder icons on tabs on.	%1$s。图标会显示在 wbydc patches 自己的列表中的文件夹名称旁；开启“标签页上的文件夹图标”后，也会显示在文件夹标签页上.
 # context: Settings row that makes downloads run one at a time. Its list is in the side menu.
 Download manager	下载管理器
 # context: Summary of the Download manager row.
@@ -2140,19 +2143,19 @@ avatar size in the chat list	聊天列表中的头像大小
 %1$d chat	%1$d 个聊天
 # context: Count of chats in the import preview, plural form. %1$d is the number
 %1$d chats	%1$d 个聊天
-# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn on Do Not Disturb	开启勿扰模式
-# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn off Do Not Disturb	关闭勿扰模式
 # context: Toast after Turn on Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is on.	勿扰模式已开启.
 # context: Toast after Turn off Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is off.	勿扰模式已关闭.
-# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb in the chat list menu	聊天列表菜单中的勿扰模式
 # context: Summary of Do Not Disturb in the chat list menu. The menu is the one that opens from the top of the chat list; a message notification is the one Telegram posts for a new message; calls still ring
 Adds Do Not Disturb to the menu at the top of the chat list. While it's on, no message notification shows or makes a sound, and messages still arrive. Calls ring as usual.	在聊天列表顶部的菜单中加入“勿扰模式”。开启后，消息通知不会显示，也不会发出声音，消息仍会照常收到。来电照常响铃.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb menu item	菜单中的勿扰模式项
 # context: Privacy page switch under Draft link previews. It makes the preview of a link you send come from another site, the way the rules in Link preview rules say
 Fix link previews	修复链接预览
@@ -2326,7 +2329,7 @@ Remove font	移除字体
 Font removed.	字体已移除.
 # context: Short message when the file picked for Font file can't be read as a font
 That file isn't a font.	该文件不是字体.
-# context: Short message when the file picked for Font file is over the size HushTelegram copies
+# context: Short message when the file picked for Font file is over the size wbydc patches copies
 That font file is too large.	字体文件太大.
 # context: Short message when copying the picked font file failed
 Couldn't save the font. Try again.	无法保存字体。请重试.
@@ -2394,13 +2397,13 @@ the voice changer	变声器
 editing a copy of a photo	编辑照片副本
 # context: Item in a photo message's long-press menu. It opens a copy of the photo in Telegram's photo editor, and sending it sends the edited copy to the chat
 Edit a copy	编辑副本
-# context: Switch title in HushTelegram settings that adds Edit a copy to a photo message's long-press menu
+# context: Switch title in wbydc patches settings that adds Edit a copy to a photo message's long-press menu
 Add Edit a copy to the message menu	在消息菜单中添加“编辑副本”
-# context: Summary under the Edit a copy switch in HushTelegram settings
+# context: Summary under the Edit a copy switch in wbydc patches settings
 Opens a photo from a chat in Telegram's photo editor, where you can draw, add text or blur parts. Sending it sends the edited copy to the chat. The photo in the chat stays as it was.	在 Telegram 的照片编辑器中打开聊天里的照片，你可以在上面画画、添加文字或模糊部分区域。发送时会把编辑后的副本发到聊天中。聊天里的原照片保持不变.
-# context: Switch title in HushTelegram settings that adds Send photo to the menu of the link preview above the message box
+# context: Switch title in wbydc patches settings that adds Send photo to the menu of the link preview above the message box
 Add Send photo to the link preview menu	在链接预览菜单中添加“发送照片”
-# context: Summary under the Send photo switch for the link preview menu in HushTelegram settings
+# context: Summary under the Send photo switch for the link preview menu in wbydc patches settings
 When the link preview above the message box has a picture, its menu gets Send photo. The picture goes to the chat with what you typed as its caption, and the preview is removed. Text too long for a caption stays in the box.	当消息框上方的链接预览带有图片时，其菜单会出现“发送照片”。图片会发送到聊天，你输入的文字作为说明，预览随之移除。文字过长、放不进说明时会留在输入框中.
 # context: Row in the menu of the link preview above the message box, beside Telegram's Apply changes and Do not preview. It sends the preview's picture to the chat
 Send photo	发送照片
@@ -2410,10 +2413,10 @@ Couldn't get the photo. Try again.	无法获取照片。请重试.
 Couldn't send the photo. Try again.	无法发送照片。请重试.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Send photo in the link preview menu.
 sending a link preview's photo	发送链接预览中的照片
-# context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
+# context: Title of the Duress passcode switch (#79) on wbydc patches' Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
 Duress passcode	胁迫锁定码
-# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
-Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	在 Telegram 锁屏上输入胁迫锁定码会按下方的选择退出或删除账号，并清除 HushTelegram 保留的内容，例如已删除的消息、编辑记录和通话录音。需要先设置 Telegram 锁定码，默认关闭.
+# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that wbydc patches' kept data is cleared, and that the switch starts off
+Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	在 Telegram 锁屏上输入胁迫锁定码会按下方的选择退出或删除账号，并清除 wbydc patches 保留的内容，例如已删除的消息、编辑记录和通话录音。需要先设置 Telegram 锁定码，默认关闭.
 # context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
 Set duress passcode	设置胁迫锁定码
 # context: Summary of the Set duress passcode row while no duress passcode is saved

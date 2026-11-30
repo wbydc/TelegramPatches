@@ -88,7 +88,7 @@ internal val appThemePatch = bytecodePatch {
         controlHook(EXTENSION_CLASS_DESCRIPTOR, APP_THEME_DARK, emptyList(), "I")
         val check = currentThemeDark()
         if (check == null) {
-            patchLog.warning("Dialogs: Telegram's theme check wasn't found, so HushTelegram's dialogs follow the " +
+            patchLog.warning("Dialogs: Telegram's theme check wasn't found, so wbydc patches' dialogs follow the " +
                 "phone's dark mode instead of Telegram's theme.")
             return@execute
         }

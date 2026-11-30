@@ -114,7 +114,7 @@ val saveDownloadsPatch = bytecodePatch(
     name = "Save downloaded files",
     description = "Copies each file and song you download to Download/Telegram on your phone, where file managers and " +
         "other apps can open it, the way Save to Downloads does one at a time. Files from secret chats and from chats " +
-        "that don't allow saving stay in Telegram. Starts off. Turn it on in HushTelegram settings > Playback.",
+        "that don't allow saving stay in Telegram. Starts off. Turn it on in wbydc patches settings > Playback.",
     default = true,
 ) {
     category("Playback")

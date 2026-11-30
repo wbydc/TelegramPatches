@@ -44,7 +44,7 @@ val showLocalIdsPatch = bytecodePatch(
     name = "Show user and chat IDs",
     description = "Adds a copyable ID number for a user or chat to the profile menu. A second switch also shows where " +
         "the profile photo is stored. A third, Special contacts, adds Track this user to a person's profile menu and keeps " +
-        "a history of their status and profile changes on this phone. All three start off. Turn them on in HushTelegram " +
+        "a history of their status and profile changes on this phone. All three start off. Turn them on in wbydc patches " +
         "settings > Look and feel.",
     default = true,
 ) {

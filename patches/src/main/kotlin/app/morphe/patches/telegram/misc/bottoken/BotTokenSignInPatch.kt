@@ -110,7 +110,7 @@ val botTokenSignInPatch = bytecodePatch(
     name = "Bot token sign-in",
     description = "Adds a Sign in with a bot token button to the phone number screen, so an account can sign in " +
         "as a bot made with @BotFather. The bot sees a chat once someone messages it, without older history, " +
-        "contacts or stickers. Starts off. Turn it on in HushTelegram settings > Chat list.",
+        "contacts or stickers. Starts off. Turn it on in wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

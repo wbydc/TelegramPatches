@@ -53,7 +53,7 @@ val fasterDownloadsPatch = bytecodePatch(
         "while Android's Data Saver is on and the network is metered. A third, Faster uploads, keeps four times as many " +
         "upload pieces in flight. A fourth, Download manager, runs downloads one at a time in the order you asked and " +
         "adds a Downloads row to the side menu. A fifth, Send photos and videos in the best quality, sends photos in HD " +
-        "and videos at their own size unless you lower one first. All five start off. Turn them on in HushTelegram " +
+        "and videos at their own size unless you lower one first. All five start off. Turn them on in wbydc patches " +
         "settings > Playback.",
     default = true,
 ) {

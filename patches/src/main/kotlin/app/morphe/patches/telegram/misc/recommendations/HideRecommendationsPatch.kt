@@ -113,7 +113,7 @@ internal val GetCachedChannelRecommendationsFingerprint by tgFingerprint {
 val hideRecommendationsPatch = bytecodePatch(
     name = PATCH,
     description = "Hides suggested similar channels and bots, and stops Telegram from loading new suggestions. On by " +
-        "default. Turn it off in HushTelegram settings > Look and feel.",
+        "default. Turn it off in wbydc patches settings > Look and feel.",
     default = true,
 ) {
     category("Interface")

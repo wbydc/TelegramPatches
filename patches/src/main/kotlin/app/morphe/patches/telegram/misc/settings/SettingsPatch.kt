@@ -191,14 +191,14 @@ private fun Method.nativeBody() = implementation?.instructions?.toList().orEmpty
 private fun Method.nativeFlow(): ControlFlow = try {
     ControlFlow.of(this)
 } catch (_: IllegalArgumentException) {
-    throw PatchException("HushTelegram settings: native self-settings control flow changed (before editing)")
+    throw PatchException("wbydc patches settings: native self-settings control flow changed (before editing)")
 } catch (_: ClassCastException) {
-    throw PatchException("HushTelegram settings: native self-settings switch payload changed (before editing)")
+    throw PatchException("wbydc patches settings: native self-settings switch payload changed (before editing)")
 }
 private fun MethodReference.nativeShape(parameters: List<String>, result: String) =
     parameterTypes.map { it.toString() } == parameters && returnType == result
 private fun nativeShape(ok: Boolean, why: String) {
-    if (!ok) throw PatchException("HushTelegram settings: native self-settings $why (before editing)")
+    if (!ok) throw PatchException("wbydc patches settings: native self-settings $why (before editing)")
 }
 private fun <T> List<T>.nativeSingle(what: String): T {
     nativeShape(size == 1, "$what is missing or ambiguous")
@@ -450,7 +450,7 @@ internal fun BytecodePatchContext.resolveNativeSettings(): NativeSettingsPlan? {
             (body[it].opcode.setsWideRegister() && dest + 1 == rows) } == true }, "rows parameter is overwritten")
     val rowFactory = factory!!
     val itemType = rowFactory.returnType
-    val factoryOwner = classes[rowFactory.definingClass] ?: throw PatchException("HushTelegram settings: native self-settings factory is missing (before editing)")
+    val factoryOwner = classes[rowFactory.definingClass] ?: throw PatchException("wbydc patches settings: native self-settings factory is missing (before editing)")
     val make = factoryOwner.methods.filter { it.toString() == rowFactory.toString() }.nativeSingle("cell factory")
     val makeBody = make.nativeBody()
     nativeShape(AccessFlags.PUBLIC.isSet(factoryOwner.accessFlags) && make.nativeCallable(true) &&
@@ -467,7 +467,7 @@ internal fun BytecodePatchContext.resolveNativeSettings(): NativeSettingsPlan? {
             listOf(3, 1), listOf(1, 2), listOf(5), listOf(1, 5), listOf(1, 3), listOf(1, 0), listOf(0)) &&
         makeBody[9].nativeInt() == 32 && (makeBody[12] as WideLiteralInstruction).wideLiteral == 0xffffffffL,
         "cell factory changed")
-    val item = classes[itemType] ?: throw PatchException("HushTelegram settings: native self-settings item is missing (before editing)")
+    val item = classes[itemType] ?: throw PatchException("wbydc patches settings: native self-settings item is missing (before editing)")
     nativeShape(AccessFlags.PUBLIC.isSet(item.accessFlags), "item type is inaccessible")
     for (index in listOf(3, 4, 5, 6, 7, 15)) {
         val field = makeBody[index].nativeField()!!
@@ -491,7 +491,7 @@ internal fun BytecodePatchContext.resolveNativeSettings(): NativeSettingsPlan? {
                 painted[read].namedRegisters().getOrNull(1) == render.parameterRegisterNumber(1)
         } && painted[2].nativeInt() == 32, "cell renderer no longer reads the factory's values")
     val cell = classes[painted[5].nativeRef()]
-        ?: throw PatchException("HushTelegram settings: native self-settings cell is missing (before editing)")
+        ?: throw PatchException("wbydc patches settings: native self-settings cell is missing (before editing)")
     val constructor = cell.methods.filter { it.origName == "<init>" }.nativeSingle("cell constructor")
     val built = constructor.nativeBody()
     // Telegram 13.0 loads the column orientation (1) once at the top, where it also marks the cell
@@ -531,7 +531,7 @@ internal fun BytecodePatchContext.resolveNativeSettings(): NativeSettingsPlan? {
         val reference = built[at].nativeCall()!!
         val helper = classes[reference.definingClass]?.methods?.filter { it.toString() == reference.origString() }
             ?.nativeSingle("cell construction helper")
-            ?: throw PatchException("HushTelegram settings: native self-settings cell helper is missing (before editing)")
+            ?: throw PatchException("wbydc patches settings: native self-settings cell helper is missing (before editing)")
         val code = helper.nativeBody()
         val column = at == 24
         nativeShape(helper.nativeCallable(true) && helper.nativeShape(
@@ -679,7 +679,7 @@ internal fun BytecodePatchContext.resolveNativeSettings(): NativeSettingsPlan? {
         else nativeShape(present == arm[2].nativeRef(), "ordinary setting presenter changed")
     }
     validateSettingsCallbacks(classes, owner, builder, click, itemType)
-    val base = classes[owner.superclass] ?: throw PatchException("HushTelegram settings: native self-settings parent is missing (before editing)")
+    val base = classes[owner.superclass] ?: throw PatchException("wbydc patches settings: native self-settings parent is missing (before editing)")
     val activityGetter = base.methods.filter { it.origName == "getParentActivity" }.nativeSingle("parent activity reader")
     nativeShape(AccessFlags.PUBLIC.isSet(base.accessFlags) && activityGetter.nativeCallable(false) &&
         activityGetter.nativeShape(emptyList(), "Landroid/app/Activity;"), "parent activity reader changed")
@@ -778,8 +778,8 @@ private fun validateSettingsCallbacks(classes: Map<String, ClassDef>, owner: Cla
     val routeKey = body[routeAt].nativeInt()
     val fillType = segment[1].nativeRef()!!
     val clickType = segment[3].nativeRef()!!
-    val fill = classes[fillType] ?: throw PatchException("HushTelegram settings: native self-settings fill callback missing (before editing)")
-    val tap = classes[clickType] ?: throw PatchException("HushTelegram settings: native self-settings click callback missing (before editing)")
+    val fill = classes[fillType] ?: throw PatchException("wbydc patches settings: native self-settings fill callback missing (before editing)")
+    val tap = classes[clickType] ?: throw PatchException("wbydc patches settings: native self-settings click callback missing (before editing)")
     nativeShape("Lorg/telegram/messenger/Utilities\$Callback2;" in fill.origInterfaces &&
         "Lorg/telegram/messenger/Utilities\$Callback5;" in tap.origInterfaces &&
         segment[2].nativeRef() == "$fillType-><init>(Ljava/lang/Object;I)V" &&
@@ -849,9 +849,9 @@ private fun validateSettingsCallbacks(classes: Map<String, ClassDef>, owner: Cla
  */
 @Suppress("unused")
 val settingsPatch = bytecodePatch(
-    name = "HushTelegram settings",
-    description = "Adds a HushTelegram row to Telegram's Settings, where you turn features on or off, pause " +
-        "HushTelegram, save your choices and export a report. You can also press and hold Telegram's app " +
+    name = "wbydc patches settings",
+    description = "Adds a wbydc patches row to Telegram's Settings, where you turn features on or off, pause " +
+        "wbydc patches, save your choices and export a report. You can also press and hold Telegram's app " +
         "icon or the Telegram title at the top of the chat list. Works as soon as you patch it in, with no switch.",
     default = true,
 ) {
@@ -895,7 +895,7 @@ val settingsPatch = bytecodePatch(
         // afterwards. Framework names only, which the obfuscator keeps.
         rerouteShortcutCalls()
         if (native == null) {
-            patchLog.warning("HushTelegram settings: native self-settings row is unavailable. " +
+            patchLog.warning("wbydc patches settings: native self-settings row is unavailable. " +
                 "The launcher shortcut and Android App info entry remain available.")
         } else {
             val owner = tgMutableClassDefBy(native.builder.definingClass)

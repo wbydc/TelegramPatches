@@ -564,7 +564,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                 on(pages, PatchFamily.HIDE_POPULAR_APPS).addPreference(toggle(context, Settings.BLOCK_NEW_CHATS,
                         L10n.t("Block new channels and groups"),
                         L10n.t("Stops joining channels and groups, from search, a link or a shared folder, and opening ones "
-                                + "you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram "
+                                + "you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches "
                                 + "settings.")));
             }
             if (PatchFamily.Capability.DISABLE_SECRET_CHATS.installed()) {
@@ -1862,7 +1862,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                 if (PatchFamily.Capability.DURESS_WIPE.installed()) {
                     SwitchPreference duress = toggle(context, Settings.DURESS_WIPE, L10n.t("Duress passcode"),
                             L10n.t("Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as "
-                                    + "picked below, and clears what HushTelegram kept, like deleted messages, edit history "
+                                    + "picked below, and clears what wbydc patches kept, like deleted messages, edit history "
                                     + "and call recordings. It needs a Telegram passcode and starts off."));
                     duress.setOnPreferenceChangeListener((row, value) -> {
                         if (!Boolean.TRUE.equals(value)) return true;
@@ -2059,8 +2059,8 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                     L10n.t("Telegram stops offering updates from telegram.org. Those can't install over this patched "
                             + "build, so patch each new version in Morphe Manager instead.")));
         }
-        updates.addPreference(toggle(context, Settings.CHECK_FOR_RELEASES, L10n.t("Check for new HushTelegram releases"),
-                L10n.t("Once a day, when Telegram starts, checks GitHub for a newer HushTelegram and shows it at"
+        updates.addPreference(toggle(context, Settings.CHECK_FOR_RELEASES, L10n.t("Check for new wbydc patches releases"),
+                L10n.t("Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at"
                         + " the top of these settings. Nothing is downloaded.")));
         updates.addPreference(mark(checkNowRow(context), SettingsIcons.UPDATES));
         ReleaseCheck.watch(this);
@@ -2075,13 +2075,13 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         ways.addPreference(info(context, L10n.t("Ways to open these settings"),
                 L10n.t("One way always stays on, so you can always get back here.")));
         ways.addPreference(routeToggle(context, SettingsRoutes.SETTINGS_ROW, L10n.t("Row in Telegram's Settings"),
-                L10n.t("Adds a HushTelegram row to Telegram's Settings page.")));
+                L10n.t("Adds a wbydc patches row to Telegram's Settings page.")));
         ways.addPreference(routeToggle(context, SettingsRoutes.TITLE_PRESS, L10n.t("Long press on the chat list title"),
                 L10n.t("Hold the Telegram title at the top of your chats.")));
         ways.addPreference(routeToggle(context, SettingsRoutes.SIDE_MENU_ROW, L10n.t("Row in the side menu"),
-                L10n.t("Adds a HushTelegram row to the side menu, which has its own switch.")));
+                L10n.t("Adds a wbydc patches row to the side menu, which has its own switch.")));
         ways.addPreference(routeToggle(context, SettingsRoutes.SHORTCUT, L10n.t("Home screen shortcut"),
-                L10n.t("Adds HushTelegram to the menu you get from holding Telegram's icon.")));
+                L10n.t("Adds wbydc patches to the menu you get from holding Telegram's icon.")));
     }
 
     private static SwitchPreference routeToggle(Context context, BooleanSetting way, String title, String summary) {
@@ -2089,7 +2089,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         preference.setOnPreferenceChangeListener((row, value) -> {
             if (Boolean.FALSE.equals(value) && SettingsRoutes.wouldBeTheLast(way)) {
                 // The switch goes back on its own when the change is refused.
-                Utils.showToastLong(L10n.t("Keep one way into HushTelegram settings"));
+                Utils.showToastLong(L10n.t("Keep one way into wbydc patches settings"));
                 return false;
             }
             if (way == SettingsRoutes.SHORTCUT) {
@@ -2104,7 +2104,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
     /** Pause, what it can't reach in this build, and the settings lock, which holds Pause too. */
     private void addPausePage(Context context, PreferenceScreen screen, Set<PatchFamily> build) {
         PreferenceCategory pause = category(screen, L10n.t("Pause"));
-        pause.addPreference(mark(toggle(context, BaseSettings.PAUSED, L10n.t("Pause HushTelegram"),
+        pause.addPreference(mark(toggle(context, BaseSettings.PAUSED, L10n.t("Pause wbydc patches"),
                 L10n.t("After Telegram restarts, every switch except Debug logging acts as if it were off. Your "
                         + "choices stay saved. Edits made when you patched stay in.")), SettingsIcons.PATCHED));
         String stays = PatchFamily.staysWhilePausedSummary(build);
@@ -2134,8 +2134,8 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
      * a backup of Telegram itself or names a switch that isn't there.
      */
     static String exportSummary(Set<PatchFamily> build) {
-        List<String> leftOut = new ArrayList<>(Arrays.asList(L10n.t("Pause HushTelegram"), L10n.t("Debug logging"),
-                L10n.t("Check for new HushTelegram releases"), L10n.t("Lock HushTelegram settings"),
+        List<String> leftOut = new ArrayList<>(Arrays.asList(L10n.t("Pause wbydc patches"), L10n.t("Debug logging"),
+                L10n.t("Check for new wbydc patches releases"), L10n.t("Lock wbydc patches settings"),
                 L10n.t("Settings look")));
         if (build.contains(PatchFamily.UNIFIED_PUSH)) leftOut.add(L10n.t("UnifiedPush notifications"));
         if (build.contains(PatchFamily.CHAT_TYPE_FOLDERS)) leftOut.add(L10n.t("Folders by chat type"));
@@ -2199,7 +2199,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         PreferenceCategory diagnostics = category(screen, L10n.t("Diagnostics"));
         // Debug logging also fills the exported report and turns on error toasts (Logger).
         diagnostics.addPreference(mark(toggle(context, BaseSettings.DEBUG, L10n.t("Debug logging"),
-                L10n.t("Records what HushTelegram does and shows error messages, to help with a bug report. "
+                L10n.t("Records what wbydc patches does and shows error messages, to help with a bug report. "
                         + "Leave it off for everyday use.")), SettingsIcons.BUG));
         // Both rows come without a title of their own: Hushfeed's gave them one from string
         // resources that Telegram's APK doesn't have, and untitled they showed as blank rows.
@@ -2218,8 +2218,10 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
     /** About: the version, accounts, source code and licenses. */
     private void addAboutPage(Context context, PreferenceScreen screen) {
         PreferenceCategory about = category(screen, L10n.t("About"));
-        about.addPreference(mark(info(context, L10n.t("Version"), L10n.f("HushTelegram %1$s on Telegram %2$s",
+        about.addPreference(mark(info(context, L10n.t("Version"), L10n.f("wbydc patches %1$s on Telegram %2$s",
                 L10n.isolate(Utils.getPatchesReleaseVersion()), L10n.isolate(Utils.getAppVersionName()))), SettingsIcons.ABOUT));
+        about.addPreference(mark(info(context, L10n.t("Based on HushTelegram"),
+                L10n.t("wbydc patches is a fork of HushTelegram by SysAdminDoc.")), SettingsIcons.ABOUT));
         // Switches live in one application-wide store, while Telegram can hold several accounts.
         about.addPreference(mark(info(context, L10n.t("Accounts"), L10n.t("Every switch here applies to all the "
                 + "accounts in this Telegram app, not only the one you have open.") + " "
@@ -2247,7 +2249,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         // repository does not reach them.
         Preference licenses = new Row(context);
         licenses.setTitle(L10n.t("Licenses"));
-        licenses.setSummary(L10n.t("The GPL-3.0 license, and credits for the projects HushTelegram is built on"));
+        licenses.setSummary(L10n.t("The GPL-3.0 license, and credits for the projects wbydc patches is built on"));
         licenses.setPersistent(false);
         licenses.setOnPreferenceClickListener(p -> {
             showNotice(context);
@@ -2419,12 +2421,12 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                 paused ? palette.summary : palette.heading));
         statusCard = card;
         if (!paused) {
-            card.setTitle(L10n.t("HushTelegram is on"));
+            card.setTitle(L10n.t("wbydc patches is on"));
             card.setSelectable(false);
             showStatus(card, context);
             return card;
         }
-        card.setTitle(L10n.t("HushTelegram is paused"));
+        card.setTitle(L10n.t("wbydc patches is paused"));
         showStatus(card, context);
         // A tap acts at once, taking the pause off the next start, and the card says so in words.
         card.actsAtOnce = true;
@@ -2449,7 +2451,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             // The switches stay as they were until the file goes, so say when they still pause.
             String left = BaseSettings.PAUSED.savedValue() || BaseSettings.SAFE_MODE.savedValue()
                     ? L10n.f("The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.", file, folder)
-                    : L10n.f("The file %1$s couldn't be removed. Delete it from %2$s to turn HushTelegram back on.",
+                    : L10n.f("The file %1$s couldn't be removed. Delete it from %2$s to turn wbydc patches back on.",
                     file, folder);
             statusCard.setSummary(left);
             // Resume can be tapped on a category page too, where the card isn't in view. The toast
@@ -2458,7 +2460,7 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             return;
         }
         if (still != HushTelegramPause.Reason.NONE) {
-            Utils.showToastLong(L10n.t("Couldn't turn HushTelegram back on. Try again."));
+            Utils.showToastLong(L10n.t("Couldn't turn wbydc patches back on. Try again."));
         }
         showStatus(statusCard, context);
     }
@@ -2475,14 +2477,14 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
         String status;
         if (!HushTelegramPause.isPaused()) {
             // The version lives on the About page. Here it pushed the line that matters below it.
-            status = pausedNext ? L10n.t("HushTelegram pauses when Telegram restarts.")
+            status = pausedNext ? L10n.t("wbydc patches pauses when Telegram restarts.")
                     : restartPending.isEmpty() ? L10n.t("Your switches are working.")
                     : L10n.t("A change here applies after Telegram restarts.");
         } else if (pausedNext) {
             status = pausedSummary(HushTelegramPause.reason(), context.getPackageName())
                     + " " + L10n.t("Tap to turn it back on.");
         } else {
-            status = L10n.t("HushTelegram turns back on when Telegram restarts.");
+            status = L10n.t("wbydc patches turns back on when Telegram restarts.");
         }
         String release = ReleaseCheck.statusLine();
         card.setSummary(release == null ? status : status + "\n" + release);
@@ -3222,10 +3224,10 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
     static String folderIconSummary() {
         String pack = folderIconLabel(Settings.FOLDER_ICON_PACK.savedValue());
         if (PatchFamily.Capability.TAB_ICONS.installed()) {
-            return L10n.f("%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs"
+            return L10n.f("%1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs"
                     + " with Folder icons on tabs on.", pack);
         }
-        return L10n.f("%1$s. Icons show beside folder names in HushTelegram's own lists."
+        return L10n.f("%1$s. Icons show beside folder names in wbydc patches' own lists."
                 + " Telegram's folder tabs stay as they are.", pack);
     }
 
@@ -4893,14 +4895,14 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             case CRASH_LOOP:
                 // Only a crash, a native crash or a hang counts toward safe mode (HushTelegramPause).
                 why = L10n.t("Telegram crashed or froze within a minute of starting three times in a row, so "
-                        + "HushTelegram paused itself.");
+                        + "wbydc patches paused itself.");
                 break;
             case MARKER_FILE:
-                why = L10n.f("A file named %1$s in %2$s paused HushTelegram.",
+                why = L10n.f("A file named %1$s in %2$s paused wbydc patches.",
                         L10n.isolate(HushTelegramPause.MARKER_FILE_NAME), L10n.isolate(markerFolder(packageName)));
                 break;
             default:
-                why = L10n.t("You paused HushTelegram.");
+                why = L10n.t("You paused wbydc patches.");
                 break;
         }
         return why + " " + L10n.t("Every switch except Debug logging acts as if it were off. Your choices stay saved. "
@@ -5367,6 +5369,6 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
 
     @Override
     protected CharSequence initializationErrorTitle(@Nullable Context context) {
-        return L10n.t(context, "HushTelegram settings couldn't open");
+        return L10n.t(context, "wbydc patches settings couldn't open");
     }
 }

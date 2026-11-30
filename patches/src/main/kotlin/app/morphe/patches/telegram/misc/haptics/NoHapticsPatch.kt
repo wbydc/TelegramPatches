@@ -47,7 +47,7 @@ internal val HAPTIC_CALLS = mapOf(
 val noHapticsPatch = bytecodePatch(
     name = "Turn off haptic feedback",
     description = "Stops Telegram from vibrating for taps, long presses, swipes and wrong entries. Calls and " +
-        "notifications still vibrate. Starts off. Turn it on in HushTelegram settings > Look and feel.",
+        "notifications still vibrate. Starts off. Turn it on in wbydc patches settings > Look and feel.",
     default = true,
 ) {
     category("Interface")

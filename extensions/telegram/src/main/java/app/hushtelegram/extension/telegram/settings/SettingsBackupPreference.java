@@ -322,9 +322,9 @@ public class SettingsBackupPreference extends Preference {
             case DUPLICATE:
                 return L10n.t("That file lists a setting twice. Nothing was changed.");
             case FORMAT:
-                return L10n.t("That isn't a HushTelegram settings file. Nothing was changed.");
+                return L10n.t("That isn't a wbydc patches settings file. Nothing was changed.");
             case SCHEMA:
-                return L10n.t("Update HushTelegram to read that file. Nothing was changed.");
+                return L10n.t("Update wbydc patches to read that file. Nothing was changed.");
             case VALUE:
                 return L10n.t("A value in that file can't be read. Nothing was changed.");
             default:
@@ -407,8 +407,8 @@ public class SettingsBackupPreference extends Preference {
         if (!details.isEmpty()) message += (message.isEmpty() ? "" : "\n\n") + String.join("\n", details);
         if (snapshot.unknown > 0) {
             message += "\n\n" + L10n.quantity(snapshot.unknown,
-                    "%1$d item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.",
-                    "%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.",
+                    "%1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.",
+                    "%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.",
                     snapshot.unknown);
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(HushTelegramPreferenceFragment.themed(activity))

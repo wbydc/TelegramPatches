@@ -60,7 +60,7 @@ val disableChannelPullPatch = bytecodePatch(
     name = PATCH,
     description = "Stops pulling up at the bottom of a channel from jumping to the next channel. A second switch does " +
         "the same for forum topics. The channel switch starts on and the topic switch starts off. Find them " +
-        "in HushTelegram settings > Conversations.",
+        "in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

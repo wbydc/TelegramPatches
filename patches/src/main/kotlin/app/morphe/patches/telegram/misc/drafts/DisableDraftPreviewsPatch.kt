@@ -96,7 +96,7 @@ val disableDraftPreviewsPatch = bytecodePatch(
     description = "Keeps Telegram from looking up a link's preview before you send the message. Sent messages still get" +
         " a preview. The same page has Keep drafts on this phone, so unsent drafts stop syncing to your other devices," +
         " and Keep searches on this phone, so what you type in the main search isn't sent to Telegram. Each starts" +
-        " off. Turn them on in HushTelegram settings > Privacy.",
+        " off. Turn them on in wbydc patches settings > Privacy.",
     default = true,
 ) {
     category("Privacy")

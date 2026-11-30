@@ -58,7 +58,7 @@ private val GOTOS = setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
 val disableCallDebugPatch = bytecodePatch(
     name = PATCH,
     description = "Stops your phone from sending call problem reports and log files to Telegram when its server asks " +
-        "for them. On by default. Turn it off in HushTelegram settings > Privacy.",
+        "for them. On by default. Turn it off in wbydc patches settings > Privacy.",
     default = true,
 ) {
     category("Privacy")

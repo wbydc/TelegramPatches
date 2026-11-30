@@ -578,7 +578,7 @@ public class HushTelegramPreferenceFragmentTest {
                     ((SwitchPreference) page.findPreference(Settings.SEARCH_STYLED_NAMES.key)).isChecked());
             assertEquals("Block new channels and groups", String.valueOf(page.findPreference(Settings.BLOCK_NEW_CHATS.key).getTitle()));
             assertEquals("Stops joining channels and groups, from search, a link or a shared folder, and opening ones "
-                    + "you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram settings.",
+                    + "you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.",
                     String.valueOf(page.findPreference(Settings.BLOCK_NEW_CHATS.key).getSummary()));
             // New channels and groups open and join as Telegram's do until a parent turns the block on.
             assertFalse(Settings.BLOCK_NEW_CHATS.key,
@@ -3108,7 +3108,7 @@ public class HushTelegramPreferenceFragmentTest {
             SwitchPreference duress = (SwitchPreference) page.findPreference(Settings.DURESS_WIPE.key);
             assertEquals("Duress passcode", String.valueOf(duress.getTitle()));
             assertEquals("Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked "
-                    + "below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. "
+                    + "below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. "
                     + "It needs a Telegram passcode and starts off.", String.valueOf(duress.getSummary()));
             assertFalse("starts off", duress.isChecked());
             Preference row = page.findPreference(HushTelegramPreferenceFragment.DURESS_PASSCODE_ROW);
@@ -4185,7 +4185,7 @@ public class HushTelegramPreferenceFragmentTest {
         // sentence keeps the path in the order it was written.
         String pkg = RuntimeEnvironment.getApplication().getPackageName();
         assertTrue(HushTelegramPreferenceFragment.pausedSummary(HushTelegramPause.Reason.MARKER_FILE, pkg)
-                .contains("in " + L10n.isolate("Android/data/" + pkg + "/files") + " paused HushTelegram"));
+                .contains("in " + L10n.isolate("Android/data/" + pkg + "/files") + " paused wbydc patches"));
 
         PauseForTests.pause(HushTelegramPause.Reason.CRASH_LOOP);
         // A crash-loop pause comes from safe mode, which stays on for the next start too. The card
@@ -4193,7 +4193,7 @@ public class HushTelegramPreferenceFragmentTest {
         BaseSettings.SAFE_MODE.save(true);
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             Preference card = rowsOf(controller).get(0);
-            assertEquals("HushTelegram is paused", String.valueOf(card.getTitle()));
+            assertEquals("wbydc patches is paused", String.valueOf(card.getTitle()));
             assertEquals(HushTelegramPreferenceFragment.pausedSummary(HushTelegramPause.Reason.CRASH_LOOP, pkg)
                     + " Tap to turn it back on.", String.valueOf(card.getSummary()));
         }
@@ -4215,7 +4215,7 @@ public class HushTelegramPreferenceFragmentTest {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             List<Preference> rows = rowsOf(controller);
             Preference card = rows.get(0);
-            assertEquals("HushTelegram is on", String.valueOf(card.getTitle()));
+            assertEquals("wbydc patches is on", String.valueOf(card.getTitle()));
             assertEquals("Your switches are working.", String.valueOf(card.getSummary()));
             Preference version = null;
             for (Preference row : rows) {
@@ -4280,7 +4280,7 @@ public class HushTelegramPreferenceFragmentTest {
             if (span.getStyle() == Typeface.BOLD) bold.add(text.substring(spans.getSpanStart(span), spans.getSpanEnd(span)));
         }
         assertTrue(bold.toString(), bold.containsAll(Arrays.asList(
-                "HushTelegram NOTICE", "Morphe: Project Name Restriction", "Trademarks", "Material Design icons")));
+                "wbydc's Telegram patches NOTICE", "Morphe: Project Name Restriction", "Trademarks", "Material Design icons")));
     }
 
     /**

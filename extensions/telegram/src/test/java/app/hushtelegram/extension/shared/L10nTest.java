@@ -48,7 +48,7 @@ public class L10nTest {
 
     @Test
     public void everyLanguageTheBundleCarriesHasATableWithTheKey() {
-        assertEquals(Arrays.asList("bg", "de", "es", "in", "it", "pt-rbr", "tr", "zh-hans"), Arrays.asList(L10nTranslations.LANGUAGES));
+        assertEquals(Arrays.asList("bg", "de", "es", "in", "it", "pt-rbr", "ru", "tr", "zh-hans"), Arrays.asList(L10nTranslations.LANGUAGES));
         for (String language : L10nTranslations.LANGUAGES) {
             Map<String, String> table = L10nTranslations.of(language);
             assertNotNull(language, table);
@@ -211,7 +211,7 @@ public class L10nTest {
     public void aFormatFillsTheTranslationAndFallsBackToTheEnglishWhenItCant() {
         String german = table("de").get("Full report saved to %1$s");
         assertNotNull(german);
-        assertEquals(String.format(german, "Download/HushTelegram"), L10n.f(in(Locale.GERMANY), "Full report saved to %1$s", "Download/HushTelegram"));
+        assertEquals(String.format(german, "Download/wbydc patches"), L10n.f(in(Locale.GERMANY), "Full report saved to %1$s", "Download/wbydc patches"));
         // Numbers are written the phone's way even in English: a French phone reads 4,2.
         assertEquals("4,2 MB of 9 MB", L10n.f(in(Locale.FRANCE), "%1$s of %2$s",
                 String.format(L10n.locale(in(Locale.FRANCE)), "%.1f MB", 4.2), "9 MB"));
@@ -268,6 +268,30 @@ public class L10nTest {
     }
 
     @Test
+    public void aRussianPhoneGetsRussianText() {
+        Context russian = in(new Locale("ru", "RU"));
+
+        String title = L10n.t(russian, KEY);
+
+        assertNotEquals(KEY, title);
+        assertEquals(table("ru").get(KEY), title);
+    }
+
+    @Test
+    public void aRussianCountTakesItsOneFewAndManyRows() {
+        Context russian = in(new Locale("ru", "RU"));
+        String one = "%1$d bookmark";
+        String other = "%1$d bookmarks";
+
+        List<String> forms = Arrays.asList(L10n.quantity(russian, 21, one, other), L10n.quantity(russian, 2, one, other),
+                L10n.quantity(russian, 5, one, other));
+
+        assertEquals(Arrays.asList(String.format(table("ru").get(one), 21), String.format(table("ru").get(other + "|few"), 2),
+                String.format(table("ru").get(other + "|many"), 5)), forms);
+        assertNotEquals(table("ru").get(other + "|few"), table("ru").get(other + "|many"));
+    }
+
+    @Test
     public void enXaDrawsEveryStringAccentedLongerAndBracketed() {
         Context accented = in(new Locale("en", "XA"));
         String shown = L10n.t(accented, KEY);
@@ -275,8 +299,8 @@ public class L10nTest {
         assertTrue("en-XA isn't longer: " + shown, shown.length() > KEY.length() * 4 / 3);
         assertFalse("en-XA left the letters plain: " + shown, shown.contains("analytics"));
         // Placeholders come through whole, so the values put in them read as they are.
-        String formatted = L10n.f(accented, "Full report saved to %1$s", "Download/HushTelegram");
-        assertTrue(formatted, formatted.contains("Download/HushTelegram"));
+        String formatted = L10n.f(accented, "Full report saved to %1$s", "Download/wbydc patches");
+        assertTrue(formatted, formatted.contains("Download/wbydc patches"));
         assertEquals(L10n.pseudolocalize(L10n.ACCENTED, "%1$s of %2$s"), L10n.t(accented, "%1$s of %2$s"));
         assertTrue(L10n.t(accented, "%1$s of %2$s").startsWith("[%1$s "));
         // Second in the list, a pseudo-locale is never reached.
@@ -291,8 +315,8 @@ public class L10nTest {
         char mark = (char) 0x200F;
         assertEquals("one override per word: " + shown, 2, count(shown, override));
         assertEquals("it has to open with a right-to-left mark, or the line runs left to right", mark, shown.charAt(0));
-        String formatted = L10n.f(mirrored, "Full report saved to %1$s", "Download/HushTelegram");
-        assertTrue(formatted, formatted.contains("Download/HushTelegram"));
+        String formatted = L10n.f(mirrored, "Full report saved to %1$s", "Download/wbydc patches");
+        assertTrue(formatted, formatted.contains("Download/wbydc patches"));
         assertFalse(formatted, formatted.contains(override + "Download"));
     }
 

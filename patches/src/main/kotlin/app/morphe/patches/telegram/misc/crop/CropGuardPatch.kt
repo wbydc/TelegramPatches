@@ -74,7 +74,7 @@ internal val SEND_PRESSED_PARAMETERS = listOf("Z", "I", "I", "Z", "Z", "Z")
 val cropGuardPatch = bytecodePatch(
     name = "Never send an uncropped photo",
     description = "When Telegram can't finish cropping a photo, keeps the editor open and asks you to try again instead " +
-        "of sending the photo uncropped. On by default. Turn it off in HushTelegram settings > Conversations.",
+        "of sending the photo uncropped. On by default. Turn it off in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Fixes")

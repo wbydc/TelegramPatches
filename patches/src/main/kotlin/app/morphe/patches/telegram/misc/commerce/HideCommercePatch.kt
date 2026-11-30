@@ -120,7 +120,7 @@ val hideCommercePatch = bytecodePatch(
     description = "Removes Premium, Stars, My Grams, Wallet, Business and Send a Gift from Settings, Wallet and Send Gram " +
         "from the chat, profile and link menus, Gifts tabs on profiles, the Gift button in channels, and Premium stickers, " +
         "their effects and Premium emoji packs for an account without Premium, for a less cluttered app. On by default. Turn it off in " +
-        "HushTelegram settings > Ads.",
+        "wbydc patches settings > Ads.",
     default = true,
 ) {
     category("Ads")

@@ -112,7 +112,7 @@ internal val chatListTitlePressPatch = bytecodePatch {
         val site = try {
             resolveChatListTitle()
         } catch (changed: PatchException) {
-            patchLog.warning("HushTelegram settings: a long press on the chat list title can't open the settings " +
+            patchLog.warning("wbydc patches settings: a long press on the chat list title can't open the settings " +
                 "(${changed.message}). The launcher shortcut, Android App info and Telegram's settings row still do.")
             return@execute
         }

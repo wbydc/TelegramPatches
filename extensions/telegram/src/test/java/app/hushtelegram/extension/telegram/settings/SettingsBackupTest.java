@@ -272,7 +272,7 @@ public class SettingsBackupTest {
         List<Setting<?>> own = declaredSettings(BaseSettings.class);
         assertTrue("the scan of BaseSettings found nothing", own.size() >= neverInAFile().size());
         for (Setting<?> setting : own) {
-            assertFalse(setting.key + " is HushTelegram's own and is on the list", SettingsBackup.ALLOWLIST.contains(setting));
+            assertFalse(setting.key + " is wbydc patches' own and is on the list", SettingsBackup.ALLOWLIST.contains(setting));
         }
         for (Setting<?> setting : neverInAFile()) {
             assertFalse(setting.key + " is on the list", SettingsBackup.ALLOWLIST.contains(setting));
@@ -1107,7 +1107,7 @@ public class SettingsBackupTest {
         assertEquals(1, snapshot.changes().size());
         assertEquals(1, SettingsBackup.apply(snapshot));
         assertFalse(Settings.DISABLE_ANALYTICS.savedValue());
-        assertFalse("a file paused HushTelegram", BaseSettings.PAUSED.savedValue());
+        assertFalse("a file paused wbydc patches", BaseSettings.PAUSED.savedValue());
         assertFalse("a file turned on debug logging", BaseSettings.DEBUG.savedValue());
     }
 
@@ -1278,7 +1278,7 @@ public class SettingsBackupTest {
             AlertDialog preview = shownPreview();
             assertEquals("Import settings", String.valueOf(shadowOf(preview).getTitle()));
             assertEquals("2 switches will change.\n\nHide ads turns off\nTurn off Telegram's update checks turns off"
-                    + "\n\n1 item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.",
+                    + "\n\n1 item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.",
                     String.valueOf(shadowOf(preview).getMessage()));
             assertEquals("the preview wrote something", before, store());
             assertEquals("Import", String.valueOf(preview.getButton(AlertDialog.BUTTON_POSITIVE).getText()));
@@ -2056,10 +2056,10 @@ public class SettingsBackupTest {
             assertTrue(summary, summary.contains("Your chats, drafts and kept messages aren't in it."));
         }
         String partial = HushTelegramPreferenceFragment.exportSummary(java.util.EnumSet.noneOf(PatchFamily.class));
-        assertTrue(partial, partial.contains("Left out of the file: Pause HushTelegram"));
-        assertTrue(partial, partial.contains("Check for new HushTelegram releases"));
+        assertTrue(partial, partial.contains("Left out of the file: Pause wbydc patches"));
+        assertTrue(partial, partial.contains("Check for new wbydc patches releases"));
         // The lock and the settings look keep their own state, which a file doesn't carry.
-        assertTrue(partial, partial.contains("Lock HushTelegram settings"));
+        assertTrue(partial, partial.contains("Lock wbydc patches settings"));
         assertTrue(partial, partial.contains("Settings look"));
         assertFalse(partial, partial.contains("Quick setups"));
         for (String missing : new String[]{"UnifiedPush", "Folders by chat type", "translation service"}) {

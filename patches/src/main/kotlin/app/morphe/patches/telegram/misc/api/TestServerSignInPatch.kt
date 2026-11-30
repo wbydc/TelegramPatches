@@ -64,7 +64,7 @@ val testServerSignInPatch = bytecodePatch(
     name = "Test server sign-in",
     description = "Shows Telegram's Test Backend box on the sign-in screen for every new account. Tick it to sign that " +
         "account in on Telegram's test servers, kept apart from your other accounts. Starts off. Turn it on in " +
-        "HushTelegram settings > Chat list.",
+        "wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

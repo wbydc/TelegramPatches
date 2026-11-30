@@ -92,7 +92,7 @@ val outsideTranslatePatch = bytecodePatch(
         "to Google's web translate, or to an AI service with your own key if you set one, one message at a time, and " +
         "nothing is sent before that. With an AI service, a How to translate box lets you say how you want it done. " +
         "Telegram's own translation and its Premium checks stay as they are. Starts off. " +
-        "Turn it on in HushTelegram settings > Conversations.",
+        "Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

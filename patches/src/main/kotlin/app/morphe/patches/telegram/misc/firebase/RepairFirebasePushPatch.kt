@@ -112,7 +112,7 @@ val repairFirebasePushPatch = bytecodePatch(
         " API ID, it turns on Telegram's own Keep-Alive Service and Background Connection instead, unless you've set" +
         " either one yourself. While Keep-Alive Service is on, it runs with a quiet notification so Android doesn't stop" +
         " it in the background. On by default, except for a root mount, which keeps Telegram's own certificate." +
-        " Turn it off in HushTelegram settings > Notifications.",
+        " Turn it off in wbydc patches settings > Notifications.",
     default = true,
 ) {
     category("Fixes")

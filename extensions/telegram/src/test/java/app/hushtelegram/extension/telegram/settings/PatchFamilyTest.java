@@ -1366,7 +1366,7 @@ public class PatchFamilyTest {
             JSONObject patch = patches.getJSONObject(i);
             String name = patch.getString("name");
             if ("Use registered Telegram API credentials".equals(name) || "Use registered Maps API key".equals(name)
-                    || "HushTelegram icon and name".equals(name)) {
+                    || "Custom icon and name".equals(name)) {
                 assertFalse("patch-time choices must be optional", patch.getBoolean("use"));
                 JSONArray options = patch.getJSONArray("options");
                 Set<String> keys = new TreeSet<>();
@@ -1384,7 +1384,7 @@ public class PatchFamilyTest {
                     }
                 }
                 // The checked-in list gains iconStyle when it's regenerated at release.
-                if ("HushTelegram icon and name".equals(name)) keys.remove("iconStyle");
+                if ("Custom icon and name".equals(name)) keys.remove("iconStyle");
                 Set<String> expected = "Use registered Telegram API credentials".equals(name)
                         ? new TreeSet<>(Arrays.asList("apiId", "apiHash"))
                         : Collections.singleton("Use registered Maps API key".equals(name) ? "apiKey" : "appName");
@@ -1396,7 +1396,7 @@ public class PatchFamilyTest {
                 assertTrue(patch.getJSONArray("dependencies").toString().contains("\"AMOLED black\""));
             } else listed.add(patch.getString("name"));
         }
-        assertTrue("the settings entry left the patch list", listed.remove("HushTelegram settings"));
+        assertTrue("the settings entry left the patch list", listed.remove("wbydc patches settings"));
 
         Set<String> families = new TreeSet<>();
         for (PatchFamily family : PatchFamily.values()) families.add(family.patchName);
@@ -1595,9 +1595,9 @@ public class PatchFamilyTest {
                     ? "Updates" : null;
             if (!expected.equals(actual)) wrong.add(family + " is on " + actual + ", not " + expected);
             // Links and Updates are under More settings; the switch pages are on the home page.
-            String path = "HushTelegram settings > " + (page == null ? "More settings > " : "") + expected;
+            String path = "wbydc patches settings > " + (page == null ? "More settings > " : "") + expected;
             String description = descriptions.get(family.patchName);
-            if (description.contains("HushTelegram settings >") && !description.contains(path + ".")
+            if (description.contains("wbydc patches settings >") && !description.contains(path + ".")
                     && !description.contains(path + ",")) {
                 wrong.add(family.patchName + "'s description doesn't send the reader to " + path);
             }

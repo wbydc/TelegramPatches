@@ -1,4 +1,4 @@
-# Italian for HushTelegram: the English key, a tab, the translation. One row per string.
+# Italian for wbydc patches: the English key, a tab, the translation. One row per string.
 # context: Chat-list-only story controls and immutable hook coverage.
 Hide Stories	Nascondi storie
 Removes the story bar above your chats, the rings around profile pictures and the Post Story button. Profile stories and archives stay.	Rimuove la barra delle storie sopra le tue chat, gli anelli attorno alle foto profilo e il pulsante Pubblica storia. Le storie dei profili e gli archivi restano.
@@ -8,14 +8,14 @@ Post Story button	pulsante Pubblica storia
 avatar story rings	anelli delle storie sugli avatar
 avatar story taps	tocchi sulle storie degli avatar
 # After editing, run python scripts/gen-l10n.py from the repository root.
-%1$d item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.	%1$d elemento in quel file non è un'impostazione che questa versione di HushTelegram conosce, quindi verrà omesso.
-%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.	%1$d elementi in quel file non sono impostazioni che questa versione di HushTelegram conosce, quindi verranno omessi.
+%1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.	%1$d elemento in quel file non è un'impostazione che questa versione di wbydc patches conosce, quindi verrà omesso.
+%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	%1$d elementi in quel file non sono impostazioni che questa versione di wbydc patches conosce, quindi verranno omessi.
 %1$d switch will change.	%1$d interruttore cambierà.
 %1$d switches will change.	%1$d interruttori cambieranno.
 %1$s. It was set when you patched, so Pause can't turn it off. To get rid of it, patch again without that patch.	%1$s. È stato impostato quando hai applicato le patch, quindi Pausa non può disattivarlo. Per eliminarlo, applica di nuovo le patch senza quella patch.
 %1$s. They were set when you patched, so Pause can't turn them off. To get rid of one, patch again without the patch named in brackets after it.	%1$s. Sono stati impostati quando hai applicato le patch, quindi Pausa non può disattivarli. Per eliminarne uno, applica di nuovo le patch senza la patch indicata tra parentesi dopo di esso.
 A diagnostic report is already being saved.	Salvataggio del rapporto già in corso.
-A file named %1$s in %2$s paused HushTelegram.	Un file chiamato %1$s in %2$s ha messo in pausa HushTelegram.
+A file named %1$s in %2$s paused wbydc patches.	Un file chiamato %1$s in %2$s ha messo in pausa wbydc patches.
 About	Informazioni
 Android 11 and older don't say which links open here. Tap to open this app's settings, then Open by default.	Android 11 e versioni precedenti non indicano quali link si aprono qui. Tocca per aprire le impostazioni di questa app, quindi Apri per impostazione predefinita.
 Back	Indietro
@@ -32,7 +32,7 @@ Couldn't start that. Try again in a moment.	Impossibile avviare l'operazione. Ri
 # context: Toast when the person saves a filter list, translation service, sticker size or chat list emoji while a settings import is still being written. The dialog stays open with what they typed.
 Wait for the settings import to finish, then save again.	Attendi che l'importazione delle impostazioni finisca, poi salva di nuovo.
 Couldn't start the report export. Try again in a moment.	Impossibile avviare l'esportazione del rapporto. Riprova tra poco.
-Couldn't turn HushTelegram back on. Try again.	Impossibile riattivare HushTelegram. Riprova.
+Couldn't turn wbydc patches back on. Try again.	Impossibile riattivare wbydc patches. Riprova.
 Debug logging	Registrazione di debug
 Diagnostic data cleared. Tap again to put it back.	Dati diagnostici cancellati. Tocca di nuovo per ripristinarli.
 Diagnostic data put back.	Dati diagnostici ripristinati.
@@ -52,33 +52,33 @@ The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.	N
 Saved, but the file doesn't match. Save it again as a new file.	Salvato, ma il file non corrisponde. Salvalo di nuovo come nuovo file.
 Until you resume, every switch except Debug logging acts as if it were off. Your choices stay saved. Edits made when you patched stay in.	Finché non riprendi, ogni interruttore tranne Log di debug si comporta come se fosse spento. Le tue scelte restano salvate. Le modifiche fatte quando hai applicato le patch rimangono attive.
 Full report saved to %1$s	Report completo salvato in %1$s
-The GPL-3.0 license, and credits for the projects HushTelegram is built on	La licenza GPL-3.0 e i crediti per i progetti su cui si basa HushTelegram
-HushTelegram is on	HushTelegram è attivo
-HushTelegram is paused	HushTelegram è in pausa
-HushTelegram settings	Impostazioni di HushTelegram
-HushTelegram settings couldn't open	Impossibile aprire le impostazioni di HushTelegram
+The GPL-3.0 license, and credits for the projects wbydc patches is built on	La licenza GPL-3.0 e i crediti per i progetti su cui si basa wbydc patches
+wbydc patches is on	wbydc patches è attivo
+wbydc patches is paused	wbydc patches è in pausa
+wbydc patches settings	Impostazioni di wbydc patches
+wbydc patches settings couldn't open	Impossibile aprire le impostazioni di wbydc patches
 Import	Importa
 Import settings	Importa impostazioni
 Importing settings	Importazione delle impostazioni
 Licenses	Licenze
 Links	Link
 OK	OK
-Pause HushTelegram	Metti in pausa HushTelegram
+Pause wbydc patches	Metti in pausa wbydc patches
 Reading the settings file	Lettura del file delle impostazioni
 Retry	Riprova
 Save full report	Salva report completo
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
-Check for new HushTelegram releases	Cerca nuove versioni di HushTelegram
-Once a day, when Telegram starts, checks GitHub for a newer HushTelegram and shows it at the top of these settings. Nothing is downloaded.	Una volta al giorno, all'avvio di Telegram, cerca su GitHub un HushTelegram più recente e lo mostra all'inizio di queste impostazioni. Non viene scaricato nulla.
+Check for new wbydc patches releases	Cerca nuove versioni di wbydc patches
+Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	Una volta al giorno, all'avvio di Telegram, cerca su GitHub un wbydc patches più recente e lo mostra all'inizio di queste impostazioni. Non viene scaricato nulla.
 Check now	Controlla ora
 Checks GitHub for the newest release right now, even if the switch above is off.	Controlla subito su GitHub la versione più recente, anche se l'interruttore sopra è spento.
 Checking GitHub now.	Controllo di GitHub in corso.
-HushTelegram %1$s is out. Update it in Morphe Manager.	HushTelegram %1$s è disponibile. Aggiornalo in Morphe Manager.
-You have the newest HushTelegram release.	Hai la versione più recente di HushTelegram.
-The newest HushTelegram release is %1$s.	La versione più recente di HushTelegram è la %1$s.
+wbydc patches %1$s is out. Update it in Morphe Manager.	wbydc patches %1$s è disponibile. Aggiornalo in Morphe Manager.
+You have the newest wbydc patches release.	Hai la versione più recente di wbydc patches.
+The newest wbydc patches release is %1$s.	La versione più recente di wbydc patches è la %1$s.
 Couldn't reach GitHub. Try again later.	Impossibile raggiungere GitHub. Riprova più tardi.
 GitHub is blocking checks from this network for now. Try again later.	GitHub sta bloccando i controlli da questa rete per ora. Riprova più tardi.
-GitHub sent a reply HushTelegram couldn't read. Try again later.	Risposta di GitHub non leggibile. Riprova più tardi.
+GitHub sent a reply wbydc patches couldn't read. Try again later.	Risposta di GitHub non leggibile. Riprova più tardi.
 Saving the settings file	Salvataggio del file delle impostazioni
 Settings couldn't open	Impossibile aprire le impostazioni
 Settings couldn't refresh. Reopen settings and try again.	Impossibile aggiornare le impostazioni. Riapri le impostazioni e riprova.
@@ -91,21 +91,21 @@ Tap to turn it back on.	Tocca per riattivarlo.
 That file is too big for a settings file. Nothing was changed.	File troppo grande per le impostazioni. Non è stato cambiato nulla.
 That file isn't readable text. Nothing was changed.	Quel file non è un testo leggibile. Non è stato cambiato nulla.
 That file lists a setting twice. Nothing was changed.	Quel file elenca un'impostazione due volte. Non è stato cambiato nulla.
-That isn't a HushTelegram settings file. Nothing was changed.	Non è un file di impostazioni di HushTelegram. Non è stato cambiato nulla.
+That isn't a wbydc patches settings file. Nothing was changed.	Non è un file di impostazioni di wbydc patches. Non è stato cambiato nulla.
 A value in that file can't be read. Nothing was changed.	Un valore in quel file non può essere letto. Non è stato cambiato nulla.
 That file is damaged. Download it again. Nothing was changed.	Quel file è danneggiato. Scaricalo di nuovo. Non è stato cambiato nulla.
-Update HushTelegram to read that file. Nothing was changed.	Aggiorna HushTelegram per leggere quel file. Non è stato cambiato nulla.
+Update wbydc patches to read that file. Nothing was changed.	Aggiorna wbydc patches per leggere quel file. Non è stato cambiato nulla.
 The report couldn't be saved yet. Try again in a moment.	Il report non è stato ancora salvato. Riprova tra poco.
 The diagnostic report couldn't be saved. Try again.	Non è stato possibile salvare il report di diagnostica. Riprova.
-The file %1$s couldn't be removed. Delete it from %2$s to turn HushTelegram back on.	Non è stato possibile rimuovere il file %1$s. Eliminalo da %2$s per riattivare HushTelegram.
+The file %1$s couldn't be removed. Delete it from %2$s to turn wbydc patches back on.	Non è stato possibile rimuovere il file %1$s. Eliminalo da %2$s per riattivare wbydc patches.
 Couldn't remove %1$s. Delete it by hand.	Non è stato possibile rimuovere %1$s. Eliminalo manualmente.
 Couldn't save that. It's back to the saved value. Try again.	Non è stato possibile salvarlo. È tornato al valore salvato. Riprova.
 There's no diagnostic data to clear.	Non ci sono dati diagnostici da cancellare.
 There's no diagnostic data to put back.	Non ci sono dati diagnostici da ripristinare.
 This phone has no file picker, so you can't choose a file here.	Questo telefono non ha un selettore di file, non puoi sceglierne uno.
 Version	Versione
-Records what HushTelegram does and shows error messages, to help with a bug report. Leave it off for everyday use.	Registra ciò che fa HushTelegram e mostra i messaggi di errore, per aiutare con una segnalazione di bug. Lascialo disattivato per l'uso quotidiano.
-You paused HushTelegram.	Hai messo in pausa HushTelegram.
+Records what wbydc patches does and shows error messages, to help with a bug report. Leave it off for everyday use.	Registra ciò che fa wbydc patches e mostra i messaggi di errore, per aiutare con una segnalazione di bug. Lascialo disattivato per l'uso quotidiano.
+You paused wbydc patches.	Hai messo in pausa wbydc patches.
 Your switches already match that file, so nothing will change.	I tuoi interruttori corrispondono già a quel file, quindi non cambierà nulla.
 Copy a short report to the clipboard.	Copia un breve report negli appunti.
 Settings imported.	Impostazioni importate.
@@ -140,10 +140,10 @@ Android opens t.me links in this Telegram app only if you select their addresses
 Android verified this app for Telegram's web addresses, so their links open here.	Android ha verificato questa app per gli indirizzi web di Telegram, quindi i loro link si aprono qui.
 App settings didn't open. Try App info, then Open by default.	Impostazioni non aperte. Prova Info app, poi Apri per impostazione predefinita.
 Removes sponsored messages in channels, sponsored accounts in search and ads in videos. They're never loaded, so none count as seen.	Rimuove i messaggi sponsorizzati nei canali, gli account sponsorizzati nella ricerca e gli annunci nei video. Non vengono mai caricati, quindi nessuno risulta visto.
-HushTelegram %1$s on Telegram %2$s	HushTelegram %1$s su Telegram %2$s
-HushTelegram %1$s is made for Telegram %2$s.	HushTelegram %1$s è fatto per Telegram %2$s.
-HushTelegram pauses when Telegram restarts.	HushTelegram si mette in pausa quando Telegram si riavvia.
-HushTelegram turns back on when Telegram restarts.	HushTelegram si riattiva quando Telegram si riavvia.
+wbydc patches %1$s on Telegram %2$s	wbydc patches %1$s su Telegram %2$s
+wbydc patches %1$s is made for Telegram %2$s.	wbydc patches %1$s è fatto per Telegram %2$s.
+wbydc patches pauses when Telegram restarts.	wbydc patches si mette in pausa quando Telegram si riavvia.
+wbydc patches turns back on when Telegram restarts.	wbydc patches si riattiva quando Telegram si riavvia.
 It's made for Telegram %1$s.	È realizzato per Telegram %1$s.
 None of Telegram's web addresses are selected for this app, so their links open elsewhere. Tap to select them in Android's settings.	Nessuno degli indirizzi web di Telegram è selezionato per questa app, quindi i loro link si aprono altrove. Tocca per selezionarli nelle impostazioni di Android.
 Only some of Telegram's web addresses are selected for this app, and links to the rest open elsewhere. Tap to select them in Android's settings.	Solo alcuni degli indirizzi web di Telegram sono selezionati per questa app, e i link agli altri si aprono altrove. Tocca per selezionarli nelle impostazioni di Android.
@@ -162,7 +162,7 @@ Opens a GitHub report with your versions and settings filled in. Add what happen
 Quick setups	Configurazioni rapide
 # context: that row's summary
 Turn on a set of switches in one tap, or put every switch back the way it started.	Attiva una serie di interruttori con un tocco, oppure riporta ogni interruttore allo stato iniziale.
-# context: Row on the Look and feel page that switches how the HushTelegram settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
+# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
 Settings look	Aspetto delle impostazioni
 Cards. Tap for plain rows.	Schede. Tocca per righe semplici.
 Plain rows. Tap for cards.	Righe semplici. Tocca per schede.
@@ -190,7 +190,7 @@ search ads	annunci nelle ricerche
 channel read metrics	metriche di lettura dei canali
 This patched app doesn't change %1$s.	Questa app modificata non modifica %1$s.
 This patched app changes %1$s but not %2$s.	Questa app modificata modifica %1$s ma non %2$s.
-Telegram crashed or froze within a minute of starting three times in a row, so HushTelegram paused itself.	Telegram è crashato o si è bloccato entro un minuto dall'avvio per tre volte di seguito, quindi HushTelegram si è messo in pausa.
+Telegram crashed or froze within a minute of starting three times in a row, so wbydc patches paused itself.	Telegram è crashato o si è bloccato entro un minuto dall'avvio per tre volte di seguito, quindi wbydc patches si è messo in pausa.
 Telegram's web addresses are selected for this app in Android's settings, so their links open here.	Gli indirizzi web di Telegram sono selezionati per questa app nelle impostazioni di Android, quindi i link si aprono qui.
 Usage reports and call diagnostics	Segnalazioni di utilizzo e diagnostica delle chiamate
 Usage reports	Segnalazioni di utilizzo
@@ -199,7 +199,7 @@ Try again, or go back to Telegram.	Riprova oppure torna a Telegram.
 Turn off Telegram's update checks	Disattiva i controlli degli aggiornamenti di Telegram
 Your choices are saved. Tap Resume, then restart Telegram.	Le tue scelte sono salvate. Tocca Riprendi e poi riavvia Telegram.
 Telegram stops offering updates from telegram.org. Those can't install over this patched build, so patch each new version in Morphe Manager instead.	Telegram smette di offrire aggiornamenti da telegram.org. Non possono essere installati sopra questa build modificata, quindi applica le patch a ogni nuova versione in Morphe Manager.
-No HushTelegram release is out yet.	Non è ancora uscita nessuna versione di HushTelegram.
+No wbydc patches release is out yet.	Non è ancora uscita nessuna versione di wbydc patches.
 Hide recommendations	Nascondi suggerimenti
 Hides suggested similar channels and bots, including ones already saved, and stops asking Telegram for new ones.	Nasconde canali e bot simili suggeriti, compresi quelli già salvati, e smette di chiederne di nuovi a Telegram.
 similar channels and bots	canali e bot simili
@@ -289,6 +289,9 @@ Hide online status	Nascondi stato online
 Telegram isn't told that you're online while you use it. Going offline still goes out. Works with Ghost mode on.	Telegram non viene informato che sei online mentre lo usi. Il passaggio a offline viene comunque comunicato. Funziona con la Modalità fantasma attiva.
 # context: Lowercase noun phrase naming the part of Stop usage reports that Ghost mode covers, listed in coverage lines with "channel read metrics" and "dual camera reports".
 read receipts and story views	conferme di lettura e visualizzazioni delle storie
+# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
+Based on HushTelegram	Basato su HushTelegram
+wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches è un fork di HushTelegram di SysAdminDoc.
 Accounts	Account
 Every switch here applies to all the accounts in this Telegram app, not only the one you have open.	Ogni interruttore qui si applica a tutti gli account in questa app Telegram, non solo a quello che hai aperto.
 No previews before sending	Nessuna anteprima prima dell'invio
@@ -494,7 +497,7 @@ Kept messages are removed %1$d days after they were deleted.	I messaggi conserva
 Never	Mai
 # context: a third switch under Keep deleted messages. Turned on, the text a message had before someone else edited it is kept on the phone.
 Keep edit history	Conserva la cronologia modifiche
-# context: that switch's summary. "Message details" is HushTelegram's own message menu item, translated the same as that row.
+# context: that switch's summary. "Message details" is wbydc patches' own message menu item, translated the same as that row.
 Keeps the text a message had before someone else edited it, on this phone only. Message details in the message's menu shows it.	Conserva il testo che aveva un messaggio prima che qualcun altro lo modificasse, solo su questo telefono. La voce Dettagli messaggio nel menu del messaggio lo mostra.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that keeps the text from before an edit.
 earlier text of edited messages	il testo precedente dei messaggi modificati
@@ -851,8 +854,8 @@ Groups	Gruppi
 Channels	Canali
 # context: a chat folder name for chats with bots. At most 12 characters.
 Bots	Bots
-# context: a toast after flipping the Folders by chat type switch while HushTelegram is paused.
-HushTelegram is paused, so your folders stay as they are.	HushTelegram è in pausa, quindi le tue cartelle restano come sono.
+# context: a toast after flipping the Folders by chat type switch while wbydc patches is paused.
+wbydc patches is paused, so your folders stay as they are.	wbydc patches è in pausa, quindi le tue cartelle restano come sono.
 # context: a toast when the folder switch is flipped before signing in.
 Sign in to Telegram first.	Accedi prima a Telegram.
 # context: a toast when the folder switch is flipped before Telegram has loaded the folder list.
@@ -868,9 +871,9 @@ Made some folders. The folder limit left no room for the rest.	Create alcune car
 # context: a short toast (two lines at most) after the folders were made. Private, Groups, Channels and Bots are the folder names, use the same words as their own entries.
 Made Private, Groups, Channels and Bots folders.	Create le cartelle Privati, Gruppi, Canali e Bots.
 # context: a toast after turning the switch off when none of its folders were left to remove.
-There were no folders from HushTelegram to remove.	Non c'erano cartelle di HushTelegram da rimuovere.
+There were no folders from wbydc patches to remove.	Non c'erano cartelle di wbydc patches da rimuovere.
 # context: a short toast (two lines at most) after the switch went off. Folders the person renamed or changed are kept.
-Removed the folders HushTelegram made. Changed ones stay.	Rimosse le cartelle create da HushTelegram. Quelle modificate restano.
+Removed the folders wbydc patches made. Changed ones stay.	Rimosse le cartelle create da wbydc patches. Quelle modificate restano.
 # context: a short toast (two lines at most) when Telegram hasn't answered the new folder requests after two seconds, for example while offline.
 Asking Telegram to make your folders.	Richiesta a Telegram di creare le cartelle.
 # context: a short toast (two lines at most) when Telegram hasn't answered the folder delete requests after two seconds, for example while offline.
@@ -923,7 +926,7 @@ Search only my chats	Cerca solo nelle mie chat
 Search finds your chats, contacts and messages from chats you're in, and nothing public. The Channels, Apps and Posts tabs go away, and a hashtag's public posts don't load.	La ricerca trova le tue chat, i contatti e i messaggi delle chat in cui sei, e niente di pubblico. Le schede Canali, App e Post scompaiono, e i post pubblici di un hashtag non vengono caricati.
 public search lookups	ricerche pubbliche
 # context: Settings lock row on the Pause page, its notes, and what a refused change says (#17). For the first minutes after locking the row reads Unlock now and one tap takes the lock off (#23); %1$d is minutes.
-Lock HushTelegram settings	Blocca le impostazioni di HushTelegram
+Lock wbydc patches settings	Blocca le impostazioni di wbydc patches
 Makes every setting here read-only. A tap within %1$d min unlocks them again. After that, unlocking takes 24 hours.	Rende ogni impostazione qui in sola lettura. Un tocco entro %1$d min la sblocca di nuovo. Dopo, lo sblocco richiede 24 ore.
 Unlock now	Sblocca ora
 Locked just now. Tap within %1$d min to unlock right away. After that, unlocking takes 24 hours.	Bloccate proprio ora. Tocca entro %1$d min per sbloccarle subito. Dopo, lo sblocco richiede 24 ore.
@@ -941,7 +944,7 @@ Settings are locked. Tap Start unlock, then wait 24 hours.	Le impostazioni sono 
 Settings are locked. Tap Unlock now within %1$d min.	Le impostazioni sono bloccate. Tocca Sblocca ora entro %1$d min.
 # context: Export settings row, its first sentence: what a settings file holds. The sentence after it lists what the file leaves out.
 Saves your switches, filter lists, sticker size and chat list emoji to a file, for all the accounts in this Telegram app. Your chats, drafts and kept messages aren't in it.	Salva in un file i tuoi interruttori, le liste dei filtri, la dimensione degli sticker e l'emoji della lista chat, per tutti gli account in questa app di Telegram. Le tue chat, le bozze e i messaggi conservati non sono inclusi.
-# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause HushTelegram, Debug logging, Check for new HushTelegram releases, Lock HushTelegram settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
+# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause wbydc patches, Debug logging, Check for new wbydc patches releases, Lock wbydc patches settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
 Left out of the file: %1$s.	Esclusi dal file: %1$s.
 the translation service, its key and the chats you turned translation on for	il servizio di traduzione, la sua chiave e le chat per cui hai attivato la traduzione
 # context: Sentences added after a description to say which account it works on. "Both" is turning Folders by chat type on and turning it off. The last one closes the About page's Accounts row.
@@ -1042,10 +1045,10 @@ Searching your chats and contacts also finds names written in letters like 𝐁�
 styled names in search	i nomi con lettere decorate nella ricerca
 # context: Switch on the Ads page under Hide popular apps, off by default. A parental control: with it on, joining channels and groups and opening ones you aren't a member of are blocked
 Block new channels and groups	Blocca nuovi canali e gruppi
-# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock HushTelegram settings is the settings lock row on the Pause page: use that row's translation exactly
-Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram settings.	Impedisce di entrare in canali e gruppi dalla ricerca, da un link o da una cartella condivisa, e di aprire quelli in cui non sei. Le chat in cui sei già restano. Per mantenerlo attivo, attiva anche Blocca impostazioni di HushTelegram.
-# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. HushTelegram settings is this app's settings page
-New chats are blocked in HushTelegram settings.	Le nuove chat sono bloccate nelle impostazioni di HushTelegram.
+# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock wbydc patches settings is the settings lock row on the Pause page: use that row's translation exactly
+Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	Impedisce di entrare in canali e gruppi dalla ricerca, da un link o da una cartella condivisa, e di aprire quelli in cui non sei. Le chat in cui sei già restano. Per mantenerlo attivo, attiva anche Blocca impostazioni di wbydc patches.
+# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. wbydc patches settings is this app's settings page
+New chats are blocked in wbydc patches settings.	Le nuove chat sono bloccate nelle impostazioni di wbydc patches.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide popular apps that blocks joining channels and groups
 joining new channels and groups	l'ingresso in nuovi canali e gruppi
 # context: Toast after Save in the report preview when some parts were left out, so it isn't the full report. %1$s is where the file went, like Download/Morphe/name.txt. Match the wording of Full report saved to %1$s
@@ -1060,11 +1063,11 @@ The chat list opens on the folder you pick below instead of All Chats. Each acco
 Folder to open	Cartella da aprire
 # context: Switch on the Chat list page under Open a folder at launch, off by default, and it restarts Telegram. All Chats is Telegram's name for the first folder tab (FilterAllChats): use Telegram's translation
 Hide All Chats	Nascondi Tutte le chat
-# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's menu that slides in from the left
+# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' menu that slides in from the left
 The folder tabs leave out All Chats, so the chat list opens on the folder picked above or your first one. Archived Chats moves to the chat list's menu, and to the side menu when that's on. Tabs can't be dragged into a new order while this is on. Restart Telegram to see the change.	Le schede delle cartelle escludono Tutte le chat, quindi la lista chat si apre nella cartella scelta sopra o nella prima. Le chat archiviate si spostano nel menu della lista chat e, quando è attivo, nel menu laterale. Con questa opzione attiva, le schede non possono essere trascinate in un nuovo ordine. Riavvia Telegram per vedere la modifica.
 # context: Toast when someone starts dragging folder tabs while Hide All Chats is on. Keep it to two short lines
 Turn off Hide All Chats to drag tabs	Disattiva Nascondi Tutte le chat per spostare le schede
-# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's Side menu switch
+# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' Side menu switch
 All Chats is still showing because it holds your only way to Archived Chats. Turn on the side menu to give the archive another way in.	Tutte le chat è ancora visibile perché è il tuo unico modo per arrivare alle chat archiviate. Attiva il menu laterale per dare all'archivio un altro accesso.
 # context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive and the build has no side menu. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. Disable pull to archive is a patch name: use its own row's translation
 All Chats is still showing because it holds your only way to Archived Chats. Patch again with Disable pull to archive to give the archive another way in.	Tutte le chat è ancora visibile perché è il tuo unico modo per arrivare alle chat archiviate. Applica di nuovo le patch con Disattiva trascina per archiviare per dare all'archivio un altro accesso.
@@ -1204,19 +1207,19 @@ Forward as copy	Inoltra come copia
 Open it first to download it	Aprilo prima per scaricarlo
 Downloading it first. It'll send when it's done.	Prima lo scarico. Verrà inviato al termine.
 Couldn't download that. Try again.	Download non riuscito. Riprova.
-# context: Ways in section (#29): four switches for the ways that open the HushTelegram settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
+# context: Ways in section (#29): four switches for the ways that open the wbydc patches settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
 Ways in	Vie d'accesso
 Ways to open these settings	Modi per aprire queste impostazioni
 One way always stays on, so you can always get back here.	Un modo resta sempre attivo, così puoi sempre tornare qui.
 Row in Telegram's Settings	Riga nelle Impostazioni di Telegram
-Adds a HushTelegram row to Telegram's Settings page.	Aggiunge una riga HushTelegram alla pagina Impostazioni di Telegram.
+Adds a wbydc patches row to Telegram's Settings page.	Aggiunge una riga wbydc patches alla pagina Impostazioni di Telegram.
 Long press on the chat list title	Pressione prolungata sul titolo della lista chat
 Hold the Telegram title at the top of your chats.	Tieni premuto il titolo Telegram in cima alla lista chat.
 Row in the side menu	Riga nel menu laterale
-Adds a HushTelegram row to the side menu, which has its own switch.	Aggiunge una riga HushTelegram al menu laterale, che ha un proprio interruttore.
+Adds a wbydc patches row to the side menu, which has its own switch.	Aggiunge una riga wbydc patches al menu laterale, che ha un proprio interruttore.
 Home screen shortcut	Collegamento nella schermata Home
-Adds HushTelegram to the menu you get from holding Telegram's icon.	Aggiunge HushTelegram al menu che appare tenendo premuta l'icona di Telegram.
-Keep one way into HushTelegram settings	Mantieni un accesso alle impostazioni di HushTelegram
+Adds wbydc patches to the menu you get from holding Telegram's icon.	Aggiunge wbydc patches al menu che appare tenendo premuta l'icona di Telegram.
+Keep one way into wbydc patches settings	Mantieni un accesso alle impostazioni di wbydc patches
 # context: a third switch under UnifiedPush notifications on the Notifications page, off by default. Telegram keeps every reaction notification silent; turned on, a reaction's notification plays the sound and vibration chosen for reactions in Telegram's own settings. "Reaction" is Telegram's word for an emoji reaction to a message.
 Sound for reaction notifications	Suono per le notifiche delle reazioni
 # context: that switch's summary. "Notifications and Sounds > Reactions" is the path in Telegram's own Settings, written with Telegram's applied labels for this language (keys NotificationsAndSounds and NotificationReactions on translations.telegram.org; Bulgarian has no applied NotificationReactions, so Telegram shows the English "Reactions" there).
@@ -1449,9 +1452,9 @@ None	Nessuna
 # context: Toast when the folder icon choice couldn't be saved.
 Couldn't save the choice. Try again in a moment.	Impossibile salvare la scelta. Riprova tra poco.
 # context: Summary of the Folder icons row. %1$s is the chosen pack (Regular, Bold, Filled or None).
-%1$s. Icons show beside folder names in HushTelegram's own lists. Telegram's folder tabs stay as they are.	%1$s. Le icone appaiono accanto ai nomi delle cartelle negli elenchi di HushTelegram. Le schede delle cartelle di Telegram restano come sono.
+%1$s. Icons show beside folder names in wbydc patches' own lists. Telegram's folder tabs stay as they are.	%1$s. Le icone appaiono accanto ai nomi delle cartelle negli elenchi di wbydc patches. Le schede delle cartelle di Telegram restano come sono.
 # context: Summary of the Folder icons row in a build that can put icons on the folder tabs. %1$s is the chosen pack (Regular, Bold, Filled or None). Folder icons on tabs is the switch above it
-%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Le icone appaiono accanto ai nomi delle cartelle negli elenchi di HushTelegram e sulle schede delle cartelle quando l'opzione Icone cartelle sulle schede è attiva.
+%1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Le icone appaiono accanto ai nomi delle cartelle negli elenchi di wbydc patches e sulle schede delle cartelle quando l'opzione Icone cartelle sulle schede è attiva.
 # context: Settings row that makes downloads run one at a time. Its list is in the side menu.
 Download manager	Gestore download
 # context: Summary of the Download manager row.
@@ -2140,19 +2143,19 @@ avatar size in the chat list	la dimensione degli avatar nella lista chat
 %1$d chat	%1$d chat
 # context: Count of chats in the import preview, plural form. %1$d is the number
 %1$d chats	%1$d chat
-# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn on Do Not Disturb	Attiva Non disturbare
-# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn off Do Not Disturb	Disattiva Non disturbare
 # context: Toast after Turn on Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is on.	Non disturbare è attivo.
 # context: Toast after Turn off Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is off.	Non disturbare è disattivato.
-# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb in the chat list menu	Non disturbare nel menu della lista chat
 # context: Summary of Do Not Disturb in the chat list menu. The menu is the one that opens from the top of the chat list; a message notification is the one Telegram posts for a new message; calls still ring
 Adds Do Not Disturb to the menu at the top of the chat list. While it's on, no message notification shows or makes a sound, and messages still arrive. Calls ring as usual.	Aggiunge Non disturbare al menu in cima alla lista chat. Quando è attivo, non appare né suona alcuna notifica di messaggio, e i messaggi continuano ad arrivare. Le chiamate squillano come al solito.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb menu item	la voce Non disturbare del menu
 # context: Privacy page switch under Draft link previews. It makes the preview of a link you send come from another site, the way the rules in Link preview rules say
 Fix link previews	Correggi anteprime dei link
@@ -2326,7 +2329,7 @@ Remove font	Rimuovi il font
 Font removed.	Font rimosso.
 # context: Short message when the file picked for Font file can't be read as a font
 That file isn't a font.	Quel file non è un font.
-# context: Short message when the file picked for Font file is over the size HushTelegram copies
+# context: Short message when the file picked for Font file is over the size wbydc patches copies
 That font file is too large.	Quel file del font è troppo grande.
 # context: Short message when copying the picked font file failed
 Couldn't save the font. Try again.	Impossibile salvare il font. Riprova.
@@ -2394,13 +2397,13 @@ the voice changer	il cambio voce
 editing a copy of a photo	la modifica di una copia di una foto
 # context: Item in a photo message's long-press menu. It opens a copy of the photo in Telegram's photo editor, and sending it sends the edited copy to the chat
 Edit a copy	Modifica una copia
-# context: Switch title in HushTelegram settings that adds Edit a copy to a photo message's long-press menu
+# context: Switch title in wbydc patches settings that adds Edit a copy to a photo message's long-press menu
 Add Edit a copy to the message menu	Aggiungi Modifica una copia al menu del messaggio
-# context: Summary under the Edit a copy switch in HushTelegram settings
+# context: Summary under the Edit a copy switch in wbydc patches settings
 Opens a photo from a chat in Telegram's photo editor, where you can draw, add text or blur parts. Sending it sends the edited copy to the chat. The photo in the chat stays as it was.	Apre una foto di una chat nell'editor di foto di Telegram, dove puoi disegnare, aggiungere testo o sfocare parti. Inviandola, invia la copia modificata alla chat. La foto nella chat resta com'era.
-# context: Switch title in HushTelegram settings that adds Send photo to the menu of the link preview above the message box
+# context: Switch title in wbydc patches settings that adds Send photo to the menu of the link preview above the message box
 Add Send photo to the link preview menu	Aggiungi Invia foto al menu dell'anteprima del link
-# context: Summary under the Send photo switch for the link preview menu in HushTelegram settings
+# context: Summary under the Send photo switch for the link preview menu in wbydc patches settings
 When the link preview above the message box has a picture, its menu gets Send photo. The picture goes to the chat with what you typed as its caption, and the preview is removed. Text too long for a caption stays in the box.	Quando l'anteprima del link sopra la casella del messaggio ha un'immagine, il suo menu mostra Invia foto. L'immagine va nella chat con quello che hai scritto come didascalia e l'anteprima viene rimossa. Il testo troppo lungo per una didascalia resta nella casella.
 # context: Row in the menu of the link preview above the message box, beside Telegram's Apply changes and Do not preview. It sends the preview's picture to the chat
 Send photo	Invia foto
@@ -2410,10 +2413,10 @@ Couldn't get the photo. Try again.	Impossibile ottenere la foto. Riprova.
 Couldn't send the photo. Try again.	Impossibile inviare la foto. Riprova.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Send photo in the link preview menu.
 sending a link preview's photo	l'invio della foto di un'anteprima del link
-# context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
+# context: Title of the Duress passcode switch (#79) on wbydc patches' Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
 Duress passcode	Codice di emergenza
-# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
-Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Digitando il codice di emergenza nella schermata di blocco di Telegram si esce dagli account o li elimina, come scelto sotto, e si cancellano i dati conservati da HushTelegram, come messaggi eliminati, cronologia delle modifiche e registrazioni delle chiamate. Richiede un codice di Telegram e all'inizio è disattivato.
+# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that wbydc patches' kept data is cleared, and that the switch starts off
+Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Digitando il codice di emergenza nella schermata di blocco di Telegram si esce dagli account o li elimina, come scelto sotto, e si cancellano i dati conservati da wbydc patches, come messaggi eliminati, cronologia delle modifiche e registrazioni delle chiamate. Richiede un codice di Telegram e all'inizio è disattivato.
 # context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
 Set duress passcode	Imposta codice di emergenza
 # context: Summary of the Set duress passcode row while no duress passcode is saved

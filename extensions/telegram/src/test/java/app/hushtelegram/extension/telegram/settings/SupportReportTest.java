@@ -110,7 +110,7 @@ public class SupportReportTest {
         assertTrue("no API level or profile: " + report, report.contains(
                 "\nandroid: API " + Build.VERSION.SDK_INT + " (" + Build.VERSION.RELEASE + "), user "));
         assertTrue("no ABI: " + report, report.contains("\nabi: app "));
-        assertTrue("no HushTelegram version: " + report, report.contains("\nmorphe: "));
+        assertTrue("no wbydc patches version: " + report, report.contains("\nmorphe: "));
         assertTrue("Debug logging's state is missing: " + report, report.contains("\ndebug_logging: off\n"));
         assertTrue("no patch list: " + report, report.contains("\n[PATCHES]\n"));
         assertTrue(report, report.contains("\nHide ads: on (hushtelegram_hide_ads=on)\n"));

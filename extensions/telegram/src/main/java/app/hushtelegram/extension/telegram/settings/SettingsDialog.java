@@ -197,7 +197,7 @@ public final class SettingsDialog extends DialogFragment {
 
         pageTitle = new TextView(getContext());
         pageTitle.setTag(PAGE_TITLE);
-        pageTitle.setText("HushTelegram");
+        pageTitle.setText("wbydc patches");
         ShimmerTitle.wear(pageTitle);
         pageTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
@@ -392,7 +392,7 @@ public final class SettingsDialog extends DialogFragment {
     }
 
     private void showHeading(CharSequence title, boolean home, String query) {
-        pageTitle.setText(home ? query.isEmpty() ? "HushTelegram" : L10n.t("Search settings") : title);
+        pageTitle.setText(home ? query.isEmpty() ? "wbydc patches" : L10n.t("Search settings") : title);
     }
 
     /** How many settings the search shows, or -1 when there is no search. */

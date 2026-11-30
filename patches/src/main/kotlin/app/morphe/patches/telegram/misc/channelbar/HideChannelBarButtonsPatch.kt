@@ -58,7 +58,7 @@ private val MOVES = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16)
 val hideChannelBarButtonsPatch = bytecodePatch(
     name = PATCH,
     description = "Removes the Search, Direct messages and Info buttons from the bar at the bottom of a channel. Mute " +
-        "and Join stay. Starts off. Turn it on in HushTelegram settings > Look and feel.",
+        "and Join stay. Starts off. Turn it on in wbydc patches settings > Look and feel.",
     default = true,
 ) {
     category("Interface")

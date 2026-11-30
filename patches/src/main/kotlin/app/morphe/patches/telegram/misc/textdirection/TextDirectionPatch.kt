@@ -59,7 +59,7 @@ internal val TEXT_DIRECTION_ITEMS = listOf(0x48545409, 0x4854540A, 0x4854540B)
 val textDirectionPatch = bytecodePatch(
     name = "Text direction",
     description = "Adds Right to left, Left to right and Control character to the text menu of the message box, so you can set " +
-        "which way a line reads or add an invisible Unicode mark. Starts off. Turn it on in HushTelegram settings > Conversations.",
+        "which way a line reads or add an invisible Unicode mark. Starts off. Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Writing")

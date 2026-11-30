@@ -87,7 +87,7 @@ val freeProxiesPatch = bytecodePatch(
         "and Proxy order puts Telegram's proxy list in an order of your own, with pinned proxies on top. " +
         "V2Ray-style servers routes Telegram through your own VMess, VLESS, Trojan and Shadowsocks servers by way " +
         "of a proxy that runs inside Telegram. Finding proxies and V2Ray-style servers start off. Turn them on in " +
-        "HushTelegram settings > Chat list.",
+        "wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

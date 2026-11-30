@@ -1,4 +1,4 @@
-# Indonesian for HushTelegram: the English key, a tab, the translation. One row per string.
+# Indonesian for wbydc patches: the English key, a tab, the translation. One row per string.
 # context: Chat-list-only story controls and immutable hook coverage.
 Hide Stories	Sembunyikan Cerita
 Removes the story bar above your chats, the rings around profile pictures and the Post Story button. Profile stories and archives stay.	Menghapus bilah cerita di atas obrolan Anda, lingkaran di sekitar foto profil, dan tombol untuk memposting cerita. Cerita di profil dan arsip tetap ada.
@@ -8,14 +8,14 @@ Post Story button	tombol Kirim Cerita
 avatar story rings	lingkaran cerita pada avatar
 avatar story taps	ketukan cerita pada avatar
 # After editing, run python scripts/gen-l10n.py from the repository root.
-%1$d item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.	%1$d item dalam file itu bukan pengaturan yang dikenali versi HushTelegram ini, jadi tidak akan disertakan.
-%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.	%1$d item dalam file itu bukan pengaturan yang dikenali versi HushTelegram ini, jadi tidak akan disertakan.
+%1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.	%1$d item dalam file itu bukan pengaturan yang dikenali versi wbydc patches ini, jadi tidak akan disertakan.
+%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	%1$d item dalam file itu bukan pengaturan yang dikenali versi wbydc patches ini, jadi tidak akan disertakan.
 %1$d switch will change.	%1$d sakelar akan berubah.
 %1$d switches will change.	%1$d sakelar akan berubah.
 %1$s. It was set when you patched, so Pause can't turn it off. To get rid of it, patch again without that patch.	%1$s. Ini diatur saat Anda menambal, jadi Jeda tidak bisa mematikannya. Untuk menghilangkannya, tambal ulang tanpa tambalan itu.
 %1$s. They were set when you patched, so Pause can't turn them off. To get rid of one, patch again without the patch named in brackets after it.	%1$s. Ini diatur saat Anda menambal, jadi Jeda tidak bisa mematikannya. Untuk menghilangkan salah satunya, tambal ulang tanpa tambalan yang disebut dalam tanda kurung setelahnya.
 A diagnostic report is already being saved.	Sudah ada laporan diagnostik yang sedang disimpan.
-A file named %1$s in %2$s paused HushTelegram.	File bernama %1$s di %2$s menjeda HushTelegram.
+A file named %1$s in %2$s paused wbydc patches.	File bernama %1$s di %2$s menjeda wbydc patches.
 About	Tentang
 Android 11 and older don't say which links open here. Tap to open this app's settings, then Open by default.	Android 11 dan versi sebelumnya tidak memberi tahu tautan mana yang terbuka di sini. Ketuk untuk membuka pengaturan aplikasi ini, lalu Buka secara default.
 Back	Kembali
@@ -32,7 +32,7 @@ Couldn't start that. Try again in a moment.	Tidak dapat dimulai. Coba lagi dalam
 # context: Toast when the person saves a filter list, translation service, sticker size or chat list emoji while a settings import is still being written. The dialog stays open with what they typed.
 Wait for the settings import to finish, then save again.	Tunggu sampai impor pengaturan selesai, lalu simpan lagi.
 Couldn't start the report export. Try again in a moment.	Ekspor laporan tidak dapat dimulai. Coba lagi dalam beberapa saat.
-Couldn't turn HushTelegram back on. Try again.	HushTelegram tidak dapat diaktifkan lagi. Coba lagi.
+Couldn't turn wbydc patches back on. Try again.	wbydc patches tidak dapat diaktifkan lagi. Coba lagi.
 Debug logging	Pencatatan debug
 Diagnostic data cleared. Tap again to put it back.	Data diagnostik dihapus. Ketuk lagi untuk mengembalikannya.
 Diagnostic data put back.	Data diagnostik dikembalikan.
@@ -52,33 +52,33 @@ The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.	F
 Saved, but the file doesn't match. Save it again as a new file.	Tersimpan, tetapi isi file tidak cocok. Simpan lagi sebagai file baru.
 Until you resume, every switch except Debug logging acts as if it were off. Your choices stay saved. Edits made when you patched stay in.	Sampai Anda melanjutkan, semua sakelar kecuali Pencatatan debug dianggap mati. Pilihan Anda tetap tersimpan. Perubahan yang dibuat saat menambal tetap berlaku.
 Full report saved to %1$s	Laporan lengkap disimpan ke %1$s
-The GPL-3.0 license, and credits for the projects HushTelegram is built on	Lisensi GPL-3.0 dan kredit untuk proyek-proyek yang menjadi dasar HushTelegram
-HushTelegram is on	HushTelegram aktif
-HushTelegram is paused	HushTelegram dijeda
-HushTelegram settings	Pengaturan HushTelegram
-HushTelegram settings couldn't open	Pengaturan HushTelegram tidak dapat dibuka
+The GPL-3.0 license, and credits for the projects wbydc patches is built on	Lisensi GPL-3.0 dan kredit untuk proyek-proyek yang menjadi dasar wbydc patches
+wbydc patches is on	wbydc patches aktif
+wbydc patches is paused	wbydc patches dijeda
+wbydc patches settings	Pengaturan wbydc patches
+wbydc patches settings couldn't open	Pengaturan wbydc patches tidak dapat dibuka
 Import	Impor
 Import settings	Impor pengaturan
 Importing settings	Mengimpor pengaturan
 Licenses	Lisensi
 Links	Tautan
 OK	Oke
-Pause HushTelegram	Jeda HushTelegram
+Pause wbydc patches	Jeda wbydc patches
 Reading the settings file	Membaca file pengaturan
 Retry	Coba lagi
 Save full report	Simpan laporan lengkap
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
-Check for new HushTelegram releases	Periksa rilis HushTelegram baru
-Once a day, when Telegram starts, checks GitHub for a newer HushTelegram and shows it at the top of these settings. Nothing is downloaded.	Sekali sehari, saat Telegram dimulai, memeriksa GitHub untuk HushTelegram yang lebih baru dan menampilkannya di bagian atas pengaturan ini. Tidak ada yang diunduh.
+Check for new wbydc patches releases	Periksa rilis wbydc patches baru
+Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	Sekali sehari, saat Telegram dimulai, memeriksa GitHub untuk wbydc patches yang lebih baru dan menampilkannya di bagian atas pengaturan ini. Tidak ada yang diunduh.
 Check now	Periksa sekarang
 Checks GitHub for the newest release right now, even if the switch above is off.	Memeriksa GitHub sekarang untuk rilis terbaru, meski sakelar di atas mati.
 Checking GitHub now.	Sedang memeriksa GitHub.
-HushTelegram %1$s is out. Update it in Morphe Manager.	HushTelegram %1$s sudah dirilis. Perbarui di Morphe Manager.
-You have the newest HushTelegram release.	Anda sudah memakai rilis HushTelegram terbaru.
-The newest HushTelegram release is %1$s.	Rilis HushTelegram terbaru adalah %1$s.
+wbydc patches %1$s is out. Update it in Morphe Manager.	wbydc patches %1$s sudah dirilis. Perbarui di Morphe Manager.
+You have the newest wbydc patches release.	Anda sudah memakai rilis wbydc patches terbaru.
+The newest wbydc patches release is %1$s.	Rilis wbydc patches terbaru adalah %1$s.
 Couldn't reach GitHub. Try again later.	GitHub tidak dapat dihubungi. Coba lagi nanti.
 GitHub is blocking checks from this network for now. Try again later.	GitHub sedang memblokir pemeriksaan dari jaringan ini untuk sementara. Coba lagi nanti.
-GitHub sent a reply HushTelegram couldn't read. Try again later.	GitHub mengirim balasan yang tidak bisa dibaca HushTelegram. Coba lagi nanti.
+GitHub sent a reply wbydc patches couldn't read. Try again later.	GitHub mengirim balasan yang tidak bisa dibaca wbydc patches. Coba lagi nanti.
 Saving the settings file	Menyimpan file pengaturan
 Settings couldn't open	Pengaturan tidak dapat dibuka
 Settings couldn't refresh. Reopen settings and try again.	Pengaturan tidak dapat disegarkan. Buka lagi pengaturan dan coba lagi.
@@ -87,25 +87,25 @@ Settings imported. %1$d switch changed.	Pengaturan diimpor. %1$d sakelar berubah
 Settings imported. %1$d switches changed.	Pengaturan diimpor. %1$d sakelar berubah.
 Source code and issues	Kode sumber dan laporan masalah
 Stays in while paused	Tetap aktif saat dijeda
-Tap to turn it back on.	Ketuk untuk mengaktifkan HushTelegram lagi.
+Tap to turn it back on.	Ketuk untuk mengaktifkan wbydc patches lagi.
 That file is too big for a settings file. Nothing was changed.	File itu terlalu besar untuk file pengaturan. Tidak ada yang diubah.
 That file isn't readable text. Nothing was changed.	File itu bukan teks yang bisa dibaca. Tidak ada yang diubah.
 That file lists a setting twice. Nothing was changed.	File itu memuat satu pengaturan dua kali. Tidak ada yang diubah.
-That isn't a HushTelegram settings file. Nothing was changed.	Itu bukan file pengaturan HushTelegram. Tidak ada yang diubah.
+That isn't a wbydc patches settings file. Nothing was changed.	Itu bukan file pengaturan wbydc patches. Tidak ada yang diubah.
 A value in that file can't be read. Nothing was changed.	Ada nilai di file itu yang tidak bisa dibaca. Tidak ada yang diubah.
 That file is damaged. Download it again. Nothing was changed.	File itu rusak. Unduh lagi. Tidak ada yang diubah.
-Update HushTelegram to read that file. Nothing was changed.	Perbarui HushTelegram untuk membaca file itu. Tidak ada yang diubah.
+Update wbydc patches to read that file. Nothing was changed.	Perbarui wbydc patches untuk membaca file itu. Tidak ada yang diubah.
 The report couldn't be saved yet. Try again in a moment.	Laporan belum bisa disimpan. Coba lagi sebentar lagi.
 The diagnostic report couldn't be saved. Try again.	Laporan diagnostik tidak dapat disimpan. Coba lagi.
-The file %1$s couldn't be removed. Delete it from %2$s to turn HushTelegram back on.	File %1$s tidak dapat dihapus. Hapus file itu dari %2$s untuk mengaktifkan HushTelegram lagi.
+The file %1$s couldn't be removed. Delete it from %2$s to turn wbydc patches back on.	File %1$s tidak dapat dihapus. Hapus file itu dari %2$s untuk mengaktifkan wbydc patches lagi.
 Couldn't remove %1$s. Delete it by hand.	%1$s tidak bisa dihapus. Hapus secara manual.
 Couldn't save that. It's back to the saved value. Try again.	Tidak bisa disimpan. Nilai tersimpan dipulihkan. Coba lagi.
 There's no diagnostic data to clear.	Tidak ada data diagnostik yang dapat dihapus.
 There's no diagnostic data to put back.	Tidak ada data diagnostik yang dapat dikembalikan.
 This phone has no file picker, so you can't choose a file here.	Ponsel ini tidak punya pemilih file, jadi kamu tidak bisa memilih file.
 Version	Versi
-Records what HushTelegram does and shows error messages, to help with a bug report. Leave it off for everyday use.	Mencatat apa yang dilakukan HushTelegram dan menampilkan pesan kesalahan, untuk membantu laporan bug. Biarkan mati untuk pemakaian sehari-hari.
-You paused HushTelegram.	Anda menjeda HushTelegram.
+Records what wbydc patches does and shows error messages, to help with a bug report. Leave it off for everyday use.	Mencatat apa yang dilakukan wbydc patches dan menampilkan pesan kesalahan, untuk membantu laporan bug. Biarkan mati untuk pemakaian sehari-hari.
+You paused wbydc patches.	Anda menjeda wbydc patches.
 Your switches already match that file, so nothing will change.	Sakelar Anda sudah sesuai dengan file itu, jadi tidak ada yang akan berubah.
 Copy a short report to the clipboard.	Salin laporan singkat ke papan klip.
 Settings imported.	Pengaturan diimpor.
@@ -140,10 +140,10 @@ Android opens t.me links in this Telegram app only if you select their addresses
 Android verified this app for Telegram's web addresses, so their links open here.	Android telah memverifikasi aplikasi ini untuk alamat web Telegram, jadi tautannya terbuka di sini.
 App settings didn't open. Try App info, then Open by default.	Pengaturan aplikasi tidak terbuka. Coba Info aplikasi, lalu Buka secara default.
 Removes sponsored messages in channels, sponsored accounts in search and ads in videos. They're never loaded, so none count as seen.	Menghapus pesan bersponsor di kanal, akun bersponsor di pencarian, dan iklan di video. Semuanya tidak pernah dimuat, jadi tidak ada yang dihitung sebagai dilihat.
-HushTelegram %1$s on Telegram %2$s	HushTelegram %1$s di Telegram %2$s
-HushTelegram %1$s is made for Telegram %2$s.	HushTelegram %1$s dibuat untuk Telegram %2$s.
-HushTelegram pauses when Telegram restarts.	HushTelegram dijeda saat Telegram dimulai ulang.
-HushTelegram turns back on when Telegram restarts.	HushTelegram aktif lagi saat Telegram dimulai ulang.
+wbydc patches %1$s on Telegram %2$s	wbydc patches %1$s di Telegram %2$s
+wbydc patches %1$s is made for Telegram %2$s.	wbydc patches %1$s dibuat untuk Telegram %2$s.
+wbydc patches pauses when Telegram restarts.	wbydc patches dijeda saat Telegram dimulai ulang.
+wbydc patches turns back on when Telegram restarts.	wbydc patches aktif lagi saat Telegram dimulai ulang.
 It's made for Telegram %1$s.	Rilis ini dibuat untuk Telegram %1$s.
 None of Telegram's web addresses are selected for this app, so their links open elsewhere. Tap to select them in Android's settings.	Tidak ada alamat web Telegram yang dipilih untuk aplikasi ini, jadi tautannya terbuka di tempat lain. Ketuk untuk memilihnya di pengaturan Android.
 Only some of Telegram's web addresses are selected for this app, and links to the rest open elsewhere. Tap to select them in Android's settings.	Hanya sebagian alamat web Telegram yang dipilih untuk aplikasi ini, dan tautan ke alamat lainnya terbuka di tempat lain. Ketuk untuk memilihnya di pengaturan Android.
@@ -162,7 +162,7 @@ Opens a GitHub report with your versions and settings filled in. Add what happen
 Quick setups	Penyiapan cepat
 # context: that row's summary
 Turn on a set of switches in one tap, or put every switch back the way it started.	Nyalakan sekumpulan sakelar dengan sekali ketuk, atau kembalikan semua sakelar seperti semula.
-# context: Row on the Look and feel page that switches how the HushTelegram settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
+# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
 Settings look	Tampilan pengaturan
 Cards. Tap for plain rows.	Kartu. Ketuk untuk baris polos.
 Plain rows. Tap for cards.	Baris polos. Ketuk untuk kartu.
@@ -190,7 +190,7 @@ search ads	iklan pencarian
 channel read metrics	metrik pembacaan saluran
 This patched app doesn't change %1$s.	Aplikasi yang ditambal ini tidak mengubah %1$s.
 This patched app changes %1$s but not %2$s.	Aplikasi yang ditambal ini mengubah %1$s, tetapi tidak %2$s.
-Telegram crashed or froze within a minute of starting three times in a row, so HushTelegram paused itself.	Telegram berhenti mendadak atau macet dalam satu menit setelah dibuka, tiga kali berturut-turut, jadi HushTelegram menjeda dirinya sendiri.
+Telegram crashed or froze within a minute of starting three times in a row, so wbydc patches paused itself.	Telegram berhenti mendadak atau macet dalam satu menit setelah dibuka, tiga kali berturut-turut, jadi wbydc patches menjeda dirinya sendiri.
 Telegram's web addresses are selected for this app in Android's settings, so their links open here.	Alamat web Telegram dipilih untuk aplikasi ini di pengaturan Android, jadi tautannya terbuka di sini.
 Usage reports and call diagnostics	Laporan penggunaan dan diagnostik panggilan
 Usage reports	Laporan penggunaan
@@ -199,7 +199,7 @@ Try again, or go back to Telegram.	Coba lagi, atau kembali ke Telegram.
 Turn off Telegram's update checks	Matikan pemeriksaan pembaruan Telegram
 Your choices are saved. Tap Resume, then restart Telegram.	Pilihan Anda tersimpan. Ketuk Lanjutkan, lalu mulai ulang Telegram.
 Telegram stops offering updates from telegram.org. Those can't install over this patched build, so patch each new version in Morphe Manager instead.	Telegram berhenti menawarkan pembaruan dari telegram.org. Pembaruan itu tidak bisa dipasang di atas build yang sudah di-patch ini, jadi patch setiap versi baru di Morphe Manager.
-No HushTelegram release is out yet.	Belum ada rilis HushTelegram.
+No wbydc patches release is out yet.	Belum ada rilis wbydc patches.
 Hide recommendations	Sembunyikan rekomendasi
 Hides suggested similar channels and bots, including ones already saved, and stops asking Telegram for new ones.	Menyembunyikan saran kanal dan bot serupa, termasuk yang sudah tersimpan, dan berhenti meminta saran baru dari Telegram.
 similar channels and bots	saluran dan bot serupa
@@ -289,6 +289,9 @@ Hide online status	Sembunyikan status online
 Telegram isn't told that you're online while you use it. Going offline still goes out. Works with Ghost mode on.	Telegram tidak diberi tahu bahwa Anda online saat Anda memakainya. Beralih ke offline tetap dikirim. Berfungsi saat Mode hantu aktif.
 # context: Lowercase noun phrase naming the part of Stop usage reports that Ghost mode covers, listed in coverage lines with "channel read metrics" and "dual camera reports".
 read receipts and story views	laporan dibaca dan tayangan cerita
+# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
+Based on HushTelegram	Berdasarkan HushTelegram
+wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches adalah fork dari HushTelegram buatan SysAdminDoc.
 Accounts	Akun
 Every switch here applies to all the accounts in this Telegram app, not only the one you have open.	Setiap sakelar di sini berlaku untuk semua akun di aplikasi Telegram ini, bukan hanya akun yang sedang Anda buka.
 No previews before sending	Tanpa pratinjau sebelum mengirim
@@ -494,7 +497,7 @@ Kept messages are removed %1$d days after they were deleted.	Pesan yang disimpan
 Never	Tidak pernah
 # context: a third switch under Keep deleted messages. Turned on, the text a message had before someone else edited it is kept on the phone.
 Keep edit history	Simpan riwayat edit
-# context: that switch's summary. "Message details" is HushTelegram's own message menu item, translated the same as that row.
+# context: that switch's summary. "Message details" is wbydc patches' own message menu item, translated the same as that row.
 Keeps the text a message had before someone else edited it, on this phone only. Message details in the message's menu shows it.	Menyimpan teks pesan sebelum orang lain mengeditnya, hanya di ponsel ini. Detail pesan di menu pesan menampilkannya.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Keep deleted messages that keeps the text from before an edit.
 earlier text of edited messages	teks lama dari pesan yang diedit
@@ -851,8 +854,8 @@ Groups	Grup
 Channels	Kanal
 # context: a chat folder name for chats with bots. At most 12 characters.
 Bots	Bot
-# context: a toast after flipping the Folders by chat type switch while HushTelegram is paused.
-HushTelegram is paused, so your folders stay as they are.	HushTelegram sedang dijeda, jadi foldermu tetap seperti semula.
+# context: a toast after flipping the Folders by chat type switch while wbydc patches is paused.
+wbydc patches is paused, so your folders stay as they are.	wbydc patches sedang dijeda, jadi foldermu tetap seperti semula.
 # context: a toast when the folder switch is flipped before signing in.
 Sign in to Telegram first.	Masuk ke Telegram terlebih dahulu.
 # context: a toast when the folder switch is flipped before Telegram has loaded the folder list.
@@ -868,9 +871,9 @@ Made some folders. The folder limit left no room for the rest.	Sebagian folder d
 # context: a short toast (two lines at most) after the folders were made. Private, Groups, Channels and Bots are the folder names, use the same words as their own entries.
 Made Private, Groups, Channels and Bots folders.	Folder Pribadi, Grup, Kanal, dan Bot dibuat.
 # context: a toast after turning the switch off when none of its folders were left to remove.
-There were no folders from HushTelegram to remove.	Tidak ada folder dari HushTelegram yang perlu dihapus.
+There were no folders from wbydc patches to remove.	Tidak ada folder dari wbydc patches yang perlu dihapus.
 # context: a short toast (two lines at most) after the switch went off. Folders the person renamed or changed are kept.
-Removed the folders HushTelegram made. Changed ones stay.	Folder buatan HushTelegram dihapus. Yang diubah tetap ada.
+Removed the folders wbydc patches made. Changed ones stay.	Folder buatan wbydc patches dihapus. Yang diubah tetap ada.
 # context: a short toast (two lines at most) when Telegram hasn't answered the new folder requests after two seconds, for example while offline.
 Asking Telegram to make your folders.	Meminta Telegram membuat foldermu.
 # context: a short toast (two lines at most) when Telegram hasn't answered the folder delete requests after two seconds, for example while offline.
@@ -923,7 +926,7 @@ Search only my chats	Cari hanya di obrolan saya
 Search finds your chats, contacts and messages from chats you're in, and nothing public. The Channels, Apps and Posts tabs go away, and a hashtag's public posts don't load.	Pencarian menemukan obrolan, kontak, dan pesan Anda dari obrolan yang Anda ikuti, tanpa hasil publik. Tab Saluran, Aplikasi, dan Postingan hilang, dan postingan publik sebuah tagar tidak dimuat.
 public search lookups	pencarian publik
 # context: Settings lock row on the Pause page, its notes, and what a refused change says (#17). For the first minutes after locking the row reads Unlock now and one tap takes the lock off (#23); %1$d is minutes.
-Lock HushTelegram settings	Kunci pengaturan HushTelegram
+Lock wbydc patches settings	Kunci pengaturan wbydc patches
 Makes every setting here read-only. A tap within %1$d min unlocks them again. After that, unlocking takes 24 hours.	Membuat setiap pengaturan di sini hanya-baca. Ketukan dalam %1$d mnt membukanya lagi. Setelah itu, membuka kunci memakan waktu 24 jam.
 Unlock now	Buka kunci sekarang
 Locked just now. Tap within %1$d min to unlock right away. After that, unlocking takes 24 hours.	Baru saja dikunci. Ketuk dalam %1$d mnt untuk langsung membuka kunci. Setelah itu, membuka kunci memakan waktu 24 jam.
@@ -941,7 +944,7 @@ Settings are locked. Tap Start unlock, then wait 24 hours.	Pengaturan terkunci. 
 Settings are locked. Tap Unlock now within %1$d min.	Pengaturan terkunci. Ketuk Buka kunci sekarang dalam %1$d mnt.
 # context: Export settings row, its first sentence: what a settings file holds. The sentence after it lists what the file leaves out.
 Saves your switches, filter lists, sticker size and chat list emoji to a file, for all the accounts in this Telegram app. Your chats, drafts and kept messages aren't in it.	Menyimpan sakelar, daftar filter, ukuran stiker, dan emoji daftar obrolan Anda ke berkas, untuk semua akun di aplikasi Telegram ini. Obrolan, draf, dan pesan terhapus yang disimpan tidak ikut di dalamnya.
-# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause HushTelegram, Debug logging, Check for new HushTelegram releases, Lock HushTelegram settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
+# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause wbydc patches, Debug logging, Check for new wbydc patches releases, Lock wbydc patches settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
 Left out of the file: %1$s.	Tidak disertakan dalam berkas: %1$s.
 the translation service, its key and the chats you turned translation on for	layanan terjemahan, kuncinya, dan obrolan yang terjemahannya Anda aktifkan
 # context: Sentences added after a description to say which account it works on. "Both" is turning Folders by chat type on and turning it off. The last one closes the About page's Accounts row.
@@ -1042,10 +1045,10 @@ Searching your chats and contacts also finds names written in letters like ðð
 styled names in search	nama berhuruf bergaya dalam pencarian
 # context: Switch on the Ads page under Hide popular apps, off by default. A parental control: with it on, joining channels and groups and opening ones you aren't a member of are blocked
 Block new channels and groups	Blokir kanal dan grup baru
-# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock HushTelegram settings is the settings lock row on the Pause page: use that row's translation exactly
-Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram settings.	Mencegah bergabung ke kanal dan grup dari pencarian, tautan, atau folder bersama, serta membuka kanal dan grup yang belum Anda ikuti. Obrolan yang sudah Anda ikuti tetap ada. Agar tetap aktif, aktifkan juga Kunci pengaturan HushTelegram.
-# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. HushTelegram settings is this app's settings page
-New chats are blocked in HushTelegram settings.	Obrolan baru diblokir di pengaturan HushTelegram.
+# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock wbydc patches settings is the settings lock row on the Pause page: use that row's translation exactly
+Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	Mencegah bergabung ke kanal dan grup dari pencarian, tautan, atau folder bersama, serta membuka kanal dan grup yang belum Anda ikuti. Obrolan yang sudah Anda ikuti tetap ada. Agar tetap aktif, aktifkan juga Kunci pengaturan wbydc patches.
+# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. wbydc patches settings is this app's settings page
+New chats are blocked in wbydc patches settings.	Obrolan baru diblokir di pengaturan wbydc patches.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide popular apps that blocks joining channels and groups
 joining new channels and groups	bergabung ke kanal dan grup baru
 # context: Toast after Save in the report preview when some parts were left out, so it isn't the full report. %1$s is where the file went, like Download/Morphe/name.txt. Match the wording of Full report saved to %1$s
@@ -1060,11 +1063,11 @@ The chat list opens on the folder you pick below instead of All Chats. Each acco
 Folder to open	Folder yang dibuka
 # context: Switch on the Chat list page under Open a folder at launch, off by default, and it restarts Telegram. All Chats is Telegram's name for the first folder tab (FilterAllChats): use Telegram's translation
 Hide All Chats	Sembunyikan Semua Obrolan
-# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's menu that slides in from the left
+# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' menu that slides in from the left
 The folder tabs leave out All Chats, so the chat list opens on the folder picked above or your first one. Archived Chats moves to the chat list's menu, and to the side menu when that's on. Tabs can't be dragged into a new order while this is on. Restart Telegram to see the change.	Tab folder tidak lagi menampilkan Semua Obrolan, jadi daftar obrolan terbuka di folder yang dipilih di atas atau folder pertama Anda. Obrolan yang diarsipkan pindah ke menu daftar obrolan, dan ke menu samping jika aktif. Selama ini aktif, tab tidak bisa diseret ke urutan baru. Mulai ulang Telegram untuk melihat perubahannya.
 # context: Toast when someone starts dragging folder tabs while Hide All Chats is on. Keep it to two short lines
 Turn off Hide All Chats to drag tabs	Matikan Sembunyikan Semua Obrolan untuk menggeser tab
-# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's Side menu switch
+# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' Side menu switch
 All Chats is still showing because it holds your only way to Archived Chats. Turn on the side menu to give the archive another way in.	Semua Obrolan masih tampil karena hanya lewat situ Anda bisa membuka Obrolan yang diarsipkan. Aktifkan menu samping agar arsip punya jalan masuk lain.
 # context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive and the build has no side menu. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. Disable pull to archive is a patch name: use its own row's translation
 All Chats is still showing because it holds your only way to Archived Chats. Patch again with Disable pull to archive to give the archive another way in.	Semua Obrolan masih tampil karena hanya lewat situ Anda bisa membuka Obrolan yang diarsipkan. Tambal ulang dengan Nonaktifkan tarik ke arsip agar arsip punya jalan masuk lain.
@@ -1204,19 +1207,19 @@ Forward as copy	Teruskan sebagai salinan
 Open it first to download it	Buka dulu untuk mengunduhnya
 Downloading it first. It'll send when it's done.	Sedang diunduh dulu. Akan dikirim setelah selesai.
 Couldn't download that. Try again.	Tidak bisa diunduh. Coba lagi.
-# context: Ways in section (#29): four switches for the ways that open the HushTelegram settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
+# context: Ways in section (#29): four switches for the ways that open the wbydc patches settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
 Ways in	Cara masuk
 Ways to open these settings	Cara membuka pengaturan ini
 One way always stays on, so you can always get back here.	Satu cara selalu tetap aktif, jadi Anda selalu bisa kembali ke sini.
 Row in Telegram's Settings	Baris di Pengaturan Telegram
-Adds a HushTelegram row to Telegram's Settings page.	Menambahkan baris HushTelegram ke halaman Pengaturan Telegram.
+Adds a wbydc patches row to Telegram's Settings page.	Menambahkan baris wbydc patches ke halaman Pengaturan Telegram.
 Long press on the chat list title	Tekan lama judul daftar chat
 Hold the Telegram title at the top of your chats.	Tahan judul Telegram di bagian atas chat Anda.
 Row in the side menu	Baris di menu samping
-Adds a HushTelegram row to the side menu, which has its own switch.	Menambahkan baris HushTelegram ke menu samping, yang punya sakelar sendiri.
+Adds a wbydc patches row to the side menu, which has its own switch.	Menambahkan baris wbydc patches ke menu samping, yang punya sakelar sendiri.
 Home screen shortcut	Pintasan layar utama
-Adds HushTelegram to the menu you get from holding Telegram's icon.	Menambahkan HushTelegram ke menu yang muncul saat ikon Telegram ditahan.
-Keep one way into HushTelegram settings	Sisakan satu cara ke pengaturan HushTelegram
+Adds wbydc patches to the menu you get from holding Telegram's icon.	Menambahkan wbydc patches ke menu yang muncul saat ikon Telegram ditahan.
+Keep one way into wbydc patches settings	Sisakan satu cara ke pengaturan wbydc patches
 # context: a third switch under UnifiedPush notifications on the Notifications page, off by default. Telegram keeps every reaction notification silent; turned on, a reaction's notification plays the sound and vibration chosen for reactions in Telegram's own settings. "Reaction" is Telegram's word for an emoji reaction to a message.
 Sound for reaction notifications	Suara notifikasi reaksi
 # context: that switch's summary. "Notifications and Sounds > Reactions" is the path in Telegram's own Settings, written with Telegram's applied labels for this language (keys NotificationsAndSounds and NotificationReactions on translations.telegram.org; Bulgarian has no applied NotificationReactions, so Telegram shows the English "Reactions" there).
@@ -1448,9 +1451,9 @@ None	Tidak ada
 # context: Toast when the folder icon choice couldn't be saved.
 Couldn't save the choice. Try again in a moment.	Pilihan tidak tersimpan. Coba lagi sebentar lagi.
 # context: Summary of the Folder icons row. %1$s is the chosen pack (Regular, Bold, Filled or None).
-%1$s. Icons show beside folder names in HushTelegram's own lists. Telegram's folder tabs stay as they are.	%1$s. Ikon muncul di samping nama folder pada daftar HushTelegram sendiri. Tab folder Telegram tetap seperti semula.
+%1$s. Icons show beside folder names in wbydc patches' own lists. Telegram's folder tabs stay as they are.	%1$s. Ikon muncul di samping nama folder pada daftar wbydc patches sendiri. Tab folder Telegram tetap seperti semula.
 # context: Summary of the Folder icons row in a build that can put icons on the folder tabs. %1$s is the chosen pack (Regular, Bold, Filled or None). Folder icons on tabs is the switch above it
-%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Ikon muncul di samping nama folder pada daftar HushTelegram sendiri, dan di tab folder saat Ikon di tab folder aktif.
+%1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Ikon muncul di samping nama folder pada daftar wbydc patches sendiri, dan di tab folder saat Ikon di tab folder aktif.
 # context: Settings row that makes downloads run one at a time. Its list is in the side menu.
 Download manager	Pengelola unduhan
 # context: Summary of the Download manager row.
@@ -2146,19 +2149,19 @@ avatar size in the chat list	ukuran avatar di daftar chat
 %1$d chat	%1$d chat
 # context: Count of chats in the import preview, plural form. %1$d is the number
 %1$d chats	%1$d chat
-# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn on Do Not Disturb	Aktifkan Jangan Ganggu
-# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn off Do Not Disturb	Nonaktifkan Jangan Ganggu
 # context: Toast after Turn on Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is on.	Jangan Ganggu aktif.
 # context: Toast after Turn off Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is off.	Jangan Ganggu nonaktif.
-# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb in the chat list menu	Jangan Ganggu di menu daftar obrolan
 # context: Summary of Do Not Disturb in the chat list menu. The menu is the one that opens from the top of the chat list; a message notification is the one Telegram posts for a new message; calls still ring
 Adds Do Not Disturb to the menu at the top of the chat list. While it's on, no message notification shows or makes a sound, and messages still arrive. Calls ring as usual.	Menambahkan Jangan Ganggu ke menu di atas daftar obrolan. Selama aktif, tidak ada notifikasi pesan yang muncul atau berbunyi, dan pesan tetap masuk. Panggilan tetap berdering seperti biasa.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb menu item	item menu Jangan Ganggu
 # context: Privacy page switch under Draft link previews. It makes the preview of a link you send come from another site, the way the rules in Link preview rules say
 Fix link previews	Perbaiki pratinjau tautan
@@ -2332,7 +2335,7 @@ Remove font	Hapus font
 Font removed.	Font dihapus.
 # context: Short message when the file picked for Font file can't be read as a font
 That file isn't a font.	File itu bukan font.
-# context: Short message when the file picked for Font file is over the size HushTelegram copies
+# context: Short message when the file picked for Font file is over the size wbydc patches copies
 That font file is too large.	File font itu terlalu besar.
 # context: Short message when copying the picked font file failed
 Couldn't save the font. Try again.	Font tidak tersimpan. Coba lagi.
@@ -2400,13 +2403,13 @@ the voice changer	pengubah suara
 editing a copy of a photo	mengedit salinan foto
 # context: Item in a photo message's long-press menu. It opens a copy of the photo in Telegram's photo editor, and sending it sends the edited copy to the chat
 Edit a copy	Edit salinan
-# context: Switch title in HushTelegram settings that adds Edit a copy to a photo message's long-press menu
+# context: Switch title in wbydc patches settings that adds Edit a copy to a photo message's long-press menu
 Add Edit a copy to the message menu	Tambahkan Edit salinan ke menu pesan
-# context: Summary under the Edit a copy switch in HushTelegram settings
+# context: Summary under the Edit a copy switch in wbydc patches settings
 Opens a photo from a chat in Telegram's photo editor, where you can draw, add text or blur parts. Sending it sends the edited copy to the chat. The photo in the chat stays as it was.	Membuka foto dari chat di editor foto Telegram, tempat kamu bisa menggambar, menambahkan teks, atau mengaburkan bagian. Saat dikirim, salinan yang sudah diedit masuk ke chat. Foto di chat tetap seperti semula.
-# context: Switch title in HushTelegram settings that adds Send photo to the menu of the link preview above the message box
+# context: Switch title in wbydc patches settings that adds Send photo to the menu of the link preview above the message box
 Add Send photo to the link preview menu	Tambahkan Kirim foto ke menu pratinjau tautan
-# context: Summary under the Send photo switch for the link preview menu in HushTelegram settings
+# context: Summary under the Send photo switch for the link preview menu in wbydc patches settings
 When the link preview above the message box has a picture, its menu gets Send photo. The picture goes to the chat with what you typed as its caption, and the preview is removed. Text too long for a caption stays in the box.	Saat pratinjau tautan di atas kotak pesan punya gambar, menunya mendapat Kirim foto. Gambar dikirim ke chat dengan teks yang kamu ketik sebagai keterangan, dan pratinjau dihapus. Teks yang terlalu panjang untuk keterangan tetap di kotak.
 # context: Row in the menu of the link preview above the message box, beside Telegram's Apply changes and Do not preview. It sends the preview's picture to the chat
 Send photo	Kirim foto
@@ -2416,10 +2419,10 @@ Couldn't get the photo. Try again.	Foto tidak bisa diambil. Coba lagi.
 Couldn't send the photo. Try again.	Foto tidak bisa dikirim. Coba lagi.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Send photo in the link preview menu.
 sending a link preview's photo	mengirim foto dari pratinjau tautan
-# context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
+# context: Title of the Duress passcode switch (#79) on wbydc patches' Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
 Duress passcode	Kode sandi darurat
-# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
-Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Mengetik kode sandi darurat di layar kunci Telegram mengeluarkan atau menghapus akun, sesuai pilihan di bawah, dan menghapus yang disimpan HushTelegram, seperti pesan yang dihapus, riwayat edit, dan rekaman panggilan. Fitur ini butuh kode sandi Telegram dan awalnya mati.
+# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that wbydc patches' kept data is cleared, and that the switch starts off
+Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Mengetik kode sandi darurat di layar kunci Telegram mengeluarkan atau menghapus akun, sesuai pilihan di bawah, dan menghapus yang disimpan wbydc patches, seperti pesan yang dihapus, riwayat edit, dan rekaman panggilan. Fitur ini butuh kode sandi Telegram dan awalnya mati.
 # context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
 Set duress passcode	Atur kode sandi darurat
 # context: Summary of the Set duress passcode row while no duress passcode is saved

@@ -108,7 +108,7 @@ val hideContactsTabPatch = bytecodePatch(
         "either. The Calls or Settings tab stays as Telegram has it, and the chat list's new message button still opens your " +
         "contacts. A second switch, Compact bottom bar, makes that bar shorter and only as wide as its tabs need. A third, " +
         "Side menu, brings back a menu that slides in when you swipe right on the chat list. All three start off. Turn them " +
-        "on in HushTelegram settings > Chat list.",
+        "on in wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

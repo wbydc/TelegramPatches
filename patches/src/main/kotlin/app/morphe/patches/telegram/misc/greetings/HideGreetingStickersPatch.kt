@@ -72,7 +72,7 @@ private const val DOCUMENT = "Lorg/telegram/tgnet/TLRPC\$Document;"
 val hideGreetingStickersPatch = bytecodePatch(
     name = "Hide greeting stickers",
     description = "Hides the sticker that an empty private chat offers to send as a greeting. Starts off. Turn it on in" +
-        " HushTelegram settings > Conversations.",
+        " wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

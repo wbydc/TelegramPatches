@@ -85,7 +85,7 @@ private const val NEXT_SKIP = 8
 val hideBlockedInGroupsPatch = bytecodePatch(
     name = "Hide blocked users in groups",
     description = "Leaves messages from people you've blocked out of groups and supergroups you open, and keeps them " +
-        "from notifying you. Nothing is deleted. Starts off. Turn it on in HushTelegram settings > Conversations.",
+        "from notifying you. Nothing is deleted. Starts off. Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

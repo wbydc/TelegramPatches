@@ -97,7 +97,7 @@ private val INVOKE_DIRECTS = setOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RA
 val keepDeletedPatch = bytecodePatch(
     name = "Keep deleted messages",
     description = "Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. " +
-        "Your own deletes still work normally. Starts off. Turn it on in HushTelegram settings > Conversations.",
+        "Your own deletes still work normally. Starts off. Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

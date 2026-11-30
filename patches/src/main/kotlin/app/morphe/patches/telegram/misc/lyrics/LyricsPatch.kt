@@ -77,7 +77,7 @@ private val ITEM_SHAPES = setOf(listOf("I", TEXT, RUNNABLE, "Z").sorted(), listO
 val lyricsPatch = bytecodePatch(
     name = "Lyrics and song dates",
     description = "Adds Lyrics to the music player's menu, found on lrclib.net and scrolling along with the song, and " +
-        "shows when you added each song to your profile. Starts off. Turn it on in HushTelegram settings > Playback.",
+        "shows when you added each song to your profile. Starts off. Turn it on in wbydc patches settings > Playback.",
     default = true,
 ) {
     category("Playback")

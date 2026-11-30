@@ -65,7 +65,7 @@ final class ReportProblemForm {
 
     /** The new bug report's address, with this install's facts and [screen]'s switches filled in. */
     static String issueUrl(PreferenceGroup screen) {
-        return ReportProblem.issueUrl(FORM, ReportProblem.facts("HushTelegram", "Telegram", switchesOn(screen)));
+        return ReportProblem.issueUrl(FORM, ReportProblem.facts("wbydc patches", "Telegram", switchesOn(screen)));
     }
 
     /** Opens the report in a browser, in a task of its own, or says no app here can. */

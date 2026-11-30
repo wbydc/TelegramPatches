@@ -61,7 +61,7 @@ private const val OBJECT = "Ljava/lang/Object;"
 val galleryCameraOnTapPatch = bytecodePatch(
     name = PATCH,
     description = "Keeps the attachment gallery from starting the camera or asking for camera access when it opens. The" +
-        " camera starts when you tap its tile. Starts off. Turn it on in HushTelegram settings > Privacy.",
+        " camera starts when you tap its tile. Starts off. Turn it on in wbydc patches settings > Privacy.",
     default = true,
 ) {
     category("Privacy")
