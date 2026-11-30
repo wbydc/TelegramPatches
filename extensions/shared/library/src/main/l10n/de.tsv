@@ -162,10 +162,6 @@ Opens a GitHub report with your versions and settings filled in. Add what happen
 Quick setups	Schnelleinstellungen
 # context: that row's summary
 Turn on a set of switches in one tap, or put every switch back the way it started.	Schalte mehrere Schalter mit einem Tippen ein oder setze alle Schalter auf ihren Ausgangszustand zurück.
-# context: Row on the Look and feel page that switches how the wbydc patches settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
-Settings look	Aussehen der Einstellungen
-Cards. Tap for plain rows.	Karten. Tippe für schlichte Zeilen.
-Plain rows. Tap for cards.	Schlichte Zeilen. Tippe für Karten.
 # context: Quick setups choice that turns on the switches that hide ads, suggestions and nags
 Quiet	Ruhig
 # context: what Quiet does, under its name

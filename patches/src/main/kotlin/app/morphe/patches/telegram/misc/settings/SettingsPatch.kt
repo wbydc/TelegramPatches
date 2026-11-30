@@ -33,6 +33,7 @@ import app.morphe.patches.telegram.misc.extension.telegramExtensionPatch
 import app.morphe.patches.telegram.misc.extension.parameterRegisterNumber
 import app.morphe.patches.telegram.misc.extension.patchLog
 import app.morphe.patches.telegram.misc.theme.appThemePatch
+import app.morphe.patches.telegram.misc.theme.themeColorsPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.RegisterLiveness
 import app.morphe.util.RegisterKind
@@ -859,7 +860,7 @@ val settingsPatch = bytecodePatch(
     // Sign-in help, the passkey gate and the dialogs' theme ride along here because every selection
     // carries this patch, the default one that issue #11 patched with included. The chat list
     // title's long press is optional and says so itself when Telegram's chat list changes shape.
-    dependsOn(telegramExtensionPatch, settingsManifestPatch, signInHelpPatch, passkeyGatePatch, appThemePatch,
+    dependsOn(telegramExtensionPatch, settingsManifestPatch, signInHelpPatch, passkeyGatePatch, appThemePatch, themeColorsPatch,
         chatListTitlePressPatch)
     compatibleWith(*AppCompatibilities.telegram())
 

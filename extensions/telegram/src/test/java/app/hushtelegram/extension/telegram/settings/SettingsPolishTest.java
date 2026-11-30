@@ -42,7 +42,6 @@ import app.hushtelegram.extension.shared.Utils;
 import app.hushtelegram.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.hushtelegram.extension.shared.settings.FailingStore;
 import app.hushtelegram.extension.shared.ui.CustomDialog;
-import app.hushtelegram.extension.shared.ui.ShimmerTitle;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
@@ -65,7 +64,7 @@ public class SettingsPolishTest {
             search.setText("ads");
             TextView title = dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE);
             assertEquals("Search settings", title.getText().toString());
-            assertTrue("the bar's title wears Telegram's blues", ShimmerTitle.wears(title));
+            assertEquals("the bar's title takes the theme's title color", ScreenColors.current().actionBarTitle, title.getCurrentTextColor());
             search.setText("");
             assertEquals("wbydc patches", ((TextView) dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE)).getText().toString());
             assertTrue("Deleting the last character must keep editing focus", search.hasFocus());
@@ -91,7 +90,7 @@ public class SettingsPolishTest {
             Bitmap drawn = Bitmap.createBitmap(width, box.getHeight(), Bitmap.Config.ARGB_8888);
             box.draw(new Canvas(drawn));
             int middle = drawn.getHeight() / 2;
-            int accent = ScreenColors.DEFAULT.accent;
+            int accent = ScreenColors.current().accent;
             assertEquals("the outline shows at the field's start", accent, drawn.getPixel(0, middle));
             assertEquals("the clear button must not paint over the outline at the field's end",
                     accent, drawn.getPixel(width - 1, middle));
@@ -215,7 +214,7 @@ public class SettingsPolishTest {
     }
 
     @Test public void disabledExplanationRemainsReadableOnItsActualCard() {
-        ScreenColors colors = ScreenColors.DEFAULT;
+        ScreenColors colors = ScreenColors.current();
         int drawn = ScreenColors.dimmedWhenDisabled(colors.summary).getColorForState(new int[0], 0);
         float alpha = Color.alpha(drawn) / 255f;
         int composited = Color.rgb(Math.round(Color.red(drawn) * alpha + Color.red(colors.card) * (1-alpha)),
@@ -232,7 +231,7 @@ public class SettingsPolishTest {
                 for (int id : new int[]{android.R.id.text1, android.R.id.text2, android.R.id.edit}) {
                     EditText field = dialog.findViewById(id);
                     assertNotNull(field);
-                    assertEquals(field.getHint().toString(), ScreenColors.DEFAULT.title, field.getCurrentTextColor());
+                    assertEquals(field.getHint().toString(), ScreenColors.current().title, field.getCurrentTextColor());
                     assertNull(field.getBackgroundTintList());
                 }
             } finally { dialog.dismiss(); }

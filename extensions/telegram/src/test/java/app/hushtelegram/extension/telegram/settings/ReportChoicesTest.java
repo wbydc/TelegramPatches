@@ -163,16 +163,11 @@ public class ReportChoicesTest {
         for (int index = 0; index < list.getChildCount(); index++) {
             View card = list.getChildAt(index);
             assertTrue(card.getClass().getName(), card instanceof ChoiceCards.Card);
-            // Inset from the list's sides and from the next card, over a surface with an edge.
+            // A plain row with a ripple edge to edge, as Telegram's dialogs list their choices.
             assertTrue(card.getBackground() instanceof RippleDrawable);
-            InsetDrawable inset = (InsetDrawable) ((RippleDrawable) card.getBackground()).getDrawable(0);
-            Rect insets = new Rect();
-            inset.getPadding(insets);
-            assertEquals(new Rect(dp(16), dp(4), dp(16), dp(4)), insets);
-            assertTrue(inset.getDrawable() instanceof GradientDrawable);
-            assertTrue("less than 48 dp to tap", card.getHeight() - 2 * dp(4) >= dp(48));
-            // The text sits inside the card's surface, clear of its edge.
-            Rect surface = new Rect(dp(16), dp(4), card.getWidth() - dp(16), card.getHeight() - dp(4));
+            assertTrue("less than 48 dp to tap", card.getHeight() >= dp(48));
+            // The text sits clear of the row's edges.
+            Rect surface = new Rect(0, 0, card.getWidth(), card.getHeight());
             for (TextView text : new TextView[]{((ChoiceCards.Card) card).name, ((ChoiceCards.Card) card).detail}) {
                 assertEquals("\"" + text.getText() + "\" was cut off", 0, cutOff(text));
                 if (text.getLineCount() > 1) wrapped++;
@@ -180,9 +175,9 @@ public class ReportChoicesTest {
                 text.getDrawingRect(bounds);
                 ((android.view.ViewGroup) card).offsetDescendantRectToMyCoords(text, bounds);
                 assertTrue("\"" + text.getText() + "\" runs to the card's edge: " + bounds
-                        + " in " + surface, bounds.left >= surface.left + dp(12) && bounds.right <= surface.right - dp(12));
+                        + " in " + surface, bounds.left >= surface.left + dp(24) && bounds.right <= surface.right - dp(24));
                 assertTrue("\"" + text.getText() + "\" runs to the card's top or bottom",
-                        bounds.top >= surface.top + dp(8) && bounds.bottom <= surface.bottom - dp(8));
+                        bounds.top >= surface.top + dp(12) && bounds.bottom <= surface.bottom - dp(12));
             }
         }
         if (fontScale > 1f) assertTrue("nothing wrapped at twice the text size, so this proves little", wrapped > 0);

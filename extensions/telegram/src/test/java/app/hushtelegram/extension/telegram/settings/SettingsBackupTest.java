@@ -1111,6 +1111,21 @@ public class SettingsBackupTest {
         assertFalse("a file turned on debug logging", BaseSettings.DEBUG.savedValue());
     }
 
+    /**
+     * The removed card-look switch (D-042) was never exported, but a file that names it still
+     * imports: the name counts as unknown and every other value lands.
+     */
+    @Test
+    public void aFileNamingTheRemovedCardLookSwitchStillImports() throws Exception {
+        JSONObject file = new JSONObject(SettingsBackup.create());
+        file.getJSONObject("settings").put(Settings.DISABLE_ANALYTICS.key, false).put("hushtelegram_plain_rows", true);
+
+        SettingsBackup.Snapshot snapshot = SettingsBackup.parse(file.toString());
+        int applied = SettingsBackup.apply(snapshot);
+
+        assertEquals(Arrays.asList(1, 1, false), Arrays.asList(snapshot.unknown, applied, Settings.DISABLE_ANALYTICS.savedValue()));
+    }
+
     /** Keys of switches that unlocked paid Telegram features, and the lists they kept, which no build has any more. */
     private static final List<String> REMOVED_PAID_SWITCHES = Arrays.asList(
             "hushtelegram_unlock_premium", "hushtelegram_story_save_button", "hushtelegram_local_emoji_status",
@@ -2058,9 +2073,8 @@ public class SettingsBackupTest {
         String partial = HushTelegramPreferenceFragment.exportSummary(java.util.EnumSet.noneOf(PatchFamily.class));
         assertTrue(partial, partial.contains("Left out of the file: Pause wbydc patches"));
         assertTrue(partial, partial.contains("Check for new wbydc patches releases"));
-        // The lock and the settings look keep their own state, which a file doesn't carry.
+        // The lock keeps its own state, which a file doesn't carry.
         assertTrue(partial, partial.contains("Lock wbydc patches settings"));
-        assertTrue(partial, partial.contains("Settings look"));
         assertFalse(partial, partial.contains("Quick setups"));
         for (String missing : new String[]{"UnifiedPush", "Folders by chat type", "translation service"}) {
             assertFalse("a build without it named " + missing, partial.contains(missing));

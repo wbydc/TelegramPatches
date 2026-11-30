@@ -74,19 +74,6 @@ final class SettingsNavigation extends BaseAdapter {
     static final String QUICK_SETUPS = "action_quick_setups";
     /** The settings lock's row, on the Pause page. The lock keeps its own state ({@link SettingsLock}). */
     static final String LOCK = "action_settings_lock";
-    /** The row that switches these pages between cards and plain rows. Like the other rows only this view draws, it stores nothing. */
-    static final String SETTINGS_LOOK = "action_settings_look";
-    /**
-     * Whether these pages draw plain rows with a thin line between them instead of cards (#18). The
-     * screen's own choice: settings files and Quick setups leave it out, and a pause leaves it alone.
-     */
-    static final BooleanSetting PLAIN_ROWS =
-            new BooleanSetting("hushtelegram_plain_rows", Boolean.FALSE, false, false);
-
-    static {
-        Setting.keepWhenPaused(PLAIN_ROWS);
-    }
-
     static final String REPORT = "action_report_problem";
     private final HushTelegramPreferenceFragment page;
     private final SettingsDialog host;
@@ -197,7 +184,7 @@ final class SettingsNavigation extends BaseAdapter {
         // A tap restarts at once, so the row goes without a chevron.
         restart.actsAtOnce = true;
         restart.setSummary(L10n.t("Telegram closes and reopens on this page."));
-        restart.setIcon(SettingsIcons.icon(context, SettingsIcons.UPDATES, palette().heading));
+        restart.setIcon(SettingsIcons.icon(context, SettingsIcons.UPDATES, palette().icon));
         restart.setOnPreferenceClickListener(row -> {
             ReopenSettingsAfterRestart.restartInto(row.getContext(), restartTarget());
             return true;
@@ -344,7 +331,7 @@ final class SettingsNavigation extends BaseAdapter {
         Preference row = new HushTelegramPreferenceFragment.Row(context);
         row.setTitle(title);
         row.setSummary(summary);
-        row.setIcon(SettingsIcons.icon(context, icon, palette().heading));
+        row.setIcon(SettingsIcons.icon(context, icon, palette().icon));
         row.setPersistent(false);
         return row;
     }
@@ -896,18 +883,17 @@ final class SettingsNavigation extends BaseAdapter {
             Object group = group(item);
             boolean first = position == 0 || group(getItem(position - 1)) != group;
             boolean last = position + 1 == getCount() || group(getItem(position + 1)) != group;
-            palette().paintSurface(row, item, first, last, item == screen.getPreference(0) || item == restart,
-                    item == support);
+            palette().paintSurface(row, item, first, last, item == support);
             Section section = sectionOf(item);
             if (section != null || item == changed) {
                 // Keep the accurate section summaries in the searchable model, while this index
                 // stays compact enough to scan every section at a glance.
                 TextView summary = row.findViewById(android.R.id.summary);
                 if (summary != null) summary.setVisibility(View.GONE);
-                row.setMinimumHeight(dp(48));
                 int side = palette().rowSide(row);
-                boolean plain = ScreenColors.plainRows();
-                row.setPaddingRelative(side, dp(first && !plain ? 8 : 4), side, dp(last && !plain ? 8 : 4));
+                int gap = last ? dp(ScreenColors.SECTION_GAP) : 0;
+                row.setPaddingRelative(side, dp(4), side, dp(4) + gap);
+                row.setMinimumHeight(dp(ScreenColors.ROW_HEIGHT) + gap);
                 ImageView icon = row.findViewById(android.R.id.icon);
                 if (icon != null && icon.getParent() instanceof View) {
                     ViewGroup.LayoutParams size = ((View) icon.getParent()).getLayoutParams();
@@ -920,9 +906,8 @@ final class SettingsNavigation extends BaseAdapter {
             if (dots != null) dots.paint(row, item, section != null && expanded.contains(section.id), palette().accent);
         }
         if (item == screen.getPreference(0)) {
-            // The status card stays a card in either look, as a panel apart from the rows.
-            int side = dp(ScreenColors.CARD_INSET + 14);
-            row.setPaddingRelative(side, dp(12), side, dp(12));
+            int side = palette().rowSide(row);
+            row.setPaddingRelative(side, dp(12), side, row.getPaddingBottom());
             TextView title = row.findViewById(android.R.id.title);
             if (title != null) title.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         }
@@ -1035,7 +1020,7 @@ final class SettingsNavigation extends BaseAdapter {
         action.setTextSize(14);
         action.setTextColor(palette().onAccent);
         action.setBackground(new android.graphics.drawable.InsetDrawable(
-                palette().control(action, palette().accent, ScreenColors.BUTTON_RADIUS, false),
+                palette().control(action, palette().actionFill, ScreenColors.BUTTON_RADIUS, false),
                 0, dp(6), 0, dp(6)));
         action.setMinWidth(dp(48));
         action.setMinHeight(dp(48));
@@ -1108,7 +1093,7 @@ final class SettingsNavigation extends BaseAdapter {
         return sections;
     }
 
-    private static ScreenColors palette() { return ScreenColors.DEFAULT; }
+    private static ScreenColors palette() { return ScreenColors.current(); }
 
     private static final class Section {
         final String id;

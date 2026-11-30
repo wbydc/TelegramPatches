@@ -41,7 +41,6 @@ import androidx.annotation.Nullable;
 
 import app.hushtelegram.extension.shared.L10n;
 import app.hushtelegram.extension.shared.Logger;
-import app.hushtelegram.extension.shared.ui.ShimmerTitle;
 import app.hushtelegram.extension.telegram.misc.MainTabs;
 import app.hushtelegram.extension.telegram.misc.TranslateBar;
 
@@ -120,7 +119,8 @@ public final class SettingsDialog extends DialogFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setStyle(STYLE_NO_TITLE, ScreenColors.THEME);
+        // Telegram's theme may have changed since the screen last opened.
+        setStyle(STYLE_NO_TITLE, ScreenColors.refresh().theme);
     }
 
     @Override
@@ -138,15 +138,29 @@ public final class SettingsDialog extends DialogFragment {
         };
         Window window = dialog.getWindow();
         if (window != null) {
-            window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ScreenColors.DEFAULT.background));
+            window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ScreenColors.current().background));
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             // With three-button navigation Android lays a grey scrim under the buttons; the
             // screen is black edge to edge, so the scrim only shows as a grey band. Android 9 has
             // no scrim to turn off.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.setNavigationBarContrastEnforced(false);
+            lightBars(window);
             window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         }
         return dialog;
+    }
+
+    /** Dark status bar icons over a light title bar, and dark navigation icons over a light page. */
+    @SuppressWarnings("deprecation")
+    private static void lightBars(Window window) {
+        ScreenColors palette = ScreenColors.current();
+        boolean lightTop = ScreenColors.luminance(palette.actionBar) > 0.5;
+        boolean lightBottom = ScreenColors.luminance(palette.background) > 0.5;
+        View decor = window.getDecorView();
+        int flags = decor.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        if (lightTop) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (lightBottom) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        decor.setSystemUiVisibility(flags);
     }
 
     /** The settings page this dialog holds, or null before it's attached. */
@@ -161,21 +175,24 @@ public final class SettingsDialog extends DialogFragment {
         LinearLayout root = new LinearLayout(getContext());
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(getResources().getConfiguration().getLayoutDirection());
-        root.setBackgroundColor(ScreenColors.DEFAULT.background);
+        root.setBackgroundColor(ScreenColors.current().background);
 
+        ScreenColors palette = ScreenColors.current();
         LinearLayout bar = new LinearLayout(getContext());
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackgroundColor(palette.actionBar);
+        bar.setMinimumHeight(dp(56));
         // Start and end, not left and right: in a right-to-left language the bar is mirrored.
-        bar.setPaddingRelative(dp(4), dp(4), dp(12), dp(4));
+        bar.setPaddingRelative(dp(4), 0, dp(8), 0);
 
         android.widget.ImageButton back = new android.widget.ImageButton(getContext());
-        android.graphics.drawable.Drawable arrow = SettingsIcons.icon(getContext(), SettingsIcons.BACK, ScreenColors.DEFAULT.title);
+        android.graphics.drawable.Drawable arrow = SettingsIcons.icon(getContext(), SettingsIcons.BACK, palette.actionBarIcon);
         arrow.setBounds(0, 0, dp(24), dp(24));
         arrow.setLayoutDirection(rightToLeft() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         back.setImageDrawable(arrow);
         back.setPadding(dp(12), dp(12), dp(12), dp(12));
-        back.setBackground(ScreenColors.DEFAULT.control(back, ScreenColors.DEFAULT.background, ScreenColors.BUTTON_RADIUS, false));
+        back.setBackground(palette.control(back, palette.actionBar, 24, false));
         back.setMinimumWidth(dp(48));
         back.setMinimumHeight(dp(48));
         back.setContentDescription(L10n.t(getContext(), "Back"));
@@ -198,27 +215,29 @@ public final class SettingsDialog extends DialogFragment {
         pageTitle = new TextView(getContext());
         pageTitle.setTag(PAGE_TITLE);
         pageTitle.setText("wbydc patches");
-        ShimmerTitle.wear(pageTitle);
+        pageTitle.setTextColor(palette.actionBarTitle);
         pageTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         pageTitle.setMaxLines(1);
         pageTitle.setAccessibilityHeading(true);
-        pageTitle.setPaddingRelative(dp(8), dp(8), dp(8), dp(8));
+        // Telegram's title starts 72 dp in, past the 48 dp back arrow.
+        pageTitle.setPaddingRelative(dp(20), dp(8), dp(8), dp(8));
         // Autosize shrinks a long title only after its height is measured, so the bar kept a shrunk
         // title's height once "HushTelegram" came back at full size, and the list under it moved.
         // The title keeps the height of one full-size line, with a shrunk one centred in it.
         pageTitle.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         pageTitle.setMinHeight(pageTitle.getMeasuredHeight());
         pageTitle.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-        pageTitle.setAutoSizeTextTypeUniformWithConfiguration(12, 22, 1, TypedValue.COMPLEX_UNIT_SP);
+        pageTitle.setAutoSizeTextTypeUniformWithConfiguration(12, 20, 1, TypedValue.COMPLEX_UNIT_SP);
 
         pauseAction = new Button(getContext());
         pauseAction.setTag(PAUSE_ACTION);
         pauseAction.setAllCaps(false);
         pauseAction.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        pauseAction.setTextColor(ScreenColors.DEFAULT.heading);
-        pauseAction.setBackground(new android.graphics.drawable.InsetDrawable(ScreenColors.DEFAULT.control(pauseAction,
-                ScreenColors.DEFAULT.background, ScreenColors.BUTTON_RADIUS, true), 0, dp(6), 0, dp(6)));
+        pauseAction.setTextColor(palette.actionBarTitle);
+        pauseAction.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        pauseAction.setBackground(new android.graphics.drawable.InsetDrawable(palette.control(pauseAction,
+                palette.actionBar, ScreenColors.BUTTON_RADIUS, false), 0, dp(6), 0, dp(6)));
         pauseAction.setMinWidth(dp(48));
         pauseAction.setMinHeight(dp(48));
         pauseAction.setMinimumWidth(dp(48));
@@ -241,10 +260,6 @@ public final class SettingsDialog extends DialogFragment {
                     ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         root.addView(bar);
-        View divider = new View(getContext());
-        divider.setBackgroundColor(ScreenColors.DEFAULT.outline);
-        divider.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        root.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
         buildSearch(root);
 
         FrameLayout container = new FrameLayout(getContext());
@@ -253,28 +268,34 @@ public final class SettingsDialog extends DialogFragment {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         // Telegram targets a recent API, so its windows are edge to edge: keep the bars off the
-        // content.
+        // content. The title bar reaches up under the status bar, as Telegram's does.
         root.setOnApplyWindowInsetsListener((view, insets) -> {
+            int left, top, right, bottom;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                left = bars.left; top = bars.top; right = bars.right; bottom = bars.bottom;
             } else {
                 // Android 9 and 10 have no inset types, and these are the same bars there.
-                view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                left = insets.getSystemWindowInsetLeft();
+                top = insets.getSystemWindowInsetTop();
+                right = insets.getSystemWindowInsetRight();
+                bottom = insets.getSystemWindowInsetBottom();
             }
+            view.setPadding(left, 0, right, bottom);
+            bar.setPaddingRelative(bar.getPaddingStart(), top, bar.getPaddingEnd(), 0);
+            bar.setMinimumHeight(dp(56) + top);
             return insets;
         });
         return root;
     }
 
     private void buildSearch(LinearLayout root) {
-        ScreenColors palette = ScreenColors.DEFAULT;
+        ScreenColors palette = ScreenColors.current();
         searchBox = new LinearLayout(getContext());
         searchBox.setGravity(Gravity.CENTER_VERTICAL);
         android.graphics.drawable.GradientDrawable surface = new android.graphics.drawable.GradientDrawable();
         surface.setColor(palette.card);
-        surface.setCornerRadius(dp(ScreenColors.CARD_RADIUS));
+        surface.setCornerRadius(dp(ScreenColors.FIELD_RADIUS));
         surface.setStroke(dp(1), palette.fieldBorder);
         searchBox.setBackground(surface);
         searchBox.setPaddingRelative(dp(16), 0, 0, 0);

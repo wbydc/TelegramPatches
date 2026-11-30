@@ -281,6 +281,7 @@
         "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/settings/BotTokenPrompt.java",
         "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/misc/ApiCredentials.java",
         "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/settings/ApiIdPrompt.java",
+        "extensions/telegram/src/main/java/app/hushtelegram/extension/telegram/settings/TelegramTheme.java",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/bottoken/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/localcontrols/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/paste/**",

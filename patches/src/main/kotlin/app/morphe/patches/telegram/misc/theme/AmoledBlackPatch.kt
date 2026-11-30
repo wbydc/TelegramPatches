@@ -160,19 +160,7 @@ internal fun BytecodePatchContext.resolveBlackTheme(): BlackThemeSite {
     controlHook(BLACK_THEME, "loaded", listOf(STRING, SPARSE_INT_ARRAY), "V")
     controlHook(BLACK_THEME, "keyId", listOf(STRING), "I")
 
-    val readers = mutableListOf<MutableMethod>()
-    forEachClassMentioning(Mention.string("WLS=") and Mention.string("WPS")) { cls ->
-        if (cls.origType.startsWith("Lapp/hushtelegram/")) return@forEachClassMentioning
-        cls.methods.forEach { method ->
-            if (method.origReturnType == SPARSE_INT_ARRAY && takesThemeFile(method)) {
-                val strings = method.controlBody().mapNotNull { it.controlString() }
-                if ("WLS=" in strings && "WPS" in strings) readers += tgMutableClassDefBy(cls.type).methods.single { it.origName == method.origName &&
-                    it.origReturnType == method.origReturnType && it.parameterTypes.map { p -> p.toString() } == method.parameterTypes.map { p -> p.toString() } }
-            }
-        }
-    }
-    val reader = readers.controlSingle("theme file reader")
-    controlShape(AccessFlags.STATIC.isSet(reader.accessFlags), "the theme file reader is no longer static")
+    val reader = themeFileReader()
     val body = reader.controlBody()
 
     // The asset parameter picks the built-in file.
@@ -181,11 +169,7 @@ internal fun BytecodePatchContext.resolveBlackTheme(): BlackThemeSite {
         "the theme file reader no longer opens the asset it's given")
 
     // One new color set, filled in place and returned on every way out.
-    val created = body.indices.filter { body[it].opcode == Opcode.NEW_INSTANCE && body[it].controlRef() == SPARSE_INT_ARRAY }
-        .controlSingle("theme color set")
-    val colors = (body[created] as OneRegisterInstruction).registerA
-    controlShape(body.getOrNull(created + 1)?.let { it.controlRef() == SPARSE_INIT && it.namedRegisters() == listOf(colors) } == true,
-        "the theme color set is no longer built empty")
+    val (created, colors) = themeColorSet(reader)
     val returns = body.indices.filter { body[it].opcode == Opcode.RETURN_OBJECT }
     controlShape(returns.isNotEmpty() && returns.all { body[it].namedRegisters() == listOf(colors) },
         "the theme file reader no longer returns its color set")
@@ -193,20 +177,7 @@ internal fun BytecodePatchContext.resolveBlackTheme(): BlackThemeSite {
         "the theme file reader can return something other than its color set")
     reader.requireParameterIntact("AMOLED black", 1, returns)
 
-    // Every color goes in under the id one lookup gives its key.
-    val puts = body.indices.filter { body[it].controlRef() == SPARSE_PUT && body[it].namedRegisters().first() == colors }
-    val lookups = puts.mapNotNull { put ->
-        val key = body[put].namedRegisters()[1]
-        // The key's own result, with nothing writing the register between it and the put.
-        val written = (put - 1 downTo 1).firstOrNull { body[it].opcode.setsRegister() && (body[it] as? OneRegisterInstruction)?.registerA == key }
-        written?.takeIf { body[it].opcode == Opcode.MOVE_RESULT && body[it - 1].isStaticCall(listOf(STRING), "I") }?.let { body[it - 1].call() }
-    }
-    val keyLookup = lookups.distinctBy { it.toString() }.controlSingle("theme key lookup")
-    val lookupOwner = tgMutableClassDefByOrNull(keyLookup.definingClass)
-    val lookup = lookupOwner?.methods?.singleOrNull { it.origName == keyLookup.origName && it.parameterTypes.map { p -> p.toString() } == listOf(STRING) && it.origReturnType == "I" }
-    controlShape(lookupOwner != null && lookup != null && AccessFlags.PUBLIC.isSet(lookupOwner.accessFlags) &&
-        AccessFlags.PUBLIC.isSet(lookup.accessFlags) && AccessFlags.STATIC.isSet(lookup.accessFlags),
-        "the theme key lookup can't be called from outside Telegram's theme code")
+    val keyLookup = themeKeyLookup(reader, colors)
 
     // The chat background builder sits beside the reader and takes the pattern's strength as a parameter.
     controlHook(BLACK_THEME, "patternIntensity", listOf(SPARSE_INT_ARRAY, "Ljava/lang/Object;", "I"), "I")
@@ -247,4 +218,56 @@ private fun reachingWrites(method: Method, register: Int, at: Int): Set<Int> {
         else pending.addAll(predecessors[index])
     }
     return writes
+}
+
+/**
+ * Telegram reads every theme's colors from a key=value file through one static method: Night and
+ * Dark from the asset it's given, others from the file. It names the "WLS=" and "WPS" keys.
+ */
+internal fun BytecodePatchContext.themeFileReader(): MutableMethod {
+    val readers = mutableListOf<MutableMethod>()
+    forEachClassMentioning(Mention.string("WLS=") and Mention.string("WPS")) { cls ->
+        if (cls.origType.startsWith("Lapp/hushtelegram/")) return@forEachClassMentioning
+        cls.methods.forEach { method ->
+            if (method.origReturnType == SPARSE_INT_ARRAY && takesThemeFile(method)) {
+                val strings = method.controlBody().mapNotNull { it.controlString() }
+                if ("WLS=" in strings && "WPS" in strings) readers += tgMutableClassDefBy(cls.type).methods.single { it.origName == method.origName &&
+                    it.origReturnType == method.origReturnType && it.parameterTypes.map { p -> p.toString() } == method.parameterTypes.map { p -> p.toString() } }
+            }
+        }
+    }
+    val reader = readers.controlSingle("theme file reader")
+    controlShape(AccessFlags.STATIC.isSet(reader.accessFlags), "the theme file reader is no longer static")
+    return reader
+}
+
+/** The one (String)I lookup that turns each theme file key into Telegram's color id before it goes into [colors]. */
+internal fun BytecodePatchContext.themeKeyLookup(reader: Method, colors: Int = themeColorSet(reader).second): MethodReference {
+    val body = reader.controlBody()
+    // Every color goes in under the id one lookup gives its key.
+    val puts = body.indices.filter { body[it].controlRef() == SPARSE_PUT && body[it].namedRegisters().first() == colors }
+    val lookups = puts.mapNotNull { put ->
+        val key = body[put].namedRegisters()[1]
+        // The key's own result, with nothing writing the register between it and the put.
+        val written = (put - 1 downTo 1).firstOrNull { body[it].opcode.setsRegister() && (body[it] as? OneRegisterInstruction)?.registerA == key }
+        written?.takeIf { body[it].opcode == Opcode.MOVE_RESULT && body[it - 1].isStaticCall(listOf(STRING), "I") }?.let { body[it - 1].call() }
+    }
+    val keyLookup = lookups.distinctBy { it.toString() }.controlSingle("theme key lookup")
+    val lookupOwner = tgMutableClassDefByOrNull(keyLookup.definingClass)
+    val lookup = lookupOwner?.methods?.singleOrNull { it.origName == keyLookup.origName && it.parameterTypes.map { p -> p.toString() } == listOf(STRING) && it.origReturnType == "I" }
+    controlShape(lookupOwner != null && lookup != null && AccessFlags.PUBLIC.isSet(lookupOwner.accessFlags) &&
+        AccessFlags.PUBLIC.isSet(lookup.accessFlags) && AccessFlags.STATIC.isSet(lookup.accessFlags),
+        "the theme key lookup can't be called from outside Telegram's theme code")
+    return keyLookup
+}
+
+/** The index and register of the one SparseIntArray [reader] builds empty and fills. */
+internal fun themeColorSet(reader: Method): Pair<Int, Int> {
+    val body = reader.controlBody()
+    val created = body.indices.filter { body[it].opcode == Opcode.NEW_INSTANCE && body[it].controlRef() == SPARSE_INT_ARRAY }
+        .controlSingle("theme color set")
+    val colors = (body[created] as OneRegisterInstruction).registerA
+    controlShape(body.getOrNull(created + 1)?.let { it.controlRef() == SPARSE_INIT && it.namedRegisters() == listOf(colors) } == true,
+        "the theme color set is no longer built empty")
+    return created to colors
 }
