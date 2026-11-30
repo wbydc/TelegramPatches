@@ -191,6 +191,16 @@ Every HushTelegram release, newest first.
 * **Telegram:** Importing settings now does what flipping each switch by hand does. The chat list sorts and counts again, folder tabs and chat pictures redraw, Do Not Disturb starts off, and the VPN proxy switch, Keep-Alive Service, powered off accounts, home screen shortcut and IPv4 or IPv6 choice take effect right away. Some of them waited for a restart before. The Chats to hide and Accounts to hide rows also show as locked as soon as a file turns their passcode on.
 * **Telegram:** The key for your **Ask assistant** service is stored encrypted with a key in Android's Keystore now, like the AI translation key. A key saved by an older build gets encrypted the first time Telegram reads it.
 
+## 0.3.0 (2026-11-30)
+
+### Changed
+
+* **Telegram:** wbydc patches settings look like Telegram's own settings pages: the same rows, section headers, gaps, switches and title bar, in the colors of the theme you use, light, dark or custom. Dialogs, editors and choice lists opened from there match. Where a theme's text would be hard to read, it's made just dark or light enough to read.
+
+### Removed
+
+* **Telegram:** The Settings look row on Look and feel, with the card look it switched to. A settings file that names it still imports.
+
 ## 0.2.0 (2026-11-30)
 
 ### Added
