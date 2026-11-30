@@ -168,7 +168,7 @@ internal val moreAppIconsResourcePatch = resourcePatch {
 @Suppress("unused")
 val moreAppIconsPatch = bytecodePatch(
     name = PATCH,
-    description = "Adds HushTelegram's icon in ten colors, and Telegram's own paper plane in six colors Telegram doesn't " +
+    description = "Adds wbydc patches' icon in ten colors, and Telegram's own paper plane in six colors Telegram doesn't " +
         "offer, to Telegram's own App Icon picker, under Chat Settings, with a themed version on Android 13 and up. " +
         "Telegram's icons stay as they are. It isn't selected by default, since it " +
         "has Morphe rebuild Telegram's resources. Turn on Expert mode in Morphe Manager to pick it. Before you patch " +

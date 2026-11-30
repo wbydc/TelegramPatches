@@ -225,7 +225,7 @@ public class SettingsAccessibilityTest {
         assertNotNull("the back icon is missing", back.getDrawable());
 
         View title = dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE);
-        assertEquals("HushTelegram", String.valueOf(((TextView) title).getText()));
+        assertEquals("wbydc patches", String.valueOf(((TextView) title).getText()));
         assertTrue("the screen's title isn't a heading", node(title).isHeading());
     }
 

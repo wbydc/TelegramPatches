@@ -121,7 +121,7 @@ val messageMenuPatch = bytecodePatch(
         "resending, copying and forwarding faster. Read as text writes a voice message out on your phone, " +
         "and Ask assistant runs your own prompts on a message with an AI service you set up. With several messages " +
         "selected, Combine puts their text in your message box as one draft. All seven start off. " +
-        "Turn them on in HushTelegram settings > Conversations.",
+        "Turn them on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

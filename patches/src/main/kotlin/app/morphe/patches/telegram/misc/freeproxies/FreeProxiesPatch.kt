@@ -88,7 +88,7 @@ val freeProxiesPatch = bytecodePatch(
         "IPv4 or IPv6 sets which of the two Telegram connects over first. " +
         "V2Ray-style servers routes Telegram through your own VMess, VLESS, Trojan and Shadowsocks servers by way " +
         "of a proxy that runs inside Telegram. Finding proxies and V2Ray-style servers start off. Turn them on in " +
-        "HushTelegram settings > Chat list.",
+        "wbydc patches settings > Chat list.",
     default = true,
 ) {
     category("Chats")

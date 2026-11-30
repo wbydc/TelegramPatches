@@ -61,7 +61,7 @@ val fasterDownloadsPatch = bytecodePatch(
         "the best quality, sends your stories at the highest settings Telegram already uses. An eighth, Ultra lite mode, " +
         "keeps pictures and automatic downloads waiting for a tap, with channel updates and notifications only from the " +
         "chats you pick as essential. There's also a download speed limit, one for Wi-Fi and one for mobile data. All of " +
-        "it starts off. Turn it on in HushTelegram settings > Playback.",
+        "it starts off. Turn it on in wbydc patches settings > Playback.",
     default = true,
 ) {
     category("Playback")

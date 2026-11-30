@@ -24,8 +24,8 @@ class DefaultSelectionPolicyTest {
             "and Morphe Manager shows patch options in Expert mode, so selecting it for everyone would add nothing.",
         "Use registered Telegram API credentials" to "It swaps the API ID and hash Telegram signs in with for ones " +
             "you type into its patch options, which only Expert mode shows, and a wrong pair stops sign-in.",
-        "HushTelegram icon and name" to "It changes the home screen icon when the app is patched, which no switch in " +
-            "HushTelegram settings can turn back, and it has Morphe rebuild Telegram's resources, which a patch " +
+        "Custom icon and name" to "It changes the home screen icon when the app is patched, which no switch in " +
+            "wbydc patches settings can turn back, and it has Morphe rebuild Telegram's resources, which a patch " +
             "with the defaults never needs.",
         "Black and white launch logo" to "It adds a logo and a launch theme to Telegram's resources, so Morphe has to " +
             "rebuild them, which a patch with the defaults never needs. AMOLED black's switch still decides whether it shows.",

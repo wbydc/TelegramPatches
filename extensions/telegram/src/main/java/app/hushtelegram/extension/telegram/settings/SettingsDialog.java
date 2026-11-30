@@ -134,7 +134,7 @@ public final class SettingsDialog extends DialogFragment {
     private LinearLayout viewToggle;
     private ImageView viewToggleIcon;
     private TextView viewToggleLabel;
-    private CharSequence pageName = "HushTelegram";
+    private CharSequence pageName = "wbydc patches";
     private boolean onHome = true;
     private int found;
     private final Runnable showFound = () -> {
@@ -258,7 +258,7 @@ public final class SettingsDialog extends DialogFragment {
         // colour on one line: the gradient it wore drew the eye from the settings under it.
         pageTitle = new TextView(getContext());
         pageTitle.setTag(PAGE_TITLE);
-        pageTitle.setText("HushTelegram");
+        pageTitle.setText("wbydc patches");
         pageTitle.setTextColor(palette.title);
         pageTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         pageTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, SettingsHeader.NAME_SP);
@@ -467,7 +467,7 @@ public final class SettingsDialog extends DialogFragment {
      * point to.
      */
     static String riskText() {
-        return L10n.t("HushTelegram is a changed version of Telegram's app. So far we haven't seen any reports of "
+        return L10n.t("wbydc patches is a changed version of Telegram's app. So far we haven't seen any reports of "
                 + "Telegram accounts being banned for using these patches. Switches with a red ! change what the app "
                 + "tells Telegram, so Telegram can see when they're on. Leave those off if you'd rather keep that "
                 + "private.");

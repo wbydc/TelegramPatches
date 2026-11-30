@@ -68,7 +68,7 @@ val voiceMusicPlayerPatch = bytecodePatch(
     name = "Voice messages in the music player",
     description = "Makes tapping the bar above a chat, while a voice message plays, open Telegram's full music player " +
         "with a seek bar. A second switch gives voice messages next and previous in the notification, on the lock screen " +
-        "and on headphones. Both start off. Turn them on in HushTelegram settings > Playback.",
+        "and on headphones. Both start off. Turn them on in wbydc patches settings > Playback.",
     default = true,
 ) {
     category("Playback")

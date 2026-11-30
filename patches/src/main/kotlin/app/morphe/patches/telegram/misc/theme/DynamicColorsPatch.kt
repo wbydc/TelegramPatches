@@ -54,7 +54,7 @@ val dynamicColorsPatch = bytecodePatch(
     name = "Dynamic colors",
     description = "Gives Telegram's built-in themes the colors your phone takes from its wallpaper, on Android 12 and up. " +
         "Text stays as easy to read as before, and themes you installed keep their own colors. Starts off. Turn it on in " +
-        "HushTelegram settings > Look and feel, then restart Telegram.",
+        "wbydc patches settings > Look and feel, then restart Telegram.",
     default = true,
 ) {
     category("Theme")

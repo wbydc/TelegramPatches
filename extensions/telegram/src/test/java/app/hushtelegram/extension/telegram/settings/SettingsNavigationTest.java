@@ -547,7 +547,7 @@ public class SettingsNavigationTest {
             ShadowLooper.idleMainLooper();
         }
         layout(dialog.getView());
-        assertEquals("Couldn't turn HushTelegram back on. Try again.", ShadowToast.getTextOfLatestToast());
+        assertEquals("Couldn't turn wbydc patches back on. Try again.", ShadowToast.getTextOfLatestToast());
         assertTrue(BaseSettings.PAUSED.savedValue());
         assertTrue(Setting.preferences.preferences.getBoolean(BaseSettings.PAUSED.key, false));
         assertTrue(((SwitchPreference) page.findPreference(BaseSettings.PAUSED.key)).isChecked());
@@ -724,7 +724,7 @@ public class SettingsNavigationTest {
             assertTrue("the change waiting on a restart lost Tap to apply changes", restartShown());
             assertEquals("Restart Telegram to apply this change", restartStatus());
         } else {
-            assertFalse(titles().contains("HushTelegram is on"));
+            assertFalse(titles().contains("wbydc patches is on"));
         }
         capture("undo-pending-" + (restart ? "restart" : search == null ? "category" : "search"), 1200);
 
@@ -735,7 +735,7 @@ public class SettingsNavigationTest {
         findSearch(dialog.getView()).setText("Hide");
         layout(dialog.getView(), 1200);
         assertEquals(normalBottomPadding, list().getPaddingBottom());
-        assertFalse(titles().contains("HushTelegram is on"));
+        assertFalse(titles().contains("wbydc patches is on"));
     }
 
     /**
@@ -753,7 +753,7 @@ public class SettingsNavigationTest {
         assertTrue(contains(Settings.HIDE_ADS.key));
         page.navigation.back();
         assertSame(page.getPreferenceScreen().getPreference(0), list().getItemAtPosition(0));
-        assertEquals("HushTelegram is paused", String.valueOf(((Preference) list().getItemAtPosition(0)).getTitle()));
+        assertEquals("wbydc patches is paused", String.valueOf(((Preference) list().getItemAtPosition(0)).getTitle()));
         page.navigation.navigate("Links");
         assertEquals("Links has Pause-controlled switches", categoryCount("Links"), sectionRows("Links").size());
         assertEquals("the page's paused line", 1, paused());
@@ -779,7 +779,7 @@ public class SettingsNavigationTest {
     /** How many rows are titled as the paused status. */
     private int paused() {
         int found = 0;
-        for (String title : titles()) if (title.equals("HushTelegram is paused")) found++;
+        for (String title : titles()) if (title.equals("wbydc patches is paused")) found++;
         return found;
     }
 
@@ -1452,7 +1452,7 @@ public class SettingsNavigationTest {
         page.navigation.navigate("Pause");
         assertTrue("the lock comes after Pause", position(BaseSettings.PAUSED.key) < position(SettingsNavigation.LOCK));
         Preference lock = page.findPreference(SettingsNavigation.LOCK);
-        assertEquals("Lock HushTelegram settings", String.valueOf(lock.getTitle()));
+        assertEquals("Lock wbydc patches settings", String.valueOf(lock.getTitle()));
         long[] now = {1_800_000_000_000L};
         SettingsLockForTests.handClocks(now);
         try {
@@ -1528,7 +1528,7 @@ public class SettingsNavigationTest {
         try {
             page.navigation.navigate("Pause");
             Preference lock = (Preference) list().getItemAtPosition(position(SettingsNavigation.LOCK));
-            assertEquals("Lock HushTelegram settings", String.valueOf(lock.getTitle()));
+            assertEquals("Lock wbydc patches settings", String.valueOf(lock.getTitle()));
             assertEquals("Makes every setting here read-only. A tap within 10 min unlocks them again. After that, unlocking takes 24 hours.",
                     String.valueOf(lock.getSummary()));
             assertTrue("the lock row acts at once", ((HushTelegramPreferenceFragment.Row) lock).actsOnTap());
@@ -1690,7 +1690,7 @@ public class SettingsNavigationTest {
             tap(SettingsNavigation.LOCK);
             now[0] += SettingsLock.WAIT_MILLIS;
             page.navigation.restartChanged();
-            assertEquals("Lock HushTelegram settings",
+            assertEquals("Lock wbydc patches settings",
                     String.valueOf(((Preference) list().getItemAtPosition(position(SettingsNavigation.LOCK))).getTitle()));
             assertTrue(page.navigation.open(page.findPreference(Settings.DISABLE_UPDATE_CHECKS.key)));
             tap(Settings.DISABLE_UPDATE_CHECKS.key);
@@ -1725,7 +1725,7 @@ public class SettingsNavigationTest {
             tap(SettingsNavigation.LOCK);
             assertEquals("Settings unlocked. They change as usual again.", ShadowToast.getTextOfLatestToast());
             assertEquals(SettingsLock.State.OFF, SettingsLock.state());
-            assertEquals("Lock HushTelegram settings",
+            assertEquals("Lock wbydc patches settings",
                     String.valueOf(((Preference) list().getItemAtPosition(position(SettingsNavigation.LOCK))).getTitle()));
             assertTrue(page.navigation.open(page.findPreference(Settings.DISABLE_UPDATE_CHECKS.key)));
             tap(Settings.DISABLE_UPDATE_CHECKS.key);
@@ -1827,7 +1827,7 @@ public class SettingsNavigationTest {
         assertTrue(url, url.startsWith("https://github.com/wbydc/TelegramPatches/issues/new?template=bug_report.yml&"));
         assertTrue(url, url.length() <= app.hushtelegram.extension.shared.settings.preference.ReportProblem.MAX_LENGTH);
         String decoded = java.net.URLDecoder.decode(url, "UTF-8");
-        assertTrue(decoded, decoded.contains("&versions=HushTelegram "));
+        assertTrue(decoded, decoded.contains("&versions=wbydc patches "));
         assertTrue(decoded, decoded.contains(" on Telegram "));
         assertTrue(decoded, decoded.contains("&device="));
         assertTrue(decoded, decoded.contains("What happened:"));
@@ -2283,7 +2283,7 @@ public class SettingsNavigationTest {
             tap(SettingsRoutes.SETTINGS_ROW.key);
             assertTrue("the last way was turned off", SettingsRoutes.SETTINGS_ROW.savedValue());
             assertTrue(((SwitchPreference) page.findPreference(SettingsRoutes.SETTINGS_ROW.key)).isChecked());
-            assertEquals("Keep one way into HushTelegram settings", ShadowToast.getTextOfLatestToast());
+            assertEquals("Keep one way into wbydc patches settings", ShadowToast.getTextOfLatestToast());
             // Another can come back on, and then the first can go.
             tap(SettingsRoutes.TITLE_PRESS.key);
             assertTrue(SettingsRoutes.TITLE_PRESS.savedValue());

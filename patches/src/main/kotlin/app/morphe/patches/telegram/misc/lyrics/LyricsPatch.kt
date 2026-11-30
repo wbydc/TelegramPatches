@@ -78,7 +78,7 @@ val lyricsPatch = bytecodePatch(
     name = "Lyrics and song dates",
     description = "Adds Lyrics to the music player's menu, found on lrclib.net and scrolling along with the song, a " +
         "sleep timer that pauses the player, and the day you added each song to your profile. Everything starts off. " +
-        "Turn it on in HushTelegram settings > Playback.",
+        "Turn it on in wbydc patches settings > Playback.",
     default = true,
 ) {
     category("Playback")

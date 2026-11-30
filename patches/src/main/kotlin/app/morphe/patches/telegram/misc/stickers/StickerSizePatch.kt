@@ -64,7 +64,7 @@ val stickerSizePatch = bytecodePatch(
     description = "Shows stickers in chats smaller or larger than Telegram does, at a size you pick. Animated emoji " +
         "and dice keep their size. A second switch, Keep downloaded stickers, keeps sticker files out of Telegram's " +
         "automatic cache cleanup, so packs you've used don't download again. A Sticker panel size row shows fewer, " +
-        "bigger stickers in the sticker panel and its search. All three start off. Change them in HushTelegram " +
+        "bigger stickers in the sticker panel and its search. All three start off. Change them in wbydc patches " +
         "settings > Look and feel.",
     default = true,
 ) {

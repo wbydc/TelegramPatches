@@ -110,7 +110,7 @@ public final class InstalledTranslator {
         public String said() {
             switch (this) {
                 case MISSING: return L10n.t("The Translator app isn't installed");
-                case UNKNOWN: return L10n.t("This isn't the Translator app HushTelegram expects");
+                case UNKNOWN: return L10n.t("This isn't the Translator app wbydc patches expects");
                 case OUTDATED: return L10n.t("Update the Translator app to 0.8.8 or newer");
                 case LANGUAGE: return L10n.t("The Translator app doesn't have that language");
                 case NOT_DOWNLOADED: return L10n.t("Get both languages in the Translator app first");

@@ -70,7 +70,7 @@ internal val messageTimePatch = bytecodePatch {
 val messageSecondsPatch = bytecodePatch(
     name = "Message times with seconds",
     description = "Shows seconds in each message's time, like 9:41:27 PM, so messages sent close together are easy to " +
-        "tell apart. Starts off. Turn it on in HushTelegram settings > Look and feel.",
+        "tell apart. Starts off. Turn it on in wbydc patches settings > Look and feel.",
     default = true,
 ) {
     category("Interface")

@@ -32,7 +32,7 @@ val hideByKeywordPatch = bytecodePatch(
     description = "Leaves messages that match your own words or regular expressions out of the groups and channels " +
         "you open, with one list for groups and one for channels. A filter that's just an account's username " +
         "with its @ also hides messages with a link or button that opens it. Private chats and your own messages stay. Nothing " +
-        "is deleted, and the filters stay on the phone. Starts off. Turn it on in HushTelegram settings > Conversations.",
+        "is deleted, and the filters stay on the phone. Starts off. Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

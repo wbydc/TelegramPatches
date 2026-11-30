@@ -16,15 +16,15 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 import java.io.File
 
-private const val PATCH = "HushTelegram icon and name"
+private const val PATCH = "Custom icon and name"
 internal const val ICON = "hush_launcher"
 internal const val ICON_REFERENCE = "@mipmap/$ICON"
 
-/** The ring's outer dark blue, behind the badge wherever a launcher's shape shows past it. */
-internal const val ICON_BACKGROUND = "#FF00218A"
+/** The wbydc brand's dark ground, behind the mark wherever a launcher's shape shows past it. */
+internal const val ICON_BACKGROUND = "#FF0E0912"
 internal val ICON_DENSITIES = listOf("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")
 
-/** The badge for launchers older than Android 8, and an adaptive icon's two picture layers. */
+/** The mark on a round ground for launchers older than Android 8, and an adaptive icon's two picture layers. */
 internal val ICON_PICTURES = listOf(ICON, "${ICON}_foreground", "${ICON}_monochrome")
 internal const val MAX_APP_NAME = 30
 internal const val DEFAULT_ICON = "org.telegram.messenger.DefaultIcon"
@@ -36,14 +36,14 @@ private const val BUNDLED = "/hushtelegram/icon"
 internal const val TELEGRAM_ICON = "hush_telegram_launcher"
 
 /**
- * How the adaptive icon looks. The plain styles draw the H and plane alone in [glyph] over
- * [background]; launchers older than Android 8 show the badge whichever is picked. [TELEGRAM]
+ * How the adaptive icon looks. The plain styles draw the mark's one-color cut alone in [glyph] over
+ * [background]; launchers older than Android 8 show the round mark whichever is picked. [TELEGRAM]
  * leaves Telegram's own icon in place, and gives Plus Messenger, whose own icon is another one,
  * Telegram's launcher and notification icons. [KEEP] leaves whatever icon the app came with, for
  * someone who only wants a new name.
  */
 internal enum class IconStyle(val key: String, val label: String, val background: String?, val glyph: String?) {
-    HUSHTELEGRAM("hushtelegram", "HushTelegram colors", ICON_BACKGROUND, null),
+    HUSHTELEGRAM("hushtelegram", "wbydc colors", ICON_BACKGROUND, null),
     WHITE_ON_BLACK("white-on-black", "White on black", "#FF000000", "#FFFFFFFF"),
     BLACK_ON_WHITE("black-on-white", "Black on white", "#FFFFFFFF", "#FF000000"),
     TELEGRAM("telegram", "Telegram's own icon", null, null),
@@ -55,12 +55,12 @@ internal enum class IconStyle(val key: String, val label: String, val background
 }
 
 /**
- * The adaptive icon, for Android 8 and up: the badge over a color that matches its edge, or the
- * H and plane tinted for a plain style, and the H and plane alone for Android 13's themed icons,
+ * The adaptive icon, for Android 8 and up: the mark over the brand's dark ground, or the
+ * one-color cut tinted for a plain style, and the cut alone for Android 13's themed icons,
  * which older versions skip.
  */
 internal fun adaptiveIcon(style: IconStyle): String {
-    val background = requireNotNull(style.background) { "${style.label} draws no HushTelegram icon" }
+    val background = requireNotNull(style.background) { "${style.label} draws no wbydc patches icon" }
     // A bitmap's tint keeps only the picture's shape (SRC_IN), so the themed picture becomes the glyph.
     val foreground = when (val glyph = style.glyph) {
         null -> """<foreground android:drawable="@mipmap/${ICON}_foreground" />"""
@@ -81,7 +81,7 @@ internal fun adaptiveIcon(style: IconStyle): String {
 @Suppress("unused")
 val hushTelegramIconPatch = resourcePatch(
     name = PATCH,
-    description = "Gives your patched Telegram HushTelegram's own home screen icon, with a themed version on Android 13 " +
+    description = "Gives your patched Telegram the wbydc patches home screen icon, with a themed version on Android 13 " +
         "and up, and can change the name under it. Pick Telegram's own icon as the icon style to have Telegram's icon " +
         "instead. On Plus Messenger that brings Telegram's home screen and notification icons in place of Plus's. " +
         "An alternate icon picked in the app's settings keeps its own " +
@@ -99,7 +99,7 @@ val hushTelegramIconPatch = resourcePatch(
     val iconStyle by stringOption(
         key = "iconStyle", default = IconStyle.HUSHTELEGRAM.key, title = "Icon style",
         values = IconStyle.entries.associate { it.label to it.key },
-        description = "HushTelegram colors is the blue badge. The plain styles draw just the H and plane, white on " +
+        description = "wbydc colors is the hooded chat bubble on a dark ground. The plain styles draw just its outline, white on " +
             "black or black on white, on Android 8 and up. Every style keeps the themed icon on Android 13. " +
             "Telegram's own icon is Telegram's blue plane, on Plus Messenger in the notifications too. " +
             "The icon the app came with changes nothing but the app name.",
@@ -108,7 +108,7 @@ val hushTelegramIconPatch = resourcePatch(
     execute { applyHushTelegramIcon(appName, iconStyle) }
 }
 
-/** The style the option names by key or label, the badge when it's empty. */
+/** The style the option names by key or label, the wbydc colors when it's empty. */
 internal fun checkedIconStyle(raw: String?): IconStyle {
     val key = raw?.trim().orEmpty()
     if (key.isEmpty()) return IconStyle.HUSHTELEGRAM

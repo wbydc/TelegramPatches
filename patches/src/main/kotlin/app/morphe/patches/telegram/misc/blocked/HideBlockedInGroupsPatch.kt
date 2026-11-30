@@ -94,7 +94,7 @@ val hideBlockedInGroupsPatch = bytecodePatch(
     description = "Leaves messages from people you've blocked out of groups and supergroups you open, and keeps them " +
         "from notifying you. A second switch leaves out other people's replies to them too. Nothing is deleted. " +
         "Another switch adds Unblock all to Telegram's list of blocked users. Starts off. " +
-        "Turn it on in HushTelegram settings > Conversations.",
+        "Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

@@ -101,7 +101,7 @@ public class SettingsEntryTest {
             RuntimeEnvironment.setQualifiers(language);
             org.junit.Assert.assertEquals(language,
                     app.hushtelegram.extension.shared.L10nTablesForTests.of(language.toLowerCase(java.util.Locale.ROOT))
-                            .get("HushTelegram settings"),
+                            .get("wbydc patches settings"),
                     SettingsEntry.nativeSettingsTitle());
         }
     }
@@ -173,11 +173,11 @@ public class SettingsEntryTest {
         android.content.Context context = RuntimeEnvironment.getApplication();
         android.content.pm.ShortcutManager manager = context.getSystemService(android.content.pm.ShortcutManager.class);
         SettingsEntry.publishShortcutNow(context);
-        org.junit.Assert.assertEquals("HushTelegram settings", longLabel(manager));
+        org.junit.Assert.assertEquals("wbydc patches settings", longLabel(manager));
 
         RuntimeEnvironment.setQualifiers("+de");
         SettingsEntry.publishShortcutNow(context);
-        org.junit.Assert.assertEquals(app.hushtelegram.extension.shared.L10nTablesForTests.of("de").get("HushTelegram settings"),
+        org.junit.Assert.assertEquals(app.hushtelegram.extension.shared.L10nTablesForTests.of("de").get("wbydc patches settings"),
                 longLabel(manager));
         org.junit.Assert.assertEquals("one shortcut, relabelled, not two", 1, manager.getDynamicShortcuts().size());
     }
@@ -191,12 +191,12 @@ public class SettingsEntryTest {
         android.content.Context context = RuntimeEnvironment.getApplication();
         android.content.pm.ShortcutManager manager = context.getSystemService(android.content.pm.ShortcutManager.class);
         SettingsEntry.publishShortcutNow(context);
-        org.junit.Assert.assertEquals("HushTelegram settings", longLabel(manager));
+        org.junit.Assert.assertEquals("wbydc patches settings", longLabel(manager));
 
         RuntimeEnvironment.setQualifiers("+de");
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             app.hushtelegram.extension.shared.Utils.awaitBackgroundTasksForTests();
-            org.junit.Assert.assertEquals(app.hushtelegram.extension.shared.L10nTablesForTests.of("de").get("HushTelegram settings"),
+            org.junit.Assert.assertEquals(app.hushtelegram.extension.shared.L10nTablesForTests.of("de").get("wbydc patches settings"),
                     longLabel(manager));
             org.junit.Assert.assertEquals(1, manager.getDynamicShortcuts().size());
         }
@@ -219,13 +219,13 @@ public class SettingsEntryTest {
         android.content.Context context = RuntimeEnvironment.getApplication();
         android.content.pm.ShortcutManager manager = context.getSystemService(android.content.pm.ShortcutManager.class);
         SettingsEntry.publishShortcutNow(context);
-        demote(context, manager, 3, "HushTelegram settings");
+        demote(context, manager, 3, "wbydc patches settings");
 
         SettingsEntry.pushDynamicShortcut(manager, threadsShortcut(context, "compose"));
         app.hushtelegram.extension.shared.Utils.awaitBackgroundTasksForTests();
 
         assertNotNull("Telegram's own push was lost", shortcut(manager, "compose"));
-        org.junit.Assert.assertEquals("the HushTelegram shortcut stayed behind Telegram's own",
+        org.junit.Assert.assertEquals("the wbydc patches shortcut stayed behind Telegram's own",
                 0, shortcut(manager, SettingsEntry.SHORTCUT_ID).getRank());
     }
 
@@ -235,7 +235,7 @@ public class SettingsEntryTest {
         android.content.pm.ShortcutManager manager = context.getSystemService(android.content.pm.ShortcutManager.class);
         SettingsEntry.publishShortcutNow(context);
         manager.pushDynamicShortcut(threadsShortcut(context, "search"));
-        demote(context, manager, 1, "HushTelegram settings");
+        demote(context, manager, 1, "wbydc patches settings");
 
         boolean updated = SettingsEntry.updateShortcuts(manager,
                 java.util.Collections.singletonList(threadsShortcut(context, "search")));
@@ -258,9 +258,9 @@ public class SettingsEntryTest {
         assertTrue("Telegram's replacement answered false", set);
         assertNotNull("Telegram's own shortcut was lost", shortcut(manager, "activity"));
         android.content.pm.ShortcutInfo ours = shortcut(manager, SettingsEntry.SHORTCUT_ID);
-        assertNotNull("the HushTelegram shortcut stayed gone", ours);
+        assertNotNull("the wbydc patches shortcut stayed gone", ours);
         org.junit.Assert.assertEquals(0, ours.getRank());
-        org.junit.Assert.assertEquals("HushTelegram settings", String.valueOf(ours.getLongLabel()));
+        org.junit.Assert.assertEquals("wbydc patches settings", String.valueOf(ours.getLongLabel()));
     }
 
     /** Each start checks the place as well as the label, so a shortcut left behind comes back first. */
@@ -268,7 +268,7 @@ public class SettingsEntryTest {
         android.content.Context context = RuntimeEnvironment.getApplication();
         android.content.pm.ShortcutManager manager = context.getSystemService(android.content.pm.ShortcutManager.class);
         SettingsEntry.publishShortcutNow(context);
-        demote(context, manager, 2, "HushTelegram settings");
+        demote(context, manager, 2, "wbydc patches settings");
 
         SettingsEntry.publishShortcutNow(context);
 
@@ -284,7 +284,7 @@ public class SettingsEntryTest {
     @Test public void movingTheShortcutBackKeepsItsLabel() {
         android.content.Context context = RuntimeEnvironment.getApplication();
         android.content.pm.ShortcutManager manager = context.getSystemService(android.content.pm.ShortcutManager.class);
-        String german = app.hushtelegram.extension.shared.L10nTablesForTests.of("de").get("HushTelegram settings");
+        String german = app.hushtelegram.extension.shared.L10nTablesForTests.of("de").get("wbydc patches settings");
         demote(context, manager, 3, german);
 
         SettingsEntry.keepFirstNow(context);
@@ -297,7 +297,7 @@ public class SettingsEntryTest {
     private static void demote(android.content.Context context, android.content.pm.ShortcutManager manager,
                                int rank, String label) {
         manager.pushDynamicShortcut(new android.content.pm.ShortcutInfo.Builder(context, SettingsEntry.SHORTCUT_ID)
-                .setShortLabel("HushTelegram")
+                .setShortLabel("wbydc patches")
                 .setLongLabel(label)
                 .setIntent(new Intent(Intent.ACTION_VIEW))
                 .setRank(rank)

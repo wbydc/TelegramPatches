@@ -71,7 +71,7 @@ val myMessagesPatch = bytecodePatch(
     name = NAME,
     description = "Adds My messages to a group's menu at the top, which searches the group for the messages you sent. " +
         "Another switch adds Delete my messages here, which deletes them for everyone once you agree. " +
-        "Starts off. Turn it on in HushTelegram settings > Conversations.",
+        "Starts off. Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Search")

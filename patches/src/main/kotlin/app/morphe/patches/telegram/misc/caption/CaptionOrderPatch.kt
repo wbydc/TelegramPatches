@@ -54,7 +54,7 @@ private const val WHAT = "Keep captions with their photos"
 val captionOrderPatch = bytecodePatch(
     name = "Keep captions with their photos",
     description = "When you remove or reorder photos that each have a caption in the attach menu, every caption stays with " +
-        "its own photo instead of moving to the new first photo. On by default. Turn it off in HushTelegram settings > Conversations.",
+        "its own photo instead of moving to the new first photo. On by default. Turn it off in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Fixes")

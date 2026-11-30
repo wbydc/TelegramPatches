@@ -36,7 +36,7 @@ val useNormalPastePatch = bytecodePatch(
         "people the app has already seen. Text replacements turns short texts from your own list into longer ones. " +
         "Count characters from the start shows how much of a message or caption you've used before Telegram's own countdown does. " +
         "Undo and redo in the text menu bring back what you typed, deleted or sent, formatting included. " +
-        "All start off. Turn them on in HushTelegram settings > Conversations.",
+        "All start off. Turn them on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Writing")

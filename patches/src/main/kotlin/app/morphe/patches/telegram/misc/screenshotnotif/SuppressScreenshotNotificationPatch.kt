@@ -60,7 +60,7 @@ val suppressScreenshotNotificationPatch = bytecodePatch(
     name = PATCH,
     description = "Stops Telegram from telling the other person you took a screenshot, in regular and " +
         "secret chats. A second switch, Hide Telegram from screenshots, keeps all of Telegram out of screenshots, " +
-        "screen recordings, casts and the recent apps list. Both start off. Turn them on in HushTelegram settings > " +
+        "screen recordings, casts and the recent apps list. Both start off. Turn them on in wbydc patches settings > " +
         "Privacy. Telegram can see the first one.",
     default = true,
 ) {

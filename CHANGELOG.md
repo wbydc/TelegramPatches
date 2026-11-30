@@ -191,6 +191,18 @@ Every HushTelegram release, newest first.
 * **Telegram:** Importing settings now does what flipping each switch by hand does. The chat list sorts and counts again, folder tabs and chat pictures redraw, Do Not Disturb starts off, and the VPN proxy switch, Keep-Alive Service, powered off accounts, home screen shortcut and IPv4 or IPv6 choice take effect right away. Some of them waited for a restart before. The Chats to hide and Accounts to hide rows also show as locked as soon as a file turns their passcode on.
 * **Telegram:** The key for your **Ask assistant** service is stored encrypted with a key in Android's Keystore now, like the AI translation key. A key saved by an older build gets encrypted the first time Telegram reads it.
 
+## 0.2.0 (2026-11-30)
+
+### Added
+
+* **Telegram:** The settings speak Russian. Switch Telegram to Russian and every page, switch, search result and message follows, with Russian's own plural forms.
+* **Telegram:** The About page says the project is based on HushTelegram by SysAdminDoc.
+
+### Changed
+
+* **Telegram:** HushTelegram is now **wbydc's Telegram patches** in Morphe Manager and **wbydc patches** inside Telegram, in every language. Your settings stay as they are after an update.
+* **Telegram:** The icon patch is now **Custom icon and name**, and its default style **wbydc colors** draws a new icon: a chat bubble wearing the wbydc mascot's hood, with a paper plane and a sticking plaster, on a dark ground. The plain styles and the themed icon on Android 13 and up use its outline. A saved icon style keeps working.
+
 ## 0.1.1 (2026-11-30)
 
 ### Fixed

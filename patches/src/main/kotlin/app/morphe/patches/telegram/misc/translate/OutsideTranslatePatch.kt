@@ -146,7 +146,7 @@ val outsideTranslatePatch = bytecodePatch(
         "phone if you pick it, one message at a time, and nothing is sent before that. With an AI service, a How to translate box lets you say how you want it done. " +
         "Translate what I type adds the same service to the message box's text menu and shows you the translation before it replaces your text. " +
         "Telegram's own translation and its Premium checks stay as they are. Starts off. " +
-        "Turn it on in HushTelegram settings > Conversations.",
+        "Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")

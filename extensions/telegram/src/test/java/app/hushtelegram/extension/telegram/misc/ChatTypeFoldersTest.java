@@ -43,8 +43,8 @@ import org.telegram.tgnet.TLRPC;
 @Config(sdk = 30)
 public class ChatTypeFoldersTest {
     private static final String MADE = "Made Private, Groups, Channels and Bots folders.";
-    private static final String REMOVED = "Removed the folders HushTelegram made. Changed ones stay.";
-    private static final String NONE_TO_REMOVE = "There were no folders from HushTelegram to remove.";
+    private static final String REMOVED = "Removed the folders wbydc patches made. Changed ones stay.";
+    private static final String NONE_TO_REMOVE = "There were no folders from wbydc patches to remove.";
     private static final String COULDNT = "Couldn't change your folders. Try again in a moment.";
 
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
@@ -161,7 +161,7 @@ public class ChatTypeFoldersTest {
         for (String said : Arrays.asList(MADE, REMOVED, NONE_TO_REMOVE, COULDNT, "You already have a folder for each chat type.",
                 "Folder limit reached. Remove a folder and try again.",
                 "Made some folders. The folder limit left no room for the rest.",
-                "HushTelegram is paused, so your folders stay as they are.", "Sign in to Telegram first.",
+                "wbydc patches is paused, so your folders stay as they are.", "Sign in to Telegram first.",
                 "Telegram is still loading your folders. Try again in a moment.",
                 "Telegram is still answering. Try again in a moment.", "Asking Telegram to make your folders.",
                 "Asking Telegram to remove the folders.", "Made some folders. Telegram turned the rest down.",
@@ -292,7 +292,7 @@ public class ChatTypeFoldersTest {
         for (HushTelegramPause.Reason reason : HushTelegramPause.Reason.values()) {
             if (reason == HushTelegramPause.Reason.NONE) continue;
             PauseForTests.pause(reason);
-            assertEquals(reason.name(), "HushTelegram is paused, so your folders stay as they are.", turn(true));
+            assertEquals(reason.name(), "wbydc patches is paused, so your folders stay as they are.", turn(true));
             assertFalse(reason.name(), Settings.CHAT_TYPE_FOLDERS.savedValue());
             PauseForTests.resume();
         }

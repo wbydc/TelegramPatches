@@ -134,7 +134,7 @@ val disableAnalyticsPatch = bytecodePatch(
     description = "Stops Telegram from reporting how you use the app, like how long you read channel posts and what you" +
         " tap on Premium screens, and keeps the camera from reporting your phone's maker and model. " +
         "Messages, calls and notifications work as before. On by default. Turn it off in " +
-        "HushTelegram settings > Privacy, where Receive only mode, Power off accounts, Instant lock, Don't notify " +
+        "wbydc patches settings > Privacy, where Receive only mode, Power off accounts, Instant lock, Don't notify " +
         "contacts, Duress passcode with its Decoy accounts, and Clean photos sent as files also live, all off by " +
         "default. Telegram can see most of these, and those have a red ! in settings.",
     default = true,

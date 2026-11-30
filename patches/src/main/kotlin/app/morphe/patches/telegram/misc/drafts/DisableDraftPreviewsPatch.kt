@@ -108,7 +108,7 @@ val disableDraftPreviewsPatch = bytecodePatch(
         " a preview. The same page has Keep drafts on this phone, so unsent drafts stop syncing to your other devices," +
         " and Keep searches on this phone, so what you type in the main search isn't sent to Telegram. Search operators" +
         " and regex adds from:, type:, dates and patterns to message search. Each starts off. Turn them on in" +
-        " HushTelegram settings > Privacy. Telegram can see the first three.",
+        " wbydc patches settings > Privacy. Telegram can see the first three.",
     default = true,
 ) {
     category("Privacy")

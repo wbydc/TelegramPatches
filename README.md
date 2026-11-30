@@ -1,7 +1,5 @@
-![HushTelegram. Keep the chat. Cut the noise.](assets/readme-hero.png)
-
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.1-7CE6C4" alt="Version 0.1.1">
+  <img src="https://img.shields.io/badge/version-0.2.0-7CE6C4" alt="Version 0.2.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
   <img src="https://img.shields.io/badge/Telegram-13.4.4%20Play-2AABEE" alt="Telegram 13.4.4 from Google Play">
@@ -15,14 +13,16 @@
 </p>
 
 <p align="center">
-  <sub><em>If HushTelegram makes Telegram better for you, a coffee helps me keep testing patches and maintaining them as Telegram changes.</em></sub>
+  <sub><em>This fork is based on HushTelegram. A coffee for HushTelegram's author helps keep the original patches tested and maintained as Telegram changes.</em></sub>
 </p>
 
-# <img src="assets/icon.png" width="36" alt=""> HushTelegram
+# <img src="assets/brand/tgpatches-favicon.svg" width="36" alt=""> wbydc's Telegram patches
 
-HushTelegram is a set of [Morphe](https://morphe.software) patches for Telegram on Android. It takes the sponsored messages and search ads out of Telegram and keeps the app's usage reports on your phone. Everything else is a switch in its own settings screen, so you can hide Stories and the Premium upsells, keep messages other people delete, translate a whole chat, get notifications through UnifiedPush, go AMOLED black and plenty more. It doesn't give away paid Premium features. The switches that save, screenshot or keep what a chat doesn't allow (view-once media and secret chats included) all start off.
+Based on [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) by SysAdminDoc.
 
-**[Add HushTelegram to Morphe Manager](https://morphe.software/add-source?github=wbydc%2FTelegramPatches)** | [Download a release](https://github.com/wbydc/TelegramPatches/releases/latest) | [Browse the patches](#patches)
+wbydc's Telegram patches is a set of [Morphe](https://morphe.software) patches for Telegram on Android. It takes the sponsored messages and search ads out of Telegram and keeps the app's usage reports on your phone. Everything else is a switch in its own settings screen, so you can hide Stories and the Premium upsells, keep messages other people delete, translate a whole chat, get notifications through UnifiedPush, go AMOLED black and plenty more. It doesn't give away paid Premium features. The switches that save, screenshot or keep what a chat doesn't allow (view-once media and secret chats included) all start off.
+
+**[Add wbydc's Telegram patches to Morphe Manager](https://morphe.software/add-source?github=wbydc%2FTelegramPatches)** | [Download a release](https://github.com/wbydc/TelegramPatches/releases/latest) | [Browse the patches](#patches)
 
 > [!IMPORTANT]
 > Back up your signing key right after your first patch. Android only installs an update over your patched Telegram when it carries the same key. In Morphe Manager open **Settings > System > Import & export > Signing key** and tap **Export**, then keep `Morphe.keystore` private, since anyone who has it can sign an APK your phone will accept. On a new phone, import it before you patch anything.
@@ -30,7 +30,7 @@ HushTelegram is a set of [Morphe](https://morphe.software) patches for Telegram 
 ## Install
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.10.2 or newer.
-2. Open the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches) on your phone to add HushTelegram as a patch source.
+2. Open the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches) on your phone to add wbydc's Telegram patches as a patch source.
 3. Get Telegram 13.4.4 from [Google Play](https://play.google.com/store/apps/details?id=org.telegram.messenger) (version code 74071), or the same build from a mirror such as [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/). Check the [checksum](#supported-telegram-builds) before you patch.
 4. Pick the file in Morphe Manager, keep the default selection and patch. It has every patch that comes with a switch.
 5. Six patches start unselected: Use registered Telegram API credentials, Use registered Maps API key, HushTelegram icon and name, More app icons, Black and white launch logo, and Install as a separate app. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
@@ -43,15 +43,15 @@ There are Hush patch sources for other apps too: [Hushfacebook](https://github.c
 
 ## Settings
 
-Open Telegram's Settings and tap **HushTelegram settings**, or press and hold the **Telegram** title at the top of your chat list. Long-pressing Telegram's icon and tapping **HushTelegram** works too, and so does **Additional settings in the app** on Telegram's App info page (Samsung calls it **Configure in Telegram**).
+Open Telegram's Settings and tap **wbydc patches settings**, or press and hold the **Telegram** title at the top of your chat list. Long-pressing Telegram's icon and tapping **wbydc patches** works too, and so does **Additional settings in the app** on Telegram's App info page (Samsung calls it **Configure in Telegram**).
 
 Tap a category to open its page, and use the tabs along the top to jump to another one. The search button in the top bar finds a switch by name. The **?** beside a switch explains what it does, often with a picture of Telegram before and after, and a red **!** marks a switch Telegram can see. **Reset to defaults** at the end of a page puts its switches and choices back the way they started, and Undo brings yours back. When a change needs a restart, a green **Tap to apply changes** button shows up, and you land on the same page again afterward. The **Pause** page turns HushTelegram's changes off from the next start and keeps your choices for when you resume. **Changed switches** lists only what you've changed, and **Report a problem** opens a GitHub bug report with your versions and switches already filled in. In v0.0.29 the settings still look like they do in these pictures, with sections that open in place.
 
-<p><img src="assets/settings-overview.png" width="320" alt="HushTelegram settings in Telegram blue, with search, Pause and the settings sections"><img src="assets/settings-ads.png" width="320" alt="The Ads section open in place, with Hide ads turned on"></p>
+<p><img src="assets/settings-overview.png" width="320" alt="wbydc patches settings in Telegram blue, with search, Pause and the settings sections"><img src="assets/settings-ads.png" width="320" alt="The Ads section open in place, with Hide ads turned on"></p>
 
 ## Patches
 
-The current release has 83 patches. Each description is the one Morphe Manager shows, and it says which page of HushTelegram settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
+The current release has 83 patches. Each description is the one Morphe Manager shows, and it says which page of wbydc patches settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
 
 A few descriptions are behind the app. Since 0.0.20, `Save downloaded files` has a second switch under it, **Also save from chats that don't allow saving**, which starts off. With both on, files and songs from those chats get a copy too, and so does each photo and video you open or auto-download there, so only use it where the owner is fine with that. Secret chats always stay in Telegram, and so does self-destructing media unless **Also save view-once and timed media** is on as well. In ordinary chats, photos and videos still go through Save to Gallery. The **What to copy** row right under the main switch narrows the copies down to the kinds you tick: documents, music, photos, videos and voice messages. Below them, the **Gallery folder** row picks where Save to Gallery puts photos and videos on Android 10 and newer. Telegram's Pictures/Telegram and Movies/Telegram are the default, and you can switch to DCIM/Telegram or to DCIM/Telegram/Photos and DCIM/Telegram/Videos. Under **Keep Telegram's files in internal storage**, the **Folder in internal storage** row names the folder those files go in, like Internal storage/Plus. It's Telegram until you change it, and a new name takes a restart. `Keep videos muted on volume keys` has a **Start videos without sound** switch, off to start, that plays each video you open muted until you press a volume key. `Hide Premium, gifts and Stars` also takes Send a Gift out of the three-dot menu on profiles and channels. `Add Repeat to the message menu` has more switches than its four items now, one of them **Allow screenshots in chats that don't allow saving**, off to start. `More app icons` also adds Telegram's own paper plane in six colors next to HushTelegram's ten: Navy, Silver, Crimson, Forest, Ember and Mocha. `Play voice messages one at a time` has a third switch, **Keep my music playing when I tap a profile's track**, off to start. With it on, tapping the music on someone's profile opens the player and your own track keeps going. `Holiday look all year` has a **Centered titles** switch too, off to start, that puts each screen's title in the middle of the top bar. A title too long to fit there stays where Telegram puts it. `Use system font` has a **Use system emoji** switch, off to start, that draws emoji the way your phone does instead of with Telegram's Apple-style pictures. Animated and custom emoji stay Telegram's.
 
@@ -145,7 +145,7 @@ These are set when you patch, so Pause can't turn them off. Only the first is in
 
 | Patch | What it does |
 |---|---|
-| `HushTelegram settings` | Adds a HushTelegram row to Telegram's Settings, where you turn features on or off, pause HushTelegram, save your choices and export a report. You can also press and hold Telegram's app icon or the Telegram title at the top of the chat list. Works as soon as you patch it in, with no switch. |
+| `wbydc patches settings` | Adds a wbydc patches row to Telegram's Settings, where you turn features on or off, pause wbydc patches, save your choices and export a report. You can also press and hold Telegram's app icon or the Telegram title at the top of the chat list. Works as soon as you patch it in, with no switch. |
 | `Use registered Telegram API credentials` | Signs in to Telegram with the API ID and hash you registered at my.telegram.org. Fill in both options, or leave both empty to keep the originals. It has no switch and isn't selected by default. Use Expert mode in Morphe Manager. |
 | `Use registered Maps API key` | Lets maps in your patched Telegram use a Google Maps key you registered. Leave the option empty to keep Telegram's key. It has no switch and isn't selected by default. Turn on Expert mode in Morphe Manager to pick it and enter your key. |
 | `HushTelegram icon and name` | Gives your patched Telegram HushTelegram's own home screen icon, with a themed version on Android 13 and up, and can change the name under it. Pick Telegram's own icon as the icon style to have Telegram's icon instead. On Plus Messenger that brings Telegram's home screen and notification icons in place of Plus's. An alternate icon picked in the app's settings keeps its own look. It isn't selected by default. Turn on Expert mode in Morphe Manager to pick it and name the app. Only patching again without it puts the app's first icon back. |
@@ -157,8 +157,8 @@ The Maps key is for the location picker. Make one in a Google Cloud project with
 
 ## Help
 
-- **Can't find the settings.** Press and hold the Telegram title above your chats, long-press Telegram's icon or use App info. If neither shows HushTelegram, patch again with the default selection.
-- **A switch does nothing.** Check that HushTelegram isn't paused. Some switches need a restart, and their descriptions say so.
+- **Can't find the settings.** Press and hold the Telegram title above your chats, long-press Telegram's icon or use App info. If neither shows wbydc patches, patch again with the default selection.
+- **A switch does nothing.** Check that wbydc patches isn't paused. Some switches need a restart, and their descriptions say so.
 - **Morphe Manager warns about your APK.** It isn't one of the [supported builds](#supported-telegram-builds).
 - **An update won't install.** It has to carry your installed copy's key. Import your `Morphe.keystore` into Morphe Manager and patch again.
 - **No login code, or `API_ID_PUBLISHED_FLOOD`.** See [Your Telegram account](#your-telegram-account).
@@ -168,21 +168,21 @@ The Maps key is for the location picker. Make one in a Google Cloud project with
 
 ## Your Telegram account
 
-If sign-in fails with `API_ID_PUBLISHED_FLOOD`, Telegram has refused the API ID that ships with the app, and HushTelegram says so on that screen. Register your own app (the steps are below), tap **Enter your API ID** in that message and type its `App api_id` and `App api_hash`. Telegram restarts and asks for the login code with your ID, no repatching needed. If that pair gets refused too, the same message comes back, and its box has **Remove** to go back to the app's own ID. Telegram still picks which login methods you get (a code in Telegram, SMS, email and so on), so keep any copy that's already signed in.
+If sign-in fails with `API_ID_PUBLISHED_FLOOD`, Telegram has refused the API ID that ships with the app, and wbydc patches says so on that screen. Register your own app (the steps are below), tap **Enter your API ID** in that message and type its `App api_id` and `App api_hash`. Telegram restarts and asks for the login code with your ID, no repatching needed. If that pair gets refused too, the same message comes back, and its box has **Remove** to go back to the app's own ID. Telegram still picks which login methods you get (a code in Telegram, SMS, email and so on), so keep any copy that's already signed in.
 
-You can also build your pair into the APK. In Morphe Manager, turn on **Settings > Advanced > Expert mode**, select Use registered Telegram API credentials, open its options, paste the two values into `apiId` and `apiHash` and patch. The result installs over your current HushTelegram build. On the Morphe command line, quote the ID as `-O "apiId='12345'"`, since a bare number never reaches the option.
+You can also build your pair into the APK. In Morphe Manager, turn on **Settings > Advanced > Expert mode**, select Use registered Telegram API credentials, open its options, paste the two values into `apiId` and `apiHash` and patch. The result installs over your current wbydc patches build. On the Morphe command line, quote the ID as `-O "apiId='12345'"`, since a bare number never reaches the option.
 
 Filling in the form at [my.telegram.org/apps](https://my.telegram.org/apps):
 
 1. Sign in with your phone number. The code arrives as a message in Telegram, not by SMS.
-2. **App title:** plain words, for example `My HushTelegram`.
+2. **App title:** plain words, for example `My wbydc patches`.
 3. **Short name:** 5 to 32 letters and numbers only, for example `myhushtg1`. Spaces, underscores and other symbols usually cause "Incorrect app name!".
 4. **Platform:** Android. URL and Description can stay empty.
 5. Tap Create application, then copy `App api_id` and `App api_hash` into the app (or into the patch's options).
 
 A bare "ERROR" page usually goes away with your VPN or ad blocker off, in a private browser window. Telegram gives each account one app, so if you made one before with the same number, the page shows it with its `App api_id` and `App api_hash` instead of the form. Typed into the app, your ID and hash stay on the phone, out of settings exports and diagnostic reports. Patched in, they end up inside the APK and in Morphe's patching report. Keep both private either way.
 
-**Can Telegram tell?** Assume it can. Your patched copy is signed with your key, and Telegram reports a fingerprint of that key to its servers. **Could my account be limited?** Nobody can promise it won't be, so try a second account first if that worries you. **More than one account?** Switches belong to the app, so they apply to every account you've added. Your chats and calls still go through Telegram's servers, and HushTelegram doesn't send, read, forward or delete messages on your behalf.
+**Can Telegram tell?** Assume it can. Your patched copy is signed with your key, and Telegram reports a fingerprint of that key to its servers. **Could my account be limited?** Nobody can promise it won't be, so try a second account first if that worries you. **More than one account?** Switches belong to the app, so they apply to every account you've added. Your chats and calls still go through Telegram's servers, and wbydc patches doesn't send, read, forward or delete messages on your behalf.
 
 ## Privacy
 
@@ -199,7 +199,7 @@ The About and Licenses screens link to `github.com`, `gitlab.com` and `www.gnu.o
 
 ## Supported Telegram builds
 
-This fork patches one Telegram build, and the patched app needs Android 9 or newer: the Google Play build, Telegram 13.4.4, `org.telegram.messenger` with version code 74071. telegram.org's build isn't supported. Morphe Manager warns about any other build, the public beta included. HushTelegram leaves Telegram's native libraries alone, so fixes for those come only with Telegram's own updates.
+This fork patches one Telegram build, and the patched app needs Android 9 or newer: the Google Play build, Telegram 13.4.4, `org.telegram.messenger` with version code 74071. telegram.org's build isn't supported. Morphe Manager warns about any other build, the public beta included. wbydc patches leaves Telegram's native libraries alone, so fixes for those come only with Telegram's own updates.
 
 Plus Messenger 13.4.3.0 can be patched too. That's `org.telegram.plus` with version code 22790, the `.apkm` bundle APKMirror carries with all four architectures. Manager offers it 78 of the 81 patches, each one checked against Plus's own code, and it installs beside a patched Telegram because it keeps its own package.
 
@@ -240,4 +240,4 @@ The Telegram patches were written here by reading Telegram 12.10.6 itself. Each 
 
 ## License
 
-[GPL-3.0](LICENSE), with the Morphe section 7 notices carried in [NOTICE](NOTICE). HushTelegram has no connection to Telegram or to the Morphe project, and neither one endorses it. Telegram is a trademark of Telegram FZ-LLC.
+[GPL-3.0](LICENSE), with the Morphe section 7 notices carried in [NOTICE](NOTICE). wbydc patches has no connection to Telegram or to the Morphe project, and neither one endorses it. Telegram is a trademark of Telegram FZ-LLC.

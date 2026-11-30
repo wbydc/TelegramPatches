@@ -396,7 +396,7 @@ public final class ChatTypeFolders {
         try {
             if (!Utils.settingsReady()) return null;
             on = Settings.CHAT_TYPE_FOLDERS.savedValue();
-            if (HushTelegramPause.isPaused()) return switchBack(on, L10n.t("HushTelegram is paused, so your folders stay as they are."));
+            if (HushTelegramPause.isPaused()) return switchBack(on, L10n.t("wbydc patches is paused, so your folders stay as they are."));
             int account = telegram.account();
             if (!telegram.signedIn(account)) return switchBack(on, L10n.t("Sign in to Telegram first."));
             List<Folder> folders = telegram.folders(account);
@@ -516,7 +516,7 @@ public final class ChatTypeFolders {
             final int found = records;
             Logger.printDebug(() -> "Folders by chat type removed nothing: " + found + " records for this user, "
                     + folders.size() + " folders in Telegram's list");
-            return L10n.t("There were no folders from HushTelegram to remove.");
+            return L10n.t("There were no folders from wbydc patches to remove.");
         }
         Batch batch = new Batch(context, account, user, false);
         batch.waiting.addAll(asking);
@@ -741,7 +741,7 @@ public final class ChatTypeFolders {
             if (count == 0) said = switchBack(false, L10n.t("Telegram didn't remove the folders. Try again in a moment."));
             // The switch goes back on, so turning it off again asks only for the folders still there.
             else if (batch.refused > 0) said = switchBack(false, L10n.t("Telegram kept some folders. Turn this off again to retry."));
-            else said = L10n.t("Removed the folders HushTelegram made. Changed ones stay.");
+            else said = L10n.t("Removed the folders wbydc patches made. Changed ones stay.");
         }
         Utils.showToastLong(said);
     }
