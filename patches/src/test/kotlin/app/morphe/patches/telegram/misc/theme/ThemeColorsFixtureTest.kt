@@ -13,6 +13,7 @@ import app.morphe.patches.telegram.misc.localcontrols.controlBody
 import app.morphe.patches.telegram.misc.localcontrols.controlRef
 import app.morphe.patches.telegram.misc.localcontrols.controlString
 import app.morphe.util.call
+import app.morphe.util.names.inTelegramPackage
 import app.morphe.util.names.origName
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.tgMutableClassDefBy
@@ -73,7 +74,7 @@ class ThemeColorsFixtureTest {
         val readers = FixtureDex.classesWhere(build, { true }) { method -> method.controlBody().any { it.controlString() == "WLS=" } }
         val lookups = readers.flatMap { it.methods }.filter { it.origReturnType == SPARSE_INT_ARRAY }.flatMap { it.controlBody() }
             .mapNotNull { it.call() }.filter { it.origReturnType == "I" && it.parameterTypes.map { p -> p.toString() } == listOf("Ljava/lang/String;") }
-            .map { it.definingClass }.filter { it.startsWith("Lorg/telegram/") }.toSet()
+            .map { it.definingClass }.filter { it.inTelegramPackage("Lorg/telegram/") }.toSet()
 
         return (readers + FixtureDex.classes(build, lookups).values).associateBy { it.type }.values.map(ImmutableClassDef::of)
     }

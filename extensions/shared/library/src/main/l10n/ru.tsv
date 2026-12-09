@@ -14,10 +14,6 @@ Channels and groups you haven't joined, like one you only opened from a link, st
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Stories that keeps the story bar to chats you're in.
 story bar kept to chats you're in	панель историй только из чатов, в которых вы состоите
 # After editing, run python scripts/gen-l10n.py from the repository root.
-%1$d item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.	%1$d элемент в этом файле не является настройкой, известной этой версии HushTelegram, поэтому он будет пропущен.
-%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.	%1$d элемента в этом файле не являются настройками, известными этой версии HushTelegram, поэтому они будут пропущены.
-%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.|few	%1$d элемента в этом файле не являются настройками, известными этой версии HushTelegram, поэтому они будут пропущены.
-%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.|many	%1$d элементов в этом файле не являются настройками, известными этой версии HushTelegram, поэтому они будут пропущены.
 %1$d switch will change.	%1$d переключатель изменится.
 %1$d switches will change.	%1$d переключателя изменятся.
 %1$d switches will change.|few	%1$d переключателя изменятся.
@@ -27,7 +23,6 @@ story bar kept to chats you're in	панель историй только из 
 %1$s. They were set when you patched, so Pause can't turn them off. To get rid of one, patch again without the patch named in brackets after it.|few	%1$s. Это было задано при патчинге, поэтому пауза не может это отключить. Чтобы убрать что-то из этого, пропатчите заново без патча, указанного в скобках после него.
 %1$s. They were set when you patched, so Pause can't turn them off. To get rid of one, patch again without the patch named in brackets after it.|many	%1$s. Это было задано при патчинге, поэтому пауза не может это отключить. Чтобы убрать что-то из этого, пропатчите заново без патча, указанного в скобках после него.
 A diagnostic report is already being saved.	Диагностический отчёт уже сохраняется.
-A file named %1$s in %2$s paused HushTelegram.	HushTelegram приостановлен файлом %1$s в %2$s.
 About	О приложении
 Android 11 and older don't say which links open here. Tap to open this app's settings, then Open by default.	Android 11 и более ранние версии не сообщают, какие ссылки открываются здесь. Нажмите, чтобы открыть настройки этого приложения, затем «Открывать по умолчанию».
 Back	Назад
@@ -44,7 +39,6 @@ Couldn't start that. Try again in a moment.	Не удалось запустит
 # context: Toast when the person saves a filter list, translation service, sticker size or chat list emoji while a settings import is still being written. The dialog stays open with what they typed.
 Wait for the settings import to finish, then save again.	Дождитесь окончания импорта настроек и сохраните снова.
 Couldn't start the report export. Try again in a moment.	Не удалось начать экспорт отчёта. Попробуйте чуть позже.
-Couldn't turn HushTelegram back on. Try again.	Не удалось снова включить HushTelegram. Попробуйте ещё раз.
 Debug logging	Журнал отладки
 Diagnostic data cleared. Tap again to put it back.	Данные диагностики очищены. Нажмите ещё раз, чтобы вернуть их.
 Diagnostic data put back.	Данные диагностики возвращены.
@@ -64,33 +58,21 @@ The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.	�
 Saved, but the file doesn't match. Save it again as a new file.	Сохранено, но файл не совпадает. Сохраните его снова как новый файл.
 Until you resume, every switch except Debug logging acts as if it were off. Your choices stay saved. Edits made when you patched stay in.	Пока вы не возобновите работу, все переключатели, кроме «Журнал отладки», работают так, будто выключены. Ваш выбор сохраняется. Изменения, внесённые при патчинге, остаются.
 Full report saved to %1$s	Полный отчёт сохранён в %1$s
-The GPL-3.0 license, and credits for the projects HushTelegram is built on	Лицензия GPL-3.0 и благодарности проектам, на которых основан HushTelegram
-HushTelegram is on	HushTelegram включён
-HushTelegram is paused	HushTelegram приостановлен
-HushTelegram settings	Настройки HushTelegram
-HushTelegram settings couldn't open	Не удалось открыть настройки HushTelegram
 Import	Импорт
 Import settings	Импорт настроек
 Importing settings	Идёт импорт настроек
 Licenses	Лицензии
 Links	Ссылки
 OK	ОК
-Pause HushTelegram	Приостановить HushTelegram
 Reading the settings file	Чтение файла настроек
 Retry	Повторить
 Save full report	Сохранить полный отчёт
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
-Check for new HushTelegram releases	Проверять новые версии HushTelegram
-Once a day, when Telegram starts, checks GitHub for a newer HushTelegram and shows it at the top of these settings. Nothing is downloaded.	Раз в день при запуске Telegram проверяет GitHub на наличие новой версии HushTelegram и показывает её вверху этих настроек. Ничего не загружается.
 Check now	Проверить сейчас
 Checks GitHub for the newest release right now, even if the switch above is off.	Проверяет GitHub на наличие новой версии прямо сейчас, даже если переключатель выше выключен.
 Checking GitHub now.	Проверяем GitHub.
-HushTelegram %1$s is out. Update it in Morphe Manager.	Вышел HushTelegram %1$s. Обновите его в Morphe Manager.
-You have the newest HushTelegram release.	У вас последняя версия HushTelegram.
-The newest HushTelegram release is %1$s.	Последняя версия HushTelegram: %1$s.
 Couldn't reach GitHub. Try again later.	Не удалось связаться с GitHub. Попробуйте позже.
 GitHub is blocking checks from this network for now. Try again later.	GitHub пока блокирует проверки из этой сети. Попробуйте позже.
-GitHub sent a reply HushTelegram couldn't read. Try again later.	GitHub прислал ответ, который HushTelegram не смог прочитать. Попробуйте позже.
 Saving the settings file	Сохранение файла настроек
 Settings couldn't open	Не удалось открыть настройки
 Settings couldn't refresh. Reopen settings and try again.	Не удалось обновить настройки. Откройте их заново и попробуйте ещё раз.
@@ -105,21 +87,16 @@ Tap to turn it back on.	Нажмите, чтобы снова включить.
 That file is too big for a settings file. Nothing was changed.	Файл слишком большой для файла настроек. Ничего не изменено.
 That file isn't readable text. Nothing was changed.	Этот файл не является читаемым текстом. Ничего не изменено.
 That file lists a setting twice. Nothing was changed.	В этом файле одна настройка указана дважды. Ничего не изменено.
-That isn't a HushTelegram settings file. Nothing was changed.	Это не файл настроек HushTelegram. Ничего не изменено.
 A value in that file can't be read. Nothing was changed.	Не удаётся прочитать значение в этом файле. Ничего не изменено.
 That file is damaged. Download it again. Nothing was changed.	Этот файл повреждён. Скачайте его снова. Ничего не изменено.
-Update HushTelegram to read that file. Nothing was changed.	Обновите HushTelegram, чтобы прочитать этот файл. Ничего не изменено.
 The report couldn't be saved yet. Try again in a moment.	Отчёт пока не удалось сохранить. Попробуйте чуть позже.
 The diagnostic report couldn't be saved. Try again.	Не удалось сохранить отчёт. Попробуйте ещё раз.
-The file %1$s couldn't be removed. Delete it from %2$s to turn HushTelegram back on.	Не удалось удалить файл %1$s. Удалите его из %2$s, чтобы снова включить HushTelegram.
 Couldn't remove %1$s. Delete it by hand.	Не удалось удалить %1$s. Удалите его вручную.
 Couldn't save that. It's back to the saved value. Try again.	Не сохранилось, значение прежнее. Попробуйте ещё раз.
 There's no diagnostic data to clear.	Нет данных диагностики для очистки.
 There's no diagnostic data to put back.	Нет данных диагностики для возврата.
 This phone has no file picker, so you can't choose a file here.	На этом телефоне нет выбора файлов, поэтому здесь нельзя выбрать файл.
 Version	Версия
-Records what HushTelegram does and shows error messages, to help with a bug report. Leave it off for everyday use.	Записывает действия HushTelegram и показывает сообщения об ошибках, чтобы помочь с отчётом об ошибке. В обычной работе держите выключенным.
-You paused HushTelegram.	Вы приостановили HushTelegram.
 Your switches already match that file, so nothing will change.	Ваши переключатели уже совпадают с этим файлом, поэтому ничего не изменится.
 Copy a short report to the clipboard.	Скопировать краткий отчёт в буфер обмена.
 Settings imported.	Настройки импортированы.
@@ -156,10 +133,6 @@ Android opens t.me links in this Telegram app only if you select their addresses
 Android verified this app for Telegram's web addresses, so their links open here.	Android проверил это приложение для веб-адресов Telegram, поэтому их ссылки открываются здесь.
 App settings didn't open. Try App info, then Open by default.	Не вышло. Откройте «О приложении», затем «Открывать по умолчанию».
 Removes sponsored messages in channels, sponsored accounts in search and ads in videos. They're never loaded, so none count as seen.	Убирает спонсорские сообщения в каналах, спонсорские аккаунты в поиске и рекламу в видео. Они не загружаются, поэтому ни одно не засчитывается как просмотренное.
-HushTelegram %1$s on Telegram %2$s	HushTelegram %1$s для Telegram %2$s
-HushTelegram %1$s is made for Telegram %2$s.	HushTelegram %1$s создан для Telegram %2$s.
-HushTelegram pauses when Telegram restarts.	HushTelegram приостановится после перезапуска Telegram.
-HushTelegram turns back on when Telegram restarts.	HushTelegram снова включится после перезапуска Telegram.
 It's made for Telegram %1$s.	Он создан для Telegram %1$s.
 None of Telegram's web addresses are selected for this app, so their links open elsewhere. Tap to select them in Android's settings.	Ни один из веб-адресов Telegram не выбран для этого приложения, поэтому их ссылки открываются в другом месте. Нажмите, чтобы выбрать их в настройках Android.
 Only some of Telegram's web addresses are selected for this app, and links to the rest open elsewhere. Tap to select them in Android's settings.	Для этого приложения выбраны только некоторые веб-адреса Telegram, а ссылки на остальные открываются в другом месте. Нажмите, чтобы выбрать их в настройках Android.
@@ -205,7 +178,6 @@ search ads	реклама в поиске
 channel read metrics	метрики прочтения каналов
 This patched app doesn't change %1$s.	Это пропатченное приложение не меняет %1$s.
 This patched app changes %1$s but not %2$s.	Это пропатченное приложение меняет %1$s, но не %2$s.
-Telegram crashed or froze within a minute of starting three times in a row, so HushTelegram paused itself.	Telegram трижды подряд падал или зависал в первую минуту после запуска, поэтому HushTelegram приостановил себя.
 Telegram's web addresses are selected for this app in Android's settings, so their links open here.	Веб-адреса Telegram выбраны для этого приложения в настройках Android, поэтому их ссылки открываются здесь.
 Usage reports and call diagnostics	Отчёты об использовании и диагностика звонков
 Usage reports	Отчёты об использовании
@@ -214,7 +186,6 @@ Try again, or go back to Telegram.	Попробуйте ещё раз или в�
 Turn off Telegram's update checks	Отключить проверку обновлений Telegram
 Your choices are saved. Tap Resume, then restart Telegram.	Ваш выбор сохранён. Нажмите «Возобновить», затем перезапустите Telegram.
 Telegram stops offering updates from telegram.org. Those can't install over this patched build, so patch each new version in Morphe Manager instead.	Telegram перестаёт предлагать обновления с telegram.org. Они не установятся поверх этой пропатченной сборки, поэтому патчите каждую новую версию в Morphe Manager.
-No HushTelegram release is out yet.	Выпусков HushTelegram пока нет.
 Hide recommendations	Скрыть рекомендации
 Hides suggested similar channels and bots, including ones already saved, and stops asking Telegram for new ones.	Скрывает рекомендуемые похожие каналы и ботов, включая уже сохранённые, и больше не запрашивает новые у Telegram.
 similar channels and bots	похожие каналы и боты
@@ -929,8 +900,6 @@ Groups	Группы
 Channels	Каналы
 # context: a chat folder name for chats with bots. At most 12 characters.
 Bots	Боты
-# context: a toast after flipping the Folders by chat type switch while HushTelegram is paused.
-HushTelegram is paused, so your folders stay as they are.	HushTelegram на паузе, поэтому папки остаются как есть.
 # context: a toast when the folder switch is flipped before signing in.
 Sign in to Telegram first.	Сначала войдите в Telegram.
 # context: a toast when the folder switch is flipped before Telegram has loaded the folder list.
@@ -945,10 +914,6 @@ Folder limit reached. Remove a folder and try again.	Достигнут лими
 Made some folders. The folder limit left no room for the rest.	Часть папок создана. На остальные не хватило лимита папок.
 # context: a short toast (two lines at most) after the folders were made. Private, Groups, Channels and Bots are the folder names, use the same words as their own entries.
 Made Private, Groups, Channels and Bots folders.	Созданы папки «Личные», «Группы», «Каналы» и «Боты».
-# context: a toast after turning the switch off when none of its folders were left to remove.
-There were no folders from HushTelegram to remove.	Папок от HushTelegram для удаления не было.
-# context: a short toast (two lines at most) after the switch went off. Folders the person renamed or changed are kept.
-Removed the folders HushTelegram made. Changed ones stay.	Папки HushTelegram удалены. Изменённые остались.
 # context: a short toast (two lines at most) when Telegram hasn't answered the new folder requests after two seconds, for example while offline.
 Asking Telegram to make your folders.	Просим Telegram создать ваши папки.
 # context: a short toast (two lines at most) when Telegram hasn't answered the folder delete requests after two seconds, for example while offline.
@@ -1002,8 +967,6 @@ Couldn't open notification settings. Open Android settings.	Уведомлени
 Search only my chats	Искать только в моих чатах
 Search finds your chats, contacts and messages from chats you're in, and nothing public. The Channels, Apps and Posts tabs go away, and a hashtag's public posts don't load.	Поиск находит ваши чаты, контакты и сообщения из чатов, где вы состоите, и ничего публичного. Вкладки «Каналы», «Приложения» и «Посты» исчезают, а публичные посты по хештегу не загружаются.
 public search lookups	публичные поисковые запросы
-# context: Settings lock row on the Pause page, its notes, and what a refused change says (#17). For the first minutes after locking the row reads Unlock now and one tap takes the lock off (#23); %1$d is minutes.
-Lock HushTelegram settings	Заблокировать настройки HushTelegram
 Makes every setting here read-only. A tap within %1$d min unlocks them again. After that, unlocking takes 24 hours.	Делает все настройки здесь доступными только для чтения. Нажатие в течение %1$d мин снова их разблокирует. После этого разблокировка занимает 24 часа.
 Unlock now	Разблокировать сейчас
 Locked just now. Tap within %1$d min to unlock right away. After that, unlocking takes 24 hours.	Только что заблокировано. Нажмите в течение %1$d мин, чтобы сразу разблокировать. После этого разблокировка занимает 24 часа.
@@ -1150,10 +1113,6 @@ Searching your chats and contacts also finds names written in letters like 𝐁�
 styled names in search	стилизованные имена в поиске
 # context: Switch on the Ads page under Hide popular apps, off by default. A parental control: with it on, joining channels and groups and opening ones you aren't a member of are blocked
 Block new channels and groups	Блокировать новые каналы и группы
-# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock HushTelegram settings is the settings lock row on the Pause page: use that row's translation exactly
-Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram settings.	Запрещает вступать в каналы и группы из поиска, по ссылке или через общую папку и открывать те, где вас нет. Чаты, где вы уже состоите, остаются. Чтобы это нельзя было выключить, включите также «Заблокировать настройки HushTelegram».
-# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. HushTelegram settings is this app's settings page
-New chats are blocked in HushTelegram settings.	Новые чаты заблокированы в настройках HushTelegram.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide popular apps that blocks joining channels and groups
 joining new channels and groups	вступление в новые каналы и группы
 # context: Toast after Save in the report preview when some parts were left out, so it isn't the full report. %1$s is where the file went, like Download/Morphe/name.txt. Match the wording of Full report saved to %1$s
@@ -1317,14 +1276,10 @@ Ways in	Входы
 Ways to open these settings	Способы открыть эти настройки
 One way always stays on, so you can always get back here.	Один способ всегда остаётся включённым, чтобы сюда всегда можно было вернуться.
 Row in Telegram's Settings	Строка в настройках Telegram
-Adds a HushTelegram row to Telegram's Settings page.	Добавляет строку HushTelegram на страницу «Настройки» Telegram.
 Long press on the chat list title	Долгое нажатие на заголовок списка чатов
 Hold the Telegram title at the top of your chats.	Удерживайте заголовок Telegram вверху списка чатов.
 Row in the side menu	Строка в боковом меню
-Adds a HushTelegram row to the side menu, which has its own switch.	Добавляет строку HushTelegram в боковое меню, у которого есть свой переключатель.
 Home screen shortcut	Ярлык на главном экране
-Adds HushTelegram to the menu you get from holding Telegram's icon.	Добавляет HushTelegram в меню, которое появляется при удержании значка Telegram.
-Keep one way into HushTelegram settings	Оставьте хотя бы один вход в настройки HushTelegram
 # context: a third switch under UnifiedPush notifications on the Notifications page, off by default. Telegram keeps every reaction notification silent; turned on, a reaction's notification plays the sound and vibration chosen for reactions in Telegram's own settings. "Reaction" is Telegram's word for an emoji reaction to a message.
 Sound for reaction notifications	Звук уведомлений о реакциях
 # context: that switch's summary. "Notifications and Sounds > Reactions" is the path in Telegram's own Settings, written with Telegram's applied labels for this language (keys NotificationsAndSounds and NotificationReactions on translations.telegram.org; Bulgarian has no applied NotificationReactions, so Telegram shows the English "Reactions" there).
@@ -1483,8 +1438,6 @@ Showing all chats.	Показаны все чаты.
 the Administrators filter	фильтр «Администраторы»
 # context: Switch title on the Chat list page under Hide folder tab counters, off by default. It hides signed-in accounts from Telegram's account lists
 Hide accounts	Скрыть аккаунты
-# context: Summary of the Hide accounts switch. It must say plainly that this only hides accounts from the account lists: they stay signed in and notifications follow Telegram's own settings. Nothing is signed out or deleted
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.	Выбранные ниже аккаунты исчезают из списков аккаунтов Telegram, но только оттуда. Каждый остаётся в системе, продолжает синхронизироваться, а его уведомления следуют собственным настройкам Telegram. Ничего не удаляется и ни из чего не выполняется выход, а аккаунт, которым вы пользуетесь, всегда виден.
 # context: Settings row title and the title of its list. The list shows every signed-in account with a tick box; ticked accounts are left out of Telegram's account lists
 Accounts to hide	Аккаунты для скрытия
 # context: Switch title under Hide accounts. With it on, the hidden accounts list and the switches need Telegram's own app passcode
@@ -1581,10 +1534,6 @@ Filled	Заливка
 None	Нет
 # context: Toast when the folder icon choice couldn't be saved.
 Couldn't save the choice. Try again in a moment.	Не удалось сохранить выбор. Попробуйте чуть позже.
-# context: Summary of the Folder icons row. %1$s is the chosen pack (Regular, Bold, Filled or None).
-%1$s. Icons show beside folder names in HushTelegram's own lists. Telegram's folder tabs stay as they are.	%1$s. Значки показываются рядом с названиями папок в собственных списках HushTelegram. Вкладки папок Telegram остаются как есть.
-# context: Summary of the Folder icons row in a build that can put icons on the folder tabs. %1$s is the chosen pack (Regular, Bold, Filled or None). Folder icons on tabs is the switch above it
-%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Значки показываются рядом с названиями папок в собственных списках HushTelegram, а также на вкладках папок, если включено «Значки папок на вкладках».
 # context: Settings row that makes downloads run one at a time. Its list is in the side menu.
 Download manager	Менеджер загрузок
 # context: Summary of the Download manager row.
@@ -2597,8 +2546,6 @@ Couldn't send the photo. Try again.	Не удалось отправить фо�
 sending a link preview's photo	отправка фото из предпросмотра ссылки
 # context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
 Duress passcode	Тревожный код-пароль
-# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
-Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Ввод тревожного код-пароля на экране блокировки Telegram выполняет выход из аккаунтов или удаляет их, как выбрано ниже, и стирает то, что сохранил HushTelegram, например удалённые сообщения, историю правок и записи звонков. Нужен код-пароль Telegram, по умолчанию выключено.
 # context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
 Set duress passcode	Задать тревожный код-пароль
 # context: Summary of the Set duress passcode row while no duress passcode is saved
@@ -2958,7 +2905,6 @@ wbydc patches is paused, so your folders stay as they are.	wbydc patches на п
 There were no folders from wbydc patches to remove.	Не было папок wbydc patches для удаления.
 Removed the folders wbydc patches made. Changed ones stay.	Удалены папки, созданные wbydc patches. Изменённые остаются.
 Lock wbydc patches settings	Заблокировать настройки wbydc patches
-APP_PUSH_APIKEY_MISSING means Telegram's servers have no push key set up for this app. That's configured on Telegram's side, so no setting on this phone fixes it.	APP_PUSH_APIKEY_MISSING означает, что у серверов Telegram не настроен push-ключ для этого приложения. Это настраивается на стороне Telegram, поэтому никакая настройка на этом телефоне это не исправит.
 Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	Запрещает вступать в каналы и группы из поиска, по ссылке или из общей папки, а также открывать те, в которых вы не состоите. Чаты, в которых вы уже состоите, остаются. Чтобы это оставалось включённым, также включите «Заблокировать настройки wbydc patches».
 New chats are blocked in wbydc patches settings.	Новые чаты заблокированы в настройках wbydc patches.
 Adds a wbydc patches row to Telegram's Settings page.	Добавляет строку wbydc patches на страницу настроек Telegram.
@@ -2974,7 +2920,6 @@ Mute hidden accounts	Отключить уведомления скрытых а
 A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Скрытый аккаунт не показывает уведомлений, если только он не тот, которым вы пользуетесь. Выключите это, и его уведомления будут следовать собственным настройкам Telegram.
 The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Выбранные ниже аккаунты исчезают из списков аккаунтов Telegram, но только оттуда. Каждый остаётся в системе и продолжает синхронизироваться. Ничего не выходит из системы и не удаляется, а аккаунт, которым вы пользуетесь, показывается всегда. В переключателе аккаунтов удерживайте аккаунт, чтобы скрыть или показать его, и смахните список вверх, чтобы увидеть скрытые, пока он не закроется.
 muting hidden accounts	отключение уведомлений скрытых аккаунтов
-Tap a rule to remove it	Нажмите на правило, чтобы удалить его
 Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Ввод кода-пароля принуждения на экране блокировки Telegram выполняет выход или удаление аккаунтов, как выбрано ниже, и очищает то, что сохранил wbydc patches, например удалённые сообщения, историю правок и записи звонков. Для этого нужен код-пароль Telegram, и изначально это выключено.
 Double tap to switch accounts	Двойное нажатие для смены аккаунта
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойное нажатие на вкладке «Профиль» переключает на следующий аккаунт и возвращает на вкладку, где вы были. При включённом «Скрыть аккаунты» скрытые аккаунты пропускаются.

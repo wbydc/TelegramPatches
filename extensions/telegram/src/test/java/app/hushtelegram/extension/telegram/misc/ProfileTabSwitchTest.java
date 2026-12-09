@@ -90,10 +90,10 @@ public class ProfileTabSwitchTest {
 
     /** Two taps on Profile [gapMs] apart; the answers to both. */
     private List<Boolean> doubleTap(long gapMs) {
-        boolean first = ProfileTabSwitch.tabTapped(screen, profile, PROFILE);
+        boolean first = ProfileTabSwitch.tabTapped(screen, profile);
         fake.page = PROFILE;
         fake.now += gapMs;
-        boolean second = ProfileTabSwitch.tabTapped(screen, profile, PROFILE);
+        boolean second = ProfileTabSwitch.tabTapped(screen, profile);
 
         return Arrays.asList(first, second);
     }
@@ -210,11 +210,11 @@ public class ProfileTabSwitchTest {
     }
 
     @Test public void anotherTabBetweenTheTapsSwitchesNothing() {
-        ProfileTabSwitch.tabTapped(screen, profile, PROFILE);
+        ProfileTabSwitch.tabTapped(screen, profile);
         fake.now += 50;
-        boolean other = ProfileTabSwitch.tabTapped(screen, chats, CHATS);
+        boolean other = ProfileTabSwitch.tabTapped(screen, chats);
         fake.now += 50;
-        boolean last = ProfileTabSwitch.tabTapped(screen, profile, PROFILE);
+        boolean last = ProfileTabSwitch.tabTapped(screen, profile);
 
         assertFalse(other);
         assertFalse(last);
@@ -225,7 +225,7 @@ public class ProfileTabSwitchTest {
         doubleTap(100);
         fake.now += 100;
 
-        boolean third = ProfileTabSwitch.tabTapped(screen, profile, PROFILE);
+        boolean third = ProfileTabSwitch.tabTapped(screen, profile);
 
         assertFalse(third);
         assertEquals(Collections.singletonList(2), fake.switched);

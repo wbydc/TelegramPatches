@@ -71,7 +71,7 @@ class ProfileTabSwitchFixtureTest {
             assertEquals(listOf(Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.RETURN_VOID),
                 tap.subList(at, at + 4).map { it.opcode })
             assertEquals(TAB_TAPPED, tap[at].controlRef())
-            assertEquals("$name: the screen, the tab and its page", listOf(site.screen, site.view, site.position), tap[at].namedRegisters())
+            assertEquals("$name: the screen and the tab", listOf(site.screen, site.view), tap[at].namedRegisters())
             assertEquals(name, listOf(site.answer), tap[at + 1].namedRegisters())
             assertEquals(name, Opcode.CHECK_CAST, tap[at + 4].opcode)
             val tapFlow = ControlFlow.of(site.tap)

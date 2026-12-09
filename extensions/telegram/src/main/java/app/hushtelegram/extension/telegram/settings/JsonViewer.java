@@ -73,8 +73,9 @@ public final class JsonViewer {
             keys.setId(android.R.id.checkbox);
             keys.setText(L10n.t("Show access hashes and file references"));
             keys.setSaveEnabled(false);
-            keys.setTextColor(ScreenColors.DEFAULT.title);
-            keys.setButtonTintList(ColorStateList.valueOf(ScreenColors.DEFAULT.accent));
+            ScreenColors palette = ScreenColors.current();
+            keys.setTextColor(palette.title);
+            keys.setButtonTintList(ColorStateList.valueOf(palette.accent));
             content.addView(keys, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 

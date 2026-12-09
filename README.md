@@ -29,9 +29,12 @@ wbydc's Telegram patches is a set of [Morphe](https://morphe.software) patches f
 
 ## Install
 
+The published v0.3.0 bundle supports Telegram 13.3.1 from Google Play (version code 73461).
+For Telegram 13.4.4, build a bundle from this source and import it into Morphe Manager.
+
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.10.2 or newer.
-2. Open the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches) on your phone to add wbydc's Telegram patches as a patch source.
-3. Get Telegram 13.4.4 from [Google Play](https://play.google.com/store/apps/details?id=org.telegram.messenger) (version code 74071), or the same build from a mirror such as [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/). Check the [checksum](#supported-telegram-builds) before you patch.
+2. Import the bundle you built. For the published v0.3.0 bundle, use the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches).
+3. Get the Google Play APK version that matches your bundle. Check the [13.4.4 APK checksum](#supported-telegram-builds) before you patch with a bundle built from source.
 4. Pick the file in Morphe Manager, keep the default selection and patch. It has every patch that comes with a switch.
 5. Four patches start unselected: Use registered Telegram API credentials, Use registered Maps API key, Custom icon and name, and Black and white launch logo. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
 
@@ -51,7 +54,7 @@ Tap a section to open its switches in place. The **Pause** button at the top tur
 
 ## Patches
 
-The current release has 83 patches. Each description is the one Morphe Manager shows, and it says which page of wbydc patches settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
+This source tree contains 83 patches. Each description is the one Morphe Manager shows, and it says which page of wbydc patches settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
 
 A few descriptions are behind the app. Since 0.0.20, `Save downloaded files` has a second switch under it, **Also save from chats that don't allow saving**, which starts off. With both on, files and songs from those chats get a copy too, and so does each photo and video you open or auto-download there, so only use it where the owner is fine with that. Secret chats always stay in Telegram, and so does self-destructing media unless **Also save view-once and timed media** is on as well. In ordinary chats, photos and videos still go through Save to Gallery. The **What to copy** row right under the main switch narrows the copies down to the kinds you tick: documents, music, photos, videos and voice messages. Below them, the **Gallery folder** row picks where Save to Gallery puts photos and videos on Android 10 and newer. Telegram's Pictures/Telegram and Movies/Telegram are the default, and you can switch to DCIM/Telegram or to DCIM/Telegram/Photos and DCIM/Telegram/Videos. Under **Keep Telegram's files in internal storage**, the **Folder in internal storage** row names the folder those files go in, like Internal storage/Plus. It's Telegram until you change it, and a new name takes a restart. `Keep videos muted on volume keys` has a **Start videos without sound** switch, off to start, that plays each video you open muted until you press a volume key. `Hide Premium, gifts and Stars` also takes Send a Gift out of the three-dot menu on profiles and channels. `Add Repeat to the message menu` has more switches than its four items now, one of them **Allow screenshots in chats that don't allow saving**, off to start.
 
@@ -195,9 +198,9 @@ The About and Licenses screens link to `github.com`, `gitlab.com` and `www.gnu.o
 
 ## Supported Telegram builds
 
-This fork patches one Telegram build, and the patched app needs Android 9 or newer: the Google Play build, Telegram 13.4.4, `org.telegram.messenger` with version code 74071. telegram.org's build isn't supported. Morphe Manager warns about any other build, the public beta included. wbydc patches leaves Telegram's native libraries alone, so fixes for those come only with Telegram's own updates.
+The source targets Telegram 13.4.4 from Google Play (`org.telegram.messenger`, version code 74071). The patched app requires Android 9 or newer.
 
-SHA-256 of the stock APKs the release was checked against:
+The stock Google Play APK has this SHA-256 checksum.
 
 ```text
 play   668ec637ac2c3533c9c0c86e30850a0ee80093661ccac99ad535a580a9dd6415

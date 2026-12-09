@@ -41,7 +41,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 private const val PATCH = "Double tap to switch accounts"
 internal const val PROFILE_TAB_SWITCH = "$EXTENSION_PACKAGE/misc/ProfileTabSwitch;"
-internal const val TAB_TAPPED = "$PROFILE_TAB_SWITCH->tabTapped(Ljava/lang/Object;Landroid/view/View;I)Z"
+internal const val TAB_TAPPED = "$PROFILE_TAB_SWITCH->tabTapped(Ljava/lang/Object;Landroid/view/View;)Z"
 internal const val SCREEN_BUILT = "$PROFILE_TAB_SWITCH->screenBuilt(Ljava/lang/Object;)V"
 internal const val LAUNCH_ACTIVITY = "Lorg/telegram/ui/LaunchActivity;"
 private const val SET_ON_CLICK = "Landroid/view/View;->setOnClickListener(Landroid/view/View\$OnClickListener;)V"
@@ -73,7 +73,7 @@ val profileTabSwitchPatch = bytecodePatch(
 /**
  * Where the gesture goes in. [tap] is the bar's click listener, whose case for the main screen's
  * tabs starts at [castAt] by casting the screen into [screen]; [view] holds the tapped tab there,
- * [position] the tab's page and [answer] is free. [build] is the main screen's createView, which
+ * and [answer] is free. [build] is the main screen's createView, which
  * returns at [buildReturn]. [instance] and [switchTo] are LaunchActivity's own field and account
  * switch, as the account switcher's rows call them.
  */
@@ -83,7 +83,6 @@ internal class ProfileTabSite(
     val castAt: Int,
     val screen: Int,
     val view: Int,
-    val position: Int,
     val answer: Int,
     val build: MutableMethod,
     val buildReturn: Int,
@@ -94,7 +93,7 @@ internal class ProfileTabSite(
     fun insert(pick: (MutableMethod) -> MutableMethod) {
         val tapTarget = pick(tap)
         tapTarget.addInstructionsAtControlFlowLabel(castAt, """
-            invoke-static {v$screen, v$view, v$position}, $TAB_TAPPED
+            invoke-static {v$screen, v$view}, $TAB_TAPPED
             move-result v$answer
             if-eqz v$answer, :hush_stock
             return-void
@@ -108,13 +107,12 @@ internal class ProfileTabSite(
  * The main screen hands each tab of its bar a click listener with the tab's page. Its case for the
  * main screen casts the screen, and when the tab isn't the page showing marks the tab and turns
  * the pager to it; the hook goes in front of that cast, before anything moves. The Profile tab is
- * the last of the screen's tabs, the one it makes itself rather than by label. A switcher row's
- * account switch is the screen's static method that reads LaunchActivity's instance and calls its
- * one-int method with the row's slot.
+ * the last of the screen's tabs, the one it makes itself rather than by label. A switcher row calls
+ * a screen method that checks the account, dismisses the popup and switches through LaunchActivity.
  */
 internal fun BytecodePatchContext.resolveProfileTabSwitch(): ProfileTabSite {
     requireStatusMethod("profileTabSwitch")
-    controlHook(PROFILE_TAB_SWITCH, "tabTapped", listOf(OBJECT, VIEW, "I"), "Z")
+    controlHook(PROFILE_TAB_SWITCH, "tabTapped", listOf(OBJECT, VIEW), "Z")
     controlHook(PROFILE_TAB_SWITCH, "screenBuilt", listOf(OBJECT), "V")
     controlHook(PROFILE_TAB_SWITCH, "page", listOf(OBJECT), "I")
     controlHook(PROFILE_TAB_SWITCH, "profileTab", listOf(OBJECT), OBJECT)
@@ -172,15 +170,12 @@ internal fun BytecodePatchContext.resolveProfileTabSwitch(): ProfileTabSite {
     val code = tap.controlBody()
     val tapFlow = ControlFlow.of(tap)
     val screen = code[castAt].namedRegisters()[0]
-    val position = code[markAt].namedRegisters()[1]
     // A switch's cases share the method, so what a register holds is read from the writes that reach, not the nearest one.
     fun reaching(use: Int, register: Int) = code.indices.filter { at ->
         code[at].opcode.setsRegister() && code[at].namedRegisters().firstOrNull() == register && tapFlow.definitionReaches(at, use, register)
     }
     shape(code[markAt].namedRegisters()[0] == screen && reaching(markAt, screen) == listOf(castAt),
         "the tab tap marks its tab on something other than the screen it cast")
-    val positionSet = reaching(castAt, position)
-    shape(positionSet.size == 1 && reaching(markAt, position) == positionSet, "the tab tap's page changes before it marks the tab")
     // The tapped tab: the listener's own parameter, or the one copy of it that reaches the cast.
     val parameter = tap.parameterRegisterNumber(0)
     val view = if (parameter <= 15 && code.none { it.opcode.setsRegister() && it.namedRegisters().firstOrNull() == parameter }) parameter
@@ -189,17 +184,20 @@ internal fun BytecodePatchContext.resolveProfileTabSwitch(): ProfileTabSite {
             tapFlow.definitionReaches(at, castAt, code[at].namedRegisters()[0])
     }?.let { code[it].namedRegisters()[0] }
     shape(view != null, "the tapped tab is out of the hook's reach in the tab tap")
-    shape(screen <= 15 && position <= 15, "the tab tap's registers are out of a call's reach")
+    shape(screen <= 15, "the tab tap's registers are out of a call's reach")
     val answer = tap.freeLocalsAt(PATCH, castAt, 1, highest = 255).single()
 
     // The account switch, as a switcher row makes it.
     val switches = screenClass.methods.filter { m ->
-        AccessFlags.STATIC.isSet(m.accessFlags) && m.parameterTypes.size == 3 && m.parameterTypes[0] == plan.screen &&
-            m.parameterTypes[1] == "I" && m.returnType == "V"
+        !AccessFlags.STATIC.isSet(m.accessFlags) && m.parameterTypes.size == 2 && m.parameterTypes[0] == "I" &&
+            m.parameterTypes[1].startsWith("L") && m.returnType == "V"
     }.mapNotNull { m ->
         val steps = m.controlBody()
-        val slot = m.parameterRegisterNumber(1)
-        val compares = steps.any { it.opcode == Opcode.IGET && it.controlField()?.name == "currentAccount" }
+        val slot = m.parameterRegisterNumber(0)
+        val compares = steps.zipWithNext().any { (read, branch) ->
+            read.opcode == Opcode.IGET && read.controlField()?.name == "currentAccount" &&
+                branch.opcode == Opcode.IF_EQ && branch.namedRegisters().toSet() == setOf(read.namedRegisters()[0], slot)
+        }
         val instance = steps.singleOrNull { it.opcode == Opcode.SGET_OBJECT && it.controlField()?.type == LAUNCH_ACTIVITY }
         val call = steps.singleOrNull { insn ->
             insn.opcode == Opcode.INVOKE_VIRTUAL && insn.call()?.let {
@@ -213,7 +211,7 @@ internal fun BytecodePatchContext.resolveProfileTabSwitch(): ProfileTabSite {
     requireReachable(instance, static = true)
     requireReachable(switchTo, static = false)
 
-    return ProfileTabSite(plan, tap, castAt, screen, view!!, position, answer, build, returns.single(), instance, switchTo)
+    return ProfileTabSite(plan, tap, castAt, screen, view!!, answer, build, returns.single(), instance, switchTo)
 }
 
 /** The stubs' bodies: the page showing, the Profile tab, LaunchActivity's switch, and turning to a page. */

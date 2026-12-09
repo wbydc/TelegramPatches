@@ -894,7 +894,7 @@ class HideContactsTabFixtureTest {
             }
             pinned += name
         }
-        assertTrue("$pinned", listOf("telegram-web-13.4.6-", "telegram-play-13.4.6-", "plus-").all { build -> pinned.any { it.startsWith(build) } })
+        assertTrue("$pinned", pinned.any { it.startsWith("telegram-play-13.4.4-") })
     }
 
     @Test fun `an offset setter something jumps back into leaves only Keep the search field showing out`() {
