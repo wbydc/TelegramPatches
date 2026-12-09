@@ -159,6 +159,7 @@ public final class SettingsStatus {
     public static boolean chatLock() { return false; }
     public static boolean adminChats() { return false; }
     public static boolean hiddenAccounts() { return false; }
+    public static boolean hiddenMute() { return false; }
     public static boolean hiddenUnread() { return false; }
     public static boolean chatListMenu() { return false; }
     public static boolean chatListAvatar() { return false; }

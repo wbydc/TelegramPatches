@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/SysAdminDoc/HushTelegram/blob/main/scripts/fingerprint-signature.schema.json",
+  "$id": "https://github.com/wbydc/TelegramPatches/blob/main/scripts/fingerprint-signature.schema.json",
   "title": "HushTelegram fingerprint signature",
   "description": "What scripts/FingerprintCandidates.java captures about one method of a Telegram build, so it can rank the methods of a later build as that method's replacement. Everything here survives a Redex rebuild or is marked as a name that doesn't. The tool writes exactly these properties and refuses a file of another schema or version.",
   "type": "object",

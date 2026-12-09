@@ -103,7 +103,7 @@ public class SettingsScreenStatesTest {
             ShadowLooper.idleMainLooper();
 
             String tip = String.valueOf(ShadowToast.getTextOfLatestToast());
-            assertTrue(tip, tip.contains("github.com/SysAdminDoc/HushTelegram"));
+            assertTrue(tip, tip.contains("github.com/wbydc/TelegramPatches"));
         }
     }
 

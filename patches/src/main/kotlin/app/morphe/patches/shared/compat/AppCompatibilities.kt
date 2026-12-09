@@ -105,34 +105,6 @@ internal object AppCompatibilities {
                 ),
             ),
         ),
-        Compatibility(
-            name = "Telegram (telegram.org)",
-            packageName = TELEGRAM_WEB_PACKAGE,
-            apkFileType = ApkFileType.APK,
-            appIconColor = TELEGRAM_COLOR,
-            signatures = setOf(TELEGRAM_SIGNER_SHA256),
-            targets = listOf(
-                AppTarget(
-                    version = TELEGRAM_TARGET_VERSION,
-                    versionCodes = mapOf(SupportedAbi.ARM64_V8A to TELEGRAM_TARGET_VERSION_CODE),
-                    minSdk = TELEGRAM_TARGET_MIN_SDK,
-                ),
-            ),
-        ),
-        Compatibility(
-            name = "Plus Messenger",
-            packageName = PLUS_PACKAGE,
-            apkFileType = ApkFileType.APKM,
-            appIconColor = PLUS_COLOR,
-            signatures = setOf(PLUS_SIGNER_SHA256),
-            targets = listOf(
-                AppTarget(
-                    version = PLUS_TARGET_VERSION,
-                    versionCodes = mapOf(SupportedAbi.ARM64_V8A to PLUS_TARGET_VERSION_CODE),
-                    minSdk = PLUS_TARGET_MIN_SDK,
-                ),
-            ),
-        ),
     )
 
     /**

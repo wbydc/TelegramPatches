@@ -390,6 +390,7 @@
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/archive/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/notifications/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/blur/**",
+        "patches/src/main/kotlin/app/morphe/patches/telegram/misc/restrictions/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/keyboard/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/numbers/**",
         "patches/src/main/kotlin/app/morphe/patches/telegram/misc/phone/**",

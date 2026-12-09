@@ -764,6 +764,9 @@ public class Settings extends BaseSettings {
                 && !HushTelegramPause.lastCrashWentThrough(own)
                 && AppPasscode.isSet();
     }
+    /** A hidden account posts no notifications while it isn't the one in use. On by default, since hiding is the point. */
+    public static final BooleanSetting HIDDEN_ACCOUNTS_MUTE =
+            new BooleanSetting("hushtelegram_hidden_accounts_mute", TRUE);
 
     /** With the date order on, the chat with the oldest last message comes first instead of the newest. */
     public static final BooleanSetting SORT_OLDEST_FIRST =
