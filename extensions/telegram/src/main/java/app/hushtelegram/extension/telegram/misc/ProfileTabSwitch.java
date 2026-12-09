@@ -93,7 +93,7 @@ public final class ProfileTabSwitch {
      *
      * @return true when the tap was the second of a double tap on Profile, which this took
      */
-    public static boolean tabTapped(Object screen, View tab, int position) {
+    public static boolean tabTapped(Object screen, View tab) {
         try {
             if (screen == null || tab == null || !active()) return false;
             if (tab != telegram.profileTab(screen)) {

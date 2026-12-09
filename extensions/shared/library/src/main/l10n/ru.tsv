@@ -18,6 +18,7 @@ story bar kept to chats you're in	панель историй только из 
 %1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	%1$d элемента в этом файле не являются настройками, известными этой версии wbydc patches, поэтому они будут пропущены.
 %1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.|few	%1$d элемента в этом файле не являются настройками, известными этой версии wbydc patches, поэтому они будут пропущены.
 %1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.|many	%1$d элементов в этом файле не являются настройками, известными этой версии wbydc patches, поэтому они будут пропущены.
+# After editing, run python scripts/gen-l10n.py from the repository root.
 %1$d switch will change.	%1$d переключатель изменится.
 %1$d switches will change.	%1$d переключателя изменятся.
 %1$d switches will change.|few	%1$d переключателя изменятся.
@@ -82,6 +83,7 @@ Save full report	Сохранить полный отчёт
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
 Check for new wbydc patches releases	Проверять новые версии wbydc patches
 Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	Раз в день при запуске Telegram проверяет GitHub на наличие новой версии wbydc patches и показывает её вверху этих настроек. Ничего не загружается.
+# The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
 Check now	Проверить сейчас
 Checks GitHub for the newest release right now, even if the switch above is off.	Проверяет GitHub на наличие новой версии прямо сейчас, даже если переключатель выше выключен.
 Checking GitHub now.	Проверяем GitHub.
@@ -1682,8 +1684,6 @@ Showing all chats.	Показаны все чаты.
 the Administrators filter	фильтр «Администраторы»
 # context: Switch title on the Chat list page under Hide folder tab counters, off by default. It hides signed-in accounts from Telegram's account lists
 Hide accounts	Скрыть аккаунты
-# context: Summary of the Hide accounts switch. It must say plainly that this only hides accounts from the account lists: they stay signed in and notifications follow Telegram's own settings. Nothing is signed out or deleted
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.	Выбранные ниже аккаунты исчезают из списков аккаунтов Telegram, но только оттуда. Каждый остаётся в системе, продолжает синхронизироваться, а его уведомления следуют собственным настройкам Telegram. Ничего не удаляется и ни из чего не выполняется выход, а аккаунт, которым вы пользуетесь, всегда виден.
 # context: Settings row title and the title of its list. The list shows every signed-in account with a tick box; ticked accounts are left out of Telegram's account lists
 Accounts to hide	Аккаунты для скрытия
 # context: Switch title under Hide accounts. With it on, the hidden accounts list and the switches need Telegram's own app passcode
@@ -3481,7 +3481,6 @@ The search field at the top of the chat list stays in place while you scroll, an
 keeping the search field showing	постоянный показ поля поиска
 Based on HushTelegram	На основе HushTelegram
 wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches является форком HushTelegram от SysAdminDoc.
-APP_PUSH_APIKEY_MISSING means Telegram's servers have no push key set up for this app. That's configured on Telegram's side, so no setting on this phone fixes it.	APP_PUSH_APIKEY_MISSING означает, что у серверов Telegram не настроен push-ключ для этого приложения. Это настраивается на стороне Telegram, поэтому никакая настройка на этом телефоне это не исправит.
 %1$s. Icons show beside folder names in wbydc patches' own lists. Telegram's folder tabs stay as they are.	%1$s. Значки показываются рядом с названиями папок в собственных списках wbydc patches. Вкладки папок Telegram остаются как есть.
 %1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs with Folder icons on tabs on.	%1$s. Значки показываются рядом с названиями папок в собственных списках wbydc patches и на вкладках папок, если включено «Значки папок на вкладках».
 At least one account has to stay shown.	Хотя бы один аккаунт должен оставаться видимым.
@@ -3491,7 +3490,6 @@ Mute hidden accounts	Отключить уведомления скрытых а
 A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Скрытый аккаунт не показывает уведомлений, если только он не тот, которым вы пользуетесь. Выключите это, и его уведомления будут следовать собственным настройкам Telegram.
 The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Выбранные ниже аккаунты исчезают из списков аккаунтов Telegram, но только оттуда. Каждый остаётся в системе и продолжает синхронизироваться. Ничего не выходит из системы и не удаляется, а аккаунт, которым вы пользуетесь, показывается всегда. В переключателе аккаунтов удерживайте аккаунт, чтобы скрыть или показать его, и смахните список вверх, чтобы увидеть скрытые, пока он не закроется.
 muting hidden accounts	отключение уведомлений скрытых аккаунтов
-Tap a rule to remove it	Нажмите на правило, чтобы удалить его
 Double tap to switch accounts	Двойное нажатие для смены аккаунта
 A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойное нажатие на вкладке «Профиль» переключает на следующий аккаунт и возвращает на вкладку, где вы были. При включённом «Скрыть аккаунты» скрытые аккаунты пропускаются.
 No other account to switch to.	Нет другого аккаунта для переключения.
