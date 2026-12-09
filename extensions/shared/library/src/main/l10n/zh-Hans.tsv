@@ -1411,7 +1411,6 @@ the Administrators filter	“管理员”筛选
 # context: Switch title on the Chat list page under Hide folder tab counters, off by default. It hides signed-in accounts from Telegram's account lists
 Hide accounts	隐藏账号
 # context: Summary of the Hide accounts switch. It must say plainly that this only hides accounts from the account lists: they stay signed in and notifications follow Telegram's own settings. Nothing is signed out or deleted
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.	你在下方选择的账号会从 Telegram 的账号列表中消失，但仅限于此。每个账号仍保持登录、继续同步，通知也遵循 Telegram 自己的设置。不会退出或删除任何账号，你正在使用的账号始终显示.
 # context: Settings row title and the title of its list. The list shows every signed-in account with a tick box; ticked accounts are left out of Telegram's account lists
 Accounts to hide	要隐藏的账号
 # context: Switch title under Hide accounts. With it on, the hidden accounts list and the switches need Telegram's own app passcode
@@ -2857,3 +2856,10 @@ Keep the search field showing	保持显示搜索栏
 The search field at the top of the chat list stays in place while you scroll, and so do the folder tabs under it. The story bar still folds away as you scroll.	滚动时，聊天列表顶部的搜索栏会留在原处，下面的文件夹标签页也一样。动态栏仍会随滚动收起.
 # context: Lowercase-start noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the chat list's search field showing while the list scrolls
 keeping the search field showing	始终显示搜索栏
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	你在下方选择的账号会从 Telegram 的账号列表中消失，但仅限于这些列表。每个账号都保持登录并继续同步。不会退出或删除任何内容，你正在使用的账号始终可见。在账号切换器中，长按某个账号可将其隐藏或显示；在列表上向上滑动可查看隐藏的账号，直到列表关闭。
+At least one account has to stay shown.	至少要保留一个账号可见。
+%1$s is hidden.	%1$s 已隐藏。
+%1$s shows again.	%1$s 已重新显示。
+Mute hidden accounts	将隐藏账号静音
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	隐藏的账号不会显示通知，除非你正在使用它。关闭此项后，它的通知将遵循 Telegram 自身的设置。
+muting hidden accounts	隐藏账号静音

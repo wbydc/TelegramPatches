@@ -189,6 +189,7 @@ public final class SettingsBackup {
             Settings.ADMIN_CHATS,
             Settings.HIDE_ACCOUNTS,
             Settings.HIDDEN_ACCOUNTS_LOCK,
+            Settings.HIDDEN_ACCOUNTS_MUTE,
             Settings.FIT_ALL_TABS,
             Settings.FOLDER_TABS_BOTTOM,
             Settings.FOLDER_TAB_ICONS,

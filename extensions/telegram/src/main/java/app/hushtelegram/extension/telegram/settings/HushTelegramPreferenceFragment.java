@@ -147,7 +147,7 @@ import app.hushtelegram.extension.telegram.misc.VpnProxy;
 public final class HushTelegramPreferenceFragment extends AbstractPreferenceFragment
         implements ReleaseCheck.Listener, FreeProxies.Listener, V2RayProxies.Listener {
     /** The repository as a link, and as a person reads it. ExtensionHostsTest reads the link. */
-    static final String SOURCE_URL = "https://github.com/SysAdminDoc/HushTelegram";
+    static final String SOURCE_URL = "https://github.com/wbydc/TelegramPatches";
     static final String SOURCE_ADDRESS = SOURCE_URL.substring(SOURCE_URL.indexOf("://") + 3);
     /** Where Support HushTelegram goes: the maintainer's Ko-fi page. */
     static final String SUPPORT_URL = "https://ko-fi.com/X8K126YVER";
@@ -722,8 +722,9 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
             if (PatchFamily.Capability.HIDDEN_ACCOUNTS.installed()) {
                 SwitchPreference hideAccounts = toggle(context, Settings.HIDE_ACCOUNTS, L10n.t("Hide accounts"),
                         L10n.t("The accounts you pick below leave Telegram's account lists, but only there. Each one stays "
-                                + "signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is "
-                                + "signed out or deleted, and the account you're using always shows."));
+                                + "signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using "
+                                + "always shows. In the account switcher, long press an account to hide or show it, and swipe "
+                                + "up on the list to see the hidden ones until it closes."));
                 hideAccounts.setOnPreferenceChangeListener((row, value) -> {
                     if (Boolean.FALSE.equals(value) && accountsLockOn()) {
                         // Showing the hidden accounts again takes the passcode, or the switch would be the way round it.
@@ -734,6 +735,11 @@ public final class HushTelegramPreferenceFragment extends AbstractPreferenceFrag
                 });
                 folderTabs.addPreference(hideAccounts);
                 folderTabs.addPreference(hiddenAccountsRow(context));
+                if (PatchFamily.Capability.HIDDEN_MUTE.installed()) {
+                    folderTabs.addPreference(toggle(context, Settings.HIDDEN_ACCOUNTS_MUTE, L10n.t("Mute hidden accounts"),
+                            L10n.t("A hidden account shows no notifications unless it's the one you're using. Turn this off "
+                                    + "and its notifications follow Telegram's own settings.")));
+                }
                 if (PatchFamily.Capability.HIDDEN_PASSCODE.installed()) {
                     SwitchPreference lock = toggle(context, Settings.HIDDEN_ACCOUNTS_LOCK, L10n.t("Passcode for hidden accounts"),
                             L10n.t("Opening the list of hidden accounts, and turning off Hide accounts or this switch, asks for "

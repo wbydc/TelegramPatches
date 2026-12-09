@@ -135,6 +135,7 @@ public final class SettingsStatus {
     public static boolean hiddenPasscode() { return false; }
     public static boolean adminChats() { return false; }
     public static boolean hiddenAccounts() { return false; }
+    public static boolean hiddenMute() { return false; }
     public static boolean hiddenUnread() { return false; }
     public static boolean chatListAvatar() { return false; }
     public static boolean savedMediaFirst() { return false; }

@@ -2431,7 +2431,7 @@ public class HushTelegramPreferenceFragmentTest {
             assertEquals("Hide accounts", String.valueOf(hide.getTitle()));
             String summary = String.valueOf(hide.getSummary());
             assertTrue(summary, summary.contains("stays signed in"));
-            assertTrue(summary, summary.contains("notifications follow Telegram's own settings"));
+            assertTrue(summary, summary.contains("long press an account to hide or show it"));
             Preference row = page.findPreference(HushTelegramPreferenceFragment.HIDDEN_ACCOUNTS_ROW);
             assertEquals("No accounts hidden yet.", String.valueOf(row.getSummary()));
 
