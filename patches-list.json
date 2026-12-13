@@ -15,7 +15,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -29,10 +29,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -51,7 +51,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -65,10 +65,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -87,7 +87,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -101,10 +101,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -123,7 +123,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -137,10 +137,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -159,7 +159,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -173,10 +173,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -194,7 +194,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -208,10 +208,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -230,7 +230,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -244,10 +244,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -266,7 +266,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -280,10 +280,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -302,7 +302,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -316,10 +316,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -338,7 +338,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -352,10 +352,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -374,7 +374,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -388,10 +388,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -407,7 +407,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -421,10 +421,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -467,7 +467,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -481,10 +481,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -503,7 +503,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -517,10 +517,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -539,7 +539,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -553,10 +553,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -575,7 +575,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -589,10 +589,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -611,7 +611,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -625,10 +625,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -647,7 +647,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -661,10 +661,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -683,7 +683,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -697,10 +697,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -719,7 +719,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -733,10 +733,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -755,7 +755,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -769,10 +769,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -791,7 +791,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -805,10 +805,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -827,7 +827,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -841,10 +841,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -863,7 +863,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -877,10 +877,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -899,7 +899,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -913,10 +913,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -935,7 +935,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -949,10 +949,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -971,7 +971,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -985,10 +985,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1007,7 +1007,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1021,10 +1021,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1043,7 +1043,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1057,10 +1057,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1079,7 +1079,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1093,10 +1093,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1115,7 +1115,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1129,10 +1129,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1151,7 +1151,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1165,10 +1165,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1187,7 +1187,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1201,10 +1201,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1223,7 +1223,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1237,10 +1237,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1259,7 +1259,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1273,10 +1273,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1295,7 +1295,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1309,10 +1309,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1331,7 +1331,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1345,10 +1345,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1367,7 +1367,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1381,10 +1381,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1403,7 +1403,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1417,10 +1417,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1439,7 +1439,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1453,10 +1453,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1475,7 +1475,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1489,10 +1489,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1511,7 +1511,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1525,10 +1525,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1547,7 +1547,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1561,10 +1561,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1583,7 +1583,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1597,10 +1597,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1619,7 +1619,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1633,10 +1633,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1655,7 +1655,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1669,10 +1669,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1691,7 +1691,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1705,10 +1705,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1727,7 +1727,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1741,10 +1741,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1763,7 +1763,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1777,10 +1777,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1799,7 +1799,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1813,10 +1813,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1835,7 +1835,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1849,10 +1849,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1871,7 +1871,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1885,10 +1885,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1908,7 +1908,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1922,10 +1922,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1944,7 +1944,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1958,10 +1958,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -1980,7 +1980,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -1994,10 +1994,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2016,7 +2016,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2030,10 +2030,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2052,7 +2052,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2066,10 +2066,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2089,7 +2089,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2103,10 +2103,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2125,7 +2125,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2139,10 +2139,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2161,7 +2161,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2175,10 +2175,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2197,7 +2197,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2211,10 +2211,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2233,7 +2233,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2247,10 +2247,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2269,7 +2269,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2283,10 +2283,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2305,7 +2305,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2319,10 +2319,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2342,7 +2342,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2356,10 +2356,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2378,7 +2378,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2392,10 +2392,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2414,7 +2414,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2428,10 +2428,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2450,7 +2450,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2464,10 +2464,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2486,7 +2486,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2500,10 +2500,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2522,7 +2522,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2536,10 +2536,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2558,7 +2558,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2572,10 +2572,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2594,7 +2594,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2608,10 +2608,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2630,7 +2630,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2644,10 +2644,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2666,7 +2666,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2680,10 +2680,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2702,7 +2702,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2716,10 +2716,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2738,7 +2738,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2752,10 +2752,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2775,7 +2775,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2789,10 +2789,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2811,7 +2811,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2825,10 +2825,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2844,7 +2844,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2858,10 +2858,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2887,7 +2887,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2901,10 +2901,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2942,7 +2942,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2956,10 +2956,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -2978,7 +2978,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -2992,10 +2992,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]
@@ -3014,7 +3014,7 @@
       ],
       "compatiblePackages": {
         "org.telegram.messenger": [
-          "13.4.4"
+          "13.4.6"
         ]
       },
       "compatibility": [
@@ -3028,10 +3028,10 @@
           ],
           "targets": [
             {
-              "version": "13.4.4",
+              "version": "13.4.6",
               "experimental": false,
               "versionCodes": {
-                "ARM64_V8A": 74071
+                "ARM64_V8A": 74211
               }
             }
           ]

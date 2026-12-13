@@ -678,7 +678,7 @@ class HideContactsTabFixtureTest {
                 assertEquals("$name: $flag", value, (status.first() as WideLiteralInstruction).wideLiteral)
             }
         }
-        assertTrue("$redrawn", listOf("telegram-play-13.4.4-").all { build -> redrawn.any { it.startsWith(build) } })
+        assertTrue("$redrawn", redrawn.any { it.startsWith("telegram-play-13.4.6-") })
     }
 
     @Test fun `a Downloads button that no longer animates leaves both Downloads switches out and the rest in`() {
@@ -894,7 +894,7 @@ class HideContactsTabFixtureTest {
             }
             pinned += name
         }
-        assertTrue("$pinned", pinned.any { it.startsWith("telegram-play-13.4.4-") })
+        assertTrue("$pinned", pinned.any { it.startsWith("telegram-play-13.4.6-") })
     }
 
     @Test fun `an offset setter something jumps back into leaves only Keep the search field showing out`() {
