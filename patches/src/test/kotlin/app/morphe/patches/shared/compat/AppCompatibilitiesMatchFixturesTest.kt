@@ -89,7 +89,7 @@ class AppCompatibilitiesMatchFixturesTest {
         val compatibilities = AppCompatibilities.telegram()
         assertEquals(
             "only independently verified distributions and versions",
-            mapOf("org.telegram.messenger" to listOf("13.4.4")),
+            mapOf("org.telegram.messenger" to listOf("13.4.6")),
             compatibilities.associate { it.packageName to it.targets.map { target -> target.version } },
         )
         var checked = 0
