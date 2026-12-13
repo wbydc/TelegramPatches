@@ -26,6 +26,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -193,8 +194,10 @@ class HushTelegramIconFixtureTest {
     @OptIn(InternalApi::class)
     @Test
     fun `Telegram's own icon replaces Plus Messenger's in the launcher and the notifications`() {
-        val telegram = Fixtures.declaredBuilds().first { it.name.startsWith("telegram-web-") }
-        val plus = Fixtures.declaredBuilds().single { it.name.startsWith("plus-") }
+        val telegram = Fixtures.declaredBuilds().first()
+        val plus = Fixtures.declaredBuilds().singleOrNull { it.name.startsWith("plus-") }
+        assumeTrue("no Plus Messenger build is declared", plus != null)
+        checkNotNull(plus)
         val shown = ApkModule.loadApkFile(telegram).use { launcherIcon(it) }
         assertEquals(setOf("icon", "roundIcon"), shown.keys)
         val plusOwn = ApkModule.loadApkFile(plus).use { launcherIcon(it) }

@@ -16,7 +16,6 @@ story bar kept to chats you're in	лентата с истории само за
 # After editing, run python scripts/gen-l10n.py from the repository root.
 %1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.	%1$d елемент във файла не е настройка, позната на тази версия на wbydc patches, и ще бъде пропуснат.
 %1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	%1$d елемента във файла не са настройки, познати на тази версия на wbydc patches, и ще бъдат пропуснати.
-# After editing, run python scripts/gen-l10n.py from the repository root.
 %1$d switch will change.	%1$d превключвател ще се промени.
 %1$d switches will change.	%1$d превключвателя ще се променят.
 %1$s. It was set when you patched, so Pause can't turn it off. To get rid of it, patch again without that patch.	%1$s. Зададено е при пачването, затова „Пауза“ не може да го изключи. За да го премахнете, пачнете отново без този пач.
@@ -77,7 +76,6 @@ Save full report	Запазване на пълния отчет
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
 Check for new wbydc patches releases	Проверка за нови версии на wbydc patches
 Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	Веднъж дневно, при стартиране на Telegram, проверява в GitHub за по-нов wbydc patches и го показва най-горе в тези настройки. Нищо не се изтегля.
-# The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
 Check now	Проверка сега
 Checks GitHub for the newest release right now, even if the switch above is off.	Проверява в GitHub за най-новата версия веднага, дори превключвателят по-горе да е изключен.
 Checking GitHub now.	Проверява се в GitHub.
@@ -162,6 +160,7 @@ Restart Telegram to apply %1$d changes	Рестартирайте Telegram, за
 Report a problem	Съобщаване за проблем
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Отваря сигнал в GitHub с вашите версии и настройки. Добавете какво се е случило.
+# context: Row on the Look and feel page that switches how the HushTelegram settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
 Ads in channels and search	Реклами в каналите и търсенето
 Ads in channels	Реклами в каналите
 Ads in search	Реклами в търсенето
@@ -273,9 +272,6 @@ Hide online status	Скриване на онлайн статуса
 Telegram isn't told that you're online while you use it. Going offline still goes out. Works with Ghost mode on.	Telegram не научава, че сте онлайн, докато го ползвате. Излизането офлайн пак се изпраща. Действа, когато режим „Призрак“ е включен.
 # context: Lowercase noun phrase naming the part of Stop usage reports that Ghost mode covers, listed in coverage lines with "channel read metrics" and "dual camera reports".
 read receipts and story views	потвърждения за прочитане и преглеждания на истории
-# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
-Based on HushTelegram	Базирано на HushTelegram
-wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches е разклонение на HushTelegram от SysAdminDoc.
 Accounts	Акаунти
 Every switch here applies to all the accounts in this Telegram app, not only the one you have open.	Всеки превключвател тук важи за всички акаунти в това приложение на Telegram, не само за отворения.
 No previews before sending	Без визуализации преди изпращане
@@ -1074,7 +1070,7 @@ Groups	Групи
 Channels	Канали
 # context: a chat folder name for chats with bots. At most 12 characters.
 Bots	Ботове
-# context: a toast after flipping the Folders by chat type switch while wbydc patches is paused.
+# context: a toast after flipping the Folders by chat type switch while HushTelegram is paused.
 wbydc patches is paused, so your folders stay as they are.	wbydc patches е на пауза, затова папките ви остават непроменени.
 # context: a toast when the folder switch is flipped before signing in.
 Sign in to Telegram first.	Първо влезте в Telegram.
@@ -1169,7 +1165,7 @@ Settings are locked. Tap Start unlock, then wait 24 hours.	Настройкит�
 Settings are locked. Tap Unlock now within %1$d min.	Настройките са заключени. Докоснете Отключване сега в рамките на %1$d мин.
 # context: Export settings row, its first sentence: what a settings file holds. The sentence after it lists what the file leaves out.
 Saves your switches, filter lists, sticker size and chat list emoji to a file, for all the accounts in this Telegram app. Your chats, drafts and kept messages aren't in it.	Запазва във файл превключвателите, списъците с филтри, размера на стикерите и емоджито до заглавието на списъка с чатове, за всички акаунти в това приложение на Telegram. Вашите чатове, чернови и запазени съобщения не са включени.
-# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause wbydc patches, Debug logging, Check for new wbydc patches releases, Lock wbydc patches settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
+# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause HushTelegram, Debug logging, Check for new HushTelegram releases, Lock HushTelegram settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
 Left out of the file: %1$s.	Извън файла остават: %1$s.
 the translation service, its key and the chats you turned translation on for	услугата за превод, нейният ключ и чатовете, за които сте включили превод
 # context: Sentences added after a description to say which account it works on. "Both" is turning Folders by chat type on and turning it off. The last one closes the About page's Accounts row.
@@ -1279,9 +1275,9 @@ Searching your chats and contacts also finds names written in letters like 𝐁�
 styled names in search	оформените имена в търсенето
 # context: Switch on the Ads page under Hide popular apps, off by default. A parental control: with it on, joining channels and groups and opening ones you aren't a member of are blocked
 Block new channels and groups	Блокиране на нови канали и групи
-# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock wbydc patches settings is the settings lock row on the Pause page: use that row's translation exactly
+# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock HushTelegram settings is the settings lock row on the Pause page: use that row's translation exactly
 Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	Спира присъединяването към канали и групи от търсенето, чрез връзка или споделена папка, както и отварянето на такива, в които не членувате. Чатовете, в които вече сте, остават. За да остане включено, включете и „Заключване на настройките на wbydc patches“.
-# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. wbydc patches settings is this app's settings page
+# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. HushTelegram settings is this app's settings page
 New chats are blocked in wbydc patches settings.	Новите чатове са блокирани в настройките на wbydc patches.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide popular apps that blocks joining channels and groups
 joining new channels and groups	присъединяването към нови канали и групи
@@ -1297,11 +1293,11 @@ The chat list opens on the folder you pick below instead of All Chats. Each acco
 Folder to open	Папка за отваряне
 # context: Switch on the Chat list page under Open a folder at launch, off by default, and it restarts Telegram. All Chats is Telegram's name for the first folder tab (FilterAllChats): use Telegram's translation
 Hide All Chats	Скриване на „All Chats“
-# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' menu that slides in from the left
+# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's menu that slides in from the left
 The folder tabs leave out All Chats, so the chat list opens on the folder picked above or your first one. Archived Chats moves to the chat list's menu, and to the side menu when that's on. Tabs can't be dragged into a new order while this is on. Restart Telegram to see the change.	Разделите на папките изпускат „All Chats“, така че списъкът с чатове се отваря на папката, избрана по-горе, или на първата ви. „Archived Chats“ се премества в менюто на списъка с чатове и, когато е включено, в страничното меню. Докато това е включено, разделите не могат да се плъзгат в нов ред. Рестартирайте Telegram, за да видите промяната.
 # context: Toast when someone starts dragging folder tabs while Hide All Chats is on. Keep it to two short lines
 Turn off Hide All Chats to drag tabs	За местене изключете Скриване на All Chats
-# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' Side menu switch
+# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's Side menu switch
 All Chats is still showing because it holds your only way to Archived Chats. Turn on the side menu to give the archive another way in.	„All Chats“ още се показва, защото е единственият ви път до „Archived Chats“. Включете страничното меню, за да има архивът друг вход.
 # context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive and the build has no side menu. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. Disable pull to archive is a patch name: use its own row's translation
 All Chats is still showing because it holds your only way to Archived Chats. Patch again with Disable pull to archive to give the archive another way in.	„All Chats“ още се показва, защото е единственият ви път до „Archived Chats“. Пачнете отново с „Изключване на дърпането за архив“, за да има архивът друг вход.
@@ -1461,7 +1457,7 @@ Forward as copy	Препращане като копие
 Open it first to download it	Първо го отворете, за да се изтегли
 Downloading it first. It'll send when it's done.	Първо се изтегля. Ще се изпрати, когато приключи.
 Couldn't download that. Try again.	Не можа да се изтегли. Опитайте отново.
-# context: Ways in section (#29): four switches for the ways that open the wbydc patches settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
+# context: Ways in section (#29): four switches for the ways that open the HushTelegram settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
 Ways in	Начини за достъп
 Ways to open these settings	Начини за отваряне на тези настройки
 One way always stays on, so you can always get back here.	Поне един начин остава включен, за да можете винаги да се върнете тук.
@@ -2023,13 +2019,6 @@ That bot token was revoked.	Този токен на бот е отменен.
 Wait %1$s seconds, then try again.	Изчакайте %1$s секунди и опитайте пак.
 # context: short message when Telegram refuses the sign-in with an error code of its own. %1$s is that code, in capitals, as Telegram sends it.
 Telegram refused it: %1$s	Telegram отказа: %1$s
-At least one account has to stay shown.	Поне един профил трябва да остане видим.
-%1$s is hidden.	%1$s е скрит.
-%1$s shows again.	%1$s се показва отново.
-Mute hidden accounts	Заглушаване на скритите профили
-A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Скритият профил не показва известия, освен ако не е този, който използвате. Изключете това и известията му ще следват собствените настройки на Telegram.
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Профилите, които изберете по-долу, изчезват от списъците с профили на Telegram, но само оттам. Всеки остава влязъл и продължава да се синхронизира. Нищо не се излиза и не се изтрива, а профилът, който използвате, винаги се показва. В превключвателя на профили задръжте профил, за да го скриете или покажете, и плъзнете нагоре по списъка, за да видите скритите, докато се затвори.
-muting hidden accounts	заглушаване на скритите профили
 # context: Five experimental patches added in the 72919 retarget. All off by default.
 Suppress screenshot notification	Потискане на известието за екранна снимка
 Telegram no longer tells the other person in a secret chat when you take a screenshot.	Telegram вече не казва на другия човек в тайния чат, когато направите екранна снимка.
@@ -2599,19 +2588,19 @@ avatar size in the chat list	размера на аватарите в спис�
 %1$d chat	%1$d чат
 # context: Count of chats in the import preview, plural form. %1$d is the number
 %1$d chats	%1$d чата
-# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn on Do Not Disturb	Включи „Не безпокойте“
-# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn off Do Not Disturb	Изключи „Не безпокойте“
 # context: Toast after Turn on Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is on.	„Не безпокойте“ е включено.
 # context: Toast after Turn off Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is off.	„Не безпокойте“ е изключено.
-# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb in the chat list menu	„Не безпокойте“ в менюто на списъка с чатове
 # context: Summary of Do Not Disturb in the chat list menu. The menu is the one that opens from the top of the chat list; a message notification is the one Telegram posts for a new message; calls still ring
 Adds Do Not Disturb to the menu at the top of the chat list. While it's on, no message notification shows or makes a sound, and messages still arrive. Calls ring as usual.	Добавя „Не безпокойте“ в менюто в горната част на списъка с чатове. Докато е включено, никое известие за съобщение не се показва и не издава звук, а съобщенията пак пристигат. Обажданията звънят както обикновено.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb menu item	елементът „Не безпокойте“ в менюто
 # context: Privacy page switch under Draft link previews. It makes the preview of a link you send come from another site, the way the rules in Link preview rules say
 Fix link previews	Поправяне на визуализациите на връзки
@@ -2918,7 +2907,7 @@ Remove font	Премахване на шрифта
 Font removed.	Шрифтът е премахнат.
 # context: Short message when the file picked for Font file can't be read as a font
 That file isn't a font.	Този файл не е шрифт.
-# context: Short message when the file picked for Font file is over the size wbydc patches copies
+# context: Short message when the file picked for Font file is over the size HushTelegram copies
 That font file is too large.	Файлът с шрифт е твърде голям.
 # context: Short message when copying the picked font file failed
 Couldn't save the font. Try again.	Шрифтът не се запази. Опитайте пак.
@@ -2986,9 +2975,9 @@ the voice changer	промяната на гласа
 editing a copy of a photo	редактирането на копие на снимка
 # context: Item in a photo message's long-press menu. It opens a copy of the photo in Telegram's photo editor, and sending it sends the edited copy to the chat
 Edit a copy	Редактиране на копие
-# context: Switch title in wbydc patches settings that adds Edit a copy to a photo message's long-press menu
+# context: Switch title in HushTelegram settings that adds Edit a copy to a photo message's long-press menu
 Add Edit a copy to the message menu	Добавяне на Редактиране на копие в менюто на съобщението
-# context: Summary under the Edit a copy switch in wbydc patches settings
+# context: Summary under the Edit a copy switch in HushTelegram settings
 Opens a photo from a chat in Telegram's photo editor, where you can draw, add text or blur parts. Sending it sends the edited copy to the chat. The photo in the chat stays as it was.	Отваря снимка от чат в редактора на снимки на Telegram, където можете да рисувате, да добавяте текст или да замъглявате части. При изпращане в чата отива редактираното копие. Снимката в чата остава непроменена.
 # context: Item in a voice message's or round video's long-press menu. The phone's own offline speech recognizer writes out what is said, and the text shows under the message. Nothing is sent. Also the label of copied text
 Read as text	Прочети като текст
@@ -3044,9 +3033,9 @@ Adds Read as text to a downloaded voice message or round video. The phone's own 
 Read as text language	Език за Прочети като текст
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Read as text in the message menu
 reading voice messages as text	четенето на гласови съобщения като текст
-# context: Switch title in wbydc patches settings that adds Send photo to the menu of the link preview above the message box
+# context: Switch title in HushTelegram settings that adds Send photo to the menu of the link preview above the message box
 Add Send photo to the link preview menu	Добавяне на Изпрати снимка в менюто на прегледа на връзка
-# context: Summary under the Send photo switch for the link preview menu in wbydc patches settings
+# context: Summary under the Send photo switch for the link preview menu in HushTelegram settings
 When the link preview above the message box has a picture, its menu gets Send photo. The picture goes to the chat with what you typed as its caption, and the preview is removed. Text too long for a caption stays in the box.	Когато прегледът на връзка над полето за съобщение има картинка, менюто му получава Изпрати снимка. Картинката отива в чата с написаното от теб като надпис, а прегледът се премахва. Текст, твърде дълъг за надпис, остава в полето.
 # context: Row in the menu of the link preview above the message box, beside Telegram's Apply changes and Do not preview. It sends the preview's picture to the chat
 Send photo	Изпрати снимка
@@ -3056,9 +3045,9 @@ Couldn't get the photo. Try again.	Снимката не се изтегли. О
 Couldn't send the photo. Try again.	Снимката не се изпрати. Опитай отново.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Send photo in the link preview menu.
 sending a link preview's photo	изпращането на снимката от преглед на връзка
-# context: Title of the Duress passcode switch (#79) on wbydc patches' Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
+# context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
 Duress passcode	Парола при принуда
-# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that wbydc patches' kept data is cleared, and that the switch starts off
+# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
 Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Въвеждането на паролата при принуда на заключения екран на Telegram излиза от акаунтите или ги изтрива, според избраното по-долу, и изчиства запазеното от wbydc patches, като изтрити съобщения, история на редакциите и записи на разговори. Нужна е парола за Telegram и започва изключено.
 # context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
 Set duress passcode	Задаване на парола при принуда
@@ -3423,14 +3412,6 @@ Keep the search field showing	Полето за търсене остава ви
 The search field at the top of the chat list stays in place while you scroll, and so do the folder tabs under it. The story bar still folds away as you scroll.	Полето за търсене най-горе в списъка с чатове остава на мястото си, докато превъртате, както и разделите на папките под него. Лентата с истории пак се прибира при превъртане.
 # context: Lowercase-start noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the chat list's search field showing while the list scrolls
 keeping the search field showing	задържането на полето за търсене видимо
-Double tap to switch accounts	Двойно докосване за смяна на акаунта
-A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойно докосване на раздела „Профил“ превключва към следващия ви акаунт и ви връща в раздела, в който бяхте. При включено „Скриване на акаунти“ скритите акаунти се пропускат.
-No other account to switch to.	Няма друг акаунт, към който да превключите.
-# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
-Preview private channels	Преглед на частни канали
-A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Връзката за покана към частен канал отваря канала за четене, вместо да ви кара да се присъедините. „Присъединяване“ долу го запазва; връщането назад ви изважда от него. Администраторите на канала виждат, че се присъединявате и излизате. Групите и връзките, които изискват одобрение, питат както преди.
-Join channel	Присъединяване към канала
-The channel couldn't be opened for a preview.	Каналът не можа да бъде отворен за преглед.
 Hide News tab	Скриване на раздела Новини
 Removes the News tab from the bottom bar and puts Chats back first so swiping opens the side menu. Restart Telegram to see the change.	Премахва раздела Новини от долната лента и връща Чатове на първо място, така че плъзгането отново отваря страничното меню. Рестартирайте Telegram, за да видите промяната.
 News tab	раздела Новини
@@ -3945,3 +3926,25 @@ Silver	Сребро
 Crimson	Тъмночервено
 # context: Name of an app icon color in Telegram's App Icon picker: Telegram's paper plane on a coffee brown.
 Mocha	Мока
+# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
+Based on HushTelegram	Базирано на HushTelegram
+wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches е разклонение на HushTelegram от SysAdminDoc.
+Watch channel media	Следи медията в канала
+Stop watching channel media	Спри следенето на медията в канала
+Turn on Keep deleted messages to watch channel media.	Включете „Запазване на изтритите съобщения“, за да следите медията в канала.
+Couldn’t update channel media watching.	Настройката за следене на медията в канала не можа да се промени.
+At least one account has to stay shown.	Поне един профил трябва да остане видим.
+%1$s is hidden.	%1$s е скрит.
+%1$s shows again.	%1$s се показва отново.
+Mute hidden accounts	Заглушаване на скритите профили
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Скритият профил не показва известия, освен ако не е този, който използвате. Изключете това и известията му ще следват собствените настройки на Telegram.
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Профилите, които изберете по-долу, изчезват от списъците с профили на Telegram, но само оттам. Всеки остава влязъл и продължава да се синхронизира. Нищо не се излиза и не се изтрива, а профилът, който използвате, винаги се показва. В превключвателя на профили задръжте профил, за да го скриете или покажете, и плъзнете нагоре по списъка, за да видите скритите, докато се затвори.
+muting hidden accounts	заглушаване на скритите профили
+Double tap to switch accounts	Двойно докосване за смяна на акаунта
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Двойно докосване на раздела „Профил“ превключва към следващия ви акаунт и ви връща в раздела, в който бяхте. При включено „Скриване на акаунти“ скритите акаунти се пропускат.
+No other account to switch to.	Няма друг акаунт, към който да превключите.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Преглед на частни канали
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	Връзката за покана към частен канал отваря канала за четене, вместо да ви кара да се присъедините. „Присъединяване“ долу го запазва; връщането назад ви изважда от него. Администраторите на канала виждат, че се присъединявате и излизате. Групите и връзките, които изискват одобрение, питат както преди.
+Join channel	Присъединяване към канала
+The channel couldn't be opened for a preview.	Каналът не можа да бъде отворен за преглед.

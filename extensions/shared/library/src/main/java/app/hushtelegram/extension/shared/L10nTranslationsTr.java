@@ -21,7 +21,7 @@ final class L10nTranslationsTr {
     }
 
     static Map<String, String> build() {
-        Map<String, String> table = new HashMap<>(4698);
+        Map<String, String> table = new HashMap<>(4730);
         fill0(table);
         fill1(table);
         fill2(table);
@@ -94,10 +94,10 @@ final class L10nTranslationsTr {
                 "%1$d saat");
         table.put("%1$d hours",
                 "%1$d saat");
-        table.put("%1$d item in that file isn't a setting this version of HushTelegram knows, so it'll be left out.",
-                "O dosyadaki %1$d \u00f6\u011fe, HushTelegram'un bu s\u00fcr\u00fcm\u00fcn\u00fcn tan\u0131d\u0131\u011f\u0131 ayarlardan de\u011fil, bu y\u00fczden atlanacak.");
-        table.put("%1$d items in that file aren't settings this version of HushTelegram knows, so they'll be left out.",
-                "O dosyadaki %1$d \u00f6\u011fe, HushTelegram'un bu s\u00fcr\u00fcm\u00fcn\u00fcn tan\u0131d\u0131\u011f\u0131 ayarlardan de\u011fil, bu y\u00fczden atlanacak.");
+        table.put("%1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.",
+                "O dosyadaki %1$d \u00f6\u011fe, wbydc patches'in bu s\u00fcr\u00fcm\u00fcn\u00fcn tan\u0131d\u0131\u011f\u0131 ayarlardan de\u011fil, bu y\u00fczden atlanacak.");
+        table.put("%1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.",
+                "O dosyadaki %1$d \u00f6\u011fe, wbydc patches'in bu s\u00fcr\u00fcm\u00fcn\u00fcn tan\u0131d\u0131\u011f\u0131 ayarlardan de\u011fil, bu y\u00fczden atlanacak.");
         table.put("%1$d list of message filters will change.",
                 "%1$d mesaj filtresi listesi de\u011fi\u015fecek.");
         table.put("%1$d lists of message filters will change.",
@@ -160,6 +160,8 @@ final class L10nTranslationsTr {
                 "%1$s https olmayan bir adres verdi ve Telegram sunucular\u0131 bu adresi \u00e7a\u011f\u0131rmaz.");
         table.put("%1$s h ago",
                 "%1$s sa \u00f6nce");
+        table.put("%1$s is hidden.",
+                "%1$s gizlendi.");
         table.put("%1$s min ago",
                 "%1$s dk \u00f6nce");
         table.put("%1$s of Telegram's size",
@@ -168,6 +170,8 @@ final class L10nTranslationsTr {
                 "%1$s mesaj\u0131n\u0131z\u0131 okudu");
         table.put("%1$s shows after Telegram's name at the top of the chat list, on this phone only. Tap to change it.",
                 "%1$s, sohbet listesinin \u00fcst\u00fcnde Telegram ad\u0131ndan sonra yaln\u0131zca bu telefonda g\u00f6r\u00fcn\u00fcr. De\u011fi\u015ftirmek i\u00e7in dokunun.");
+        table.put("%1$s shows again.",
+                "%1$s yeniden g\u00f6steriliyor.");
         table.put("%1$s shows in place of Telegram's name while Your own chat list title is on. Tap to change it.",
                 "%1$s, Kendi sohbet listesi ba\u015fl\u0131\u011f\u0131n\u0131z a\u00e7\u0131kken Telegram ad\u0131 yerine g\u00f6r\u00fcn\u00fcr. De\u011fi\u015ftirmek i\u00e7in dokunun.");
         table.put("%1$s to %2$s",
@@ -182,13 +186,13 @@ final class L10nTranslationsTr {
                 "%1$s \u2192 %2$s, g\u00f6nderen ad\u0131 olmadan");
         table.put("%1$s to %2$s, without sender name or caption",
                 "%1$s \u2192 %2$s, g\u00f6nderen ad\u0131 ve a\u00e7\u0131klama olmadan");
+    }
+
+    private static void fill1(Map<String, String> table) {
         table.put("%1$s turned the sign-up down. Check that it allows UnifiedPush.",
                 "%1$s kayd\u0131 reddetti. UnifiedPush'a izin verip vermedi\u011fini kontrol et.");
         table.put("%1$s turns off",
                 "%1$s kapanacak");
-    }
-
-    private static void fill1(Map<String, String> table) {
         table.put("%1$s turns on",
                 "%1$s a\u00e7\u0131lacak");
         table.put("%1$s \u00b7 joined %2$s",
@@ -213,10 +217,10 @@ final class L10nTranslationsTr {
                 "%1$s. T\u00fcm indirmelerin toplam\u0131 bu h\u0131z\u0131n alt\u0131nda kal\u0131r. Oynatt\u0131\u011f\u0131n video veya \u015fark\u0131 ile profil foto\u011fraf\u0131 gibi k\u00fc\u00e7\u00fck resimler bekletilmez.");
         table.put("%1$s. Higher shows the middle of your picture larger.",
                 "%1$s. Daha y\u00fcksek de\u011fer, resminizin ortas\u0131n\u0131 daha b\u00fcy\u00fck g\u00f6sterir.");
-        table.put("%1$s. Icons show beside folder names in HushTelegram's own lists, and on the folder tabs with Folder icons on tabs on.",
-                "%1$s. Simgeler, HushTelegram'\u0131n kendi listelerinde klas\u00f6r adlar\u0131n\u0131n yan\u0131nda g\u00f6r\u00fcn\u00fcr, Klas\u00f6r sekmelerinde simgeler a\u00e7\u0131kken klas\u00f6r sekmelerinde de.");
-        table.put("%1$s. Icons show beside folder names in HushTelegram's own lists. Telegram's folder tabs stay as they are.",
-                "%1$s. Simgeler, HushTelegram'\u0131n kendi listelerinde klas\u00f6r adlar\u0131n\u0131n yan\u0131nda g\u00f6r\u00fcn\u00fcr. Telegram'\u0131n klas\u00f6r sekmeleri oldu\u011fu gibi kal\u0131r.");
+        table.put("%1$s. Icons show beside folder names in wbydc patches' own lists, and on the folder tabs with Folder icons on tabs on.",
+                "%1$s. Simgeler, wbydc patches'in kendi listelerinde klas\u00f6r adlar\u0131n\u0131n yan\u0131nda g\u00f6r\u00fcn\u00fcr, Klas\u00f6r sekmelerinde simgeler a\u00e7\u0131kken klas\u00f6r sekmelerinde de.");
+        table.put("%1$s. Icons show beside folder names in wbydc patches' own lists. Telegram's folder tabs stay as they are.",
+                "%1$s. Simgeler, wbydc patches'in kendi listelerinde klas\u00f6r adlar\u0131n\u0131n yan\u0131nda g\u00f6r\u00fcn\u00fcr. Telegram'\u0131n klas\u00f6r sekmeleri oldu\u011fu gibi kal\u0131r.");
         table.put("%1$s. It was set when you patched, so Pause can't turn it off. To get rid of it, patch again without that patch.",
                 "%1$s. Bu, yamalama s\u0131ras\u0131nda ayarland\u0131, bu y\u00fczden Duraklat bunu kapatamaz. Kurtulmak i\u00e7in o yama olmadan yeniden yamalay\u0131n.");
         table.put("%1$s. Lower lets Telegram's bar show through.",
@@ -263,14 +267,16 @@ final class L10nTranslationsTr {
                 "Bir tan\u0131lama raporu zaten kaydediliyor.");
         table.put("A double check at the top of the chat list sends the read receipts Ghost mode is holding for the account you're on, from chats read since Telegram last started. Send read receipts in a chat's menu sends just that chat's. Shows with Ghost mode and No read receipts on.",
                 "Sohbet listesinin \u00fcst\u00fcndeki \u00e7ift tik, Hayalet modunun kulland\u0131\u011f\u0131n\u0131z hesap i\u00e7in tuttu\u011fu okundu bilgilerini, Telegram son a\u00e7\u0131ld\u0131\u011f\u0131ndan beri okunan sohbetlerden g\u00f6nderir. Bir sohbetin men\u00fcs\u00fcndeki Okundu bilgilerini g\u00f6nder yaln\u0131zca o sohbetinkileri g\u00f6nderir. Hayalet modu ve Okundu bilgisi g\u00f6nderme a\u00e7\u0131kken g\u00f6r\u00fcn\u00fcr.");
+        table.put("A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.",
+                "Profil sekmesine \u00e7ift dokunmak sonraki hesab\u0131na ge\u00e7er ve bulundu\u011fun sekmeye geri d\u00f6ner. Hesaplar\u0131 gizle a\u00e7\u0131kken gizli hesaplar atlan\u0131r.");
         table.put("A duress passcode is set. Tap to change it.",
                 "Bir acil durum parolas\u0131 belirlendi. De\u011fi\u015ftirmek i\u00e7in dokun.");
         table.put("A few things belong to the account you have open instead, and their descriptions say so.",
                 "Baz\u0131 \u015feyler ise yaln\u0131zca \u015fu an a\u00e7\u0131k olan hesaba aittir ve a\u00e7\u0131klamalar\u0131nda bu belirtilir.");
         table.put("A file Telegram already downloaded, in another account for example, shows as downloaded here too when its folders hold one with the same name and size. With Keep Telegram's files in internal storage on, files from before a reinstall count too.",
                 "Telegram'\u0131n zaten indirdi\u011fi bir dosya, \u00f6rne\u011fin ba\u015fka bir hesapta, klas\u00f6rlerinde ayn\u0131 ad ve boyutta bir dosya varsa burada da indirilmi\u015f g\u00f6r\u00fcn\u00fcr. Telegram dosyalar\u0131n\u0131 dahili depolamada tut a\u00e7\u0131kken yeniden y\u00fcklemeden \u00f6nceki dosyalar da say\u0131l\u0131r.");
-        table.put("A file named %1$s in %2$s paused HushTelegram.",
-                "%2$s i\u00e7indeki %1$s adl\u0131 bir dosya HushTelegram'u duraklatt\u0131.");
+        table.put("A file named %1$s in %2$s paused wbydc patches.",
+                "%2$s i\u00e7indeki %1$s adl\u0131 bir dosya wbydc patches'i duraklatt\u0131.");
         table.put("A forwarded message's header also shows the date and time it was first sent, after Forwarded from. The date comes with the message, so nothing more is asked of Telegram.",
                 "\u0130letilen bir mesaj\u0131n ba\u015fl\u0131\u011f\u0131, \u0130letildi yaz\u0131s\u0131ndan sonra mesaj\u0131n ilk g\u00f6nderildi\u011fi tarihi ve saati de g\u00f6sterir. Tarih mesajla birlikte gelir, bu y\u00fczden Telegram'dan ba\u015fka bir \u015fey istenmez.");
         table.put("A ghost at the top of the chat list turns Ghost mode on and off with a tap. It's filled while Ghost mode is on.",
@@ -285,6 +291,8 @@ final class L10nTranslationsTr {
                 "Bir grubun \u00fcstteki men\u00fcs\u00fcne Mesajlar\u0131m eklenir. Orada g\u00f6nderdi\u011fin mesajlar\u0131 sohbet aramas\u0131nda g\u00f6sterir.");
         table.put("A group's or channel's profile menu gets Administrators, with the count, even when you aren't an admin there. It lists each admin with their title, and tapping one shows the admin rights Telegram reports for them. Telegram is asked for the list when you open it. Some chats only share it with their admins.",
                 "Bir grubun veya kanal\u0131n profil men\u00fcs\u00fcne, orada y\u00f6netici olmasan bile, say\u0131s\u0131yla birlikte Y\u00f6neticiler eklenir. Her y\u00f6neticiyi unvan\u0131yla listeler, birine dokunmak Telegram'\u0131n onun i\u00e7in bildirdi\u011fi y\u00f6netici yetkilerini g\u00f6sterir. Liste, a\u00e7t\u0131\u011f\u0131nda Telegram'dan istenir. Baz\u0131 sohbetler onu yaln\u0131zca kendi y\u00f6neticilerine g\u00f6sterir.");
+        table.put("A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.",
+                "Gizli bir hesap, kulland\u0131\u011f\u0131n\u0131z hesap olmad\u0131k\u00e7a bildirim g\u00f6stermez. Bunu kapat\u0131rsan\u0131z bildirimleri Telegram'\u0131n kendi ayarlar\u0131na uyar.");
         table.put("A hidden chat",
                 "Gizli bir sohbet");
         table.put("A kept message's whole bubble shows at half strength, so you can tell it apart at a glance. A chat that's open changes once you open it again. Works with Keep deleted messages on.",
@@ -301,6 +309,9 @@ final class L10nTranslationsTr {
                 "Bir liste en fazla %1$d filtre al\u0131r.");
         table.put("A message a bot sent goes when it's deleted, the way Telegram does it. Bots often clean up after themselves, so this keeps those out of your chats. Messages already kept stay. Works with Keep deleted messages on.",
                 "Bir botun g\u00f6nderdi\u011fi mesaj, Telegram'\u0131n yapt\u0131\u011f\u0131 gibi silindi\u011finde gider. Botlar \u00e7o\u011fu zaman kendi mesajlar\u0131n\u0131 temizler, b\u00f6ylece bunlar sohbetlerinizde kalmaz. Zaten saklanan mesajlar kal\u0131r. Silinen mesajlar\u0131 sakla a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r.");
+    }
+
+    private static void fill2(Map<String, String> table) {
         table.put("A message you start but don't send stays on this phone and stops syncing to your other devices. Clearing a draft still clears it there.",
                 "Ba\u015flay\u0131p g\u00f6ndermedi\u011finiz bir mesaj bu telefonda kal\u0131r ve di\u011fer cihazlar\u0131n\u0131zla e\u015fitlenmez. Bir tasla\u011f\u0131 temizlemek onu orada da temizler.");
         table.put("A message's menu gets View JSON, and so does the menu on a person's, bot's, group's or channel's profile when Show user and chat IDs is in. It shows the Telegram data this phone holds for it, IDs, flags, entities, media and rights included, with a search box, Copy and Share as a .json file.",
@@ -309,9 +320,6 @@ final class L10nTranslationsTr {
                 "Gruplarda ve kanallarda bir mesaj\u0131n men\u00fcs\u00fcne Bu \u00e7\u0131kartmay\u0131, GIF'i veya medyay\u0131 gizle, Bu \u00e7\u0131kartma paketini gizle ve Bu kaynaktan iletilenleri gizle eklenir. Se\u00e7tiklerin, bir sohbetin bir sonraki a\u00e7\u0131l\u0131\u015f\u0131ndan itibaren bu telefondaki t\u00fcm grup ve kanallarda g\u00f6sterilmez. Kendi mesajlar\u0131n kal\u0131r ve Telegram'a hi\u00e7bir \u015fey g\u00f6nderilmez.");
         table.put("A person's profile menu also shows about which month they joined Telegram, worked out from their user ID. It's an estimate, and nothing is asked of Telegram. Bots, groups and channels get none.",
                 "Bir ki\u015finin profil men\u00fcs\u00fc, kullan\u0131c\u0131 kimli\u011finden hesaplanarak Telegram'a yakla\u015f\u0131k hangi ay kat\u0131ld\u0131\u011f\u0131n\u0131 da g\u00f6sterir. Bu bir tahmindir ve Telegram'dan hi\u00e7bir \u015fey istenmez. Botlar, gruplar ve kanallar bunu almaz.");
-    }
-
-    private static void fill2(Map<String, String> table) {
         table.put("A person's profile menu gets Hide profile picture. You then see their first letters on a colored circle instead of their picture, everywhere Telegram shows it, on the account you picked it on. Only this phone changes. Undo it from the same menu.",
                 "Bir ki\u015finin profil men\u00fcs\u00fcne Profil foto\u011fraf\u0131n\u0131 gizle eklenir. Bundan sonra, se\u00e7imi yapt\u0131\u011f\u0131n hesapta, Telegram'\u0131n foto\u011fraf\u0131 g\u00f6sterdi\u011fi her yerde onun yerine renkli bir daire \u00fczerinde ad\u0131n\u0131n ilk harflerini g\u00f6r\u00fcrs\u00fcn. Yaln\u0131zca bu telefon de\u011fi\u015fir. Ayn\u0131 men\u00fcden geri alabilirsin.");
         table.put("A person's profile menu gets Ignore in groups, and a long press on their picture in a group can ignore them there alone. What they write in groups and supergroups is left out, with their media, joins, quotes in replies, reactions and typing, and it doesn't notify you. Nobody is blocked or told, and the list stays on this phone.",
@@ -320,6 +328,8 @@ final class L10nTranslationsTr {
                 "Bir ki\u015finin profil men\u00fcs\u00fcne Bu kullan\u0131c\u0131y\u0131 izle eklenir. \u0130zledi\u011fin her ki\u015fi i\u00e7in Telegram'\u0131n sana zaten g\u00f6sterdiklerinden bir ge\u00e7mi\u015f olu\u015fur: \u00e7evrimi\u00e7i ve \u00e7evrimd\u0131\u015f\u0131 olmas\u0131, yazmas\u0131 ve ad\u0131nda, kullan\u0131c\u0131 ad\u0131nda, telefon numaras\u0131nda, foto\u011fraf\u0131nda veya ki\u015filerinde yap\u0131lan de\u011fi\u015fiklikler. Telegram'dan fazladan bir \u015fey istenmez ve ge\u00e7mi\u015f bu telefonda kal\u0131r.");
         table.put("A photo you send as a file (JPEG, PNG, WebP or HEIC) loses its location, camera model and other hidden details first. The picture stays the same, but a JPEG's extra HDR brightness and motion clip go too. A photo that can't be cleaned isn't sent.",
                 "Dosya olarak g\u00f6nderdi\u011finiz bir foto\u011fraftan (JPEG, PNG, WebP veya HEIC) \u00f6nce konum, kamera modeli ve di\u011fer gizli bilgiler silinir. G\u00f6r\u00fcnt\u00fc ayn\u0131 kal\u0131r, ama bir JPEG'in ek HDR parlakl\u0131\u011f\u0131 ve hareketli klibi de gider. Temizlenemeyen bir foto\u011fraf g\u00f6nderilmez.");
+        table.put("A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.",
+                "\u00d6zel bir kanal\u0131n davet ba\u011flant\u0131s\u0131, kat\u0131lman\u0131 istemek yerine kanal\u0131 okuman i\u00e7in a\u00e7ar. Alttaki Kat\u0131l kanal\u0131 tutar; geri d\u00f6nmek kanaldan yeniden ayr\u0131l\u0131r. Kanal\u0131n y\u00f6neticileri kat\u0131l\u0131p ayr\u0131ld\u0131\u011f\u0131n\u0131 g\u00f6rebilir. Gruplar ve onay gerektiren ba\u011flant\u0131lar eskisi gibi sorar.");
         table.put("A profile's menu also shows which of Telegram's five data centers (its server locations) stores the profile photo. No photo, no number.",
                 "Profil men\u00fcs\u00fc ayr\u0131ca profil foto\u011fraf\u0131n\u0131n Telegram'\u0131n be\u015f veri merkezinden (sunucu konumlar\u0131ndan) hangisinde sakland\u0131\u011f\u0131n\u0131 g\u00f6sterir. Foto\u011fraf yoksa numara da yoktur.");
         table.put("A profile's menu and the chat list's long press menu get Rename on this phone. The name you give a person, bot, group or channel shows in place of theirs everywhere in Telegram on this phone. Telegram and the other person never see it.",
@@ -422,6 +432,9 @@ final class L10nTranslationsTr {
                 "Mesaj men\u00fcs\u00fcne Mesaj ge\u00e7mi\u015fi ekle");
         table.put("Add New Admins",
                 "Yeni Y\u00f6neticiler Ekleme");
+    }
+
+    private static void fill3(Map<String, String> table) {
         table.put("Add Quick forward to the message menu",
                 "Mesaj men\u00fcs\u00fcne H\u0131zl\u0131 ilet ekle");
         table.put("Add Read as text to the message menu",
@@ -432,9 +445,6 @@ final class L10nTranslationsTr {
                 "Mesaj men\u00fcs\u00fcne Bana hat\u0131rlat ekle");
         table.put("Add Repeat to the message menu",
                 "Mesaj men\u00fcs\u00fcne Tekrarla ekle");
-    }
-
-    private static void fill3(Map<String, String> table) {
         table.put("Add Save album art to the message menu",
                 "Mesaj men\u00fcs\u00fcne Alb\u00fcm kapa\u011f\u0131n\u0131 kaydet ekle");
         table.put("Add Save to Downloads to the message menu",
@@ -493,8 +503,6 @@ final class L10nTranslationsTr {
                 "\u0130letebilece\u011fin bir mesaja Kay\u0131tl\u0131 Mesajlar'a ilet ekler. Oldu\u011fu gibi, g\u00f6nderen ad\u0131 olmadan, a\u00e7\u0131klama olmadan veya ikisi de olmadan se\u00e7, an\u0131nda Kay\u0131tl\u0131 Mesajlar'a d\u00fc\u015fer.");
         table.put("Adds Hide for me to a message. It leaves the chat on this phone only, with nothing sent to Telegram, so everyone else still sees it. Turn this off and hidden messages show again.",
                 "Mesaja Benim i\u00e7in gizle ekler. Mesaj yaln\u0131zca bu telefonda sohbetten \u00e7\u0131kar, Telegram'a hi\u00e7bir \u015fey gitmez, yani herkes onu g\u00f6rmeye devam eder. Bunu kapat\u0131rsan gizli mesajlar yeniden g\u00f6r\u00fcn\u00fcr.");
-        table.put("Adds HushTelegram to the menu you get from holding Telegram's icon.",
-                "Telegram simgesine bas\u0131l\u0131 tutunca a\u00e7\u0131lan men\u00fcye HushTelegram'\u0131 ekler.");
         table.put("Adds Message details to a message's menu. It shows IDs, send and edit times, where it was forwarded from, and file info.",
                 "Mesaj men\u00fcs\u00fcne Mesaj ayr\u0131nt\u0131lar\u0131 ekler. Kimlikleri, g\u00f6nderim ve d\u00fczenleme zamanlar\u0131n\u0131, iletildi\u011fi yeri ve dosya bilgilerini g\u00f6sterir.");
         table.put("Adds Quick forward to a message's menu. One tap sends it to Saved Messages or a recent chat. Not in protected or secret chats.",
@@ -515,10 +523,6 @@ final class L10nTranslationsTr {
                 "Harici bir hizmetle \u00e7evir a\u00e7\u0131kken mesaj kutusunun metin men\u00fcs\u00fcne \u00c7evir ekler. Bulmak i\u00e7in imlece dokun veya bir kelimeyi bas\u0131l\u0131 tut. \u00c7eviriyi, hi\u00e7bir \u015feyin yerini almadan \u00f6nce g\u00f6r\u00fcrs\u00fcn. Gizli sohbetlerde \u00e7al\u0131\u015fmaz.");
         table.put("Adds a Hide for me button to the bar that shows while you pick messages. Everything you picked leaves the chat on this phone at once, with nothing sent to Telegram. Works while Add Hide for me to the message menu is on.",
                 "Mesaj se\u00e7erken g\u00f6r\u00fcnen \u00e7ubu\u011fa bir Benim i\u00e7in gizle d\u00fc\u011fmesi ekler. Se\u00e7ti\u011fin her \u015fey tek seferde bu telefondaki sohbetten kalkar, Telegram'a hi\u00e7bir \u015fey g\u00f6nderilmez. Mesaj men\u00fcs\u00fcne Benim i\u00e7in gizle ekle a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r.");
-        table.put("Adds a HushTelegram row to Telegram's Settings page.",
-                "Telegram'\u0131n Ayarlar sayfas\u0131na bir HushTelegram sat\u0131r\u0131 ekler.");
-        table.put("Adds a HushTelegram row to the side menu, which has its own switch.",
-                "Yan men\u00fcye bir HushTelegram sat\u0131r\u0131 ekler. Yan men\u00fcn\u00fcn kendi anahtar\u0131 vard\u0131r.");
         table.put("Adds a Screenshot button to the bar that shows while you pick messages. It saves a picture of them as the chat shows them, background, dates and times included, to Pictures/Telegram.",
                 "Mesaj se\u00e7erken beliren \u00e7ubu\u011fa Ekran g\u00f6r\u00fcnt\u00fcs\u00fc d\u00fc\u011fmesi ekler. Mesajlar\u0131n sohbette g\u00f6r\u00fcnd\u00fc\u011f\u00fc h\u00e2liyle, arka plan, tarih ve saatlerle birlikte bir resmini Pictures/Telegram klas\u00f6r\u00fcne kaydeder.");
         table.put("Adds a Select all button to the bar that shows while you pick messages, in chats and in a chat's shared media. It selects everything loaded, newest first, up to Telegram's limit of 100.",
@@ -527,8 +531,14 @@ final class L10nTranslationsTr {
                 "Mesaj se\u00e7erken beliren \u00e7ubu\u011fa Aras\u0131n\u0131 se\u00e7 d\u00fc\u011fmesi ekler. Se\u00e7ti\u011fin ilk ve son mesaj\u0131n aras\u0131ndakilerin hepsini se\u00e7er. Ucun \u00f6tesinde bir mesaj se\u00e7, aradaki bo\u015fluk dolar.");
         table.put("Adds a copyable ID number for a user or chat to the profile's menu. Telegram isn't asked for anything extra.",
                 "Profil men\u00fcs\u00fcne kullan\u0131c\u0131 veya sohbet i\u00e7in kopyalanabilir bir kimlik numaras\u0131 ekler. Telegram'dan fazladan bir \u015fey istenmez.");
+        table.put("Adds a wbydc patches row to Telegram's Settings page.",
+                "Telegram'\u0131n Ayarlar sayfas\u0131na bir wbydc patches sat\u0131r\u0131 ekler.");
+        table.put("Adds a wbydc patches row to the side menu, which has its own switch.",
+                "Yan men\u00fcye bir wbydc patches sat\u0131r\u0131 ekler. Yan men\u00fcn\u00fcn kendi anahtar\u0131 vard\u0131r.");
         table.put("Adds an Administrators row to the side menu, so one tap lists only the groups and channels you own or manage and another brings every chat back. It needs the side menu switch on, only changes how this phone lists chats, and starts off again when Telegram restarts.",
                 "Yan men\u00fcye bir Y\u00f6neticiler sat\u0131r\u0131 ekler. Bir dokunu\u015f yaln\u0131zca sahibi oldu\u011fun veya y\u00f6netti\u011fin gruplar\u0131 ve kanallar\u0131 listeler, bir dokunu\u015f daha t\u00fcm sohbetleri geri getirir. Yan men\u00fc anahtar\u0131n\u0131n a\u00e7\u0131k olmas\u0131 gerekir, yaln\u0131zca bu telefonun sohbetleri nas\u0131l listeledi\u011fini de\u011fi\u015ftirir ve Telegram yeniden ba\u015flay\u0131nca yine kapan\u0131r.");
+        table.put("Adds wbydc patches to the menu you get from holding Telegram's icon.",
+                "Telegram simgesine bas\u0131l\u0131 tutunca a\u00e7\u0131lan men\u00fcye wbydc patches'i ekler.");
         table.put("Admin",
                 "Y\u00f6netici");
         table.put("Admin folder",
@@ -545,6 +555,9 @@ final class L10nTranslationsTr {
                 "Kanallarda reklamlar");
         table.put("Ads in channels and search",
                 "Kanallarda ve aramada reklamlar");
+    }
+
+    private static void fill4(Map<String, String> table) {
         table.put("Ads in search",
                 "Aramada reklamlar");
         table.put("After Telegram restarts, every switch except Debug logging acts as if it were off. Your choices stay saved. Edits made when you patched stay in.",
@@ -555,9 +568,6 @@ final class L10nTranslationsTr {
                 "Ki\u015filere eri\u015fimi reddettikten sonra Ki\u015filer sekmesi tekrar sormaz ve uyar\u0131 rozeti kaybolur.");
         table.put("After you tap full screen, a video follows your phone to either landscape side, even with auto-rotate off. Turning your phone upright doesn't end full screen. Tap the button to leave it.",
                 "Tam ekrana dokunduktan sonra video, otomatik d\u00f6nd\u00fcrme kapal\u0131 olsa bile telefonunu iki yatay y\u00f6ne de takip eder. Telefonu dik tutmak tam ekrandan \u00e7\u0131karmaz. \u00c7\u0131kmak i\u00e7in d\u00fc\u011fmeye dokun.");
-    }
-
-    private static void fill4(Map<String, String> table) {
         table.put("Album art isn't available yet",
                 "Alb\u00fcm kapa\u011f\u0131 hen\u00fcz haz\u0131r de\u011fil");
         table.put("Album art saved to Pictures",
@@ -668,6 +678,9 @@ final class L10nTranslationsTr {
                 "Yuvarlak g\u00f6r\u00fcnt\u00fcl\u00fc mesaj g\u00f6ndermeden \u00f6nce sor");
         table.put("Ask before sending a sticker",
                 "\u00c7\u0131kartma g\u00f6ndermeden \u00f6nce sor");
+    }
+
+    private static void fill5(Map<String, String> table) {
         table.put("Ask before sending a tapped command",
                 "Dokunulan komutu g\u00f6ndermeden \u00f6nce sor");
         table.put("Ask before sending a voice message",
@@ -678,9 +691,6 @@ final class L10nTranslationsTr {
                 "Telegram'dan klas\u00f6rlerini olu\u015fturmas\u0131 isteniyor.");
         table.put("Asking Telegram to remove the folders.",
                 "Telegram'dan klas\u00f6rleri kald\u0131rmas\u0131 isteniyor.");
-    }
-
-    private static void fill5(Map<String, String> table) {
         table.put("Asks Call or Cancel before the call button in a chat or on a profile starts a call.",
                 "Bir sohbetteki veya profildeki arama d\u00fc\u011fmesi arama ba\u015flatmadan \u00f6nce Ara veya \u0130ptal sorar.");
         table.put("Asks Join or Cancel before you join a group's voice chat or a channel's live stream. Starting a new one doesn't ask.",
@@ -703,6 +713,8 @@ final class L10nTranslationsTr {
                 "Asistan istemleri");
         table.put("Assistant service",
                 "Asistan hizmeti");
+        table.put("At least one account has to stay shown.",
+                "En az bir hesap g\u00f6r\u00fcn\u00fcr kalmal\u0131.");
         table.put("Attachment menu",
                 "Ek men\u00fcs\u00fc");
         table.put("Audio track",
@@ -745,6 +757,8 @@ final class L10nTranslationsTr {
                 "Afi\u015f kald\u0131r\u0131ld\u0131.");
         table.put("Base URL",
                 "Temel URL");
+        table.put("Based on HushTelegram",
+                "HushTelegram tabanl\u0131");
         table.put("Battery optimization: Off",
                 "Pil optimizasyonu: Kapal\u0131");
         table.put("Battery optimization: On",
@@ -787,6 +801,9 @@ final class L10nTranslationsTr {
                 "Benim i\u00e7in gizle ile gizledi\u011fin her mesaj\u0131 her hesapta geri getirir. G\u00f6rmek i\u00e7in sohbeti yeniden a\u00e7.");
         table.put("Buttons in chat previews",
                 "Sohbet \u00f6nizlemesinde d\u00fc\u011fmeler");
+    }
+
+    private static void fill6(Map<String, String> table) {
         table.put("Bypass channel restrictions",
                 "Kanal k\u0131s\u0131tlamalar\u0131n\u0131 a\u015f");
         table.put("Bypass integrity check",
@@ -801,9 +818,6 @@ final class L10nTranslationsTr {
                 "Arama kayd\u0131 kaydedildi");
         table.put("Call recordings",
                 "Arama kay\u0131tlar\u0131");
-    }
-
-    private static void fill6(Map<String, String> table) {
         table.put("Call saved to %1$s",
                 "Arama %1$s klas\u00f6r\u00fcne kaydedildi");
         table.put("Calls in these chats are recorded.",
@@ -828,8 +842,6 @@ final class L10nTranslationsTr {
                 "\u0130ptal");
         table.put("Cancel unlock",
                 "Kilit a\u00e7may\u0131 iptal et");
-        table.put("Cards. Tap for plain rows.",
-                "Kartlar. D\u00fcz sat\u0131rlar i\u00e7in dokun.");
         table.put("Centered titles",
                 "Ortalanm\u0131\u015f ba\u015fl\u0131klar");
         table.put("Change Channel Info",
@@ -878,8 +890,8 @@ final class L10nTranslationsTr {
                 "Gizlenecek sohbetler");
         table.put("Chats to record",
                 "Kaydedilecek sohbetler");
-        table.put("Chats you lock from the chat list's long press menu ask for your Telegram passcode before they open, from the chat list, search, a notification or a link alike. If Telegram unlocks with your fingerprint, so do locked chats. A chat stays unlocked until you leave Telegram. Turning this off asks for the passcode, and so does pausing HushTelegram while it's on. Names and message previews still show in the chat list and in notifications.",
-                "Sohbet listesindeki uzun basma men\u00fcs\u00fcnden kilitledi\u011fin sohbetler, ister sohbet listesinden, ister aramadan, bir bildirimden ya da bir ba\u011flant\u0131dan a\u00e7\u0131ls\u0131n, a\u00e7\u0131lmadan \u00f6nce Telegram parolan\u0131 ister. Telegram parmak izinle a\u00e7\u0131l\u0131yorsa kilitli sohbetler de \u00f6yle a\u00e7\u0131l\u0131r. Bir sohbet, Telegram'dan \u00e7\u0131kana kadar a\u00e7\u0131k kal\u0131r. Bunu kapatmak parolay\u0131 ister, a\u00e7\u0131kken HushTelegram'u duraklatmak da. Adlar ve mesaj \u00f6nizlemeleri sohbet listesinde ve bildirimlerde g\u00f6r\u00fcnmeye devam eder.");
+        table.put("Chats you lock from the chat list's long press menu ask for your Telegram passcode before they open, from the chat list, search, a notification or a link alike. If Telegram unlocks with your fingerprint, so do locked chats. A chat stays unlocked until you leave Telegram. Turning this off asks for the passcode, and so does pausing wbydc patches while it's on. Names and message previews still show in the chat list and in notifications.",
+                "Sohbet listesindeki uzun basma men\u00fcs\u00fcnden kilitledi\u011fin sohbetler, ister sohbet listesinden, ister aramadan, bir bildirimden ya da bir ba\u011flant\u0131dan a\u00e7\u0131ls\u0131n, a\u00e7\u0131lmadan \u00f6nce Telegram parolan\u0131 ister. Telegram parmak izinle a\u00e7\u0131l\u0131yorsa kilitli sohbetler de \u00f6yle a\u00e7\u0131l\u0131r. Bir sohbet, Telegram'dan \u00e7\u0131kana kadar a\u00e7\u0131k kal\u0131r. Bunu kapatmak parolay\u0131 ister, a\u00e7\u0131kken wbydc patches'u duraklatmak da. Adlar ve mesaj \u00f6nizlemeleri sohbet listesinde ve bildirimlerde g\u00f6r\u00fcnmeye devam eder.");
         table.put("Chats you were removed from",
                 "\u00c7\u0131kar\u0131ld\u0131\u011f\u0131n\u0131z sohbetler");
         table.put("Check Also delete for by default",
@@ -892,8 +904,8 @@ final class L10nTranslationsTr {
                 "Proxy ekran\u0131nda T\u00fcm\u00fcn\u00fc \u015fimdi kontrol et d\u00fc\u011fmesi");
         table.put("Check all proxies now",
                 "T\u00fcm proxy'leri \u015fimdi kontrol et");
-        table.put("Check for new HushTelegram releases",
-                "Yeni HushTelegram s\u00fcr\u00fcmlerini denetle");
+        table.put("Check for new wbydc patches releases",
+                "Yeni wbydc patches s\u00fcr\u00fcmlerini denetle");
         table.put("Check now",
                 "\u015eimdi denetle");
         table.put("Checking GitHub now.",
@@ -912,6 +924,9 @@ final class L10nTranslationsTr {
                 "Klasik kanal alt \u00e7ubu\u011fu");
         table.put("Clean links in messages you send",
                 "G\u00f6nderdi\u011finiz mesajlardaki ba\u011flant\u0131lar\u0131 temizle");
+    }
+
+    private static void fill7(Map<String, String> table) {
         table.put("Clean links when you copy or paste",
                 "Kopyalarken veya yap\u0131\u015ft\u0131r\u0131rken ba\u011flant\u0131lar\u0131 temizle");
         table.put("Clean photos sent as files",
@@ -924,9 +939,6 @@ final class L10nTranslationsTr {
                 "\u00d6nbellekten temizle");
         table.put("Clear history",
                 "Ge\u00e7mi\u015fi temizle");
-    }
-
-    private static void fill7(Map<String, String> table) {
         table.put("Clear kept messages",
                 "Saklanan mesajlar\u0131 temizle");
         table.put("Clear search",
@@ -1035,6 +1047,9 @@ final class L10nTranslationsTr {
                 "Bu dosya a\u00e7\u0131lamad\u0131. Hi\u00e7bir \u015fey de\u011fi\u015ftirilmedi.");
         table.put("Couldn't open that. Try again.",
                 "A\u00e7\u0131lamad\u0131. Tekrar deneyin.");
+    }
+
+    private static void fill8(Map<String, String> table) {
         table.put("Couldn't open the file picker. Try again.",
                 "Dosya se\u00e7ici a\u00e7\u0131lamad\u0131. Tekrar dene.");
         table.put("Couldn't open your messages here.",
@@ -1047,9 +1062,6 @@ final class L10nTranslationsTr {
                 "Hizmete ula\u015f\u0131lamad\u0131. Adresini kontrol et.");
         table.put("Couldn't read the list.",
                 "Liste okunamad\u0131.");
-    }
-
-    private static void fill8(Map<String, String> table) {
         table.put("Couldn't read this message. Try again.",
                 "Bu mesaj okunamad\u0131. Yeniden dene.");
         table.put("Couldn't read your accounts.",
@@ -1142,20 +1154,25 @@ final class L10nTranslationsTr {
                 "G\u00f6r\u00fcn\u00fcm de\u011fi\u015fmedi. Tekrar dene.");
         table.put("Couldn't try it now. Try again in a moment.",
                 "\u015eu an denenemedi. Birazdan tekrar dene.");
-        table.put("Couldn't turn HushTelegram back on. Try again.",
-                "HushTelegram yeniden a\u00e7\u0131lamad\u0131. Tekrar dene.");
+        table.put("Couldn't turn wbydc patches back on. Try again.",
+                "wbydc patches yeniden a\u00e7\u0131lamad\u0131. Tekrar dene.");
         table.put("Couldn't update the messages here.",
                 "Buradaki mesajlar g\u00fcncellenemedi.");
         table.put("Couldn't update the preview. Copy and Save still use only what's ticked.",
                 "\u00d6nizleme g\u00fcncellenemedi. Kopyala ve Kaydet yine yaln\u0131zca i\u015faretli olanlar\u0131 kullan\u0131r.");
         table.put("Couldn't use that folder. Pick another one.",
                 "Bu klas\u00f6r kullan\u0131lam\u0131yor. Ba\u015fka birini se\u00e7.");
+        table.put("Couldn\u2019t update channel media watching.",
+                "Kanal medyas\u0131 takibi de\u011fi\u015ftirilemedi.");
         table.put("Count characters from the start",
                 "Karakterleri ba\u015ftan say");
         table.put("Cover isn't available yet",
                 "Kapak hen\u00fcz haz\u0131r de\u011fil");
         table.put("Cover saved to Pictures",
                 "Kapak Resimler'e kaydedildi");
+    }
+
+    private static void fill9(Map<String, String> table) {
         table.put("Crimson",
                 "K\u0131z\u0131l");
         table.put("Data center %1$s",
@@ -1170,9 +1187,6 @@ final class L10nTranslationsTr {
                 "G\u00f6stermelik hesaplar");
         table.put("Default rules",
                 "Varsay\u0131lan kurallar");
-    }
-
-    private static void fill9(Map<String, String> table) {
         table.put("Delete",
                 "Sil");
         table.put("Delete Messages",
@@ -1247,6 +1261,8 @@ final class L10nTranslationsTr {
                 "Tamam");
         table.put("Double tap skips",
                 "\u00c7ift dokunma atlamas\u0131");
+        table.put("Double tap to switch accounts",
+                "Hesap de\u011fi\u015ftirmek i\u00e7in \u00e7ift dokun");
         table.put("Double-tapping a message no longer adds a reaction. Scrolling, normal taps, selecting and the reaction menu work as before.",
                 "Bir mesaja \u00e7ift dokunmak art\u0131k tepki eklemez. Kayd\u0131rma, normal dokunu\u015flar, se\u00e7me ve tepki men\u00fcs\u00fc eskisi gibi \u00e7al\u0131\u015f\u0131r.");
         table.put("Double-tapping the left or right side of a playing video skips back or ahead %1$s.",
@@ -1277,6 +1293,9 @@ final class L10nTranslationsTr {
                 "Telegram'\u0131n proxy listesindeki proxy'leri s\u00fcr\u00fckleyip kendi s\u0131rana koy ya da baz\u0131lar\u0131n\u0131 en \u00fcste sabitle.");
         table.put("Draws a thin Telegram blue line around the bar at the bottom of the main screen, so it stands out on a black background. Restart Telegram to see the change.",
                 "Ana ekran\u0131n alt\u0131ndaki \u00e7ubu\u011fun \u00e7evresine ince bir Telegram mavisi \u00e7izgi \u00e7izer, b\u00f6ylece siyah arka planda \u00f6ne \u00e7\u0131kar. De\u011fi\u015fikli\u011fi g\u00f6rmek i\u00e7in Telegram'\u0131 yeniden ba\u015flat\u0131n.");
+    }
+
+    private static void fill10(Map<String, String> table) {
         table.put("Duration: %1$s",
                 "S\u00fcre: %1$s");
         table.put("Duress passcode",
@@ -1293,9 +1312,6 @@ final class L10nTranslationsTr {
                 "Her sat\u0131r k\u0131sa bir metin, bir ok ve onun d\u00f6n\u00fc\u015fece\u011fi metindir. Uzun metindeki %1$s yeni sat\u0131r ba\u015flat\u0131r. K\u0131sa metinde bo\u015fluk olmaz ve @, # ya da / ile ba\u015flayamaz. Di\u011fer sat\u0131rlar atlan\u0131r.");
         table.put("Each line is a site, an arrow and the site its previews come from. Put *. in front of both to cover subdomains too, like *.tiktok.com -> *.kktiktok.com. A path after the first site covers only links that start with it, * standing for any one part, like x.com/*/status -> fixupx.com. Lines that aren't rules are left out.",
                 "Her sat\u0131r bir site, bir ok ve \u00f6nizlemelerin geldi\u011fi sitedir. Alt alan adlar\u0131n\u0131 da kapsamak i\u00e7in ikisinin de \u00f6n\u00fcne *. koyun, \u00f6rne\u011fin *.tiktok.com -> *.kktiktok.com. \u0130lk sitenin ard\u0131ndan gelen bir yol yaln\u0131zca onunla ba\u015flayan ba\u011flant\u0131lar\u0131 kapsar, * herhangi bir par\u00e7an\u0131n yerini tutar, \u00f6rne\u011fin x.com/*/status -> fixupx.com. Kural olmayan sat\u0131rlar atlan\u0131r.");
-    }
-
-    private static void fill10(Map<String, String> table) {
         table.put("Each line needs an https address",
                 "Her sat\u0131rda bir https adresi olmal\u0131");
         table.put("Each list is a page of t.me/proxy or tg://proxy links. Free proxies times them and adds the 10 fastest. Leave it empty to use the public lists again.",
@@ -1400,6 +1416,9 @@ final class L10nTranslationsTr {
                 "Do\u011frulu\u011funu kontrol et");
         table.put("Fade deleted messages",
                 "Silinen mesajlar\u0131 solukla\u015ft\u0131r");
+    }
+
+    private static void fill11(Map<String, String> table) {
         table.put("Fake typing",
                 "Sahte yaz\u0131yor");
         table.put("Fast forward",
@@ -1416,9 +1435,6 @@ final class L10nTranslationsTr {
                 "Dosyan\u0131n veri merkezi: %1$s");
         table.put("File icons and thumbnails",
                 "Dosya simgeleri ve k\u00fc\u00e7\u00fck resimler");
-    }
-
-    private static void fill11(Map<String, String> table) {
         table.put("File name: %1$s",
                 "Dosya ad\u0131: %1$s");
         table.put("File size: %1$s",
@@ -1523,6 +1539,9 @@ final class L10nTranslationsTr {
                 "%1$s kayna\u011f\u0131ndan iletilenler");
         table.put("Free proxies",
                 "\u00dccretsiz proxy'ler");
+    }
+
+    private static void fill12(Map<String, String> table) {
         table.put("From %1$s. Only you can see this.",
                 "Kaynak: %1$s. Bunu yaln\u0131zca sen g\u00f6r\u00fcrs\u00fcn.");
         table.put("From %1$s. Your text changes only if you tap Use this.",
@@ -1539,9 +1558,6 @@ final class L10nTranslationsTr {
                 "Galeri klas\u00f6r\u00fc");
         table.put("Get both languages in the Translator app first",
                 "\u00d6nce iki dili de Translator uygulamas\u0131nda indir");
-    }
-
-    private static void fill12(Map<String, String> table) {
         table.put("Ghost mode",
                 "Hayalet modu");
         table.put("Ghost mode button",
@@ -1560,8 +1576,8 @@ final class L10nTranslationsTr {
                 "Hayalet modu a\u00e7\u0131k");
         table.put("GitHub is blocking checks from this network for now. Try again later.",
                 "GitHub \u015fu an bu a\u011fdan gelen denetimleri engelliyor. Daha sonra tekrar deneyin.");
-        table.put("GitHub sent a reply HushTelegram couldn't read. Try again later.",
-                "GitHub, HushTelegram'\u0131n okuyamad\u0131\u011f\u0131 bir yan\u0131t g\u00f6nderdi. Daha sonra tekrar deneyin.");
+        table.put("GitHub sent a reply wbydc patches couldn't read. Try again later.",
+                "GitHub, wbydc patches'in okuyamad\u0131\u011f\u0131 bir yan\u0131t g\u00f6nderdi. Daha sonra tekrar deneyin.");
         table.put("Go back after a pinned message",
                 "Sabitlenmi\u015f mesajdan sonra geri d\u00f6n");
         table.put("Go back again to drop your changes.",
@@ -1576,10 +1592,10 @@ final class L10nTranslationsTr {
                 "Anlad\u0131m");
         table.put("Gram transfer Send Gram item",
                 "Gram transferindeki Gram G\u00f6nder \u00f6\u011fesi");
-        table.put("Group HushTelegram's items under More",
-                "HushTelegram \u00f6\u011felerini Daha fazla alt\u0131nda topla");
         table.put("Group messages with these words in them are left out on this phone. Keep only the part you don't want to see.",
                 "Bu kelimelerin ge\u00e7ti\u011fi grup mesajlar\u0131 bu telefonda g\u00f6sterilmez. Yaln\u0131zca g\u00f6rmek istemedi\u011finiz k\u0131sm\u0131 b\u0131rak\u0131n.");
+        table.put("Group wbydc patches' items under More",
+                "wbydc patches \u00f6\u011felerini Daha fazla alt\u0131nda topla");
         table.put("Groups",
                 "Gruplar");
         table.put("Hidden from your chat list.",
@@ -1646,6 +1662,9 @@ final class L10nTranslationsTr {
                 "Sohbet listesinden gizle");
         table.put("Hide gallery camera tile",
                 "Galerideki kamera kutucu\u011funu gizle");
+    }
+
+    private static void fill13(Map<String, String> table) {
         table.put("Hide gift button",
                 "Hediye d\u00fc\u011fmesini gizle");
         table.put("Hide greeting stickers",
@@ -1662,9 +1681,6 @@ final class L10nTranslationsTr {
                 "\u00c7evrimi\u00e7i durumunu gizle");
         table.put("Hide phone number",
                 "Telefon numaras\u0131n\u0131 gizle");
-    }
-
-    private static void fill13(Map<String, String> table) {
         table.put("Hide picked chats",
                 "Se\u00e7ilen sohbetleri gizle");
         table.put("Hide pinned message bar",
@@ -1737,28 +1753,6 @@ final class L10nTranslationsTr {
                 "Resim ne kadar karart\u0131ls\u0131n");
         table.put("How to translate (optional)",
                 "Nas\u0131l \u00e7evrilsin (iste\u011fe ba\u011fl\u0131)");
-        table.put("HushTelegram %1$s is made for Telegram %2$s.",
-                "HushTelegram %1$s, Telegram %2$s i\u00e7in haz\u0131rland\u0131.");
-        table.put("HushTelegram %1$s is out. Update it in Morphe Manager.",
-                "HushTelegram %1$s \u00e7\u0131kt\u0131. Morphe Manager'da g\u00fcncelle.");
-        table.put("HushTelegram %1$s on Telegram %2$s",
-                "Telegram %2$s \u00fczerinde HushTelegram %1$s");
-        table.put("HushTelegram is a changed version of Telegram's app. So far we haven't seen any reports of Telegram accounts being banned for using these patches. Switches with a red ! change what the app tells Telegram, so Telegram can see when they're on. Leave those off if you'd rather keep that private.",
-                "HushTelegram, Telegram uygulamas\u0131n\u0131n de\u011fi\u015ftirilmi\u015f bir s\u00fcr\u00fcm\u00fcd\u00fcr. \u015eimdiye kadar bu yamalar\u0131 kulland\u0131\u011f\u0131 i\u00e7in yasaklanan Telegram hesaplar\u0131yla ilgili bir bildirim g\u00f6rmedik. K\u0131rm\u0131z\u0131 ! i\u015faretli anahtarlar uygulaman\u0131n Telegram'a s\u00f6ylediklerini de\u011fi\u015ftirir, bu y\u00fczden Telegram a\u00e7\u0131k olduklar\u0131n\u0131 g\u00f6rebilir. Bunu gizli tutmay\u0131 tercih edersen onlar\u0131 kapal\u0131 b\u0131rak.");
-        table.put("HushTelegram is on",
-                "HushTelegram a\u00e7\u0131k");
-        table.put("HushTelegram is paused",
-                "HushTelegram duraklat\u0131ld\u0131");
-        table.put("HushTelegram is paused, so your folders stay as they are.",
-                "HushTelegram duraklat\u0131ld\u0131, klas\u00f6rlerin oldu\u011fu gibi kal\u0131yor.");
-        table.put("HushTelegram pauses when Telegram restarts.",
-                "HushTelegram, Telegram yeniden ba\u015flad\u0131\u011f\u0131nda duraklat\u0131l\u0131r.");
-        table.put("HushTelegram settings",
-                "HushTelegram ayarlar\u0131");
-        table.put("HushTelegram settings couldn't open",
-                "HushTelegram ayarlar\u0131 a\u00e7\u0131lamad\u0131");
-        table.put("HushTelegram turns back on when Telegram restarts.",
-                "HushTelegram, Telegram yeniden ba\u015flad\u0131\u011f\u0131nda tekrar a\u00e7\u0131l\u0131r.");
         table.put("I haven't seen that person.",
                 "Bu ki\u015fiyi g\u00f6rmedim.");
         table.put("ID",
@@ -1785,15 +1779,15 @@ final class L10nTranslationsTr {
                 "Bu grupta yok say");
         table.put("Ignore list for groups",
                 "Gruplar i\u00e7in yok sayma listesi");
-    }
-
-    private static void fill14(Map<String, String> table) {
         table.put("Ignore mentions in muted chats",
                 "Sessize al\u0131nm\u0131\u015f sohbetlerdeki bahsetmeleri yok say");
         table.put("Ignore wallpapers others set",
                 "Ba\u015fkalar\u0131n\u0131n se\u00e7ti\u011fi duvar ka\u011f\u0131tlar\u0131n\u0131 yok say");
         table.put("Ignored in groups",
                 "Gruplarda yok say\u0131l\u0131yor");
+    }
+
+    private static void fill14(Map<String, String> table) {
         table.put("Ignored in one group",
                 "Bir grupta yok say\u0131lanlar");
         table.put("Ignored in this group",
@@ -1838,6 +1832,8 @@ final class L10nTranslationsTr {
                 "JSON kopyaland\u0131");
         table.put("Join",
                 "Kat\u0131l");
+        table.put("Join channel",
+                "Kanala kat\u0131l");
         table.put("Join live stream",
                 "Canl\u0131 yay\u0131na kat\u0131l");
         table.put("Join this live stream?",
@@ -1876,8 +1872,8 @@ final class L10nTranslationsTr {
                 "Benim mesajlar\u0131m\u0131 da sakla");
         table.put("Keep my music playing when I tap a profile's track",
                 "Bir profildeki par\u00e7aya dokununca m\u00fczi\u011fim \u00e7almaya devam etsin");
-        table.put("Keep one way into HushTelegram settings",
-                "HushTelegram ayarlar\u0131na bir yol b\u0131rak\u0131n");
+        table.put("Keep one way into wbydc patches settings",
+                "wbydc patches ayarlar\u0131na bir yol b\u0131rak\u0131n");
         table.put("Keep recordings",
                 "Kay\u0131tlar\u0131 sakla");
         table.put("Keep searches on this phone",
@@ -1904,17 +1900,17 @@ final class L10nTranslationsTr {
                 "Canl\u0131 Tutma Hizmeti ba\u015flatma");
         table.put("Keeping Telegram connected",
                 "Telegram ba\u011fl\u0131 tutuluyor");
-        table.put("Keeps a message's menu short. The items HushTelegram adds go on a second page that one More row opens. Telegram's own items stay where they are, and a single added item stays in the menu.",
-                "Mesaj men\u00fcs\u00fcn\u00fc k\u0131sa tutar. HushTelegram'\u0131n ekledi\u011fi \u00f6\u011feler, Daha fazla sat\u0131r\u0131yla a\u00e7\u0131lan ikinci bir sayfaya gider. Telegram'\u0131n kendi \u00f6\u011feleri yerinde kal\u0131r, eklenen tek bir \u00f6\u011fe varsa o da men\u00fcde kal\u0131r.");
+        table.put("Keeps a message's menu short. The items wbydc patches adds go on a second page that one More row opens. Telegram's own items stay where they are, and a single added item stays in the menu.",
+                "Mesaj men\u00fcs\u00fcn\u00fc k\u0131sa tutar. wbydc patches'\u0131n ekledi\u011fi \u00f6\u011feler, Daha fazla sat\u0131r\u0131yla a\u00e7\u0131lan ikinci bir sayfaya gider. Telegram'\u0131n kendi \u00f6\u011feleri yerinde kal\u0131r, eklenen tek bir \u00f6\u011fe varsa o da men\u00fcde kal\u0131r.");
         table.put("Keeps the text and photo a message had before someone else edited it, on this phone only. Edit history in Message details shows them.",
                 "Bir mesaj\u0131n ba\u015fka biri d\u00fczenlemeden \u00f6nceki metnini ve foto\u011fraf\u0131n\u0131 yaln\u0131zca bu telefonda saklar. Mesaj ayr\u0131nt\u0131lar\u0131ndaki D\u00fczenleme ge\u00e7mi\u015fi bunlar\u0131 g\u00f6sterir.");
-    }
-
-    private static void fill15(Map<String, String> table) {
         table.put("Kept messages are removed %1$d day after they were deleted.",
                 "Saklanan mesajlar silindikten %1$d g\u00fcn sonra kald\u0131r\u0131l\u0131r.");
         table.put("Kept messages are removed %1$d days after they were deleted.",
                 "Saklanan mesajlar silindikten %1$d g\u00fcn sonra kald\u0131r\u0131l\u0131r.");
+    }
+
+    private static void fill15(Map<String, String> table) {
         table.put("Kept messages say %1$s next to their time. Tap to change it.",
                 "Saklanan mesajlar saatlerinin yan\u0131nda %1$s g\u00f6sterir. De\u011fi\u015ftirmek i\u00e7in dokunun.");
         table.put("Kept messages stay until you clear them.",
@@ -1987,12 +1983,12 @@ final class L10nTranslationsTr {
                 "Y\u00fckleniyor\u2026");
         table.put("Loads your switches, filter lists and sticker size from a saved file. You see what will change before anything is applied. It applies to all accounts.",
                 "Anahtarlar\u0131, filtre listelerini ve \u00e7\u0131kartma boyutunu kay\u0131tl\u0131 bir dosyadan y\u00fckler. Uygulanmadan \u00f6nce nelerin de\u011fi\u015fece\u011fini g\u00f6r\u00fcrs\u00fcn. T\u00fcm hesaplar i\u00e7in ge\u00e7erlidir.");
-        table.put("Lock HushTelegram settings",
-                "HushTelegram ayarlar\u0131n\u0131 kilitle");
         table.put("Lock chat",
                 "Sohbeti kilitle");
         table.put("Lock picked chats",
                 "Se\u00e7ilen sohbetleri kilitle");
+        table.put("Lock wbydc patches settings",
+                "wbydc patches ayarlar\u0131n\u0131 kilitle");
         table.put("Locked just now. Tap within %1$d min to unlock right away. After that, unlocking takes 24 hours.",
                 "Az \u00f6nce kilitlendi. Kilidi hemen a\u00e7mak i\u00e7in %1$d dk i\u00e7inde dokun. Sonras\u0131nda kilidi a\u00e7mak 24 saat s\u00fcrer.");
         table.put("Locked with your Telegram passcode.",
@@ -2031,13 +2027,13 @@ final class L10nTranslationsTr {
                 "\u00d6zel, Gruplar, Kanallar ve Botlar klas\u00f6rleri olu\u015fturuldu.");
         table.put("Made some folders. Telegram turned the rest down.",
                 "Baz\u0131 klas\u00f6rler olu\u015fturuldu. Telegram kalan\u0131n\u0131 reddetti.");
-    }
-
-    private static void fill16(Map<String, String> table) {
         table.put("Made some folders. The folder limit left no room for the rest.",
                 "Baz\u0131 klas\u00f6rler olu\u015fturuldu. S\u0131n\u0131r, kalan\u0131na yer b\u0131rakmad\u0131.");
         table.put("Made the Admin folder.",
                 "Y\u00f6netici klas\u00f6r\u00fc olu\u015fturuldu.");
+    }
+
+    private static void fill16(Map<String, String> table) {
         table.put("Made the Admin folder. Some chats didn't fit.",
                 "Y\u00f6netici klas\u00f6r\u00fc olu\u015fturuldu. Baz\u0131 sohbetler s\u0131\u011fmad\u0131.");
         table.put("Made the folders. Telegram didn't save their order.",
@@ -2138,6 +2134,8 @@ final class L10nTranslationsTr {
                 "Videolar i\u00e7in sessiz d\u00fc\u011fmesi");
         table.put("Mute button on the channel bar",
                 "Kanal \u00e7ubu\u011fundaki Sessize al d\u00fc\u011fmesi");
+        table.put("Mute hidden accounts",
+                "Gizli hesaplar\u0131 sessize al");
         table.put("Mute the camera shutter",
                 "Kamera deklan\u015f\u00f6r sesini kapat");
         table.put("My messages",
@@ -2154,11 +2152,11 @@ final class L10nTranslationsTr {
                 "Lacivert");
         table.put("Needed to read voice messages with this service.",
                 "Sesli mesajlar\u0131 bu hizmetle okumak i\u00e7in gerekir.");
+        table.put("Needs Android 12 or newer.",
+                "Android 12 veya daha yenisi gerekir.");
     }
 
     private static void fill17(Map<String, String> table) {
-        table.put("Needs Android 12 or newer.",
-                "Android 12 veya daha yenisi gerekir.");
         table.put("Never",
                 "Asla");
         table.put("Never keep edits in",
@@ -2171,8 +2169,8 @@ final class L10nTranslationsTr {
                 "Yeni");
         table.put("New Year look all year",
                 "Y\u0131l boyu y\u0131lba\u015f\u0131 g\u00f6r\u00fcn\u00fcm\u00fc");
-        table.put("New chats are blocked in HushTelegram settings.",
-                "Yeni sohbetler HushTelegram ayarlar\u0131nda engellendi.");
+        table.put("New chats are blocked in wbydc patches settings.",
+                "Yeni sohbetler wbydc patches ayarlar\u0131nda engellendi.");
         table.put("New messages in a chat are forwarded to another chat by the rules below. Your own forwards are never forwarded again, and at most 20 go out a minute.",
                 "Bir sohbetteki yeni mesajlar a\u015fa\u011f\u0131daki kurallara g\u00f6re ba\u015fka bir sohbete iletilir. Kendi ilettikleriniz asla yeniden iletilmez ve dakikada en fazla 20 ileti g\u00f6nderilir.");
         table.put("New photos, videos and files Telegram downloads go to the folder below in Internal storage, where file managers and other apps can open them, instead of Android/data. Files downloaded before stay where they are, and Telegram still opens them from there. Needs All files access and a restart.",
@@ -2185,8 +2183,6 @@ final class L10nTranslationsTr {
                 "Gece ve Koyu temalar saf siyah ekranlar kullan\u0131r. Mesaj balonlar\u0131 ve men\u00fcler renklerini korur. De\u011fi\u015fikli\u011fi g\u00f6rmek i\u00e7in Telegram'\u0131 yeniden ba\u015flat\u0131n.");
         table.put("No",
                 "Hay\u0131r");
-        table.put("No HushTelegram release is out yet.",
-                "Hen\u00fcz bir HushTelegram s\u00fcr\u00fcm\u00fc yay\u0131nlanmad\u0131.");
         table.put("No V2Ray-style links found in your links or proxy lists.",
                 "Ba\u011flant\u0131lar\u0131n\u0131zda veya proxy listelerinizde V2Ray tarz\u0131 ba\u011flant\u0131 bulunamad\u0131.");
         table.put("No accounts hidden yet.",
@@ -2249,6 +2245,8 @@ final class L10nTranslationsTr {
                 "E\u015fle\u015fen ayar yok");
         table.put("No messages are hidden.",
                 "Gizli mesaj yok.");
+        table.put("No other account to switch to.",
+                "Ge\u00e7ilecek ba\u015fka hesap yok.");
         table.put("No picture yet. Tap to pick one.",
                 "Hen\u00fcz resim yok. Se\u00e7mek i\u00e7in dokunun.");
         table.put("No previews before sending",
@@ -2265,6 +2263,8 @@ final class L10nTranslationsTr {
                 "Hen\u00fcz kural yok. Her sat\u0131ra bir tane ekleyin, \u00f6rne\u011fin x.com/*/status -> fixupx.com.");
         table.put("No swipe actions on chats",
                 "Sohbetlerde kayd\u0131rma eylemi yok");
+        table.put("No wbydc patches release is out yet.",
+                "Hen\u00fcz bir wbydc patches s\u00fcr\u00fcm\u00fc yay\u0131nlanmad\u0131.");
         table.put("No words found.",
                 "Hi\u00e7 s\u00f6zc\u00fck bulunamad\u0131.");
         table.put("Nobody ignored yet",
@@ -2336,8 +2336,8 @@ final class L10nTranslationsTr {
                 "Tablette Telegram, a\u00e7\u0131k sohbetin yan\u0131nda sohbet listesi yerine telefondaki gibi tek seferde bir ekran g\u00f6sterir. Telefonlarda bir \u015fey de\u011fi\u015fmez. De\u011fi\u015fikli\u011fi g\u00f6rmek i\u00e7in Telegram'\u0131 yeniden ba\u015flat\u0131n.");
         table.put("On this phone",
                 "Bu telefonda");
-        table.put("Once a day, when Telegram starts, checks GitHub for a newer HushTelegram and shows it at the top of these settings. Nothing is downloaded.",
-                "G\u00fcnde bir kez, Telegram a\u00e7\u0131ld\u0131\u011f\u0131nda GitHub'da daha yeni bir HushTelegram arar ve bu ayarlar\u0131n en \u00fcst\u00fcnde g\u00f6sterir. Hi\u00e7bir \u015fey indirilmez.");
+        table.put("Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.",
+                "G\u00fcnde bir kez, Telegram a\u00e7\u0131ld\u0131\u011f\u0131nda GitHub'da daha yeni bir wbydc patches arar ve bu ayarlar\u0131n en \u00fcst\u00fcnde g\u00f6sterir. Hi\u00e7bir \u015fey indirilmez.");
         table.put("One filter a line",
                 "Her sat\u0131ra bir filtre");
         table.put("One https address a line",
@@ -2475,12 +2475,12 @@ final class L10nTranslationsTr {
                 "Metni kopyalad\u0131\u011f\u0131n\u0131z gibi yap\u0131\u015ft\u0131r\u0131r, Telegram bi\u00e7imlendirme, tablo veya kod stili eklemez. Bo\u015fluklar ve ba\u011flant\u0131lar oldu\u011fu gibi kal\u0131r.");
         table.put("Pause",
                 "Duraklat");
-        table.put("Pause HushTelegram",
-                "HushTelegram'u duraklat");
         table.put("Pause recording",
                 "Kayd\u0131 duraklat");
         table.put("Pause videos when you leave Telegram",
                 "Telegram'dan \u00e7\u0131k\u0131nca videolar\u0131 duraklat");
+        table.put("Pause wbydc patches",
+                "wbydc patches'i duraklat");
         table.put("Pausing in %d minutes",
                 "%d dakika sonra duraklat\u0131lacak");
         table.put("Pausing when this track ends",
@@ -2546,8 +2546,6 @@ final class L10nTranslationsTr {
                 "Aramalarda ses perdesi");
         table.put("Plain replies and quotes",
                 "Sade yan\u0131tlar ve al\u0131nt\u0131lar");
-        table.put("Plain rows. Tap for cards.",
-                "D\u00fcz sat\u0131rlar. Kartlar i\u00e7in dokun.");
         table.put("Play video files in Telegram",
                 "Video dosyalar\u0131n\u0131 Telegram'da oynat");
         table.put("Play videos in another app",
@@ -2600,6 +2598,8 @@ final class L10nTranslationsTr {
                 "Tan\u0131lama raporu haz\u0131rlan\u0131yor");
         table.put("Pressing and holding a chat adds Open chat and Close preview to the menu under its preview.",
                 "Bir sohbete bas\u0131l\u0131 tuttu\u011funuzda \u00f6nizlemesinin alt\u0131ndaki men\u00fcye Sohbeti a\u00e7 ve \u00d6nizlemeyi kapat eklenir.");
+        table.put("Preview private channels",
+                "\u00d6zel kanallar\u0131 \u00f6nizle");
         table.put("Preview the report",
                 "\u00d6nce raporu g\u00f6r");
         table.put("Privacy",
@@ -2741,8 +2741,8 @@ final class L10nTranslationsTr {
                 "%1$d g\u00fcnden eski kay\u0131tlar bir sonraki kaydedildi\u011finde silinir.");
         table.put("Recordings stay until you delete them.",
                 "Kay\u0131tlar siz silene kadar kal\u0131r.");
-        table.put("Records what HushTelegram does and shows error messages, to help with a bug report. Leave it off for everyday use.",
-                "HushTelegram'\u0131n yapt\u0131klar\u0131n\u0131 kaydeder ve hata mesajlar\u0131n\u0131 g\u00f6sterir; bir hata raporuna yard\u0131mc\u0131 olur. G\u00fcnl\u00fck kullan\u0131mda kapal\u0131 b\u0131rak\u0131n.");
+        table.put("Records what wbydc patches does and shows error messages, to help with a bug report. Leave it off for everyday use.",
+                "wbydc patches'in yapt\u0131klar\u0131n\u0131 kaydeder ve hata mesajlar\u0131n\u0131 g\u00f6sterir; bir hata raporuna yard\u0131mc\u0131 olur. G\u00fcnl\u00fck kullan\u0131mda kapal\u0131 b\u0131rak\u0131n.");
         table.put("Redo",
                 "Yinele");
         table.put("Refused",
@@ -2800,8 +2800,8 @@ final class L10nTranslationsTr {
                 "\u00c7\u0131kar\u0131lan Kullan\u0131c\u0131lar");
         table.put("Removed the Admin folder.",
                 "Y\u00f6netici klas\u00f6r\u00fc kald\u0131r\u0131ld\u0131.");
-        table.put("Removed the folders HushTelegram made. Changed ones stay.",
-                "HushTelegram klas\u00f6rleri kald\u0131r\u0131ld\u0131. De\u011fi\u015ftirilenler kal\u0131r.");
+        table.put("Removed the folders wbydc patches made. Changed ones stay.",
+                "wbydc patches klas\u00f6rleri kald\u0131r\u0131ld\u0131. De\u011fi\u015ftirilenler kal\u0131r.");
         table.put("Removed their profile photo",
                 "Profil foto\u011fraf\u0131n\u0131 kald\u0131rd\u0131");
         table.put("Removed you from their contacts",
@@ -3064,8 +3064,6 @@ final class L10nTranslationsTr {
                 "Ayarlar i\u00e7e aktar\u0131ld\u0131. %1$d anahtar de\u011fi\u015fti.");
         table.put("Settings locked. Changed your mind? Tap again within %1$d min.",
                 "Ayarlar kilitlendi. Fikrini mi de\u011fi\u015ftirdin? %1$d dk i\u00e7inde yeniden dokun.");
-        table.put("Settings look",
-                "Ayarlar\u0131n g\u00f6r\u00fcn\u00fcm\u00fc");
         table.put("Settings restored.",
                 "Ayarlar geri y\u00fcklendi.");
         table.put("Settings sales rows",
@@ -3138,11 +3136,11 @@ final class L10nTranslationsTr {
                 "Yeniden g\u00f6steriliyor");
         table.put("Shown in place of Telegram's name at the top of the chat list while Your own chat list title is on, in the title's own font and color. It stays on this phone, so nothing goes to Telegram. Leave it empty to keep Telegram's name, and restart Telegram to see a change.",
                 "Kendi sohbet listesi ba\u015fl\u0131\u011f\u0131n\u0131z a\u00e7\u0131kken sohbet listesinin \u00fcst\u00fcnde Telegram ad\u0131 yerine, ba\u015fl\u0131\u011f\u0131n kendi yaz\u0131 tipi ve rengiyle g\u00f6r\u00fcn\u00fcr. Bu telefonda kal\u0131r, yani Telegram'a hi\u00e7bir \u015fey gitmez. Telegram ad\u0131n\u0131 korumak i\u00e7in bo\u015f b\u0131rak\u0131n ve de\u011fi\u015fikli\u011fi g\u00f6rmek i\u00e7in Telegram'\u0131 yeniden ba\u015flat\u0131n.");
+        table.put("Shown next to the time of a message Keep deleted messages kept. Leave it empty to say deleted. A chat that's open changes once you open it again.",
+                "Silinen mesajlar\u0131 sakla ile saklanan bir mesaj\u0131n saatinin yan\u0131nda g\u00f6r\u00fcn\u00fcr. Silindi yazmas\u0131 i\u00e7in bo\u015f b\u0131rak\u0131n. A\u00e7\u0131k olan bir sohbet, yeniden a\u00e7t\u0131\u011f\u0131n\u0131zda de\u011fi\u015fir.");
     }
 
     private static void fill25(Map<String, String> table) {
-        table.put("Shown next to the time of a message Keep deleted messages kept. Leave it empty to say deleted. A chat that's open changes once you open it again.",
-                "Silinen mesajlar\u0131 sakla ile saklanan bir mesaj\u0131n saatinin yan\u0131nda g\u00f6r\u00fcn\u00fcr. Silindi yazmas\u0131 i\u00e7in bo\u015f b\u0131rak\u0131n. A\u00e7\u0131k olan bir sohbet, yeniden a\u00e7t\u0131\u011f\u0131n\u0131zda de\u011fi\u015fir.");
         table.put("Shown next to the time of a message Telegram marks as edited. Only this phone shows it, and it works with Keep deleted messages off too. Leave it empty to keep Telegram's word. A chat that's open changes once you open it again.",
                 "Telegram'\u0131n d\u00fczenlendi olarak i\u015faretledi\u011fi bir mesaj\u0131n saatinin yan\u0131nda g\u00f6r\u00fcn\u00fcr. Bunu yaln\u0131zca bu telefon g\u00f6sterir ve Silinen mesajlar\u0131 sakla kapal\u0131yken de \u00e7al\u0131\u015f\u0131r. Telegram'\u0131n kelimesi kals\u0131n istiyorsan\u0131z bo\u015f b\u0131rak\u0131n. A\u00e7\u0131k olan bir sohbet, yeniden a\u00e7t\u0131\u011f\u0131n\u0131zda de\u011fi\u015fir.");
         table.put("Shows Telegram's Santa hat and New Year snow all year, not only around New Year. Snow falls on the chat list's top bar and on chat backgrounds once Wallpaper rotation is on under Power Saving, in Effects in Chats.",
@@ -3261,11 +3259,11 @@ final class L10nTranslationsTr {
                 "\u00c7\u0131kartma %1$s");
         table.put("Sticker pack %1$s",
                 "\u00c7\u0131kartma paketi %1$s");
+        table.put("Sticker panel size",
+                "\u00c7\u0131kartma paneli boyutu");
     }
 
     private static void fill26(Map<String, String> table) {
-        table.put("Sticker panel size",
-                "\u00c7\u0131kartma paneli boyutu");
         table.put("Sticker size",
                 "\u00c7\u0131kartma boyutu");
         table.put("Stickers and big animated emoji no longer show the time and read checks in their corner. Other messages keep their time.",
@@ -3296,6 +3294,8 @@ final class L10nTranslationsTr {
                 "Kullan\u0131m raporlar\u0131n\u0131 durdur");
         table.put("Stop vibrations on taps",
                 "Dokunu\u015flardaki titre\u015fimleri durdur");
+        table.put("Stop watching channel media",
+                "Kanal medyas\u0131n\u0131 takip etmeyi b\u0131rak");
         table.put("Stopped at 100 messages",
                 "100 mesajda durdu");
         table.put("Stopped tracking",
@@ -3304,8 +3304,8 @@ final class L10nTranslationsTr {
                 "Bu sohbetlerde yazma durdu.");
         table.put("Stopped. Your text is as you left it.",
                 "Durduruldu. Metnin oldu\u011fu gibi.");
-        table.put("Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock HushTelegram settings.",
-                "Aramadan, bir ba\u011flant\u0131dan veya payla\u015f\u0131lan bir klas\u00f6rden kanallara ve gruplara kat\u0131lmay\u0131 ve \u00fcyesi olmad\u0131\u011f\u0131n\u0131z kanallar\u0131 ve gruplar\u0131 a\u00e7may\u0131 engeller. Zaten i\u00e7inde oldu\u011funuz sohbetler kal\u0131r. Bunun a\u00e7\u0131k kalmas\u0131 i\u00e7in HushTelegram ayarlar\u0131n\u0131 kilitle se\u00e7ene\u011fini de a\u00e7\u0131n.");
+        table.put("Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.",
+                "Aramadan, bir ba\u011flant\u0131dan veya payla\u015f\u0131lan bir klas\u00f6rden kanallara ve gruplara kat\u0131lmay\u0131 ve \u00fcyesi olmad\u0131\u011f\u0131n\u0131z kanallar\u0131 ve gruplar\u0131 a\u00e7may\u0131 engeller. Zaten i\u00e7inde oldu\u011funuz sohbetler kal\u0131r. Bunun a\u00e7\u0131k kalmas\u0131 i\u00e7in wbydc patches ayarlar\u0131n\u0131 kilitle se\u00e7ene\u011fini de a\u00e7\u0131n.");
         table.put("Stops on its own when the player closes.",
                 "Oynat\u0131c\u0131 kapan\u0131nca kendili\u011finden durur.");
         table.put("Stops usage reports to Telegram, like how long you read each channel post and what you tap on Premium screens. Messages and calls work as before.",
@@ -3389,8 +3389,8 @@ final class L10nTranslationsTr {
     private static void fill27(Map<String, String> table) {
         table.put("Telegram connects through your own VMess, VLESS, Trojan and Shadowsocks servers by way of a proxy that runs inside Telegram, with one entry for it in Telegram's proxy list. It's used unless you use a proxy of your own. Calls don't go through it.",
                 "Telegram, Telegram'\u0131n i\u00e7inde \u00e7al\u0131\u015fan bir proxy arac\u0131l\u0131\u011f\u0131yla kendi VMess, VLESS, Trojan ve Shadowsocks sunucular\u0131n\u0131z \u00fczerinden ba\u011flan\u0131r ve bu proxy i\u00e7in Telegram'\u0131n proxy listesinde bir kay\u0131t bulunur. Kendi proxy'nizi kullanm\u0131yorsan\u0131z bu kullan\u0131l\u0131r. Aramalar bunun \u00fczerinden ge\u00e7mez.");
-        table.put("Telegram crashed or froze within a minute of starting three times in a row, so HushTelegram paused itself.",
-                "Telegram a\u00e7\u0131ld\u0131ktan sonraki bir dakika i\u00e7inde \u00fcst \u00fcste \u00fc\u00e7 kez \u00e7\u00f6kt\u00fc veya dondu, bu y\u00fczden HushTelegram kendini duraklatt\u0131.");
+        table.put("Telegram crashed or froze within a minute of starting three times in a row, so wbydc patches paused itself.",
+                "Telegram a\u00e7\u0131ld\u0131ktan sonraki bir dakika i\u00e7inde \u00fcst \u00fcste \u00fc\u00e7 kez \u00e7\u00f6kt\u00fc veya dondu, bu y\u00fczden wbydc patches kendini duraklatt\u0131.");
         table.put("Telegram deletes %1$s with all its messages and contacts. This can't be undone.",
                 "Telegram %1$s hesab\u0131n\u0131 t\u00fcm mesajlar\u0131 ve ki\u015fileriyle birlikte siler. Bu geri al\u0131namaz.");
         table.put("Telegram deletes the account in %1$d day.",
@@ -3564,10 +3564,10 @@ final class L10nTranslationsTr {
                 "O dosyan\u0131n uygulamas\u0131 h\u00e2l\u00e2 yan\u0131t vermedi. Sonra tekrar dene.");
         table.put("That font file is too large.",
                 "Bu yaz\u0131 tipi dosyas\u0131 \u00e7ok b\u00fcy\u00fck.");
-        table.put("That isn't a HushTelegram settings file. Nothing was changed.",
-                "Bu bir HushTelegram ayar dosyas\u0131 de\u011fil. Hi\u00e7bir \u015fey de\u011fi\u015ftirilmedi.");
         table.put("That isn't a bot token.",
                 "Bu bir bot jetonu de\u011fil.");
+        table.put("That isn't a wbydc patches settings file. Nothing was changed.",
+                "Bu bir wbydc patches ayar dosyas\u0131 de\u011fil. Hi\u00e7bir \u015fey de\u011fi\u015ftirilmedi.");
         table.put("That language isn't on this phone yet. Android is getting it. Read again in a minute.",
                 "O dil hen\u00fcz bu telefonda yok. Android indiriyor. Bir dakika sonra yeniden oku.");
         table.put("That message isn't on this phone anymore.",
@@ -3606,8 +3606,8 @@ final class L10nTranslationsTr {
                 "\u0130ndir d\u00fc\u011fmesi, bir dosya inerken bile sohbet listesinin \u00fcst\u00fcndeki \u00e7ubukta g\u00f6r\u00fcnmez. \u0130ndirdikleriniz, arama yapt\u0131\u011f\u0131n\u0131zda \u0130ndir sekmesinde durur.");
         table.put("The Files tab in a chat's shared media gets a search box and buttons for documents, ebooks, archives, APKs, playlists and other files. Picking a type loads older files until there are enough to fill the screen.",
                 "Bir sohbetin payla\u015f\u0131lan medyas\u0131ndaki Dosyalar sekmesine bir arama kutusu ile belgeler, e-kitaplar, ar\u015fivler, APK'ler, \u00e7alma listeleri ve di\u011fer dosyalar i\u00e7in d\u00fc\u011fmeler gelir. Bir t\u00fcr se\u00e7ti\u011finde ekran dolana kadar daha eski dosyalar y\u00fcklenir.");
-        table.put("The GPL-3.0 license, and credits for the projects HushTelegram is built on",
-                "GPL-3.0 lisans\u0131 ve HushTelegram'\u0131n dayand\u0131\u011f\u0131 projelerin te\u015fekk\u00fcr notlar\u0131");
+        table.put("The GPL-3.0 license, and credits for the projects wbydc patches is built on",
+                "GPL-3.0 lisans\u0131 ve wbydc patches'in dayand\u0131\u011f\u0131 projelerin te\u015fekk\u00fcr notlar\u0131");
         table.put("The Translator app didn't answer. Try again.",
                 "Translator uygulamas\u0131 yan\u0131t vermedi. Tekrar dene.");
         table.put("The Translator app does it from now on.",
@@ -3622,8 +3622,8 @@ final class L10nTranslationsTr {
                 "Hesap de\u011fi\u015fti, bu y\u00fczden durdu.");
         table.put("The accounts you pick below can read but not write. Messages, reactions, drafts and typing stay on this phone and show an error. Reading, files and read receipts work. Works with this switch on.",
                 "A\u015fa\u011f\u0131da se\u00e7ti\u011finiz hesaplar okuyabilir ama yazamaz. Mesajlar, tepkiler, taslaklar ve yaz\u0131yor bilgisi bu telefonda kal\u0131r ve hata g\u00f6sterir. Okuma, dosyalar ve okundu bilgisi \u00e7al\u0131\u015f\u0131r. Bu anahtar a\u00e7\u0131kken ge\u00e7erlidir.");
-        table.put("The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in, keeps syncing, and its notifications follow Telegram's own settings. Nothing is signed out or deleted, and the account you're using always shows.",
-                "A\u015fa\u011f\u0131da se\u00e7ti\u011fin hesaplar Telegram'\u0131n hesap listelerinden \u00e7\u0131kar, ama yaln\u0131zca oralardan. Her biri oturum a\u00e7\u0131k kal\u0131r, e\u015fitlenmeye devam eder ve bildirimleri Telegram'\u0131n kendi ayarlar\u0131n\u0131 izler. Hi\u00e7bir \u015feyden \u00e7\u0131k\u0131\u015f yap\u0131lmaz ya da silinmez, kulland\u0131\u011f\u0131n hesap da her zaman g\u00f6r\u00fcn\u00fcr.");
+        table.put("The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.",
+                "A\u015fa\u011f\u0131da se\u00e7ti\u011finiz hesaplar Telegram'\u0131n hesap listelerinden \u00e7\u0131kar, ama yaln\u0131zca oradan. Her biri oturumu a\u00e7\u0131k kal\u0131r ve e\u015fitlenmeye devam eder. Hi\u00e7bir \u015feyden \u00e7\u0131k\u0131\u015f yap\u0131lmaz ya da silinmez ve kulland\u0131\u011f\u0131n\u0131z hesap her zaman g\u00f6r\u00fcn\u00fcr. Hesap de\u011fi\u015ftiricide bir hesab\u0131 gizlemek ya da g\u00f6stermek i\u00e7in bas\u0131l\u0131 tutun, gizli olanlar\u0131 kapanana kadar g\u00f6rmek i\u00e7in listede yukar\u0131 kayd\u0131r\u0131n.");
         table.put("The accounts you pick below send nothing. Telegram's connection can still stay open in the background, so it may still receive messages and notifications. Works with this switch on.",
                 "A\u015fa\u011f\u0131da se\u00e7ti\u011finiz hesaplar hi\u00e7bir \u015fey g\u00f6ndermez. Telegram'\u0131n ba\u011flant\u0131s\u0131 arka planda a\u00e7\u0131k kalabilir, bu y\u00fczden mesaj ve bildirimler yine de gelebilir. Bu anahtar a\u00e7\u0131kken ge\u00e7erlidir.");
         table.put("The address has to start with https://.",
@@ -3643,6 +3643,8 @@ final class L10nTranslationsTr {
                 "Sohbetin \u00fcst \u00e7ubu\u011funun alt\u0131nda sabitlenmi\u015f mesajlar\u0131 g\u00f6steren \u00e7ubuk, sayac\u0131 ve liste d\u00fc\u011fmesiyle birlikte kaybolur. Mesajlar sabitli kal\u0131r ve hi\u00e7bir \u015fey okundu olarak i\u015faretlenmez.");
         table.put("The camera in the attachment menu always opens on the rear lens, not the lens you used last. You can still flip it.",
                 "Ek men\u00fcs\u00fcndeki kamera, en son kulland\u0131\u011f\u0131n\u0131z lens yerine her zaman arka lensle a\u00e7\u0131l\u0131r. Yine de de\u011fi\u015ftirebilirsiniz.");
+        table.put("The channel couldn't be opened for a preview.",
+                "Kanal \u00f6nizleme i\u00e7in a\u00e7\u0131lamad\u0131.");
         table.put("The chat list opens on the folder you pick below instead of All Chats. Each account keeps its own pick, and the folder order doesn't change. If that folder is gone, renamed or locked, All Chats opens as usual.",
                 "Sohbet listesi T\u00fcm Sohbetler yerine a\u015fa\u011f\u0131da se\u00e7ti\u011finiz klas\u00f6rde a\u00e7\u0131l\u0131r. Her hesap kendi se\u00e7imini saklar ve klas\u00f6rlerin s\u0131ras\u0131 de\u011fi\u015fmez. O klas\u00f6r silinmi\u015f, ad\u0131 de\u011fi\u015fmi\u015f ya da kilitliyse T\u00fcm Sohbetler her zamanki gibi a\u00e7\u0131l\u0131r.");
         table.put("The chats you pick below leave All Chats, your folders, archived chats and the forward and share lists. They keep their messages and notifications, search still finds them, and nothing changes on your other devices. Each account keeps its own list.",
@@ -3659,8 +3661,8 @@ final class L10nTranslationsTr {
                 "Sohbet listesi ba\u015fl\u0131\u011f\u0131n\u0131n yan\u0131ndaki emoji de\u011fi\u015fecek.");
         table.put("The fastest that answers",
                 "Yan\u0131t veren en h\u0131zl\u0131s\u0131");
-        table.put("The file %1$s couldn't be removed. Delete it from %2$s to turn HushTelegram back on.",
-                "%1$s dosyas\u0131 kald\u0131r\u0131lamad\u0131. HushTelegram'u yeniden a\u00e7mak i\u00e7in onu %2$s i\u00e7inden sil.");
+        table.put("The file %1$s couldn't be removed. Delete it from %2$s to turn wbydc patches back on.",
+                "%1$s dosyas\u0131 kald\u0131r\u0131lamad\u0131. wbydc patches'i yeniden a\u00e7mak i\u00e7in onu %2$s i\u00e7inden sil.");
         table.put("The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.",
                 "%1$s dosyas\u0131 kald\u0131r\u0131lamad\u0131. Onu %2$s i\u00e7inden sil, sonra yeniden Devam et'e dokun.");
         table.put("The folder for Telegram's files will change.",
@@ -3695,8 +3697,8 @@ final class L10nTranslationsTr {
                 "M\u00fczik \u00e7alar\u0131n men\u00fcs\u00fcne Uyku zamanlay\u0131c\u0131s\u0131 gelir. M\u00fczi\u011fi ve sesli mesajlar\u0131 5 ile 60 dakika aras\u0131nda bir s\u00fcre sonra ya da \u00e7alan par\u00e7a bitince duraklat\u0131r.");
         table.put("The name shows in the message menu. The prompt goes to your service with the messages you picked.",
                 "Ad mesaj men\u00fcs\u00fcnde g\u00f6r\u00fcn\u00fcr. \u0130stem, se\u00e7ti\u011fin mesajlarla birlikte hizmetine gider.");
-        table.put("The newest HushTelegram release is %1$s.",
-                "En yeni HushTelegram s\u00fcr\u00fcm\u00fc %1$s.");
+        table.put("The newest wbydc patches release is %1$s.",
+                "En yeni wbydc patches s\u00fcr\u00fcm\u00fc %1$s.");
         table.put("The number from a profile's ID row, or a chat ID the way bots write it.",
                 "Bir profilin kimlik sat\u0131r\u0131ndaki say\u0131 ya da botlar\u0131n yazd\u0131\u011f\u0131 bi\u00e7imde bir sohbet kimli\u011fi.");
         table.put("The phone is almost full. Only the sound is still recorded.",
@@ -3751,19 +3753,19 @@ final class L10nTranslationsTr {
                 "\u0130ki parola e\u015fle\u015fmiyor.");
         table.put("The voice messages you read as text leave this phone and go to %1$s, the service you set up. Of a round video only the sound goes. What the service does with it is up to whoever runs it.",
                 "Metin olarak okudu\u011fun sesli mesajlar bu telefondan \u00e7\u0131kar ve ayarlad\u0131\u011f\u0131n hizmete, %1$s adresine gider. Yuvarlak videonun yaln\u0131zca sesi gider. Hizmetin bununla ne yapaca\u011f\u0131, onu i\u015fletene kalm\u0131\u015ft\u0131r.");
-        table.put("The voice's own pitch",
-                "Sesin kendi perdesi");
     }
 
     private static void fill30(Map<String, String> table) {
+        table.put("The voice's own pitch",
+                "Sesin kendi perdesi");
         table.put("Theme",
                 "Tema");
         table.put("There are no filters to try yet.",
                 "Hen\u00fcz denenecek filtre yok.");
         table.put("There are no kept messages to clear.",
                 "Temizlenecek saklanan mesaj yok.");
-        table.put("There were no folders from HushTelegram to remove.",
-                "Kald\u0131r\u0131lacak HushTelegram klas\u00f6r\u00fc yoktu.");
+        table.put("There were no folders from wbydc patches to remove.",
+                "Kald\u0131r\u0131lacak wbydc patches klas\u00f6r\u00fc yoktu.");
         table.put("There's no diagnostic data to clear.",
                 "Temizlenecek tan\u0131lama verisi yok.");
         table.put("There's no diagnostic data to put back.",
@@ -3798,7 +3800,7 @@ final class L10nTranslationsTr {
                 "Bu, bu Telegram uygulamas\u0131ndaki t\u00fcm hesaplar\u0131 kapsar.");
         table.put("This field is too long. Use %1$d characters or fewer.",
                 "Bu alan \u00e7ok uzun. En fazla %1$d karakter kullan.");
-        table.put("This isn't the Translator app HushTelegram expects",
+        table.put("This isn't the Translator app wbydc patches expects",
                 "Bu, beklenen Translator uygulamas\u0131 de\u011fil");
         table.put("This list is too long for a settings file. Remove a few lines.",
                 "Bu liste ayar dosyas\u0131 i\u00e7in \u00e7ok uzun. Birka\u00e7 sat\u0131r\u0131 kald\u0131r.");
@@ -3874,11 +3876,11 @@ final class L10nTranslationsTr {
                 "Yazd\u0131klar\u0131m\u0131n \u00e7eviri dili");
         table.put("Translate with %1$s",
                 "%1$s ile \u00e7evir");
-        table.put("Translate with an outside service",
-                "Harici bir hizmetle \u00e7evir");
     }
 
     private static void fill31(Map<String, String> table) {
+        table.put("Translate with an outside service",
+                "Harici bir hizmetle \u00e7evir");
         table.put("Translated",
                 "\u00c7evrildi");
         table.put("Translation",
@@ -3925,6 +3927,8 @@ final class L10nTranslationsTr {
                 "Rahats\u0131z Etmeyin'i a\u00e7");
         table.put("Turn on Duress passcode first.",
                 "\u00d6nce acil durum parolas\u0131n\u0131 a\u00e7.");
+        table.put("Turn on Keep deleted messages to watch channel media.",
+                "Kanal medyas\u0131n\u0131 takip etmek i\u00e7in \u201cSilinen mesajlar\u0131 sakla\u201d se\u00e7ene\u011fini a\u00e7.");
         table.put("Turn videos only from the full screen button",
                 "Videolar\u0131 yaln\u0131zca tam ekran d\u00fc\u011fmesiyle d\u00f6nd\u00fcr");
         table.put("Turning this on makes Private, Groups, Channels and Bots folders, as tabs above the chat list and on your other devices. Turning it off removes the ones it made, unless you renamed or changed them.",
@@ -3975,8 +3979,8 @@ final class L10nTranslationsTr {
                 "%1$s i\u00e7inde yaz\u0131yor");
         table.put("Typing in these chats for 10 minutes.",
                 "Bu sohbetlerde 10 dakika yaz\u0131yorsunuz.");
-        table.put("Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what HushTelegram kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.",
-                "Acil durum parolas\u0131n\u0131 Telegram'\u0131n kilit ekran\u0131nda yazmak, a\u015fa\u011f\u0131daki se\u00e7ime g\u00f6re hesaplardan \u00e7\u0131k\u0131\u015f yapar ya da hesaplar\u0131 siler ve HushTelegram'\u0131n saklad\u0131klar\u0131n\u0131, \u00f6rne\u011fin silinen mesajlar\u0131, d\u00fczenleme ge\u00e7mi\u015fini ve arama kay\u0131tlar\u0131n\u0131 temizler. Bir Telegram parolas\u0131 gerektirir ve kapal\u0131 ba\u015flar.");
+        table.put("Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.",
+                "Acil durum parolas\u0131n\u0131 Telegram'\u0131n kilit ekran\u0131nda yazmak, a\u015fa\u011f\u0131daki se\u00e7ime g\u00f6re hesaplardan \u00e7\u0131k\u0131\u015f yapar ya da hesaplar\u0131 siler ve wbydc patches'in saklad\u0131klar\u0131n\u0131, \u00f6rne\u011fin silinen mesajlar\u0131, d\u00fczenleme ge\u00e7mi\u015fini ve arama kay\u0131tlar\u0131n\u0131 temizler. Bir Telegram parolas\u0131 gerektirir ve kapal\u0131 ba\u015flar.");
         table.put("Typing this on Telegram's lock screen logs out every account on this phone. Pick one that's different from your Telegram passcode.",
                 "Bunu Telegram'\u0131n kilit ekran\u0131nda yazmak bu telefondaki t\u00fcm hesaplardan \u00e7\u0131k\u0131\u015f yapar. Telegram parolandan farkl\u0131 bir parola se\u00e7.");
         table.put("Typing this on Telegram's lock screen logs out the open account. Pick one that's different from your Telegram passcode.",
@@ -3995,13 +3999,13 @@ final class L10nTranslationsTr {
                 "Ultra hafif mod a\u00e7\u0131k. Resimler ve indirmeler dokunman\u0131z\u0131 bekliyor.");
         table.put("Ultra lite mode off",
                 "Ultra hafif mod kapal\u0131");
+    }
+
+    private static void fill32(Map<String, String> table) {
         table.put("Ultra lite mode on",
                 "Ultra hafif mod a\u00e7\u0131k");
         table.put("Unblock",
                 "Engeli kald\u0131r");
-    }
-
-    private static void fill32(Map<String, String> table) {
         table.put("Unblock all",
                 "T\u00fcm engelleri kald\u0131r");
         table.put("Unblock all button",
@@ -4052,10 +4056,10 @@ final class L10nTranslationsTr {
                 "En fazla %1$s ba\u011flant\u0131");
         table.put("Up to %1$s lists",
                 "En fazla %1$s liste");
-        table.put("Update HushTelegram to read that file. Nothing was changed.",
-                "Bu dosyay\u0131 okumak i\u00e7in HushTelegram'\u0131 g\u00fcncelle. Hi\u00e7bir \u015fey de\u011fi\u015ftirilmedi.");
         table.put("Update the Translator app to 0.8.8 or newer",
                 "Translator uygulamas\u0131n\u0131 0.8.8 veya \u00fcst\u00fcne g\u00fcncelle");
+        table.put("Update wbydc patches to read that file. Nothing was changed.",
+                "Bu dosyay\u0131 okumak i\u00e7in wbydc patches'i g\u00fcncelle. Hi\u00e7bir \u015fey de\u011fi\u015ftirilmedi.");
         table.put("Updates",
                 "G\u00fcncellemeler");
         table.put("Uploads keep four times as many pieces on their way at once. Telegram's servers still decide how fast an account can send. The next upload picks this up.",
@@ -4118,13 +4122,13 @@ final class L10nTranslationsTr {
                 "Kaydedilecek video");
         table.put("Videos",
                 "Videolar");
+    }
+
+    private static void fill33(Map<String, String> table) {
         table.put("Videos, voice messages and music pick up where you left off, even short ones. Telegram only does that for long ones.",
                 "Videolar, sesli mesajlar ve m\u00fczik, k\u0131sa olsalar bile kald\u0131\u011f\u0131n\u0131z yerden devam eder. Telegram bunu yaln\u0131zca uzun olanlar i\u00e7in yapar.");
         table.put("View %1$d edit",
                 "%1$d d\u00fczenlemeyi g\u00f6r");
-    }
-
-    private static void fill33(Map<String, String> table) {
         table.put("View %1$d edits",
                 "%1$d d\u00fczenlemeyi g\u00f6r");
         table.put("View JSON",
@@ -4173,6 +4177,8 @@ final class L10nTranslationsTr {
                 "Bekliyor");
         table.put("Waiting for Telegram.",
                 "Telegram bekleniyor.");
+        table.put("Watch channel media",
+                "Kanal medyas\u0131n\u0131 takip et");
         table.put("Watch stories in the best quality",
                 "Hik\u00e2yeleri en iyi kalitede izle");
         table.put("Ways in",
@@ -4239,15 +4245,15 @@ final class L10nTranslationsTr {
                 "Ba\u011flant\u0131lar\u0131n temizlendi\u011fi her yerde, hangi etiketlerin kald\u0131r\u0131laca\u011f\u0131na ClearURLs kural listesi karar verir. Liste yakla\u015f\u0131k 200 sitenin izleme etiketlerini bilir ve ba\u011flant\u0131n\u0131n geri kalan\u0131na dokunmaz. Liste bu uygulaman\u0131n i\u00e7inde gelir ve hi\u00e7 indirilmez.");
         table.put("While Android's Data Saver is on and the network is metered, Telegram doesn't start photos, videos, files, voice messages, music or stories downloading on its own, and stops the ones in its download queue. What you tap still downloads.",
                 "Android'in Veri Tasarrufu a\u00e7\u0131kken ve a\u011f s\u0131n\u0131rl\u0131yken Telegram foto\u011fraflar\u0131, videolar\u0131, dosyalar\u0131, sesli mesajlar\u0131, m\u00fczikleri ve hik\u00e2yeleri kendili\u011finden indirmeye ba\u015flamaz, indirme kuyru\u011fundakileri de durdurur. Dokundu\u011fun \u015feyler yine iner.");
+    }
+
+    private static void fill34(Map<String, String> table) {
         table.put("While Keep searches on this phone is on, the main search still finds no messages.",
                 "Aramalar\u0131 bu telefonda tut a\u00e7\u0131kken ana arama yine mesaj bulmaz.");
         table.put("While Telegram's connection goes through a VPN, the proxy in use is turned off, and the same proxy comes back on once the VPN is gone. If you change the proxy yourself in between, it stays the way you left it.",
                 "Telegram'\u0131n ba\u011flant\u0131s\u0131 bir VPN \u00fczerinden ge\u00e7ti\u011fi s\u00fcrece kullan\u0131lan proxy kapat\u0131l\u0131r ve VPN gidince ayn\u0131 proxy yeniden a\u00e7\u0131l\u0131r. Bu arada proxy'yi kendin de\u011fi\u015ftirirsen, b\u0131rakt\u0131\u011f\u0131n gibi kal\u0131r.");
         table.put("While a voice message plays, tapping the bar above the chat opens the full music player, where you can drag to skip around, instead of jumping to the message.",
                 "Bir sesli mesaj \u00e7alarken sohbetin \u00fcst\u00fcndeki \u00e7ubu\u011fa dokunmak, mesaja atlamak yerine, ileri geri sarabilece\u011finiz tam m\u00fczik \u00e7alar\u0131 a\u00e7ar.");
-    }
-
-    private static void fill34(Map<String, String> table) {
         table.put("While your phone is locked, voice and round video messages don't start, resume or skip to the next one, whether from headphones, a car, the notification or the lock screen. One that's already playing finishes. Music and other videos play as usual.",
                 "Telefonun kilitliyken sesli mesajlar ve yuvarlak video mesajlar kulakl\u0131ktan, arabadan, bildirimden ya da kilit ekran\u0131ndan ba\u015flamaz, devam etmez ve bir sonrakine ge\u00e7mez. Zaten \u00e7alan mesaj sonuna kadar \u00e7alar. M\u00fczik ve di\u011fer videolar her zamanki gibi oynar.");
         table.put("With Keep deleted messages on, a message the other person deletes in a secret chat stays too, marked deleted.",
@@ -4322,10 +4328,10 @@ final class L10nTranslationsTr {
                 "Hen\u00fcz y\u00f6netti\u011fin bir grup veya kanal yok.");
         table.put("You have no messages here.",
                 "Burada mesaj\u0131n yok.");
-        table.put("You have the newest HushTelegram release.",
-                "En yeni HushTelegram s\u00fcr\u00fcm\u00fcn\u00fc kullan\u0131yorsun.");
-        table.put("You paused HushTelegram.",
-                "HushTelegram'u duraklatt\u0131n.");
+        table.put("You have the newest wbydc patches release.",
+                "En yeni wbydc patches s\u00fcr\u00fcm\u00fcn\u00fc kullan\u0131yorsun.");
+        table.put("You paused wbydc patches.",
+                "wbydc patches'i duraklatt\u0131n.");
         table.put("You removed them from your contacts",
                 "Ki\u015fiyi rehberinden sildin");
         table.put("You saved them to your contacts",
@@ -4362,15 +4368,15 @@ final class L10nTranslationsTr {
                 "Kendi telefon numaran\u0131z Ayarlar'da ve profilinizde nokta olarak g\u00f6r\u00fcn\u00fcr, bu ekran g\u00f6r\u00fcnt\u00fclerinde i\u015fe yarar. Ba\u015fkalar\u0131n\u0131n numaralar\u0131 g\u00f6r\u00fcn\u00fcr kal\u0131r.");
         table.put("Your phone's monospace",
                 "Telefonunuzun e\u015f aral\u0131kl\u0131 yaz\u0131 tipi");
+    }
+
+    private static void fill35(Map<String, String> table) {
         table.put("Your picture",
                 "Resminiz");
         table.put("Your picture next to the message box goes away in groups and channels where you could post as a channel, while you're posting as yourself. Once you pick a channel it shows again, so you can always see who you're posting as. To pick one, turn this off first. A chat picks this up the next time you open it.",
                 "Kanal olarak payla\u015f\u0131m yapabilece\u011finiz grup ve kanallarda, kendi ad\u0131n\u0131za payla\u015f\u0131rken mesaj kutusunun yan\u0131ndaki resminiz kaybolur. Bir kanal se\u00e7ti\u011finizde yeniden g\u00f6r\u00fcn\u00fcr, b\u00f6ylece kimin ad\u0131na payla\u015ft\u0131\u011f\u0131n\u0131z\u0131 her zaman g\u00f6r\u00fcrs\u00fcn\u00fcz. Bir kanal se\u00e7mek i\u00e7in \u00f6nce bunu kapat\u0131n. Bir sohbet bunu bir sonraki a\u00e7\u0131\u015f\u0131n\u0131zda uygular.");
         table.put("Your proxy lists",
                 "Proxy listeleriniz");
-    }
-
-    private static void fill35(Map<String, String> table) {
         table.put("Your settings are locked. Tap to start the 24-hour wait. You can cancel it while it runs.",
                 "Ayarlar\u0131n kilitli. 24 saatlik beklemeyi ba\u015flatmak i\u00e7in dokun. S\u00fcrerken iptal edebilirsin.");
         table.put("Your story videos go out at the highest bitrate Telegram uses for stories, and photos at 1080 x 1920 even when the picture is small. Telegram still limits story videos to 720 x 1280. Uploads get bigger.",
@@ -4485,15 +4491,15 @@ final class L10nTranslationsTr {
                 "sohbet listesinden gizlenen sohbetler");
         table.put("chats you're removed from",
                 "\u00e7\u0131kar\u0131ld\u0131\u011f\u0131n\u0131z sohbetler");
+    }
+
+    private static void fill36(Map<String, String> table) {
         table.put("checking Also delete for by default",
                 "\u2026 i\u00e7in de sil kutusunu \u00f6nceden i\u015faretleme");
         table.put("choosing where reactions are hidden",
                 "tepkilerin nerede gizlenece\u011fini se\u00e7me");
         table.put("classic channel bottom bar",
                 "klasik kanal alt \u00e7ubu\u011fu");
-    }
-
-    private static void fill36(Map<String, String> table) {
         table.put("combining messages in the message box",
                 "mesajlar\u0131 birle\u015ftirme");
         table.put("compose text paste",
@@ -4608,19 +4614,21 @@ final class L10nTranslationsTr {
                 "bir dakikadan k\u0131sa s\u00fcre \u00f6nce");
         table.put("link preview rules",
                 "ba\u011flant\u0131 \u00f6nizleme kurallar\u0131");
+    }
+
+    private static void fill37(Map<String, String> table) {
         table.put("links in messages you send",
                 "g\u00f6nderdi\u011finiz mesajlardaki ba\u011flant\u0131lar");
         table.put("local notification status",
                 "yerel bildirim durumu");
         table.put("locking picked chats",
                 "se\u00e7ilen sohbetlerin kilitlenmesi");
-    }
-
-    private static void fill37(Map<String, String> table) {
         table.put("member join dates",
                 "\u00fcyelerin kat\u0131lma tarihleri");
         table.put("mentions by ID",
                 "ID ile bahsetmeler");
+        table.put("muting hidden accounts",
+                "gizli hesaplar\u0131 sessize alma");
         table.put("names given on this phone",
                 "bu telefonda verilen adlar");
         table.put("new message button",
@@ -4729,6 +4737,9 @@ final class L10nTranslationsTr {
                 "gizli sohbetlerde kendini imha eden mesajlar\u0131");
         table.put("sending a link preview's photo",
                 "ba\u011flant\u0131 \u00f6nizlemesinin foto\u011fraf\u0131n\u0131 g\u00f6nderme");
+    }
+
+    private static void fill38(Map<String, String> table) {
         table.put("sending everything without a sound",
                 "her \u015feyi sessiz g\u00f6ndermeyi");
         table.put("share button beside channel posts",
@@ -4737,9 +4748,6 @@ final class L10nTranslationsTr {
                 "payla\u015f\u0131m sayfas\u0131 yorumlar\u0131");
         table.put("shared link tracking",
                 "payla\u015f\u0131lan ba\u011flant\u0131lar\u0131n takibi");
-    }
-
-    private static void fill38(Map<String, String> table) {
         table.put("showing a message's or profile's JSON",
                 "bir mesaj\u0131n veya profilin JSON'unu g\u00f6sterme");
         table.put("showing the Downloads button all the time",
@@ -4852,6 +4860,9 @@ final class L10nTranslationsTr {
                 "\u00e7\u0131kartma ve emoji klavyelerindeki pop\u00fcler paketler");
         table.put("ultra lite mode",
                 "ultra hafif mod");
+    }
+
+    private static void fill39(Map<String, String> table) {
         table.put("unblocking everyone at once",
                 "herkesin engelini bir kerede kald\u0131rmay\u0131");
         table.put("undo and redo",
@@ -4860,9 +4871,6 @@ final class L10nTranslationsTr {
                 "y\u00fcklemeler");
         table.put("video ads",
                 "video reklamlar\u0131");
-    }
-
-    private static void fill39(Map<String, String> table) {
         table.put("video files playing in Telegram's player",
                 "video dosyalar\u0131n\u0131 Telegram'\u0131n oynat\u0131c\u0131s\u0131nda oynatma");
         table.put("videos starting without sound",
@@ -4873,6 +4881,30 @@ final class L10nTranslationsTr {
                 "tek g\u00f6r\u00fcnt\u00fclemelik ve s\u00fcreli medyalar\u0131n bulan\u0131kla\u015ft\u0131r\u0131lmadan g\u00f6sterilmesini");
         table.put("voice playback while locked",
                 "telefon kilitliyken ses oynatma");
+        table.put("wbydc patches %1$s is made for Telegram %2$s.",
+                "wbydc patches %1$s, Telegram %2$s i\u00e7in haz\u0131rland\u0131.");
+        table.put("wbydc patches %1$s is out. Update it in Morphe Manager.",
+                "wbydc patches %1$s \u00e7\u0131kt\u0131. Morphe Manager'da g\u00fcncelle.");
+        table.put("wbydc patches %1$s on Telegram %2$s",
+                "Telegram %2$s \u00fczerinde wbydc patches %1$s");
+        table.put("wbydc patches is a changed version of Telegram's app. So far we haven't seen any reports of Telegram accounts being banned for using these patches. Switches with a red ! change what the app tells Telegram, so Telegram can see when they're on. Leave those off if you'd rather keep that private.",
+                "wbydc patches, Telegram uygulamas\u0131n\u0131n de\u011fi\u015ftirilmi\u015f bir s\u00fcr\u00fcm\u00fcd\u00fcr. \u015eimdiye kadar bu yamalar\u0131 kulland\u0131\u011f\u0131 i\u00e7in yasaklanan Telegram hesaplar\u0131yla ilgili bir bildirim g\u00f6rmedik. K\u0131rm\u0131z\u0131 ! i\u015faretli anahtarlar uygulaman\u0131n Telegram'a s\u00f6ylediklerini de\u011fi\u015ftirir, bu y\u00fczden Telegram a\u00e7\u0131k olduklar\u0131n\u0131 g\u00f6rebilir. Bunu gizli tutmay\u0131 tercih edersen onlar\u0131 kapal\u0131 b\u0131rak.");
+        table.put("wbydc patches is a fork of HushTelegram by SysAdminDoc.",
+                "wbydc patches, SysAdminDoc'un geli\u015ftirdi\u011fi HushTelegram'\u0131n bir \u00e7atal\u0131d\u0131r.");
+        table.put("wbydc patches is on",
+                "wbydc patches a\u00e7\u0131k");
+        table.put("wbydc patches is paused",
+                "wbydc patches duraklat\u0131ld\u0131");
+        table.put("wbydc patches is paused, so your folders stay as they are.",
+                "wbydc patches duraklat\u0131ld\u0131, klas\u00f6rlerin oldu\u011fu gibi kal\u0131yor.");
+        table.put("wbydc patches pauses when Telegram restarts.",
+                "wbydc patches, Telegram yeniden ba\u015flad\u0131\u011f\u0131nda duraklat\u0131l\u0131r.");
+        table.put("wbydc patches settings",
+                "wbydc patches ayarlar\u0131");
+        table.put("wbydc patches settings couldn't open",
+                "wbydc patches ayarlar\u0131 a\u00e7\u0131lamad\u0131");
+        table.put("wbydc patches turns back on when Telegram restarts.",
+                "wbydc patches, Telegram yeniden ba\u015flad\u0131\u011f\u0131nda tekrar a\u00e7\u0131l\u0131r.");
         table.put("website sign-in tokens",
                 "web sitesi oturum a\u00e7ma anahtarlar\u0131");
         table.put("which folder the chat list opens on",

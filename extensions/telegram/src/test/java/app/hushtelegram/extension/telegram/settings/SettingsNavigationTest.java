@@ -601,14 +601,14 @@ public class SettingsNavigationTest {
         layout(dialog.getView(), 1200);
         Preference card = (Preference) list().getItemAtPosition(0);
         assertSame(page.getPreferenceScreen().getPreference(0), card);
-        assertEquals("HushTelegram is paused", String.valueOf(card.getTitle()));
+        assertEquals("wbydc patches is paused", String.valueOf(card.getTitle()));
         // The page has its own line under its name instead of the main page's card.
         tap("section_Conversations");
         layout(dialog.getView(), 1200);
         assertEquals(0, occurrences(card));
         assertEquals(SettingsNavigation.PAGE_PREFIX + "Conversations", ((Preference) list().getItemAtPosition(0)).getKey());
         Preference pageLine = (Preference) list().getItemAtPosition(1);
-        assertEquals("HushTelegram is paused", String.valueOf(pageLine.getTitle()));
+        assertEquals("wbydc patches is paused", String.valueOf(pageLine.getTitle()));
         assertEquals(PAUSED_LINE, String.valueOf(pageLine.getSummary()));
         // The paused line acts at once on a tap (it takes the pause off the next start), so a
         // screen reader hears it as a button that can be clicked.
@@ -632,7 +632,7 @@ public class SettingsNavigationTest {
         ShadowLooper.idleMainLooper();
         layout(dialog.getView(), 1200);
         assertFalse(BaseSettings.PAUSED.savedValue());
-        assertEquals("HushTelegram turns back on when Telegram restarts.",
+        assertEquals("wbydc patches turns back on when Telegram restarts.",
                 String.valueOf(((Preference) list().getItemAtPosition(1)).getSummary()));
         assertTrue("Resume closed the section", contains(Settings.REVEAL_SPOILERS.key));
         assertEquals(position, list().getFirstVisiblePosition());
@@ -864,8 +864,8 @@ public class SettingsNavigationTest {
         tap(BaseSettings.PAUSED.key);
         layout(dialog.getView());
         Preference line = (Preference) list().getItemAtPosition(1);
-        assertEquals("HushTelegram is on", String.valueOf(line.getTitle()));
-        assertEquals("HushTelegram pauses when Telegram restarts.", String.valueOf(line.getSummary()));
+        assertEquals("wbydc patches is on", String.valueOf(line.getTitle()));
+        assertEquals("wbydc patches pauses when Telegram restarts.", String.valueOf(line.getSummary()));
         assertTrue("the pause waiting on a restart has no bar", restartShown());
         assertEquals("Restart Telegram to apply this change", restartStatus());
         assertNull("a restart saved message went to a toast instead of the bar", ShadowToast.getLatestToast());
@@ -1039,7 +1039,7 @@ public class SettingsNavigationTest {
             list().setSelection(0);
             layout(dialog.getView());
             assertTrue(list().getItemAtPosition(0) instanceof SettingsNavigation.Hero);
-            assertEquals(L10n.t("HushTelegram is paused"), String.valueOf(((Preference) list().getItemAtPosition(1)).getTitle()));
+            assertEquals(L10n.t("wbydc patches is paused"), String.valueOf(((Preference) list().getItemAtPosition(1)).getTitle()));
             assertEquals(L10n.t("Resume"), pageAction().getText().toString());
             assertUncutText(dialog.getView());
             capture("large-rtl-paused-privacy");
@@ -1356,7 +1356,7 @@ public class SettingsNavigationTest {
         SettingsL10nTest.backOf(dialog).performClick();
         assertTrue(dialog.getDialog().isShowing());
         assertEquals(26, list().getCount());
-        assertEquals("HushTelegram", pageTitle().getText().toString());
+        assertEquals("wbydc patches", pageTitle().getText().toString());
         tap(SettingsNavigation.CHANGED);
         dialog.getDialog().onBackPressed();
         assertTrue(dialog.getDialog().isShowing());

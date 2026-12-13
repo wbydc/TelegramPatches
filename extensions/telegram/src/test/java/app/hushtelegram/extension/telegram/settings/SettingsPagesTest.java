@@ -95,7 +95,7 @@ public class SettingsPagesTest {
      */
     @Test public void theBarNamesTheAppOnTheMainPageAndTheCategoryOnItsPage() {
         TextView name = dialog.getView().findViewWithTag(SettingsDialog.PAGE_TITLE);
-        assertEquals("HushTelegram", name.getText().toString());
+        assertEquals("wbydc patches", name.getText().toString());
         assertEquals(ScreenColors.current().actionBarTitle, name.getCurrentTextColor());
         assertFalse("the bar's name still wears a gradient", ShimmerTitle.wears(name));
         ImageView logo = dialog.getView().findViewWithTag(SettingsHeader.ICON);
@@ -107,7 +107,7 @@ public class SettingsPagesTest {
         assertEquals("Privacy", name.getText().toString());
         assertEquals("the logo showed on a category page", View.GONE, logo.getVisibility());
         page.navigation.navigate("");
-        assertEquals("HushTelegram", name.getText().toString());
+        assertEquals("wbydc patches", name.getText().toString());
         assertEquals(View.VISIBLE, logo.getVisibility());
     }
 

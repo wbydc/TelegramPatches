@@ -50,6 +50,7 @@ import com.android.tools.smali.dexlib2.iface.Method
 import app.morphe.patches.telegram.misc.analytics.READS_MENU_ITEM
 import app.morphe.patches.telegram.misc.blocked.IGNORED_IN_GROUP_ITEM
 import app.morphe.patches.telegram.misc.channelbar.CHANNEL_NEWS_ITEM
+import app.morphe.patches.telegram.misc.deleted.WATCH_CHANNEL_MEDIA_ITEM
 import app.morphe.patches.telegram.misc.mymessages.ADMIN_TOOLS_ITEM
 import app.morphe.patches.telegram.misc.mymessages.BOT_TOPICS_ITEM
 import app.morphe.patches.telegram.misc.mymessages.MY_MESSAGES_ITEM
@@ -109,7 +110,7 @@ internal val TRANSLATE_NUMBERS = listOf(0x48545405, TRANSLATE_HEADER_ITEM, TRANS
  */
 internal val CHAT_HEADER_ITEMS = listOf(TRANSLATE_HEADER_ITEM, TRANSLATE_HEADER_LANGUAGE, MY_MESSAGES_ITEM, SPOILERS_ITEM,
     QUOTES_ITEM, READS_MENU_ITEM, ADMIN_TOOLS_ITEM, IGNORED_IN_GROUP_ITEM, CHANNEL_NEWS_ITEM, BOT_TOPICS_ITEM,
-    READ_NOTICES_ITEM)
+    READ_NOTICES_ITEM, WATCH_CHANNEL_MEDIA_ITEM)
 
 private val ITEM_NUMBER_STORES = setOf(Opcode.IPUT, Opcode.IPUT_BYTE, Opcode.IPUT_SHORT, Opcode.IPUT_CHAR)
 

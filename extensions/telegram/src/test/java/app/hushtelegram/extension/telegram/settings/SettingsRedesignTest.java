@@ -93,11 +93,11 @@ public class SettingsRedesignTest {
     /** A category's rows start with their names: Pause HushTelegram keeps no icon at its start. */
     @Test public void aCategorysRowsStartWithTheirNames() {
         Preference pause = page.findPreference(BaseSettings.PAUSED.key);
-        assertNotNull("Pause HushTelegram has an icon to hide", pause.getIcon());
+        assertNotNull("Pause wbydc patches has an icon to hide", pause.getIcon());
         View view = bound(pause);
         ImageView icon = view.findViewById(android.R.id.icon);
         View frame = icon == null ? null : (View) icon.getParent();
-        assertTrue("Pause HushTelegram leads with an icon", icon == null || frame.getVisibility() == View.GONE
+        assertTrue("Pause wbydc patches leads with an icon", icon == null || frame.getVisibility() == View.GONE
                 || icon.getVisibility() == View.GONE);
     }
 

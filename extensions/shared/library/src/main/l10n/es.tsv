@@ -16,7 +16,6 @@ story bar kept to chats you're in	barra de historias limitada a chats en los que
 # After editing, run python scripts/gen-l10n.py from the repository root.
 %1$d item in that file isn't a setting this version of wbydc patches knows, so it'll be left out.	%1$d elemento de ese archivo no es un ajuste que conozca esta versión de wbydc patches, así que se omitirá.
 %1$d items in that file aren't settings this version of wbydc patches knows, so they'll be left out.	%1$d elementos de ese archivo no son ajustes que conozca esta versión de wbydc patches, así que se omitirán.
-# After editing, run python scripts/gen-l10n.py from the repository root.
 %1$d switch will change.	Cambiará %1$d interruptor.
 %1$d switches will change.	Cambiarán %1$d interruptores.
 %1$s. It was set when you patched, so Pause can't turn it off. To get rid of it, patch again without that patch.	%1$s. Se aplicó al parchear, así que Pausar no puede desactivarlo. Para quitarlo, vuelve a parchear sin ese parche.
@@ -77,7 +76,6 @@ Save full report	Guardar informe completo
 # The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
 Check for new wbydc patches releases	Buscar nuevas versiones de wbydc patches
 Once a day, when Telegram starts, checks GitHub for a newer wbydc patches and shows it at the top of these settings. Nothing is downloaded.	Una vez al día, al iniciar Telegram, busca en GitHub un wbydc patches más nuevo y lo muestra al principio de estos ajustes. No se descarga nada.
-# The release check: its switch and Check now row under Updates, the status card's line about a newer release, and what a failed try says.
 Check now	Comprobar ahora
 Checks GitHub for the newest release right now, even if the switch above is off.	Consulta a GitHub ahora mismo la versión más reciente, aunque el interruptor de arriba esté desactivado.
 Checking GitHub now.	Consultando GitHub ahora.
@@ -164,6 +162,7 @@ Restart Telegram to apply %1$d changes	Reinicia Telegram para aplicar %1$d cambi
 Report a problem	Informar de un problema
 # context: that row's summary
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Abre un informe en GitHub con tus versiones y ajustes ya puestos. Añade qué pasó.
+# context: Row on the Look and feel page that switches how the HushTelegram settings pages are drawn: each group of rows on a rounded card with an outline, or plain rows with a thin line between them. Its line says which look is on and what a tap changes it to.
 Ads in channels and search	Anuncios en canales y en la búsqueda
 Ads in channels	Anuncios en canales
 Ads in search	Anuncios en la búsqueda
@@ -275,9 +274,6 @@ Hide online status	Ocultar estado en línea
 Telegram isn't told that you're online while you use it. Going offline still goes out. Works with Ghost mode on.	Telegram no se entera de que estás en línea mientras lo usas. Pasar a desconectado sí se envía. Funciona con el Modo fantasma activado.
 # context: Lowercase noun phrase naming the part of Stop usage reports that Ghost mode covers, listed in coverage lines with "channel read metrics" and "dual camera reports".
 read receipts and story views	confirmaciones de lectura y vistas de historias
-# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
-Based on HushTelegram	Basado en HushTelegram
-wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches es un fork de HushTelegram, de SysAdminDoc.
 Accounts	Cuentas
 Every switch here applies to all the accounts in this Telegram app, not only the one you have open.	Cada interruptor de aquí se aplica a todas las cuentas de esta app de Telegram, no solo a la que tienes abierta.
 No previews before sending	Sin vistas previas antes de enviar
@@ -1078,7 +1074,7 @@ Groups	Grupos
 Channels	Canales
 # context: a chat folder name for chats with bots. At most 12 characters.
 Bots	Bots
-# context: a toast after flipping the Folders by chat type switch while wbydc patches is paused.
+# context: a toast after flipping the Folders by chat type switch while HushTelegram is paused.
 wbydc patches is paused, so your folders stay as they are.	wbydc patches está en pausa, así que tus carpetas se quedan como están.
 # context: a toast when the folder switch is flipped before signing in.
 Sign in to Telegram first.	Primero inicia sesión en Telegram.
@@ -1173,7 +1169,7 @@ Settings are locked. Tap Start unlock, then wait 24 hours.	La configuración est
 Settings are locked. Tap Unlock now within %1$d min.	Configuración bloqueada. Toca Desbloquear ahora en los próximos %1$d min.
 # context: Export settings row, its first sentence: what a settings file holds. The sentence after it lists what the file leaves out.
 Saves your switches, filter lists, sticker size and chat list emoji to a file, for all the accounts in this Telegram app. Your chats, drafts and kept messages aren't in it.	Guarda en un archivo tus interruptores, listas de filtros, tamaño de stickers y emoji de la lista de chats, para todas las cuentas de esta app de Telegram. Tus chats, borradores y mensajes conservados no van en él.
-# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause wbydc patches, Debug logging, Check for new wbydc patches releases, Lock wbydc patches settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
+# context: Export settings row. %1$s is a list joined the language's own way: row titles as they show (Pause HushTelegram, Debug logging, Check for new HushTelegram releases, Lock HushTelegram settings, Settings look, UnifiedPush notifications, Folders by chat type) and the lowercase phrase below it, which ends the list.
 Left out of the file: %1$s.	Fuera del archivo: %1$s.
 the translation service, its key and the chats you turned translation on for	el servicio de traducción, su clave y los chats en los que activaste la traducción
 # context: Sentences added after a description to say which account it works on. "Both" is turning Folders by chat type on and turning it off. The last one closes the About page's Accounts row.
@@ -1283,9 +1279,9 @@ Searching your chats and contacts also finds names written in letters like 𝐁�
 styled names in search	nombres con letras decoradas en la búsqueda
 # context: Switch on the Ads page under Hide popular apps, off by default. A parental control: with it on, joining channels and groups and opening ones you aren't a member of are blocked
 Block new channels and groups	Bloquear canales y grupos nuevos
-# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock wbydc patches settings is the settings lock row on the Pause page: use that row's translation exactly
+# context: Summary of Block new channels and groups. A shared folder is a chat folder someone shares by link (Telegram's chat folder invite link). Lock HushTelegram settings is the settings lock row on the Pause page: use that row's translation exactly
 Stops joining channels and groups, from search, a link or a shared folder, and opening ones you aren't in. Chats you're already in stay. To keep this on, also turn on Lock wbydc patches settings.	Impide unirse a canales y grupos desde la búsqueda, un enlace o una carpeta compartida, y abrir aquellos en los que no estás. Los chats en los que ya estás se mantienen. Para que siga activado, activa también Bloquear la configuración de wbydc patches.
-# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. wbydc patches settings is this app's settings page
+# context: Toast when the block stops a join or keeps a channel or group you aren't in from opening. HushTelegram settings is this app's settings page
 New chats are blocked in wbydc patches settings.	Los chats nuevos están bloqueados en la configuración de wbydc patches.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide popular apps that blocks joining channels and groups
 joining new channels and groups	el ingreso a canales y grupos nuevos
@@ -1301,11 +1297,11 @@ The chat list opens on the folder you pick below instead of All Chats. Each acco
 Folder to open	Carpeta que se abre
 # context: Switch on the Chat list page under Open a folder at launch, off by default, and it restarts Telegram. All Chats is Telegram's name for the first folder tab (FilterAllChats): use Telegram's translation
 Hide All Chats	Ocultar Todos los chats
-# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' menu that slides in from the left
+# context: Summary of Hide All Chats. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's menu that slides in from the left
 The folder tabs leave out All Chats, so the chat list opens on the folder picked above or your first one. Archived Chats moves to the chat list's menu, and to the side menu when that's on. Tabs can't be dragged into a new order while this is on. Restart Telegram to see the change.	Las pestañas de carpetas dejan fuera Todos los chats, así que la lista de chats se abre en la carpeta elegida arriba o en la primera. Chats archivados pasa al menú de la lista de chats y, si está activado, al menú lateral. Mientras esto esté activado, las pestañas no se pueden arrastrar a otro orden. Reinicia Telegram para ver el cambio.
 # context: Toast when someone starts dragging folder tabs while Hide All Chats is on. Keep it to two short lines
 Turn off Hide All Chats to drag tabs	Desactiva Ocultar Todos los chats para mover pestañas
-# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is wbydc patches' Side menu switch
+# context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. The side menu is HushTelegram's Side menu switch
 All Chats is still showing because it holds your only way to Archived Chats. Turn on the side menu to give the archive another way in.	Todos los chats sigue visible porque es tu única forma de llegar a Chats archivados. Activa el menú lateral para darle al archivo otra entrada.
 # context: Added to the Hide All Chats summary when the chat list kept All Chats because nothing else opens the archive and the build has no side menu. All Chats (FilterAllChats) and Archived Chats (ArchivedChats) are Telegram's names: use Telegram's translations. Disable pull to archive is a patch name: use its own row's translation
 All Chats is still showing because it holds your only way to Archived Chats. Patch again with Disable pull to archive to give the archive another way in.	Todos los chats sigue visible porque es tu única forma de llegar a Chats archivados. Vuelve a parchear incluyendo Desactivar deslizar para ver el archivo y el archivo tendrá otra entrada.
@@ -1465,7 +1461,7 @@ Forward as copy	Reenviar como copia
 Open it first to download it	Ábrelo primero para descargarlo
 Downloading it first. It'll send when it's done.	Primero se está descargando. Se enviará cuando termine.
 Couldn't download that. Try again.	No se pudo descargar. Inténtalo de nuevo.
-# context: Ways in section (#29): four switches for the ways that open the wbydc patches settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
+# context: Ways in section (#29): four switches for the ways that open the HushTelegram settings. 'Settings' in the Telegram row is Telegram's own applied Settings label (translations.telegram.org key Settings).
 Ways in	Formas de entrar
 Ways to open these settings	Formas de abrir esta configuración
 One way always stays on, so you can always get back here.	Siempre queda una forma activada, para que puedas volver aquí cuando quieras.
@@ -2027,13 +2023,6 @@ That bot token was revoked.	Ese token de bot fue revocado.
 Wait %1$s seconds, then try again.	Espera %1$s segundos y vuelve a intentarlo.
 # context: short message when Telegram refuses the sign-in with an error code of its own. %1$s is that code, in capitals, as Telegram sends it.
 Telegram refused it: %1$s	Telegram lo rechazó: %1$s
-At least one account has to stay shown.	Al menos una cuenta tiene que quedar visible.
-%1$s is hidden.	%1$s está oculta.
-%1$s shows again.	%1$s vuelve a mostrarse.
-Mute hidden accounts	Silenciar las cuentas ocultas
-A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Una cuenta oculta no muestra notificaciones, salvo que sea la que estás usando. Desactívalo y sus notificaciones seguirán los ajustes propios de Telegram.
-The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Las cuentas que elijas abajo salen de las listas de cuentas de Telegram, pero solo de ahí. Cada una sigue con la sesión iniciada y se sigue sincronizando. No se cierra ni se borra nada, y la cuenta que usas siempre se muestra. En el selector de cuentas, mantén pulsada una cuenta para ocultarla o mostrarla, y desliza hacia arriba en la lista para ver las ocultas hasta que se cierre.
-muting hidden accounts	silenciar las cuentas ocultas
 # context: Five experimental patches added in the 72919 retarget. All off by default.
 Suppress screenshot notification	Ocultar el aviso de captura de pantalla
 Telegram no longer tells the other person in a secret chat when you take a screenshot.	Telegram ya no avisa a la otra persona de un chat secreto cuando haces una captura de pantalla.
@@ -2603,19 +2592,19 @@ avatar size in the chat list	el tamaño de los avatares en la lista de chats
 %1$d chat	%1$d chat
 # context: Count of chats in the import preview, plural form. %1$d is the number
 %1$d chats	%1$d chats
-# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Item at the end of the menu that opens from the top of the chat list (New Group, Saved Messages and so on), shown while Do Not Disturb in the chat list menu is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn on Do Not Disturb	Activar No molestar
-# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: The same chat list menu item while Do Not Disturb is on (#79). Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Turn off Do Not Disturb	Desactivar No molestar
 # context: Toast after Turn on Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is on.	No molestar está activado.
 # context: Toast after Turn off Do Not Disturb in the chat list menu. Two short lines at most
 Do Not Disturb is off.	No molestar está desactivado.
-# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Switch title on the Chat list page under Proxy in the chat list menu, off by default (#79). With it on, the menu at the top of the chat list gets a Do Not Disturb item. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb in the chat list menu	No molestar en el menú de la lista de chats
 # context: Summary of Do Not Disturb in the chat list menu. The menu is the one that opens from the top of the chat list; a message notification is the one Telegram posts for a new message; calls still ring
 Adds Do Not Disturb to the menu at the top of the chat list. While it's on, no message notification shows or makes a sound, and messages still arrive. Calls ring as usual.	Añade No molestar al menú de arriba de la lista de chats. Mientras está activado, ninguna notificación de mensaje aparece ni suena, y los mensajes siguen llegando. Las llamadas suenan como siempre.
-# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is wbydc patches' own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
+# context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the Do Not Disturb item that Proxy in the chat list menu adds to the menu at the top of the chat list. Do Not Disturb here is HushTelegram's own quiet mode, named like Android's Do Not Disturb (use that name in this language), not Telegram's per-chat mute
 Do Not Disturb menu item	el elemento No molestar del menú
 # context: Privacy page switch under Draft link previews. It makes the preview of a link you send come from another site, the way the rules in Link preview rules say
 Fix link previews	Arreglar vistas previas de enlaces
@@ -2922,7 +2911,7 @@ Remove font	Quitar la fuente
 Font removed.	Fuente quitada.
 # context: Short message when the file picked for Font file can't be read as a font
 That file isn't a font.	Ese archivo no es una fuente.
-# context: Short message when the file picked for Font file is over the size wbydc patches copies
+# context: Short message when the file picked for Font file is over the size HushTelegram copies
 That font file is too large.	Ese archivo de fuente es demasiado grande.
 # context: Short message when copying the picked font file failed
 Couldn't save the font. Try again.	No se guardó la fuente. Inténtalo de nuevo.
@@ -2990,9 +2979,9 @@ the voice changer	el cambiador de voz
 editing a copy of a photo	editar una copia de una foto
 # context: Item in a photo message's long-press menu. It opens a copy of the photo in Telegram's photo editor, and sending it sends the edited copy to the chat
 Edit a copy	Editar una copia
-# context: Switch title in wbydc patches settings that adds Edit a copy to a photo message's long-press menu
+# context: Switch title in HushTelegram settings that adds Edit a copy to a photo message's long-press menu
 Add Edit a copy to the message menu	Añadir Editar una copia al menú del mensaje
-# context: Summary under the Edit a copy switch in wbydc patches settings
+# context: Summary under the Edit a copy switch in HushTelegram settings
 Opens a photo from a chat in Telegram's photo editor, where you can draw, add text or blur parts. Sending it sends the edited copy to the chat. The photo in the chat stays as it was.	Abre una foto de un chat en el editor de fotos de Telegram, donde puedes dibujar, añadir texto o difuminar partes. Al enviarla, se envía la copia editada al chat. La foto del chat queda como estaba.
 # context: Item in a voice message's or round video's long-press menu. The phone's own offline speech recognizer writes out what is said, and the text shows under the message. Nothing is sent. Also the label of copied text
 Read as text	Leer como texto
@@ -3048,9 +3037,9 @@ Adds Read as text to a downloaded voice message or round video. The phone's own 
 Read as text language	Idioma de Leer como texto
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Read as text in the message menu
 reading voice messages as text	la lectura de mensajes de voz como texto
-# context: Switch title in wbydc patches settings that adds Send photo to the menu of the link preview above the message box
+# context: Switch title in HushTelegram settings that adds Send photo to the menu of the link preview above the message box
 Add Send photo to the link preview menu	Añadir Enviar foto al menú de la vista previa del enlace
-# context: Summary under the Send photo switch for the link preview menu in wbydc patches settings
+# context: Summary under the Send photo switch for the link preview menu in HushTelegram settings
 When the link preview above the message box has a picture, its menu gets Send photo. The picture goes to the chat with what you typed as its caption, and the preview is removed. Text too long for a caption stays in the box.	Cuando la vista previa del enlace sobre el cuadro de mensaje tiene una imagen, su menú incluye Enviar foto. La imagen va al chat con lo que escribiste como pie de foto y la vista previa se quita. El texto demasiado largo para un pie de foto se queda en el cuadro.
 # context: Row in the menu of the link preview above the message box, beside Telegram's Apply changes and Do not preview. It sends the preview's picture to the chat
 Send photo	Enviar foto
@@ -3060,9 +3049,9 @@ Couldn't get the photo. Try again.	No se pudo obtener la foto. Inténtalo de nue
 Couldn't send the photo. Try again.	No se pudo enviar la foto. Inténtalo de nuevo.
 # context: Lowercase noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names Send photo in the link preview menu.
 sending a link preview's photo	enviar la foto de una vista previa de enlace
-# context: Title of the Duress passcode switch (#79) on wbydc patches' Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
+# context: Title of the Duress passcode switch (#79) on HushTelegram's Privacy page, also the first field's hint in its dialog. A duress passcode is a second passcode someone types when forced to unlock; typing it logs every account out
 Duress passcode	Código de coacción
-# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that wbydc patches' kept data is cleared, and that the switch starts off
+# context: Summary of the Duress passcode switch. It must say plainly that typing the code logs out or deletes accounts, as picked in the row below it, that HushTelegram's kept data is cleared, and that the switch starts off
 Typing the duress passcode on Telegram's lock screen logs out or deletes accounts, as picked below, and clears what wbydc patches kept, like deleted messages, edit history and call recordings. It needs a Telegram passcode and starts off.	Escribir el código de coacción en la pantalla de bloqueo de Telegram cierra la sesión de las cuentas o las elimina, según lo elegido abajo, y borra lo que guardó wbydc patches, como mensajes eliminados, historial de ediciones y grabaciones de llamadas. Necesita un código de Telegram y empieza desactivado.
 # context: Title of the row under the Duress passcode switch that opens a dialog to pick the code, also that dialog's title
 Set duress passcode	Configurar código de coacción
@@ -3427,14 +3416,6 @@ Keep the search field showing	Mantener visible el campo de búsqueda
 The search field at the top of the chat list stays in place while you scroll, and so do the folder tabs under it. The story bar still folds away as you scroll.	El campo de búsqueda de la parte superior de la lista de chats se queda en su sitio al desplazarte, igual que las pestañas de carpetas de debajo. La barra de historias se sigue plegando al desplazarte.
 # context: Lowercase-start noun phrase filling %1$s or %2$s in "This patched app changes %1$s but not %2$s." It names the part of Hide Contacts tab that keeps the chat list's search field showing while the list scrolls
 keeping the search field showing	mantener visible el campo de búsqueda
-Double tap to switch accounts	Doble toque para cambiar de cuenta
-A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Un doble toque en la pestaña Perfil cambia a tu siguiente cuenta y vuelve a la pestaña en la que estabas. Con Ocultar cuentas activado, se saltan las cuentas ocultas.
-No other account to switch to.	No hay otra cuenta a la que cambiar.
-# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
-Preview private channels	Ver canales privados
-A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	El enlace de invitación de un canal privado abre el canal para leerlo en lugar de pedirte que te unas. Unirse abajo lo mantiene; al volver atrás lo abandonas. Los administradores del canal pueden ver que entras y sales. Los grupos y los enlaces que necesitan aprobación preguntan como antes.
-Join channel	Unirse al canal
-The channel couldn't be opened for a preview.	No se pudo abrir el canal para verlo.
 Hide News tab	Ocultar la pestaña Noticias
 Removes the News tab from the bottom bar and puts Chats back first so swiping opens the side menu. Restart Telegram to see the change.	Quita la pestaña Noticias de la barra inferior y devuelve Chats al primer lugar para que deslizar abra el menú lateral. Reinicia Telegram para ver el cambio.
 News tab	la pestaña Noticias
@@ -3949,3 +3930,25 @@ Silver	Plata
 Crimson	Carmesí
 # context: Name of an app icon color in Telegram's App Icon picker: Telegram's paper plane on a coffee brown.
 Mocha	Moca
+# context: About page row crediting the upstream project this fork is built from; HushTelegram and SysAdminDoc are names, keep them.
+Based on HushTelegram	Basado en HushTelegram
+wbydc patches is a fork of HushTelegram by SysAdminDoc.	wbydc patches es un fork de HushTelegram, de SysAdminDoc.
+Watch channel media	Seguir archivos multimedia del canal
+Stop watching channel media	Dejar de seguir archivos multimedia del canal
+Turn on Keep deleted messages to watch channel media.	Activa «Conservar los mensajes eliminados» para seguir el canal.
+Couldn’t update channel media watching.	No se pudo cambiar el seguimiento de los archivos multimedia del canal.
+At least one account has to stay shown.	Al menos una cuenta tiene que quedar visible.
+%1$s is hidden.	%1$s está oculta.
+%1$s shows again.	%1$s vuelve a mostrarse.
+Mute hidden accounts	Silenciar las cuentas ocultas
+A hidden account shows no notifications unless it's the one you're using. Turn this off and its notifications follow Telegram's own settings.	Una cuenta oculta no muestra notificaciones, salvo que sea la que estás usando. Desactívalo y sus notificaciones seguirán los ajustes propios de Telegram.
+The accounts you pick below leave Telegram's account lists, but only there. Each one stays signed in and keeps syncing. Nothing is signed out or deleted, and the account you're using always shows. In the account switcher, long press an account to hide or show it, and swipe up on the list to see the hidden ones until it closes.	Las cuentas que elijas abajo salen de las listas de cuentas de Telegram, pero solo de ahí. Cada una sigue con la sesión iniciada y se sigue sincronizando. No se cierra ni se borra nada, y la cuenta que usas siempre se muestra. En el selector de cuentas, mantén pulsada una cuenta para ocultarla o mostrarla, y desliza hacia arriba en la lista para ver las ocultas hasta que se cierre.
+muting hidden accounts	silenciar las cuentas ocultas
+Double tap to switch accounts	Doble toque para cambiar de cuenta
+A double tap on the Profile tab switches to your next account and comes back to the tab you were on. With Hide accounts on, hidden accounts are skipped.	Un doble toque en la pestaña Perfil cambia a tu siguiente cuenta y vuelve a la pestaña en la que estabas. Con Ocultar cuentas activado, se saltan las cuentas ocultas.
+No other account to switch to.	No hay otra cuenta a la que cambiar.
+# context: Preview private channels, a switch on Privacy (off by default), its summary, the bar at the bottom of a previewed channel that keeps it, and the message when the quiet join fails. Join is the bar's own label.
+Preview private channels	Ver canales privados
+A private channel's invite link opens the channel to read instead of asking you to join. Join at the bottom keeps it; going back leaves it again. The channel's admins can see you join and leave. Groups and links that need approval ask as before.	El enlace de invitación de un canal privado abre el canal para leerlo en lugar de pedirte que te unas. Unirse abajo lo mantiene; al volver atrás lo abandonas. Los administradores del canal pueden ver que entras y sales. Los grupos y los enlaces que necesitan aprobación preguntan como antes.
+Join channel	Unirse al canal
+The channel couldn't be opened for a preview.	No se pudo abrir el canal para verlo.

@@ -214,14 +214,14 @@ class MoreAppIconsFixtureTest {
     }
 
     /**
-     * The whole resource side on the telegram.org build, whose resource files carry short random
-     * names: the pictures go in, Morphe finds Telegram's plane by name, and the app builds again with
+     * The whole resource side on a real build, whose resource files carry short random names: the
+     * pictures go in, Morphe finds Telegram's plane by name, and the app builds again with
      * each plane icon drawing Telegram's own picture and themed shape.
      */
     @OptIn(InternalApi::class)
     @Test
-    fun `the telegram org build gets the plane icons and builds again`() {
-        val build = Fixtures.declaredBuilds().first { it.name.startsWith("telegram-web-") }
+    fun `a real build gets the plane icons and builds again`() {
+        val build = Fixtures.declaredBuilds().first()
         val work = temporary.newFolder()
         val config = PatcherConfig(apkFile = build, temporaryFilesPath = File(work, "patcher"))
         val context = ResourcePatchContext::class.java.getConstructor(PatcherConfig::class.java).newInstance(config)

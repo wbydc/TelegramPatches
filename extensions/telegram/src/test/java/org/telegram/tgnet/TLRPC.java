@@ -34,6 +34,8 @@ public final class TLRPC {
         public boolean noforwards;
         public boolean forum;
         public boolean monoforum;
+        public boolean left;
+        public boolean kicked;
     }
 
     /** A channel or supergroup. */
@@ -369,6 +371,9 @@ public final class TLRPC {
         public long dialog_id;
         public boolean out;
         public boolean post;
+        public boolean noforwards;
+        public int ttl_period;
+        public int send_state;
         public Peer peer_id;
         public Peer from_id;
         public MessageFwdHeader fwd_from;
@@ -378,8 +383,6 @@ public final class TLRPC {
         public String message;
         public java.util.ArrayList<Object> entities = new java.util.ArrayList<>();
         public long grouped_id;
-        public int ttl_period;
-        public boolean noforwards;
 
         /** Telegram reads a stored message back out of its database this way. */
         public static Message TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {

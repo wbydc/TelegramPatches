@@ -60,7 +60,7 @@ public class SavedChoicesTest {
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 
     /** The one row that's there to say whether HushTelegram is paused. */
-    private static final List<String> STATUS_CARD = Arrays.asList("HushTelegram is on", "HushTelegram is paused");
+    private static final List<String> STATUS_CARD = Arrays.asList("wbydc patches is on", "wbydc patches is paused");
 
     private Map<Setting<?>, Runnable> picks;
 

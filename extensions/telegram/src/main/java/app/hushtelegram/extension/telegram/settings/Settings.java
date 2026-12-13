@@ -746,6 +746,10 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDDEN_ACCOUNTS_LOCK =
             new BooleanSetting("hushtelegram_hidden_accounts_lock", FALSE);
 
+    /** A hidden account posts no notifications while it isn't the one in use. On by default, since hiding is the point. */
+    public static final BooleanSetting HIDDEN_ACCOUNTS_MUTE =
+            new BooleanSetting("hushtelegram_hidden_accounts_mute", TRUE);
+
     static {
         // The marker file and safe mode pause without anyone giving Telegram's passcode, so what only
         // that passcode may open stays shut through them. Locked chats keep asking, or stay closed when
@@ -755,7 +759,7 @@ public class Settings extends BaseSettings {
         Setting.keepWhenPausedIf(() -> HIDDEN_CHATS_PASSCODE.savedValue()
                 && holdsThroughPause("HiddenChats"), HIDDEN_CHATS);
         Setting.keepWhenPausedIf(() -> HIDDEN_ACCOUNTS_LOCK.savedValue()
-                && holdsThroughPause("HiddenAccounts"), HIDE_ACCOUNTS);
+                && holdsThroughPause("HiddenAccounts"), HIDE_ACCOUNTS, HIDDEN_ACCOUNTS_MUTE);
     }
 
     /** Whether a hiding feature whose code is [own] holds through a pause nobody gave the passcode for. */
@@ -764,10 +768,6 @@ public class Settings extends BaseSettings {
                 && !HushTelegramPause.lastCrashWentThrough(own)
                 && AppPasscode.isSet();
     }
-
-    /** A hidden account posts no notifications while it isn't the one in use. On by default, since hiding is the point. */
-    public static final BooleanSetting HIDDEN_ACCOUNTS_MUTE =
-            new BooleanSetting("hushtelegram_hidden_accounts_mute", TRUE);
 
     /** With the date order on, the chat with the oldest last message comes first instead of the newest. */
     public static final BooleanSetting SORT_OLDEST_FIRST =

@@ -2852,8 +2852,8 @@ public class HushTelegramPreferenceFragmentTest {
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             SwitchPreference row = (SwitchPreference) pageOf(controller).findPreference(Settings.MESSAGE_MENU_GROUP.key);
             assertNotNull(row);
-            assertEquals("Group HushTelegram's items under More", String.valueOf(row.getTitle()));
-            assertEquals("Keeps a message's menu short. The items HushTelegram adds go on a second page that one More row opens. "
+            assertEquals("Group wbydc patches' items under More", String.valueOf(row.getTitle()));
+            assertEquals("Keeps a message's menu short. The items wbydc patches adds go on a second page that one More row opens. "
                     + "Telegram's own items stay where they are, and a single added item stays in the menu.", String.valueOf(row.getSummary()));
             assertFalse(row.isChecked());
         }

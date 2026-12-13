@@ -1984,7 +1984,7 @@ public class PatchFamilyTest {
                     ? "Updates" : null;
             if (!expected.equals(actual)) wrong.add(family + " is on " + actual + ", not " + expected);
             // Every page, Links and Updates too, opens from the list on the home page.
-            String path = "HushTelegram settings > " + expected;
+            String path = "wbydc patches settings > " + expected;
             String description = descriptions.get(family.patchName);
             if (description.contains("wbydc patches settings >") && !description.contains(path + ".")
                     && !description.contains(path + ",")) {

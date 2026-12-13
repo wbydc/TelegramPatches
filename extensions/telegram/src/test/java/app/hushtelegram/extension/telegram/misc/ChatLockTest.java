@@ -460,10 +460,12 @@ public class ChatLockTest {
                 PauseForTests.pause(why);
                 assertTrue(why + ": chats", Settings.HIDDEN_CHATS.get());
                 assertTrue(why + ": accounts", Settings.HIDE_ACCOUNTS.get());
+                assertTrue(why + ": accounts stay muted", Settings.HIDDEN_ACCOUNTS_MUTE.get());
             }
             PauseForTests.pause(HushTelegramPause.Reason.SWITCH);
             assertFalse(Settings.HIDDEN_CHATS.get());
             assertFalse(Settings.HIDE_ACCOUNTS.get());
+            assertFalse(Settings.HIDDEN_ACCOUNTS_MUTE.get());
 
             // Their own code on the last crash: they can't hide without running, so the pause takes them out.
             PauseForTests.pause(HushTelegramPause.Reason.CRASH_LOOP);
