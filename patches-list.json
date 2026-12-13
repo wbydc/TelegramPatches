@@ -1,5 +1,5 @@
 {
-  "version": "v0.3.0",
+  "version": "v0.4.0",
   "appNames": {
     "org.telegram.messenger": "Telegram"
   },
@@ -1862,7 +1862,7 @@
     },
     {
       "name": "Keep deleted messages",
-      "description": "Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. Your own deletes still work normally. Starts off. Turn it on in wbydc patches settings > Conversations.",
+      "description": "Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. Your own deletes still work normally. Use Watch channel media in a joined channel's menu to download new media as it arrives. Starts off. Turn it on in wbydc patches settings > Conversations.",
       "category": "Conversations",
       "use": true,
       "dependencies": [

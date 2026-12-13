@@ -11,6 +11,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -271,51 +272,74 @@ final class KeepDeletedBridge implements KeepDeleted.Source, KeepEdits.Source, K
         });
     }
 
-    /**
-     * Every size of a kept photo, so the bubble and the full-screen viewer each find theirs, and a
-     * document's previews plus the document itself up to {@link #MEDIA_LIMIT}. Each goes through the
-     * account's FileLoader the way Telegram's own download asks for it, so it lands under the name
-     * and in the folder the bubble looks in, with the message as its parent.
-     */
     @Override public int saveMedia(List<Object> messages) throws Exception {
-        Object loader = call(controller, "getFileLoader");
-        ClassLoader classes = loader.getClass().getClassLoader();
-        Class<?> locations = Class.forName("org.telegram.messenger.ImageLocation", true, classes);
-        Class<?> sizes = Class.forName("org.telegram.tgnet.TLRPC$PhotoSize", true, classes);
-        Class<?> photos = Class.forName("org.telegram.tgnet.TLRPC$Photo", true, classes);
-        Class<?> documents = Class.forName("org.telegram.tgnet.TLRPC$Document", true, classes);
-        Method forPhoto = method(locations, "getForPhoto", sizes, photos);
-        Method forDocument = method(locations, "getForDocument", sizes, documents);
-        Method loadImage = method(loader.getClass(), "loadFile", locations, Object.class, String.class, int.class, int.class);
-        Method loadDocument = method(loader.getClass(), "loadFile", documents, Object.class, int.class, int.class);
-        List<Class<?>> previews = previews(classes);
+        MediaLoader downloads = new MediaLoader(controller, MEDIA_LIMIT);
+        Class<?> messagesType = Class.forName("org.telegram.tgnet.TLRPC$Message", true, controller.getClass().getClassLoader());
+        Field media = HostNames.field(messagesType, "media");
         int asked = 0;
         for (Object message : messages) {
-            Object media = HostNames.field(message.getClass(), "media").get(message);
-            if (media == null) continue;
-            Object photo = HostNames.field(media.getClass(), "photo").get(media);
+            Object attachment = media.get(message);
+            if (attachment != null) asked += downloads.save(message, attachment);
+        }
+        return asked;
+    }
+
+    /** One account's FileLoader and its lookups for a batch of media. */
+    static final class MediaLoader {
+        private final Object loader;
+        private final long documentLimit;
+        private final Method forPhoto, forDocument, loadImage, loadDocument;
+        private final Field photoField, documentField, sizesField, thumbsField, sizeField;
+        private final List<Class<?>> previews;
+
+        MediaLoader(Object controller, long documentLimit) throws Exception {
+            this.documentLimit = documentLimit;
+            loader = call(controller, "getFileLoader");
+            ClassLoader classes = loader.getClass().getClassLoader();
+            Class<?> locations = Class.forName("org.telegram.messenger.ImageLocation", true, classes);
+            Class<?> sizes = Class.forName("org.telegram.tgnet.TLRPC$PhotoSize", true, classes);
+            Class<?> photos = Class.forName("org.telegram.tgnet.TLRPC$Photo", true, classes);
+            Class<?> documents = Class.forName("org.telegram.tgnet.TLRPC$Document", true, classes);
+            Class<?> media = Class.forName("org.telegram.tgnet.TLRPC$MessageMedia", true, classes);
+            forPhoto = method(locations, "getForPhoto", sizes, photos);
+            forDocument = method(locations, "getForDocument", sizes, documents);
+            loadImage = method(loader.getClass(), "loadFile", locations, Object.class, String.class, int.class, int.class);
+            loadDocument = method(loader.getClass(), "loadFile", documents, Object.class, int.class, int.class);
+            photoField = HostNames.field(media, "photo");
+            documentField = HostNames.field(media, "document");
+            sizesField = HostNames.field(photos, "sizes");
+            thumbsField = HostNames.field(documents, "thumbs");
+            sizeField = HostNames.field(documents, "size");
+            previews = previews(classes);
+        }
+
+        /** The native bubble and viewer look in the folders FileLoader uses with this parent. */
+        int save(Object message, Object media) throws Exception {
+            int asked = 0;
+            Object photo = photoField.get(media);
             if (photo != null) {
-                for (Object size : list(photo, "sizes")) {
+                for (Object size : list(photo, sizesField)) {
                     Object location = downloadable(size, previews) ? forPhoto.invoke(null, size, photo) : null;
                     if (location == null) continue;
                     loadImage.invoke(loader, location, message, "jpg", PRIORITY_LOW, 0);
                     asked++;
                 }
             }
-            Object document = HostNames.field(media.getClass(), "document").get(media);
-            if (document == null) continue;
-            for (Object thumb : list(document, "thumbs")) {
+            Object document = documentField.get(media);
+            if (document == null) return asked;
+            for (Object thumb : list(document, thumbsField)) {
                 Object location = downloadable(thumb, previews) ? forDocument.invoke(null, thumb, document) : null;
                 if (location == null) continue;
                 loadImage.invoke(loader, location, message, "jpg", PRIORITY_LOW, 0);
                 asked++;
             }
-            long length = HostNames.field(document.getClass(), "size").getLong(document);
-            if (length <= 0 || length > MEDIA_LIMIT) continue;
-            loadDocument.invoke(loader, document, message, PRIORITY_LOW, 0);
-            asked++;
+            long length = sizeField.getLong(document);
+            if (length > 0 && length <= documentLimit) {
+                loadDocument.invoke(loader, document, message, PRIORITY_LOW, 0);
+                asked++;
+            }
+            return asked;
         }
-        return asked;
     }
 
     /** A video or file bigger than this keeps only its preview, so a deleted movie doesn't eat the data plan. */
@@ -348,9 +372,9 @@ final class KeepDeletedBridge implements KeepDeleted.Source, KeepEdits.Source, K
         return true;
     }
 
-    private static List<?> list(Object owner, String name) throws Exception {
-        Object value = HostNames.field(owner.getClass(), name).get(owner);
-        return value == null ? new ArrayList<>() : (List<?>) value;
+    private static List<?> list(Object owner, Field field) throws Exception {
+        Object value = field.get(owner);
+        return value == null ? Collections.emptyList() : (List<?>) value;
     }
 
     /**
@@ -426,11 +450,11 @@ final class KeepDeletedBridge implements KeepDeleted.Source, KeepEdits.Source, K
         return flag.getBoolean(chat);
     }
 
-    private static Object call(Object target, String name) throws Exception {
+    static Object call(Object target, String name) throws Exception {
         return method(target.getClass(), name).invoke(target);
     }
 
-    private static Method method(Class<?> owner, String name, Class<?>... parameters) throws Exception {
+    static Method method(Class<?> owner, String name, Class<?>... parameters) throws Exception {
         StringBuilder key = new StringBuilder(owner.getName()).append('#').append(name);
         for (Class<?> parameter : parameters) key.append(',').append(parameter.getName());
         Method found = METHODS.get(key.toString());

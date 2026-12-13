@@ -491,6 +491,10 @@ Hide Telegram Features and Invite Friends	Sembunyikan Fitur Telegram dan Undang 
 Removes the Telegram Features row from Settings and Invite Friends from Contacts. With no contacts yet, the invite list goes too.	Menghapus baris Fitur Telegram dari Pengaturan dan Undang Teman dari Kontak. Jika Anda belum punya kontak, daftar undangan juga hilang.
 Add Repeat to the message menu	Tambahkan Ulangi ke menu pesan
 Keep deleted messages	Simpan pesan yang dihapus
+Watch channel media	Pantau media saluran
+Stop watching channel media	Berhenti memantau media saluran
+Turn on Keep deleted messages to watch channel media.	Aktifkan “Simpan pesan yang dihapus” untuk memantau media saluran.
+Couldn’t update channel media watching.	Pemantauan media saluran tidak dapat diubah.
 Messages others delete stay in your chat on this phone, marked deleted next to the time. Your own deletes and disappearing messages work as usual.	Pesan yang dihapus orang lain tetap ada di obrolan Anda di ponsel ini, ditandai terhapus di samping waktu. Penghapusan oleh Anda dan pesan yang menghilang berfungsi seperti biasa.
 # context: a second switch under Keep deleted messages (#25). Turned on, the word "deleted" that marks a kept message next to its time is drawn in red.
 Show deleted in red	Tampilkan dihapus dengan warna merah

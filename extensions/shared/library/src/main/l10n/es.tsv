@@ -491,6 +491,10 @@ Hide Telegram Features and Invite Friends	Ocultar Funciones de Telegram e Invita
 Removes the Telegram Features row from Settings and Invite Friends from Contacts. With no contacts yet, the invite list goes too.	Quita la fila Funciones de Telegram de los ajustes e Invitar amigos de los contactos. Si aún no tienes contactos, también desaparece la lista de invitaciones.
 Add Repeat to the message menu	Añadir Repetir al menú de mensajes
 Keep deleted messages	Conservar los mensajes eliminados
+Watch channel media	Seguir archivos multimedia del canal
+Stop watching channel media	Dejar de seguir archivos multimedia del canal
+Turn on Keep deleted messages to watch channel media.	Activa «Conservar los mensajes eliminados» para seguir los archivos multimedia del canal.
+Couldn’t update channel media watching.	No se pudo cambiar el seguimiento de los archivos multimedia del canal.
 Messages others delete stay in your chat on this phone, marked deleted next to the time. Your own deletes and disappearing messages work as usual.	Los mensajes que otros eliminan se quedan en tu chat en este teléfono, marcados como eliminados junto a la hora. Tus propias eliminaciones y los mensajes que desaparecen funcionan como siempre.
 # context: a second switch under Keep deleted messages (#25). Turned on, the word "deleted" that marks a kept message next to its time is drawn in red.
 Show deleted in red	Mostrar eliminado en rojo

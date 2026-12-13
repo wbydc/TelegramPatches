@@ -488,6 +488,10 @@ Hide Telegram Features and Invite Friends	Ocultar Recursos do Telegram e Convida
 Removes the Telegram Features row from Settings and Invite Friends from Contacts. With no contacts yet, the invite list goes too.	Remove a linha Recursos do Telegram das configurações e Convidar amigos dos contatos. Se você ainda não tem contatos, a lista de convites também some.
 Add Repeat to the message menu	Adicionar Repetir ao menu de mensagens
 Keep deleted messages	Manter mensagens apagadas
+Watch channel media	Acompanhar mídias do canal
+Stop watching channel media	Parar de acompanhar mídias do canal
+Turn on Keep deleted messages to watch channel media.	Ative “Manter mensagens apagadas” para acompanhar as mídias do canal.
+Couldn’t update channel media watching.	Não foi possível alterar o acompanhamento das mídias do canal.
 Messages others delete stay in your chat on this phone, marked deleted next to the time. Your own deletes and disappearing messages work as usual.	Mensagens que outras pessoas apagam ficam na sua conversa neste celular, marcadas como apagadas ao lado da hora. Suas próprias exclusões e as mensagens temporárias funcionam como sempre.
 # context: a second switch under Keep deleted messages (#25). Turned on, the word "deleted" that marks a kept message next to its time is drawn in red.
 Show deleted in red	Mostrar apagada em vermelho

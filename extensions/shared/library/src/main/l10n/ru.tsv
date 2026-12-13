@@ -476,6 +476,10 @@ Hide Telegram Features and Invite Friends	Скрыть «Возможности 
 Removes the Telegram Features row from Settings and Invite Friends from Contacts. With no contacts yet, the invite list goes too.	Убирает строку «Возможности Telegram» из настроек и «Пригласить друзей» из контактов. Если контактов ещё нет, исчезает и список приглашений.
 Add Repeat to the message menu	Добавить «Повторить» в меню сообщения
 Keep deleted messages	Сохранять удалённые сообщения
+Watch channel media	Отслеживать медиа канала
+Stop watching channel media	Не отслеживать медиа канала
+Turn on Keep deleted messages to watch channel media.	Включите «Сохранять удалённые сообщения», чтобы отслеживать медиа канала.
+Couldn’t update channel media watching.	Не удалось изменить отслеживание медиа канала.
 Messages others delete stay in your chat on this phone, marked deleted next to the time. Your own deletes and disappearing messages work as usual.	Сообщения, удалённые другими, остаются в чате на этом телефоне с пометкой «удалено» рядом со временем. Ваши удаления и исчезающие сообщения работают как обычно.
 # context: a second switch under Keep deleted messages (#25). Turned on, the word "deleted" that marks a kept message next to its time is drawn in red.
 Show deleted in red	Удалённые красным

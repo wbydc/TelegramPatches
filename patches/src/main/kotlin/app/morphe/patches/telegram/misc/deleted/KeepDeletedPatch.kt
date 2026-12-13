@@ -99,11 +99,12 @@ private val INVOKE_DIRECTS = setOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RA
 val keepDeletedPatch = bytecodePatch(
     name = "Keep deleted messages",
     description = "Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. " +
-        "Your own deletes still work normally. Starts off. Turn it on in wbydc patches settings > Conversations.",
+        "Your own deletes still work normally. Use Watch channel media in a joined channel's menu to download new media as it arrives. " +
+        "Starts off. Turn it on in wbydc patches settings > Conversations.",
     default = true,
 ) {
     category("Conversations")
-    dependsOn(settingsPatch, telegramExtensionPatch, messageTimePatch)
+    dependsOn(settingsPatch, telegramExtensionPatch, messageTimePatch, watchedChannelMediaPatch)
     compatibleWith(*AppCompatibilities.telegram())
     execute {
         val plan = resolveKeepDeleted()

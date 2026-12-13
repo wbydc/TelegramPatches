@@ -491,6 +491,10 @@ Hide Telegram Features and Invite Friends	Telegram Özellikleri ve Arkadaşları
 Removes the Telegram Features row from Settings and Invite Friends from Contacts. With no contacts yet, the invite list goes too.	Telegram Özellikleri satırını Ayarlar'dan, Arkadaşlarını Davet Et'i Kişiler'den kaldırır. Henüz kişiniz yoksa davet listesi de kalkar.
 Add Repeat to the message menu	Mesaj menüsüne Tekrarla ekle
 Keep deleted messages	Silinen mesajları sakla
+Watch channel media	Kanal medyasını takip et
+Stop watching channel media	Kanal medyasını takip etmeyi bırak
+Turn on Keep deleted messages to watch channel media.	Kanal medyasını takip etmek için “Silinen mesajları sakla” seçeneğini aç.
+Couldn’t update channel media watching.	Kanal medyası takibi değiştirilemedi.
 Messages others delete stay in your chat on this phone, marked deleted next to the time. Your own deletes and disappearing messages work as usual.	Başkalarının sildiği mesajlar bu telefonda sohbetinizde kalır ve saatin yanında silindi olarak işaretlenir. Kendi sildikleriniz ve kaybolan mesajlar her zamanki gibi çalışır.
 # context: a second switch under Keep deleted messages (#25). Turned on, the word "deleted" that marks a kept message next to its time is drawn in red.
 Show deleted in red	Silindi etiketini kırmızı göster

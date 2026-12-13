@@ -16,6 +16,9 @@ public final class TLRPC {
         public java.util.ArrayList<TL_username> usernames = new java.util.ArrayList<>();
         public boolean broadcast;
         public boolean megagroup;
+        public boolean noforwards;
+        public boolean left;
+        public boolean kicked;
     }
 
     /** A channel or supergroup. */
@@ -318,6 +321,9 @@ public final class TLRPC {
     public static class Message {
         public int id;
         public boolean out;
+        public boolean noforwards;
+        public int ttl_period;
+        public int send_state;
         public Peer peer_id;
         public TL_messageReactions reactions;
         public MessageMedia media;
@@ -331,6 +337,7 @@ public final class TLRPC {
         public Photo photo;
         public Document document;
         public boolean spoiler;
+        public int ttl_seconds;
     }
 
     public static class TL_messageMediaPhoto extends MessageMedia { }

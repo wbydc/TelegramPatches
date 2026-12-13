@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.0-7CE6C4" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/version-0.4.0-7CE6C4" alt="Version 0.4.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
   <img src="https://img.shields.io/badge/Telegram-13.4.6%20Play-2AABEE" alt="Telegram 13.4.6 from Google Play">
@@ -29,12 +29,11 @@ wbydc's Telegram patches is a set of [Morphe](https://morphe.software) patches f
 
 ## Install
 
-The published v0.3.0 bundle supports Telegram 13.3.1 from Google Play (version code 73461).
-For Telegram 13.4.6, build a bundle from this source and import it into Morphe Manager.
+[v0.4.0](https://github.com/wbydc/TelegramPatches/releases/tag/v0.4.0) supports Telegram 13.4.6 from Google Play (version code 74211).
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.10.2 or newer.
-2. Import the bundle you built. For the published v0.3.0 bundle, use the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches).
-3. Get the Google Play APK version that matches your bundle. For a bundle built from source, [download Telegram 13.4.6](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/telegram-13-4-6-release/telegram-13-4-6-4-android-apk-download/) and check its [checksum](#supported-telegram-builds).
+2. Open the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches) to add wbydc patches to Morphe Manager.
+3. [Download Telegram 13.4.6 from APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/telegram-13-4-6-release/telegram-13-4-6-4-android-apk-download/) and check the [APK checksum](#supported-telegram-builds).
 4. Pick the file in Morphe Manager, keep the default selection and patch. It has every patch that comes with a switch.
 5. Four patches start unselected: Use registered Telegram API credentials, Use registered Maps API key, Custom icon and name, and Black and white launch logo. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
 
@@ -91,7 +90,7 @@ A few descriptions are behind the app. Since 0.0.20, `Save downloaded files` has
 | `Hide gallery camera tile` | Removes the live camera tile from the attachment menu's photo grid, so the grid starts with your photos. Starts off. Turn it on in wbydc patches settings > Conversations. |
 | `Hide blocked users in groups` | Leaves messages from people you've blocked out of groups and supergroups you open, and keeps them from notifying you. Nothing is deleted. Starts off. Turn it on in wbydc patches settings > Conversations. |
 | `Add Repeat to the message menu` | Adds Repeat, Copy photo, Message details and Quick forward to a message's press-and-hold menu, for resending, copying and forwarding faster. All four start off. Turn them on in wbydc patches settings > Conversations. |
-| `Keep deleted messages` | Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. Your own deletes still work normally. Starts off. Turn it on in wbydc patches settings > Conversations. |
+| `Keep deleted messages` | Keeps a message on your phone when someone else deletes it, and marks it deleted next to the time. Your own deletes still work normally. Use Watch channel media in a joined channel's menu to download new media as it arrives. Starts off. Turn it on in wbydc patches settings > Conversations. |
 | `Ask before sending a sticker` | Asks you to confirm before a sticker, GIF, voice or video message, or call goes out, so a stray tap doesn't send it. All four start off. Turn them on in wbydc patches settings > Conversations. |
 | `Never send an uncropped photo` | When Telegram can't finish cropping a photo, keeps the editor open and asks you to try again instead of sending the photo uncropped. On by default. Turn it off in wbydc patches settings > Conversations. |
 | `Keep captions with their photos` | When you remove or reorder photos that each have a caption in the attach menu, every caption stays with its own photo instead of moving to the new first photo. On by default. Turn it off in wbydc patches settings > Conversations. |
@@ -155,6 +154,15 @@ These are set when you patch, so Pause can't turn them off. Only the first is in
 
 The Maps key is for the location picker. Make one in a Google Cloud project with the Maps SDK for Android turned on and restrict it to your package and your signing key's SHA-1. [Google's guide](https://developers.google.com/maps/documentation/android-sdk/get-api-key) has the steps.
 
+### Watch channel media
+
+1. Turn on **Keep deleted messages** in **wbydc patches settings > Conversations**.
+2. Open a broadcast channel you've joined. In its top menu, tap **Watch channel media**.
+
+New photos, videos, and files, including protected and timed attachments, download to Telegram's normal cache as posts arrive. This uses your connection and storage, including on mobile data. Watching doesn't fetch channel history or change forwarding or expiry rules.
+
+Watching is local to this device and Telegram account. Tap **Stop watching channel media** to remove a channel. Turning off **Keep deleted messages** stops new watch downloads without forgetting your watched channels.
+
 ## Help
 
 - **Can't find the settings.** Press and hold the Telegram title above your chats, long-press Telegram's icon or use App info. If neither shows wbydc patches, patch again with the default selection.
@@ -198,7 +206,7 @@ The About and Licenses screens link to `github.com`, `gitlab.com` and `www.gnu.o
 
 ## Supported Telegram builds
 
-The source targets only Telegram 13.4.6 from Google Play (`org.telegram.messenger`, version code 74211). The patched app requires Android 9 or newer.
+This release targets only Telegram 13.4.6 from Google Play (`org.telegram.messenger`, version code 74211). The patched app requires Android 9 or newer.
 
 The stock Google Play APK has this SHA-256 checksum.
 

@@ -2,6 +2,16 @@
 
 Every HushTelegram release, newest first.
 
+## 0.4.0 (2026-12-13)
+
+### Added
+
+* **Telegram:** **Watch channel media** downloads new photos, videos, and files from a joined channel, including protected and timed attachments. Turn on **Keep deleted messages**, then choose **Watch channel media** in the channel's top menu. Downloads use Telegram's cache and do not change forwarding or expiry rules.
+
+### Changed
+
+* **Telegram:** The fork now targets only Telegram 13.4.6 from Google Play (`org.telegram.messenger`, version code 74211). Use Morphe Manager 2.10.2 or newer.
+
 ## 0.3.0 (2026-11-30)
 
 ### Changed
