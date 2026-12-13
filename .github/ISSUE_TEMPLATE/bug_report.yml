@@ -18,7 +18,7 @@ body:
     attributes:
       label: HushTelegram and Telegram versions
       description: Long-press the Telegram icon and tap HushTelegram, or open Telegram's App info page and tap Additional settings in the app. Then tap About to open it and copy the Version line.
-      placeholder: wbydc patches on Telegram 13.4.6
+      placeholder: wbydc patches 0.4.0 on Telegram 13.4.6
     validations:
       required: true
   - type: input
