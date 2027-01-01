@@ -96,7 +96,7 @@ class StoryQualityFixtureTest {
             assertEquals(name, MEDIA_COPIES, after[hook - 1].controlRef())
             assertEquals(name, Opcode.MOVE_RESULT_OBJECT, after[hook + 1].opcode)
             // getDocument(), with its Premium check, still answers first and nothing stands between it and its caller.
-            val own = after.indices.single { after[it].controlRef() == MEDIA_DOCUMENT }
+            val own = after.indices.single { after[it].readsMediaDocument() }
             assertTrue(name, own < hook)
             val best = after[own + 1].namedRegisters()
             // No copies: Telegram's own test sends that first answer back.

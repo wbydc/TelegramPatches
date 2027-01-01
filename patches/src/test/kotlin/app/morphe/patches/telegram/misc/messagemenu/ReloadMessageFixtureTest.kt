@@ -64,6 +64,20 @@ class ReloadMessageFixtureTest {
         }
     }
 
+    /** The list has the same type either way, so only what writes it tells objects from the plain numbers older builds sent. */
+    @Test fun `a request for messages names them with objects`() {
+        for (build in Fixtures.declaredBuilds()) {
+            val requests = FixtureDex.classes(build, setOf(RL_CHANNEL_REQUEST, RL_REQUEST))
+
+            val writers = requests.mapValues { (_, request) ->
+                request.methods.single { it.origName == "serializeToStream" }.controlBody().mapNotNull { it.controlRef() }
+                    .filter { it.startsWith("Lorg/telegram/tgnet/Vector;->") }.map { it.substringAfter("->").substringBefore('(') }
+            }
+
+            assertEquals(build.name, mapOf(RL_CHANNEL_REQUEST to listOf("serialize"), RL_REQUEST to listOf("serialize")), writers)
+        }
+    }
+
     @Test fun `a build without the update path leaves it out and the message menu goes on`() {
         for (build in Fixtures.declaredBuilds()) {
             val name = build.name

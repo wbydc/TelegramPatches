@@ -95,7 +95,7 @@ class MessageBoxFixtureTest {
             assertEquals("$name: two captions in the attach menu, one in the viewer", 3, captions.distinct().size)
             val field = captions.map { context.tgClassDefByOrNull(it)!!.superclass }.distinct().single()
             val others = messageBoxHosts(build).filter { it.superclass == field && it.type !in captions }
-            assertEquals("$name: names, gift notes and the share sheet's comment stay out", 3, others.size)
+            assertEquals("$name: names, a new channel's name, gift notes and the share sheet's comment stay out", 4, others.size)
             val asked = context.kind().controlBody().filter { it.opcode == Opcode.INSTANCE_OF }.map { it.controlRef() }
             assertEquals("$name: what the extension asks", listOf("Lorg/telegram/ui/Components/ChatActivityEnterView;", site.viewer) + site.captions, asked)
         }

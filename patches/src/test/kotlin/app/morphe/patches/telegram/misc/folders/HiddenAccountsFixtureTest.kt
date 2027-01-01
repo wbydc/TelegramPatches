@@ -47,9 +47,10 @@ class HiddenAccountsFixtureTest {
             val result = context.resolveHiddenAccounts()
             assertNull("$name: ${result.missing}", result.missing)
             val plan = result.plan!!
-            // The Profile tab's switcher, the Settings screen's switcher and list, the profile's list
-            // and the account picker for website logins.
-            assertEquals("$name: every account list", 5, plan.calls.size)
+            // The Profile tab's switcher, the Settings screen's switcher and list, the profile's list,
+            // the account picker for website logins and the one on 13.5's screen for an account that
+            // has to confirm its number.
+            assertEquals("$name: every account list", 6, plan.calls.size)
             val before = plan.calls.map { (method, at) -> at.size to method.implementation!!.instructions.count { it.opcode != Opcode.NOP } }
             context.writeHiddenAccountsStubs(plan)
             applyHiddenAccounts(plan)

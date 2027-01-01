@@ -17,6 +17,8 @@ import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origRef
 import app.morphe.util.names.origReturnType
+import app.morphe.util.names.origType
+import app.morphe.util.names.restoreApiConstructor
 import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefByOrNull
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -140,14 +142,15 @@ internal fun BytecodePatchContext.resolveLinkPreviewRules(): LinkPreviewRulesSit
         throw PatchException("the send branches back to its start")
     }
     for ((type, what) in listOf(RULES_MEDIA_WEB_PAGE to "the picked preview", RULES_PENDING_PAGE to "a preview still to be made")) {
-        val found = tgClassDefByOrNull(type) ?: throw PatchException("$what's class is missing")
-        if (found.methods.none { it.name == "<init>" && it.parameterTypes.isEmpty() }) throw PatchException("$what can't be made empty")
+        if (tgClassDefByOrNull(type) == null) throw PatchException("$what's class is missing")
+        restoreApiConstructor(type)
+        if (tgClassDefByOrNull(type)!!.methods.none { it.name == "<init>" && it.parameterTypes.isEmpty() }) throw PatchException("$what can't be made empty")
     }
     for ((type, field, kind) in listOf(Triple(RULES_WEB_PAGE, "url", RULES_STRING), Triple(RULES_WEB_PAGE, "flags", "I"),
         Triple(RULES_MESSAGE_MEDIA, "webpage", RULES_WEB_PAGE), Triple(RULES_MESSAGE_MEDIA, "force_large_media", "Z"),
         Triple(RULES_MESSAGE_MEDIA, "force_small_media", "Z"))) {
         val owner = tgClassDefByOrNull(type) ?: throw PatchException("$type is missing")
-        if (owner.fields.none { it.name == field && it.type == kind && !AccessFlags.STATIC.isSet(it.accessFlags) }) {
+        if (owner.fields.none { it.origName == field && it.origType == kind && !AccessFlags.STATIC.isSet(it.accessFlags) }) {
             throw PatchException("$type has no $field")
         }
     }

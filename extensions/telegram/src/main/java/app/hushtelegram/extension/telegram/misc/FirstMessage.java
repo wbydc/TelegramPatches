@@ -178,7 +178,7 @@ public final class FirstMessage {
         Object messages = response.getClass().getField("messages").get(response);
         if (!(messages instanceof List)) return 0;
         for (Object each : (List<?>) messages) {
-            if (each == null || each.getClass().getSimpleName().startsWith("TL_messageEmpty")) continue;
+            if (each == null || HostNames.apiName(each).startsWith("TL_messageEmpty")) continue;
             int id = each.getClass().getField("id").getInt(each);
             if (id > 0 && (oldest == 0 || id < oldest)) oldest = id;
         }

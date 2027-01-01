@@ -186,9 +186,9 @@ private fun MutableMethod.where() = "${origDefiningClass.substringAfterLast('/')
 
 /**
  * Before Android 10 the same saves copy into `new File(getExternalStoragePublicDirectory(Pictures or Movies),
- * "Telegram")`: twice in the ordinary save's thread (photo and video) and once in the live photo's. Each such
- * File goes past the extension right after it's made, ahead of Telegram's mkdirs, so the copy lands in the
- * folder picked. A different count, or a jump onto the instruction after one, keeps Telegram's folders there.
+ * "Telegram")`: a photo and a video one in the ordinary save's thread, and the same two in the live
+ * photo's. Each such File goes past the extension right after it's made, ahead of Telegram's mkdirs, so
+ * the copy lands in the folder picked. A different count, or a jump onto the instruction after one, keeps Telegram's folders there.
  * Plus Messenger picks the folder's name, its own or Telegram's, between the public folder and the File.
  */
 private fun resolveOlderGalleryFolders(methods: Iterable<MutableMethod>): Result<List<Pair<MutableMethod, List<Int>>>> {
@@ -207,7 +207,7 @@ private fun resolveOlderGalleryFolders(methods: Iterable<MutableMethod>): Result
         }
         if (folders.isEmpty()) null else method to folders
     }
-    if (sites.sumOf { it.second.size } != 3 || sites.size != 2) {
+    if (sites.size != 2 || sites.any { it.second.size != 2 }) {
         return Result.failure(IllegalStateException(
             "Telegram's Android 9 gallery saves changed (${sites.map { it.first.origName }.sorted().joinToString()})"))
     }

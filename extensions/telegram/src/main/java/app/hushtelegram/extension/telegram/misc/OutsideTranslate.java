@@ -397,8 +397,8 @@ public final class OutsideTranslate {
         if (entities == null) return false;
         for (Object entity : entities) {
             if (entity == null) continue;
-            String name = entity.getClass().getName();
-            if (name.endsWith("TL_messageEntityPre") || name.endsWith("TL_messageEntityCode")) return true;
+            String name = HostNames.apiName(entity);
+            if (name.equals("TL_messageEntityPre") || name.equals("TL_messageEntityCode")) return true;
         }
         return false;
     }

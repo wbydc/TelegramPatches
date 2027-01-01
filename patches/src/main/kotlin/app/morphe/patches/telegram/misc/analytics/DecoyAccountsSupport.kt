@@ -28,6 +28,7 @@ import app.morphe.util.namedRegisters
 import app.morphe.util.names.addInstructionsWithLabels
 import app.morphe.util.names.origDescriptor
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origType
 import app.morphe.util.names.replaceInstruction
 import app.morphe.util.names.tgMutableClassDefBy
@@ -108,7 +109,7 @@ private fun Instruction.callsMethod(method: Method) = call()?.let {
         it.parameterTypes.map(CharSequence::toString) == method.parameterTypes.map(CharSequence::toString)
 } == true
 
-private fun Method.takes() = parameterTypes.map(CharSequence::toString)
+private fun Method.takes() = origParameterTypes
 
 /** Finds every place, or throws naming the first that's gone, before anything changes. */
 internal fun BytecodePatchContext.resolveDecoyAccounts(): DecoyAccountsSites {

@@ -368,7 +368,7 @@ class ChatTypeFoldersFixtureTest {
             assertTrue(name, order.any { it.opcode == Opcode.GOTO } && order.any { it.opcode == Opcode.IF_GE })
 
             val fetch = context.stub("fetchFolders")
-            assertEquals(listOf(GET_FILTERS, GET_FILTERS_INIT, CONNECTIONS_INSTANCE, REQUEST_DELEGATE, SEND_REQUEST), fetch.refs())
+            assertEquals(listOf(GET_FILTERS, "$GET_FILTERS-><init>(B)V", CONNECTIONS_INSTANCE, REQUEST_DELEGATE, SEND_REQUEST), fetch.refs())
             context.assertParams(name, "fetchFolders", listOf(CONNECTIONS_INSTANCE to 0))
             context.assertSentWith(name, "fetchFolders", 1)
             assertEquals(name, fetch.first { it.controlRef() == GET_FILTERS }.namedRegisters().first(),

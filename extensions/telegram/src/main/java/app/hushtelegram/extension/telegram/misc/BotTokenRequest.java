@@ -11,10 +11,11 @@ import app.hushtelegram.extension.telegram.settings.FamilyNames;
 
 /**
  * Telegram's {@code auth.importBotAuthorization}, which this build of Telegram has no class for.
- * The patch makes this class a {@code TLObject} and gives it the two methods Telegram's connection
- * manager calls on a request: one that writes it out, which comes here, and one that reads the
- * answer as an {@code auth.Authorization}. The token lives only in this object, which Telegram drops
- * once the request has gone out; it's never logged, and {@link #toString()} leaves it out.
+ * The patch makes this class a {@code TLMethod} and gives it the methods Telegram's connection
+ * manager calls on a request: one that writes it out, which comes here, one that reads the answer
+ * as an {@code auth.Authorization}, and its name for the log. The token lives only in this object,
+ * which Telegram drops once the request has gone out; it's never logged, and {@link #toString()}
+ * leaves it out.
  */
 public final class BotTokenRequest {
     /** {@code auth.importBotAuthorization#67a3ff2c flags:int api_id:int api_hash:string bot_auth_token:string}. */

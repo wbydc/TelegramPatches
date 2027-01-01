@@ -8,7 +8,6 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
-import app.morphe.patches.telegram.misc.extension.localRegisterCount
 import app.morphe.patches.telegram.misc.extension.requireParameterIntact
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.requireThisIntact
@@ -22,10 +21,10 @@ import app.morphe.patches.telegram.misc.localcontrols.controlMembers
 import app.morphe.patches.telegram.misc.localcontrols.controlRef
 import app.morphe.patches.telegram.misc.localcontrols.controlString
 import app.morphe.patches.telegram.misc.localcontrols.requireReachable
+import app.morphe.patches.telegram.misc.extension.thisAt
 import app.morphe.util.ControlFlow
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.call
-import app.morphe.util.definitionReaches
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
@@ -142,20 +141,6 @@ private fun Instruction.loadsLabelPaint() =
     (opcode == Opcode.CONST_STRING || opcode == Opcode.CONST_STRING_JUMBO) && controlString() == MS_LABEL_PAINT
 private fun ControlFlow.entersOnlyFrom(at: Int, from: Int) =
     instructions.indices.filter { at in normal[it] } == listOf(from) && exceptional.none { at in it }
-
-/** A register an `invoke` can name, v15 or below, that holds `this` at [use]: a copy the method made, or its own. */
-private fun Method.thisAt(flow: ControlFlow, use: Int): Int? {
-    val self = localRegisterCount()
-    val body = flow.instructions
-    fun untouched(at: Int) = flow.writesReaching(at, self) == setOf(-1)
-    val copies = (0 until use).mapNotNull { at ->
-        val moved = body[at].opcode in setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16) &&
-            body[at].namedRegisters().getOrNull(1) == self
-        val register = body[at].namedRegisters().firstOrNull()
-        if (moved && (at == 0 || untouched(at)) && register != null && flow.definitionReaches(at, use, register)) register else null
-    }
-    return (copies + listOfNotNull(self.takeIf { untouched(use) })).firstOrNull { it <= 15 }
-}
 
 private fun BytecodePatchContext.mediaSizesPlan(): MediaSizesPlan {
     requireStatusMethod("mediaSizes")

@@ -28,6 +28,8 @@ import app.morphe.util.call
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.addInstructions
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
+import app.morphe.util.names.origReturnType
 import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -39,7 +41,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 internal const val INSTANT_VIEW_LINKS = "$EXTENSION_PACKAGE/misc/InstantViewLinks;"
 internal const val INSTANT_VIEW_LOADED = "$INSTANT_VIEW_LINKS->pageLoaded(Ljava/lang/Object;)V"
-internal const val ASK_FOR_PAGE = "Lorg/telegram/tgnet/TLRPC\$TL_messages_getWebPage;-><init>()V"
+internal const val ASK_FOR_PAGE = "Lorg/telegram/tgnet/TLRPC\$TL_messages_getWebPage;"
 internal const val PAGE_LOADER = "getInstantViewLoader"
 private const val WEB_PAGE = "Lorg/telegram/tgnet/TLRPC\$WebPage;"
 private const val PAGE = "Lorg/telegram/tgnet/tl/TL_iv\$Page;"
@@ -217,7 +219,7 @@ private fun BytecodePatchContext.instantViewSite(): InstantViewSite {
 
     val its = tgClassDefByOrNull(loader)?.takeIf { AccessFlags.PUBLIC.isSet(it.accessFlags) }
     controlShape(its != null, "the Instant View loader is missing or inaccessible")
-    val built = its!!.methods.filter { it.parameterTypes.isEmpty() && it.returnType == WEB_PAGE }.controlSingle("the page the loader has")
+    val built = its!!.methods.filter { it.parameterTypes.isEmpty() && it.origReturnType == WEB_PAGE }.controlSingle("the page the loader has")
     val listeners = its.fields.filter { it.type == ARRAY_LIST }.controlSingle("who waits for the loader")
     // Cancel gives up the server's request unless its answer is in, then the phone's half unless that's done.
     val ends = its.methods.filter { "${it.definingClass}->${it.name}()V" == cancel.toString() && it.parameterTypes.isEmpty() }.controlSingle("the loader's cancel")
@@ -231,7 +233,7 @@ private fun BytecodePatchContext.instantViewSite(): InstantViewSite {
     val answered = steps[asked!!].controlField()!!
 
     val open = tgClassDefByOrNull(viewer)?.takeIf { AccessFlags.PUBLIC.isSet(it.accessFlags) }?.methods?.toList().orEmpty().filter {
-        it.returnType == "Z" && it.parameterTypes.map(CharSequence::toString) == listOf(WEB_PAGE, "Ljava/lang/String;", "I") && !AccessFlags.STATIC.isSet(it.accessFlags)
+        it.returnType == "Z" && it.origParameterTypes == listOf(WEB_PAGE, "Ljava/lang/String;", "I") && !AccessFlags.STATIC.isSet(it.accessFlags)
     }.controlSingle("Telegram's own open of an Instant View")
 
     // Outside the menu, a loader builds again in one place: where the browser hears that the tab's page has loaded.

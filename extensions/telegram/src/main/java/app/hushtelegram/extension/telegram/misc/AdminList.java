@@ -251,7 +251,7 @@ public final class AdminList {
         for (Object participant : list(read(response, "participants"))) {
             long id = userIdOf(participant);
             if (id <= 0) continue;
-            boolean owner = participant.getClass().getSimpleName().contains("Creator");
+            boolean owner = HostNames.apiName(participant).contains("Creator");
             Object rank = read(participant, "rank");
             String title = rank instanceof String && !((String) rank).isEmpty() ? (String) rank : role(owner);
             Object rights = read(participant, "admin_rights");
@@ -269,7 +269,7 @@ public final class AdminList {
         if (members == null) return null;
         List<Admin> admins = new ArrayList<>();
         for (Object member : list(read(members, "participants"))) {
-            String kind = member.getClass().getSimpleName();
+            String kind = HostNames.apiName(member);
             boolean owner = kind.contains("Creator");
             if (!owner && !kind.contains("Admin")) continue;
             Object id = read(member, "user_id");
@@ -344,7 +344,7 @@ public final class AdminList {
 
     /** Whether Telegram keeps the chat as a channel or supergroup rather than a basic group. */
     static boolean isChannel(@Nullable Object chat) {
-        return chat != null && chat.getClass().getSimpleName().startsWith("TL_channel");
+        return chat != null && HostNames.apiName(chat).startsWith("TL_channel");
     }
 
     @Nullable

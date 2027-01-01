@@ -2,7 +2,7 @@
   <img src="https://img.shields.io/badge/version-0.4.0-7CE6C4" alt="Version 0.4.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
-  <img src="https://img.shields.io/badge/Telegram-13.4.6%20Play-2AABEE" alt="Telegram 13.4.6 from Google Play">
+  <img src="https://img.shields.io/badge/Telegram-13.5.0%20Play-2AABEE" alt="Telegram 13.5.0 from Google Play">
   <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.13.0%2B-8A2BE2" alt="For Morphe Manager 2.13.0 or newer">
 </p>
 
@@ -210,13 +210,13 @@ The About and Licenses screens link to `github.com`, `gitlab.com` and `www.gnu.o
 
 ## Supported Telegram builds
 
-This release targets only Telegram 13.4.6 from Google Play (`org.telegram.messenger`, version code 74211). The patched app requires Android 9 or newer.
+The source targets only Telegram 13.5.0 from Google Play (`org.telegram.messenger`, version code 74941), which [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/telegram-13-5-0-release/) also has. The v0.4.0 bundle targets 13.4.6 (version code 74211). The patched app requires Android 9 or newer.
 
-The stock Google Play APK has this SHA-256 checksum.
+The stock Google Play APKs have these SHA-256 checksums.
 
 ```text
-play   e0d056103afd58f0566de15037e0c085226fe787b6266d3bc248b20fdc16f382
-plus   87337f2b610e781f25d725c5d1f29d1cd43c74123d026b9d541c2a6606c495d7  (the .apkm)
+13.5.0   b506705ac123d3bf6d3f17aeecf76337a0ee77e196ff9985bba894299b5c372c
+13.4.6   e0d056103afd58f0566de15037e0c085226fe787b6266d3bc248b20fdc16f382
 ```
 
 On Windows, check yours with `Get-FileHash -Algorithm SHA256 .\Telegram.apk`. Each [release](https://github.com/wbydc/TelegramPatches/releases) also ships `SHA256SUMS.txt` for its `.mpp` bundle, which is a patch bundle and not a Telegram APK.

@@ -780,7 +780,7 @@ public final class GhostMode {
         }
     }
 
-    /** Which kind a request class is, by its name, which Telegram's builds keep. */
+    /** Which kind a request class is, by its name. */
     static Kind kind(String className) {
         if (READS.contains(className)) return Kind.READ;
         if (STORIES.contains(className)) return Kind.STORY;

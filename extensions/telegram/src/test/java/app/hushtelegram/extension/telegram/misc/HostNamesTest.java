@@ -37,6 +37,17 @@ public class HostNamesTest {
         public Object i0() { return "getter"; }
     }
 
+    /** Two API classes R8 made one, its first field the one that tells them apart. */
+    public static class Merged {
+        public final byte a;
+
+        public Merged(byte kind) {
+            this.a = kind;
+        }
+    }
+
+    private enum Answer { boolTrue }
+
     private static final String OWNER = Renamed.class.getName();
 
     @After
@@ -112,6 +123,35 @@ public class HostNamesTest {
         } catch (ReflectiveOperationException expected) {
             // Nothing in this test's class path is Telegram's R class.
         }
+    }
+
+    @Test
+    public void aRenamedApiObjectAnswersItsSourceName() {
+        HostNames.useTable("c " + OWNER + " TLRPC$TL_message\n");
+
+        assertEquals("org.telegram.tgnet.TLRPC$TL_message", HostNames.apiClassName(new Renamed()));
+        assertEquals("TL_message", HostNames.apiName(new Renamed()));
+        assertEquals("a class without a row is its nearest parent", "TL_message", HostNames.apiName(new Child()));
+        assertEquals("yes and no are constants now", "TL_boolTrue", HostNames.apiName(Answer.boolTrue));
+    }
+
+    @Test
+    public void aMergedApiClassIsToldApartByItsSelector() throws Exception {
+        String merged = Merged.class.getName();
+        HostNames.useTable("c " + merged + " TLRPC$TL_filterEmpty 0\nc " + merged + " TLRPC$TL_filterVoice 1\n");
+
+        Object voice = HostNames.newApi(getClass().getClassLoader(), "TL_filterVoice");
+
+        assertEquals(1, ((Merged) voice).a);
+        assertEquals("TL_filterVoice", HostNames.apiName(voice));
+        assertEquals("TL_filterEmpty", HostNames.apiName(new Merged((byte) 0)));
+    }
+
+    @Test
+    public void aRenamedApiClassIsMadeByItsSourceName() throws Exception {
+        HostNames.useTable("c " + OWNER + " TLRPC$TL_message\n");
+
+        assertEquals(Renamed.class, HostNames.newApi(getClass().getClassLoader(), "TL_message").getClass());
     }
 
     @Test

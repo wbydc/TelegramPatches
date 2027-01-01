@@ -43,7 +43,7 @@ public final class FirebasePush {
 
     private FirebasePush() { }
 
-    private static final String BOOL_TRUE = "org.telegram.tgnet.TLRPC$TL_boolTrue";
+    private static final String BOOL_TRUE = "TL_boolTrue";
     // Telegram's error names are upper-case constants such as APP_PUSH_APIKEY_MISSING or FLOOD_WAIT_30.
     private static final Pattern ERROR_NAME = Pattern.compile("[A-Z0-9_]{1,64}");
     static final String ACCEPTED = "accepted";
@@ -327,7 +327,7 @@ public final class FirebasePush {
         boolean accepted;
         boolean current;
         try {
-            String answer = response != null && BOOL_TRUE.equals(response.getClass().getName()) ? ACCEPTED
+            String answer = response != null && BOOL_TRUE.equals(HostNames.apiName(response)) ? ACCEPTED
                     : error == null ? REFUSED : REFUSED + " " + errorName(error);
             accepted = ACCEPTED.equals(answer);
             HookStatus.counted(FamilyNames.REPAIR_FIREBASE_PUSH,

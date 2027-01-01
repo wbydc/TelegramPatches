@@ -4,6 +4,8 @@
  */
 package app.morphe.patches.telegram.misc.channelpreview
 
+import app.morphe.patches.telegram.misc.localcontrols.controlField
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -12,6 +14,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.enableStatus
 import app.morphe.patches.telegram.misc.extension.freeLocalsAt
 import app.morphe.patches.telegram.misc.extension.localRegisterCount
@@ -93,7 +96,8 @@ val channelPreviewPatch = bytecodePatch(
 /**
  * Where the preview goes in. [invite] is the invite check's answer handler, which makes Telegram's
  * Join dialog at [dialogAt] with the invite in [inviteRegister], its hash in [hash] and the account
- * in [account]; [done] is where it goes once the dialog is up, and [answer] is free there. The chat
+ * in its own field [account]; [scratch] is the register the dialog then goes in, [done] is where the
+ * handler goes once the dialog is up, and [answer] is free there. The chat
  * screen is told about at [shownAt] in [build] and at the start of [destroy]; [start] is
  * LaunchActivity.onCreate.
  */
@@ -103,7 +107,8 @@ internal class ChannelPreviewSite(
     val done: Int,
     val inviteRegister: Int,
     val hash: Int,
-    val account: Int,
+    val account: FieldReference,
+    val scratch: Int,
     val answer: Int,
     val build: MutableMethod,
     val shownAt: Int,
@@ -114,7 +119,9 @@ internal class ChannelPreviewSite(
     fun insert(pick: (MutableMethod) -> MutableMethod) {
         val target = pick(invite)
         target.addInstructionsAtControlFlowLabel(dialogAt, """
-            invoke-static {v$inviteRegister, v$hash, v$account}, $OFFER
+            move-object/from16 v$scratch, p0
+            iget v$scratch, v$scratch, $account
+            invoke-static {v$inviteRegister, v$hash, v$scratch}, $OFFER
             move-result v$answer
             if-eqz v$answer, :hush_stock
             goto :hush_done
@@ -190,15 +197,17 @@ internal fun BytecodePatchContext.resolveChannelPreview(): ChannelPreviewSite {
     val inviteRegister = holder(arguments[2])
     val hash = holder(arguments[3])
     shape(inviteRegister != null && hash != null, "the Join dialog's invite and hash can't be followed back to the hook")
-    // The account: the register the handler hands MessagesController.getInstance, written once before them all.
+    // The account: the handler's own field it hands MessagesController.getInstance. 13.5's R8 uses its register
+    // again before the dialog, so the hook reads the field into the one the new dialog is about to take.
     val accounts = code.indices.filter { code[it].opcode == Opcode.INVOKE_STATIC && code[it].controlRef() == MESSAGES_INSTANCE }
-        .map { code[it].namedRegisters()[0] to it }
-        .filter { (register, at) -> reaching(dialogAt, register).let { it.size == 1 && it == reaching(at, register) } }
-        .map { it.first }.distinct()
+        .map { at -> reaching(at, code[at].namedRegisters()[0]).singleOrNull()?.let { code[it] } }
+        .filter { it?.opcode == Opcode.IGET }.mapNotNull { it?.controlField() }
+        .filter { it.definingClass == invite.definingClass }.distinctBy { it.toString() }
     shape(accounts.size == 1, "the invite's account can't be read where the Join dialog is made (${accounts.size})")
-    val account = accounts.single()
-    shape(code[reaching(dialogAt, account).single()].opcode == Opcode.IGET, "the invite's account isn't the handler's own")
-    shape(listOf(inviteRegister!!, hash!!, account).all { it <= 15 }, "the Join dialog's registers are out of a call's reach")
+    invite.requireThisIntact(PATCH, listOf(dialogAt))
+    val scratch = code[dialogAt].namedRegisters()[0]
+    shape(listOf(inviteRegister!!, hash!!, scratch).all { it <= 15 } && scratch != inviteRegister && scratch != hash,
+        "the Join dialog's registers are out of a call's reach")
     // Where the handler goes once the dialog is up.
     val shown = (madeAt until code.size).firstOrNull { at ->
         code[at].opcode == Opcode.INVOKE_VIRTUAL && code[at].call()?.let { it.name == "showDialog" ||
@@ -234,7 +243,7 @@ internal fun BytecodePatchContext.resolveChannelPreview(): ChannelPreviewSite {
     }
     shape(start != null, "LaunchActivity no longer creates itself")
 
-    return ChannelPreviewSite(invite, dialogAt, done, inviteRegister, hash, account, answer, build, returns.single(), destroy!!, start!!)
+    return ChannelPreviewSite(invite, dialogAt, done, inviteRegister, hash, accounts.single(), scratch, answer, build, returns.single(), destroy!!, start!!)
 }
 
 /** The request stubs: Telegram's callback type, and sending through the account's ConnectionsManager. */
@@ -246,7 +255,7 @@ internal fun BytecodePatchContext.writeChannelPreviewStubs(install: Boolean = tr
     writeStub(CHANNEL_PREVIEW, "sendRequest", 5, """
         invoke-static { p0 }, $CONNECTIONS_INSTANCE
         move-result-object v0
-        check-cast p1, $TL_OBJECT
+        check-cast p1, $TL_METHOD
         check-cast p2, $REQUEST_CALLBACK
         invoke-virtual { v0, p1, p2, p3 }, $CONNECTIONS_SEND
         const/4 v0, 0x1

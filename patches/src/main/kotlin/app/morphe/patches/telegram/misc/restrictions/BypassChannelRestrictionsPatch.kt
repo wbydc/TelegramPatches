@@ -27,6 +27,7 @@ import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origRef
 import app.morphe.util.names.origReturnType
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import app.morphe.util.names.tgMutableClassDefByOrNull
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -264,7 +265,7 @@ internal fun Method.isStoryCheck(): Boolean {
 private fun BytecodePatchContext.noForwardsGates(): List<Pair<MutableMethod, List<Int>>> {
     val found = mutableListOf<Method>()
     forEachClassMentioning(Mention.anyReference(NO_FORWARDS_FLAGS)) { cls ->
-        if (cls.type.startsWith("Lapp/hushtelegram/") || cls.type.startsWith("Lorg/telegram/tgnet/")) return@forEachClassMentioning
+        if (cls.type.startsWith("Lapp/hushtelegram/") || cls.origType.startsWith("Lorg/telegram/tgnet/")) return@forEachClassMentioning
         cls.methods.filterTo(found) { it.noForwardsGates().isNotEmpty() }
     }
     return found.map { gate ->

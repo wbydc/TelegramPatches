@@ -452,7 +452,7 @@ internal fun BytecodePatchContext.resolveClassicChannelBar(plan: ChannelBarPlan)
         } == true
     }?.let { rawMethod(it) } ?: return missing("changeChannelNews no longer calls showBottomOverlayProgress(ZZ)V")
     val currentChatField = changeBody.firstOrNull {
-        it.opcode == Opcode.IGET_OBJECT && rawField(it)?.let { f -> f.definingClass == chatType && f.type == TL_CHAT } == true
+        it.opcode == Opcode.IGET_OBJECT && rawField(it)?.let { f -> f.definingClass == chatType && f.origType == TL_CHAT } == true
     }?.let { rawField(it) } ?: return missing("changeChannelNews no longer reads currentChat")
     val getMessagesRef = changeBody.firstOrNull {
         it.opcode == Opcode.INVOKE_VIRTUAL && it.call()?.let { c ->
@@ -574,7 +574,7 @@ internal fun BytecodePatchContext.resolveClassicChannelBar(plan: ChannelBarPlan)
 
     val addUserMatches = (clickAt until minOf(clickBody.size, clickAt + 90)).mapNotNull { at ->
         val ref = rawMethod(clickBody[at]) ?: return@mapNotNull null
-        val params = ref.parameterTypes.map { it.toString() }
+        val params = ref.origParameterTypes
         if (clickBody[at].opcode == Opcode.INVOKE_VIRTUAL_RANGE &&
             ref.definingClass == messagesControllerType && ref.returnType == "V" &&
             params.size == 10 && params[0] == "J" && params[1] == TL_USER && params[2] == "I" &&
@@ -600,7 +600,7 @@ internal fun BytecodePatchContext.resolveClassicChannelBar(plan: ChannelBarPlan)
     val getCurrentUserMatches = (clickAt until minOf(clickBody.size, clickAt + 90)).mapNotNull { at ->
         val ref = rawMethod(clickBody[at]) ?: return@mapNotNull null
         if (clickBody[at].opcode == Opcode.INVOKE_VIRTUAL && ref.definingClass == userConfigType &&
-            ref.parameterTypes.isEmpty() && ref.returnType == TL_USER
+            ref.parameterTypes.isEmpty() && ref.origReturnType == TL_USER
         ) rawMethodString(ref) else null
     }.distinct()
     if (getCurrentUserMatches.size != 1) {
@@ -612,7 +612,7 @@ internal fun BytecodePatchContext.resolveClassicChannelBar(plan: ChannelBarPlan)
         m.controlBody().mapNotNull { ins ->
             val ref = rawMethod(ins) ?: return@mapNotNull null
             if (ins.opcode == Opcode.INVOKE_VIRTUAL && ref.definingClass == messagesControllerType &&
-                ref.parameterTypes.map { it.toString() } == listOf("Ljava/lang/Long;") && ref.returnType == TL_CHAT
+                ref.parameterTypes.map { it.toString() } == listOf("Ljava/lang/Long;") && ref.origReturnType == TL_CHAT
             ) rawMethodString(ref) else null
         }
     }.distinct()

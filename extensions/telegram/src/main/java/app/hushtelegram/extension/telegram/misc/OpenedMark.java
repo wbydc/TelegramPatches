@@ -218,7 +218,7 @@ public final class OpenedMark {
             try {
                 ClassLoader loader = request.getClass().getClassLoader();
                 Class<?> connections = Class.forName("org.telegram.tgnet.ConnectionsManager", true, loader);
-                Class<?> object = Class.forName("org.telegram.tgnet.TLObject", true, loader);
+                Class<?> requestType = Class.forName("org.telegram.tgnet.TLMethod", true, loader);
                 Class<?> delegate = Class.forName("org.telegram.tgnet.RequestDelegate", true, loader);
                 Object callback = Proxy.newProxyInstance(delegate.getClassLoader(), new Class<?>[]{delegate}, (proxy, method, args) -> {
                     if (method.getDeclaringClass() != Object.class) return null;
@@ -229,7 +229,7 @@ public final class OpenedMark {
                     }
                 });
                 Object manager = connections.getMethod("getInstance", int.class).invoke(null, account);
-                connections.getMethod("sendRequest", object, delegate).invoke(manager, request, callback);
+                connections.getMethod("sendRequest", requestType, delegate).invoke(manager, request, callback);
                 return true;
             } catch (ReflectiveOperationException | RuntimeException unfit) {
                 HookStatus.threw(FAMILY, "opened mark send", unfit);

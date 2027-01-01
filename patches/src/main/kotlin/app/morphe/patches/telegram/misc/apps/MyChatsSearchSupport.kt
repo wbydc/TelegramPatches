@@ -767,7 +767,7 @@ private fun MethodReference.params(): List<String> = origParameterTypes
 private fun Method.sameSignature(other: Method) = name == other.name && returnType == other.returnType && params() == other.params()
 private fun Method.instructions(): List<Instruction> = implementation?.instructions?.toList().orEmpty()
 private fun Instruction.field(): FieldReference? = (this as? ReferenceInstruction)?.reference as? FieldReference
-private fun Instruction.typeRef(): String? = ((this as? ReferenceInstruction)?.reference as? TypeReference)?.type
+private fun Instruction.typeRef(): String? = ((this as? ReferenceInstruction)?.reference as? TypeReference)?.origType
 private fun Instruction.readsTitle(name: String) = loadsInt() && origRef() == "$TITLES->$name:I"
 /** The registers an instruction sets: the first named one for writes, both halves for a wide one. */
 private fun Instruction.writes(): Set<Int> {

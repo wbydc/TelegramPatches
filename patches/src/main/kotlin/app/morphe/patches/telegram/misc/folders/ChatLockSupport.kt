@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.folders
 
+import app.morphe.patches.telegram.misc.extension.liveAcrossInjection
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -13,6 +14,7 @@ import app.morphe.patches.telegram.misc.extension.CONNECTIONS_MANAGER
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.SEND_REQUEST_INTERNAL
 import app.morphe.patches.telegram.misc.extension.SEND_REQUEST_INTERNAL_PARAMETERS
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.freeLocalsAt
 import app.morphe.patches.telegram.misc.extension.localRegisterCount
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
@@ -40,6 +42,7 @@ import app.morphe.util.names.addInstructions
 import app.morphe.util.names.addInstructionsWithLabels
 import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origType
 import app.morphe.util.names.replaceInstruction
@@ -512,9 +515,11 @@ internal class FoundPager(val send: MutableMethod, val cancel: MutableMethod) {
 /**
  * Instruction [index] of [method] is the music player's test of whether a playlist search made has
  * ended: the playlist's size against the total the search found. The page the server sent is in
- * register [page] and the account in [account] there.
+ * register [page] and the account in [account] there. 13.5's R8 uses the account's own register
+ * again just before the test: [keep] then moves the account to [account], a free one, in time.
  */
-internal class FoundTotal(val part: String, val method: MutableMethod, val index: Int, val page: Int, val account: Int) {
+internal class FoundTotal(val part: String, val method: MutableMethod, val index: Int, val page: Int, val account: Int,
+                          val keep: AccountMove? = null) {
     /** Asks the extension for the total first, right before the test, where nothing branches. */
     fun apply(into: (MutableMethod) -> MutableMethod = { it }) {
         val target = into(method)
@@ -525,8 +530,12 @@ internal class FoundTotal(val part: String, val method: MutableMethod, val index
             invoke-static {v$page, v$account, v$size, v$total}, $CHAT_LOCK_FOUND_TOTAL
             move-result v$total
         """)
+        keep?.let { target.addInstructions(it.at, "move v$account, v${it.from}") }
     }
 }
+
+/** The account's own register [from], read one last time in front of instruction [at]. */
+internal class AccountMove(val at: Int, val from: Int)
 
 internal const val CHAT_LOCK_FOUND_MAX = "$CHAT_LOCK->foundMax(II)I"
 private const val COUNT_MAX = "Ljava/lang/Math;->max(II)I"
@@ -769,7 +778,7 @@ private fun BytecodePatchContext.searchPager(): FoundPager {
     val manager = tgMutableClassDefByOrNull(CONNECTIONS_MANAGER)
     controlShape(manager != null, "ConnectionsManager is missing")
     val send = manager!!.methods.filter { it.origName == SEND_REQUEST_INTERNAL }.controlSingle("ConnectionsManager's request send")
-    controlShape(!AccessFlags.STATIC.isSet(send.accessFlags) && send.parameterTypes.map { it.toString() } == SEND_REQUEST_INTERNAL_PARAMETERS &&
+    controlShape(!AccessFlags.STATIC.isSet(send.accessFlags) && send.origParameterTypes == SEND_REQUEST_INTERNAL_PARAMETERS &&
         send.implementation != null && send.localRegisterCount() >= 4, "ConnectionsManager's request send changed shape")
     val cancel = manager.methods.filter { it.origName == "cancelRequest" && it.parameterTypes.map(CharSequence::toString) == listOf("I", "Z", "Ljava/lang/Runnable;") }
         .controlSingle("ConnectionsManager's request cancel")
@@ -829,7 +838,7 @@ private fun BytecodePatchContext.musicTotal(part: String, player: FoundSite?): F
     val page = body[read!!].namedRegisters()[1]
     val made = (read until add).filter { body[it].opcode == Opcode.INVOKE_DIRECT && body[it].controlRef() == FOUND_MESSAGE_MADE }
         .controlSingle("the music player's track")
-    val account = body[made].namedRegisters()[1]
+    val source = body[made].namedRegisters()[1]
     val at = (add + 1 until body.size).firstOrNull { test ->
         if (body[test].opcode != Opcode.IF_NE) return@firstOrNull false
         val (size, total) = body[test].namedRegisters()
@@ -843,10 +852,18 @@ private fun BytecodePatchContext.musicTotal(part: String, player: FoundSite?): F
     controlShape(at != null, "the music player's end is missing")
     val (size, total) = body[at!!].namedRegisters()
     controlShape(flow.writesReaching(at, page) == flow.writesReaching(read, page), "the music player's page is gone where it ends")
-    controlShape(flow.writesReaching(at, account) == flow.writesReaching(made, account), "the music player's account is gone where it ends")
-    controlShape(listOf(page, account, size, total).all { it < 16 }, "the music player's end is read past v15")
+    val reused = if (flow.writesReaching(at, source) == flow.writesReaching(made, source)) null else flow.writesReaching(at, source).singleOrNull()
+    controlShape(reused == null || reused in add until at && flow.writesReaching(reused, source) == flow.writesReaching(made, source) &&
+        !flow.landsOn(reused), "the music player's account is gone where it ends")
+    val account = if (reused == null) source else {
+        val busy = method.liveAcrossInjection(reused) + method.liveAcrossInjection(at) + (reused until at).flatMap { body[it].namedRegisters() }
+        (0 until minOf(16, method.localRegisterCount())).firstOrNull { it !in busy }
+    }
+    controlShape(account != null, "the music player has no register left to keep the account in")
+    controlShape(listOf(page, account!!, source, size, total).all { it < 16 }, "the music player's end is read past v15")
     controlShape(!flow.landsOn(at), "something branches onto the music player's end")
-    return FoundTotal(part, method, at, page, account)
+
+    return FoundTotal(part, method, at, page, account, reused?.let { AccountMove(it, source) })
 }
 
 /** Whether the filtered search view's search (see [isFilteredSearch]) starts [runnable]. */
@@ -891,7 +908,7 @@ private fun Method.offsetHolders(): List<String> {
     val holders = mutableSetOf<String>()
     for (at in body.indices) {
         val field = body[at].controlField() ?: continue
-        if (body[at].opcode != Opcode.IPUT || field.name != "offset_id" || !field.definingClass.startsWith(FOUND_REQUESTS)) continue
+        if (body[at].opcode != Opcode.IPUT || field.origName != "offset_id" || !field.origDefiningClass.startsWith(FOUND_REQUESTS)) continue
         val read = flow.writesReaching(at, body[at].namedRegisters()[0]).singleOrNull()?.takeIf { it >= 0 } ?: continue
         if (body[read].opcode == Opcode.IGET) body[read].controlField()?.let { holders += it.definingClass }
     }
@@ -1042,7 +1059,7 @@ private fun Method.pagedLists(request: String): List<String> {
         }
     }
     for (at in body.indices) {
-        if (body[at].opcode in PAGE_STORES && body[at].controlField()?.definingClass == request) back(at, body[at].namedRegisters()[0], 0)
+        if (body[at].opcode in PAGE_STORES && body[at].controlField()?.origDefiningClass == request) back(at, body[at].namedRegisters()[0], 0)
     }
     return lists.toList()
 }
@@ -1150,7 +1167,7 @@ internal fun BytecodePatchContext.writeChatSearchStubs(plan: ChatSearchPlan) {
     """)
     writeStub(CHAT_LOCK, "resend", 3, """
         check-cast p0, $CONNECTIONS_MANAGER
-        check-cast p1, Lorg/telegram/tgnet/TLObject;
+        check-cast p1, $TL_METHOD
         check-cast p2, $SEARCH_CALLBACK
         invoke-virtual {p0, p1, p2}, $SEARCH_RESEND
         return-void

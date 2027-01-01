@@ -24,9 +24,12 @@ import app.morphe.patches.telegram.misc.translate.outsideTranslatePatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.inTelegramPackage
+import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origRef
+import app.morphe.util.names.origString
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -186,7 +189,7 @@ class MyMessagesFixtureTest {
         }
         assertEquals("$name: Invite Links' constructor", listOf("I", "J", "J"), admin.linksParameters.sorted())
         assertEquals("$name: the chat's link", listOf("Lorg/telegram/tgnet/TLRPC\$ChatFull;", "exported_invite"),
-            listOf(admin.invite.definingClass, admin.invite.name))
+            listOf(admin.invite.origDefiningClass, admin.invite.origName))
         val tools = tgMutableClassDefBy(ADMIN_TOOLS)
         fun refs(stub: String) = tools.methods.single { it.origName == stub }.controlBody().mapNotNull { it.controlRef() }
         val messages = "Lorg/telegram/messenger/MessagesController;"
@@ -201,7 +204,7 @@ class MyMessagesFixtureTest {
             refs("recentActions").dropWhile { it != admin.log })
         val members = refs("members")
         assertTrue("$name: members $members", members.containsAll(listOf("${admin.members}-><init>(Landroid/os/Bundle;)V",
-            admin.membersInfo.toString(), admin.present, "Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V",
+            admin.membersInfo.origString(), admin.present, "Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V",
             "Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V")))
         // The chat's ID goes in at the constructor parameter Telegram's row puts it in, and zeros everywhere else.
         val links = tools.methods.single { it.origName == "inviteLinks" }
@@ -212,7 +215,7 @@ class MyMessagesFixtureTest {
         val starts = admin.linksParameters.map { type -> at.also { at += if (type == "J") 2 else 1 } }
         val negated = (body.single { it.opcode == Opcode.NEG_LONG } as com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction).registerA
         assertEquals("$name: the chat's ID", registers[starts[admin.linksChatId]], negated)
-        assertTrue("$name: inviteLinks", refs("inviteLinks").containsAll(listOf(admin.linksInfo.toString(), admin.present)))
+        assertTrue("$name: inviteLinks", refs("inviteLinks").containsAll(listOf(admin.linksInfo.origString(), admin.present)))
         for (stub in tools.methods.filter { it.origName in ADMIN_STUBS }) {
             for (instruction in stub.controlBody()) {
                 assertTrue("$name: ${stub.name} ${instruction.opcode}", instruction.namedRegisters().all { it < stub.implementation!!.registerCount })
@@ -356,7 +359,7 @@ class MyMessagesFixtureTest {
             "Lorg/telegram/tgnet/TLRPC\$TL_chatInviteExported;")
         val ADMIN_STUBS = setOf("rights", "chatFull", "activity", "recentActions", "members", "inviteLinks")
         const val BUNDLE = "Landroid/os/Bundle;"
-        const val VIEW_AS_MESSAGES = "Lorg/telegram/tgnet/TLRPC\$TL_channels_toggleViewForumAsMessages;-><init>()V"
+        const val VIEW_AS_MESSAGES = "Lorg/telegram/tgnet/TLRPC\$TL_channels_toggleViewForumAsMessages;"
         val TOPIC_FIXED = setOf("Lorg/telegram/messenger/MessagesController;", "Lorg/telegram/messenger/TopicsController;", "Lorg/telegram/messenger/UserObject;")
         val TOPIC_STUBS = setOf("arguments", "account", "bot", "name", "empty", "list", "listDialog", "dress", "listOf", "messagesItem", "openChat", "last", "openList")
     }
@@ -397,7 +400,7 @@ class MyMessagesFixtureTest {
 
     @Test fun `a build without the chat's channel flags refuses before changing anything`() {
         for (build in Fixtures.declaredBuilds()) {
-            val context = PatchContexts.of(ExtensionDex.classes() + hosts(build).filter { it.type != chat })
+            val context = PatchContexts.of(ExtensionDex.classes() + hosts(build).filter { it.origType != chat })
             val refused = runCatching { context.resolveMyMessages() }.exceptionOrNull()
             assertTrue("${build.name}: resolving refuses", refused is PatchException)
             val status = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "myMessages" }.controlBody()

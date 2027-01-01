@@ -373,7 +373,7 @@ private fun BytecodePatchContext.editHooks(updates: MutableMethod, branches: Lis
         } == true, "${api.owner}->${api.name} is no longer a public method Keep edit history can call")
     }
     need(tgClassDefByOrNull(MESSAGE_OBJECT)?.methods?.any {
-        it.origName == "getDialogId" && it.parameterTypes.joinToString("") == TL_MESSAGE && it.origReturnType == "J" &&
+        it.origName == "getDialogId" && it.origParameterTypes.joinToString("") == TL_MESSAGE && it.origReturnType == "J" &&
             AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags)
     } == true, "MessageObject no longer finds a message's chat for Keep edit history")
     val body = updates.controlBody()

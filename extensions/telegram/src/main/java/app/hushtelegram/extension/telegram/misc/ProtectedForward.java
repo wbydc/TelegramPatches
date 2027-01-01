@@ -686,13 +686,10 @@ public final class ProtectedForward {
             } else {
                 request = make(loader, "TL_messages_getMessages");
             }
-            @SuppressWarnings("unchecked")
-            List<Object> ids = (List<Object>) get(request, "id");
-            if (ids == null) {
-                ids = new ArrayList<>();
-                set(request, "id", ids);
-            }
+            List<Integer> ids = new ArrayList<>();
             for (Object owner : owners) ids.add(owner.getClass().getField("id").getInt(owner));
+            set(request, "id", InputMessages.of(loader, ids));
+
             return request;
         }
 
@@ -847,11 +844,11 @@ public final class ProtectedForward {
         }
 
         private static Class<?> type(ClassLoader loader, String name) throws ClassNotFoundException {
-            return Class.forName(TLRPC + name, true, loader);
+            return HostNames.apiClass(loader, name);
         }
 
         private static Object make(ClassLoader loader, String name) throws ReflectiveOperationException {
-            return type(loader, name).getConstructor().newInstance();
+            return HostNames.newApi(loader, name);
         }
 
         private static Object get(Object owner, String field) throws ReflectiveOperationException {
@@ -877,10 +874,10 @@ public final class ProtectedForward {
             try {
                 ClassLoader loader = request.getClass().getClassLoader();
                 Class<?> connections = Class.forName("org.telegram.tgnet.ConnectionsManager", true, loader);
-                Class<?> object = Class.forName("org.telegram.tgnet.TLObject", true, loader);
+                Class<?> requestType = Class.forName("org.telegram.tgnet.TLMethod", true, loader);
                 Class<?> delegate = Class.forName("org.telegram.tgnet.RequestDelegate", true, loader);
                 Object manager = connections.getMethod("getInstance", int.class).invoke(null, account);
-                connections.getMethod("sendRequest", object, delegate).invoke(manager, request, answer.delegate(delegate));
+                connections.getMethod("sendRequest", requestType, delegate).invoke(manager, request, answer.delegate(delegate));
                 return answer;
             } catch (ReflectiveOperationException | RuntimeException unfit) {
                 HookStatus.threw(FamilyNames.BYPASS_CHANNEL_RESTRICTIONS, "protected media send", unfit);

@@ -60,7 +60,7 @@ final class ServerCall {
 
     /** A new, empty request or piece of one. */
     Object make(String name) throws Exception {
-        return type(TLRPC + name).getConstructor().newInstance();
+        return HostNames.newApi(loader, name);
     }
 
     /** Sends [request] and hands back the server's answer. */
@@ -83,7 +83,7 @@ final class ServerCall {
             done.countDown();
             return null;
         });
-        Object token = connections.getClass().getMethod("sendRequest", type("org.telegram.tgnet.TLObject"), delegate, int.class)
+        Object token = connections.getClass().getMethod("sendRequest", type("org.telegram.tgnet.TLMethod"), delegate, int.class)
                 .invoke(connections, request, heard, FAIL_ON_ERROR);
         if (!done.await(answerMs, TimeUnit.MILLISECONDS)) {
             // Called off, so it can't go out later, after the screen has said it stopped.

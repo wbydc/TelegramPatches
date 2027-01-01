@@ -47,13 +47,13 @@ internal object AppCompatibilities {
     const val TELEGRAM_TARGET_VERSION = "13.4.6"
 
     /** The Play release every patch here was applied to and read against. */
-    const val TELEGRAM_PLAY_TARGET_VERSION = "13.4.6"
+    const val TELEGRAM_PLAY_TARGET_VERSION = "13.5.0"
 
     /**
      * The version code of the Play build's universal [TELEGRAM_PLAY_TARGET_VERSION] APK on
      * APKMirror. It carries every ABI, so the one code stands for arm64-v8a too.
      */
-    const val TELEGRAM_PLAY_TARGET_VERSION_CODE = 74211
+    const val TELEGRAM_PLAY_TARGET_VERSION_CODE = 74941
 
     /** The version code of telegram.org's [TELEGRAM_TARGET_VERSION] APK, also universal. */
     const val TELEGRAM_TARGET_VERSION_CODE = 74219

@@ -254,7 +254,7 @@ internal fun BytecodePatchContext.resolveApiCredentials(): ApiCredentialsPlan {
         val allocation = stores.first().second.singleOrNull()
         requireShape(allocation != null && allocation >= 0 && stores.all { it.second == setOf(allocation) } &&
             body[allocation].opcode == Opcode.NEW_INSTANCE, "authentication pair targets different request objects")
-        val request = ((body[allocation!!] as? ReferenceInstruction)?.reference as? TypeReference)?.type
+        val request = ((body[allocation!!] as? ReferenceInstruction)?.reference as? TypeReference)?.origType
         requireShape(request != null && (request in AUTH_REQUESTS + FIREBASE_LOGIN + EXPORT_LOGIN_TOKEN || botFields(request) != null) &&
             stores.all { body[it.first].field()?.origDefiningClass == request }, "authentication request type changed")
         requireShape(requestTypes.add(request!!), "authentication request binding is ambiguous")

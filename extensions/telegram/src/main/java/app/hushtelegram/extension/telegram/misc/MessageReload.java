@@ -58,7 +58,7 @@ public final class MessageReload {
                 if (known(MessageMenu.id(each), MessageMenu.dialog(each)) && !apart(each) && channel(each) == channel) ids.add(MessageMenu.id(each));
             }
             int account = MessageMenu.account(message);
-            Object request = ids.isEmpty() ? null : request(account, channel, ids);
+            Object request = ids.isEmpty() ? null : request(account, channel, InputMessages.of(MessageReload.class.getClassLoader(), ids));
             if (request == null || !sendRequest(account, request, callback(requestDelegate(), context, account, channel, ids))) {
                 told(context, Outcome.FAILED);
                 return;
@@ -109,7 +109,7 @@ public final class MessageReload {
     static Outcome answered(Object response, List<Integer> ids, Edits edits) throws ReflectiveOperationException {
         ArrayList<Object> fresh = new ArrayList<>();
         for (Object each : list(response, "messages")) {
-            if (each == null || each.getClass().getSimpleName().startsWith(EMPTY)) continue;
+            if (each == null || HostNames.apiName(each).startsWith(EMPTY)) continue;
             if (ids.contains(each.getClass().getField("id").getInt(each))) fresh.add(each);
         }
         if (!fresh.isEmpty() && !edits.put(fresh, list(response, "users"), list(response, "chats"))) return Outcome.FAILED;
@@ -143,7 +143,7 @@ public final class MessageReload {
     public static long channel(Object message) { return 0L; }
 
     /** channels.getMessages for [channel], messages.getMessages when it's 0. Replaced when patching. */
-    public static Object request(int account, long channel, ArrayList<Integer> ids) { return null; }
+    public static Object request(int account, long channel, ArrayList<Object> inputs) { return null; }
 
     /** Telegram's request callback type. Replaced when patching. */
     public static Class<?> requestDelegate() { return null; }

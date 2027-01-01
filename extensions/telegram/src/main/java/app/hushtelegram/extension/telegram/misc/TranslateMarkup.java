@@ -99,18 +99,18 @@ final class TranslateMarkup {
 
     /** The letter a translated kind's tag uses, or {@link #KEEP} for words that stay as written. */
     static char letter(Object entity) {
-        String name = entity.getClass().getName();
-        if (name.endsWith("TL_messageEntityBold")) return 'b';
-        if (name.endsWith("TL_messageEntityItalic")) return 'i';
-        if (name.endsWith("TL_messageEntityUnderline")) return 'u';
-        if (name.endsWith("TL_messageEntityStrike")) return 's';
-        if (name.endsWith("TL_messageEntityBlockquote")) return 'q';
-        if (name.endsWith("TL_messageEntityTextUrl")) return 'a';
+        String name = HostNames.apiName(entity);
+        if (name.equals("TL_messageEntityBold")) return 'b';
+        if (name.equals("TL_messageEntityItalic")) return 'i';
+        if (name.equals("TL_messageEntityUnderline")) return 'u';
+        if (name.equals("TL_messageEntityStrike")) return 's';
+        if (name.equals("TL_messageEntityBlockquote")) return 'q';
+        if (name.equals("TL_messageEntityTextUrl")) return 'a';
         return KEEP;
     }
 
     static boolean spoiler(Object entity) {
-        return entity.getClass().getName().endsWith("TL_messageEntitySpoiler");
+        return HostNames.apiName(entity).equals("TL_messageEntitySpoiler");
     }
 
     /**

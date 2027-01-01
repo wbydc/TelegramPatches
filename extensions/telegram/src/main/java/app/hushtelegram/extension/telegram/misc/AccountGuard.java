@@ -204,8 +204,7 @@ public final class AccountGuard {
     }
 
     private static boolean refuse(Object request, Object callback, String text, String counted, boolean readsPass) {
-        String name = request.getClass().getName();
-        boolean reads = reads(name);
+        boolean reads = reads(HostNames.apiClassName(request));
         if (readsPass && reads) return false;
         HookStatus.invoked(FamilyNames.DISABLE_ANALYTICS);
         HookStatus.counted(FamilyNames.DISABLE_ANALYTICS, counted);
@@ -238,7 +237,7 @@ public final class AccountGuard {
     }
 
     /**
-     * Whether a request only reads, judged by the name Telegram's builds keep for its class:
+     * Whether a request only reads, judged by the source name of its class:
      * {@code TLRPC$TL_messages_getHistory}, {@code TL_account$updateStatus}. Sign-in, config and
      * language calls and anything without a namespace (pings, acknowledgements) pass, as do the
      * calls named get, search, check, resolve, read or received, and the push registration.

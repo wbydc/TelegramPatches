@@ -105,10 +105,10 @@ class UseSystemFontFixtureTest {
             assertEquals("${build.name}: the switch's files", ROBOTO_ASSETS, named.intersect(ROBOTO_ASSETS))
             // Telegram 13.0's Wallet builds a variable Roboto Mono straight from its assets, which
             // the switch follows too. Its Gram face carries the Gram currency sign no phone font
-            // has, so it stays as bundled, like the digits face.
+            // has, so it stays as bundled, like the digits face and the display face of 13.5's username cards.
             assertEquals("${build.name}: Wallet's own builds", BUILT_ASSETS, named.intersect(BUILT_ASSETS))
-            assertEquals("${build.name}: digits, Instant View and the Gram sign keep Telegram's files", setOf("fonts/num.otf",
-                "fonts/mw_bold.ttf", "fonts/mw_bolditalic.ttf", "fonts/gram.ttf"), named - ROBOTO_ASSETS - BUILT_ASSETS)
+            assertEquals("${build.name}: digits, Instant View, the Gram sign and username cards keep Telegram's files", setOf("fonts/num.otf",
+                "fonts/mw_bold.ttf", "fonts/mw_bolditalic.ttf", "fonts/gram.ttf", "fonts/username.ttf"), named - ROBOTO_ASSETS - BUILT_ASSETS)
             val built = context(build).resolveSystemFont().built
             // 13.2 builds the face in three methods, and 13.3.1 adds a fourth in a Wallet text span.
             val builds = walletBuilds(build)

@@ -41,6 +41,7 @@ import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowToast;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
@@ -309,7 +310,7 @@ public class DeleteMineTest {
         TLObject answer;
         boolean silent;
 
-        public int sendRequest(TLObject request, RequestDelegate delegate, int flags) {
+        public int sendRequest(TLMethod request, RequestDelegate delegate, int flags) {
             sent.add(request);
             this.flags.add(flags);
             if (!silent) delegate.run(answer, answer == null ? new TLRPC.TL_error(420, "FLOOD_WAIT_9") : null);
@@ -335,7 +336,7 @@ public class DeleteMineTest {
         }
 
         public void deleteMessages(ArrayList<Integer> ids, ArrayList<Long> randoms, TLRPC.EncryptedChat secret, long dialog, boolean everyone,
-                int mode, boolean cacheOnly, long task, TLObject request, int topic) {
+                int mode, boolean cacheOnly, long task, TLMethod request, int topic) {
             removed.add(ids + " " + dialog + " everyone=" + everyone + " mode=" + mode + " cacheOnly=" + cacheOnly + " " + task + " " + randoms
                     + " " + secret + " " + request + " " + topic);
         }

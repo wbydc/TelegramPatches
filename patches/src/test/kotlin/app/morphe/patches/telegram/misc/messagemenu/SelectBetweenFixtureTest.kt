@@ -110,7 +110,10 @@ class SelectBetweenFixtureTest {
                 add.namedRegisters())
             assertEquals("Lorg/telegram/messenger/R\$drawable;->msg_select:I", stub("icon").first().controlRef())
             assertEquals("Lorg/telegram/messenger/MessageObject;->getId()I", stub("messageId").single { it.opcode == Opcode.INVOKE_VIRTUAL }.controlRef())
-            assertEquals("Lorg/telegram/messenger/MessageObject;->contentType:I", stub("contentType").single { it.opcode == Opcode.IGET }.controlRef())
+            val typeRead = stub("contentType")
+            assertEquals("Lorg/telegram/messenger/MessageObject;->contentType", typeRead[1].controlRef()!!.substringBefore(':'))
+            assertEquals("$name: a type that's an enum answers its number", typeRead[1].opcode == Opcode.IGET_OBJECT,
+                typeRead.any { it.controlRef() == "Ljava/lang/Enum;->ordinal()I" })
             val status = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "selectBetween" }.controlBody()
             assertEquals(1L, (status.first() as WideLiteralInstruction).wideLiteral)
 
@@ -134,7 +137,7 @@ class SelectBetweenFixtureTest {
             val asking = draw.controlBody()
             assertEquals(Opcode.INVOKE_STATIC_RANGE, asking[0].opcode)
             assertEquals(REDACTION_PHOTO, asking[0].controlRef())
-            val image = draw.implementation!!.registerCount - 3
+            val image = draw.implementation!!.registerCount - draw.parameterTypes.size - 1
             assertEquals("$name: the image and the canvas", listOf(image, image + 1), asking[0].namedRegisters())
             assertEquals(listOf(Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.RETURN), asking.subList(1, 4).map { it.opcode })
             assertEquals("$name: one answer", 1, asking.subList(1, 4).flatMap { it.namedRegisters() }.distinct().size)

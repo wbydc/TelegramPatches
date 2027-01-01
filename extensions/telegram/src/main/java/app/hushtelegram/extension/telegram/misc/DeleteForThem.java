@@ -212,9 +212,9 @@ public final class DeleteForThem {
             if (requested == null) field.set(request, new ArrayList<>(ids));
             else requested.addAll(ids);
             Class<?> secret = Class.forName("org.telegram.tgnet.TLRPC$EncryptedChat", true, loader);
-            Class<?> object = Class.forName("org.telegram.tgnet.TLObject", true, loader);
+            Class<?> requestType = Class.forName("org.telegram.tgnet.TLMethod", true, loader);
             Method delete = HostNames.method(controller.getClass(), "deleteMessages", ArrayList.class, ArrayList.class, secret, long.class,
-                    boolean.class, int.class, boolean.class, long.class, object, int.class, boolean.class, int.class);
+                    boolean.class, int.class, boolean.class, long.class, requestType, int.class, boolean.class, int.class);
             // A task ID that isn't 0 is what sends the request alone; with -1 there's no saved task to clear afterwards.
             delete.invoke(controller, new ArrayList<>(ids), null, null, dialog, true, 0, false, -1L, request, 0, false, 0);
         }

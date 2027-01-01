@@ -71,15 +71,17 @@ class ChannelPreviewFixtureTest {
             assertEquals(emptyList<String>(), PatchLogCapture.warnings { channelPreviewPatch.execute(context) })
 
             val invite = site.invite.controlBody().filter { it.opcode != Opcode.NOP }
-            assertEquals("$name: four instructions", inviteBefore.size + 4, invite.size)
-            assertEquals(listOf(Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.GOTO),
-                invite.subList(at, at + 4).map { if (it.opcode == Opcode.GOTO_16 || it.opcode == Opcode.GOTO_32) Opcode.GOTO else it.opcode })
-            assertEquals(OFFER, invite[at].controlRef())
-            assertEquals("$name: the invite, its hash and the account", listOf(site.inviteRegister, site.hash, site.account),
-                invite[at].namedRegisters())
-            assertEquals("$name: a no makes Telegram's dialog", dialogShape, invite[at + 4].shape())
+            assertEquals("$name: six instructions", inviteBefore.size + 6, invite.size)
+            assertEquals(listOf(Opcode.MOVE_OBJECT_FROM16, Opcode.IGET, Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.GOTO),
+                invite.subList(at, at + 6).map { if (it.opcode == Opcode.GOTO_16 || it.opcode == Opcode.GOTO_32) Opcode.GOTO else it.opcode })
+            assertEquals("$name: the handler", listOf(site.scratch, ImmutableMethod.of(site.invite).localRegisterCount()), invite[at].namedRegisters())
+            assertEquals("$name: its account", site.account.toString(), invite[at + 1].controlRef())
+            assertEquals(OFFER, invite[at + 2].controlRef())
+            assertEquals("$name: the invite, its hash and the account", listOf(site.inviteRegister, site.hash, site.scratch),
+                invite[at + 2].namedRegisters())
+            assertEquals("$name: a no makes Telegram's dialog", dialogShape, invite[at + 6].shape())
             for (i in inviteBefore.indices) {
-                assertEquals("$name: stock $i", inviteBefore[i].shape(), invite[if (i < at) i else i + 4].shape())
+                assertEquals("$name: stock $i", inviteBefore[i].shape(), invite[if (i < at) i else i + 6].shape())
             }
             val full = site.invite.controlBody()
             val flow = ControlFlow.of(site.invite)

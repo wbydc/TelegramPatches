@@ -314,9 +314,8 @@ public final class ChannelPreview {
      */
     @Nullable
     static Object updatesOf(Object response) throws ReflectiveOperationException {
-        String tlrpc = "org.telegram.tgnet.TLRPC$";
-        if (Class.forName(tlrpc + "Updates").isInstance(response)) return response;
-        if (!response.getClass().getName().equals(tlrpc + "TL_chatInviteJoinResultOk")) return null;
+        if (Class.forName("org.telegram.tgnet.TLRPC$Updates").isInstance(response)) return response;
+        if (!HostNames.apiName(response).equals("TL_chatInviteJoinResultOk")) return null;
 
         return HostNames.field(response.getClass(), "updates").get(response);
     }

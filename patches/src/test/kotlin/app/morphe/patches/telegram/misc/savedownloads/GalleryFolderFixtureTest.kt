@@ -91,13 +91,13 @@ class GalleryFolderFixtureTest {
             // Ten puts in the ordinary save, four in the live photo's, all of them plain three-register calls.
             assertEquals(name, 10, saves.getValue(internal).size)
             assertEquals(name, 4, saves.getValue(live.key()).size)
-            // Before Android 10: the photo and the video folder in saveFile's thread, and the live photo's one.
+            // Before Android 10: the photo and the video folder in saveFile's thread, and the same two for the live photo.
             assertEquals("$name: nothing missing on Android 9", null, plan.olderMissing)
             val older = plan.older.associate { (method, folders) -> method.key() to folders }
             val thread = plan.older.map { it.first }.single { it.key() != live.key() }
             assertTrue("$name: ${thread.where()}", thread.saveFileLambda())
             assertEquals(name, 2, older.getValue(thread.key()).size)
-            assertEquals(name, 1, older.getValue(live.key()).size)
+            assertEquals(name, 2, older.getValue(live.key()).size)
             val edited = plan.saves.map { it.first } + plan.older.map { it.first }.filter { it.key() !in saves.keys }
             val stock = edited.associate { method -> method.key() to ImmutableMethod.of(method).controlBody() }
             val others = context.media().filterKeys { it !in stock.keys }

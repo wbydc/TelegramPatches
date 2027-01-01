@@ -18,6 +18,8 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.telegram.misc.extension.BOOL_TRUE
+import app.morphe.patches.telegram.misc.extension.answerChecks
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
@@ -87,7 +89,6 @@ private const val REGISTER_DEVICE = "Lorg/telegram/tgnet/tl/TL_account\$register
 private const val SEND_REQUEST = "Lorg/telegram/tgnet/ConnectionsManager;->sendRequest(Lorg/telegram/tgnet/TLObject;Lorg/telegram/tgnet/RequestDelegate;)I"
 private const val TL_OBJECT = "Lorg/telegram/tgnet/TLObject;"
 private const val TL_ERROR = "Lorg/telegram/tgnet/TLRPC\$TL_error;"
-private const val BOOL_TRUE = "Lorg/telegram/tgnet/TLRPC\$TL_boolTrue;"
 
 /**
  * A root mount lays the patched APK over the installed Telegram, which keeps Telegram's own signature,
@@ -178,12 +179,12 @@ internal fun BytecodePatchContext.resolvePushAnswer(): PushAnswerPlan {
     shape(!AccessFlags.STATIC.isSet(sender.accessFlags) && sender.implementation != null,
         "push registration request method is static or has no body")
     val sending = sender.instructions()
-    val send = sending.indices.filter { sending[it].call()?.toString() == SEND_REQUEST }.unique("push registration request")
+    val send = sending.indices.filter { sending[it].call()?.origString() == SEND_REQUEST }.unique("push registration request")
     val senderSelf = sender.localRegisterCount()
     val senderType = sender.parameterRegisterNumber(0)
     shape(senderType == senderSelf + 1 &&
         sending.count { it.opcode == Opcode.NEW_INSTANCE && (it as ReferenceInstruction).reference.origString() == REGISTER_DEVICE } == 1 &&
-        sending.count { it.opcode == Opcode.IPUT && it.field()?.toString() == "$REGISTER_DEVICE->token_type:I" &&
+        sending.count { it.opcode == Opcode.IPUT && it.field()?.origString() == "$REGISTER_DEVICE->token_type:I" &&
             (it as TwoRegisterInstruction).registerA == senderType } == 1,
         "push registration no longer sends one account.registerDevice with its push type")
     sender.requireThisIntact(PATCH, listOf(send))
@@ -321,22 +322,20 @@ private fun BytecodePatchContext.mergedPushAnswer(
     shape(start != null && body.indices.filter { start in flow.normal[it] || start in flow.exceptional[it] } == listOf(switch),
         "push answer delegate's case $case is missing or shared")
     // The case's own boolTrue test of the response, or of a copy, with nothing before it but straight-line code.
-    val test = (start!! until body.size).firstOrNull { body[it].opcode == Opcode.INSTANCE_OF }
     val reached = mutableSetOf<Int>()
-    val pending = ArrayDeque(listOf(start))
+    val pending = ArrayDeque(listOf(start!!))
     while (pending.isNotEmpty()) {
         val index = pending.removeFirst()
         if (reached.add(index)) pending.addAll(flow.normal[index] + flow.exceptional[index])
     }
-    shape(test != null && (body[test] as ReferenceInstruction).reference.origString() == BOOL_TRUE &&
-        holds(test, (body[test] as TwoRegisterInstruction).registerB, response) &&
-        (start until test).all { flow.normal[it] == listOf(it + 1) } &&
-        reached.count { body[it].opcode == Opcode.INSTANCE_OF && (body[it] as ReferenceInstruction).reference.origString() == BOOL_TRUE } == 1,
+    val test = body.answerChecks(BOOL_TRUE).singleOrNull { it.start in reached }
+    shape(test != null && holds(test.read, test.answer, response) &&
+        (start until test.start).all { body[it].opcode != Opcode.INSTANCE_OF && flow.normal[it] == listOf(it + 1) },
         "push answer delegate's case is no longer tested for boolTrue first")
     shape(reached.count { body[it].opcode == Opcode.IPUT_BOOLEAN && body[it].origRef() == "$USER_CONFIG->registeredForPush:Z" } == 1,
         "push answer delegate's case no longer records an accepted registration")
     // Before its test the case casts the delegate's controller field, read there or ahead of the switch.
-    val cast = (start until test!!).singleOrNull {
+    val cast = (start until test!!.start).singleOrNull {
         body[it].opcode == Opcode.CHECK_CAST && (body[it] as ReferenceInstruction).reference.toString() == controller
     }
     val read = cast?.let { flow.writesReaching(it, body[it].namedRegisters().first()).singleOrNull() }
@@ -467,9 +466,9 @@ internal fun BytecodePatchContext.resolveLocalNotificationReaders(): LocalNotifi
             load[at - 1].namedRegisters() == listOf(value) &&
             (owner !== shared || load[at - 3].string() == "" && load[at - 3].namedRegisters() == listOf(operands[2])),
             "local $key no longer comes from preferences")
-        // Plus Messenger loads a log string's constant ahead of the lock.
+        // Plus Messenger loads a log string's constant ahead of the lock, and 13.5 copies this to a low register.
         val entry = load.indexOfFirst { it.field()?.origName == "sync" }
-        shape(entry >= 0 && load.take(entry).all { it.opcode in setOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO) } &&
+        shape(entry >= 0 && load.take(entry).all { it.opcode in OBJECT_MOVES + setOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO) } &&
             load[entry + 1].opcode == Opcode.MONITOR_ENTER && load[entry + 2].field()?.origName == "configLoaded" &&
             load.count { it.field()?.origName == "configLoaded" && it.opcode in setOf(Opcode.SPUT_BOOLEAN, Opcode.IPUT_BOOLEAN) } == 1,
             "local $key load readiness changed")

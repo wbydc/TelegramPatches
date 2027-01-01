@@ -473,7 +473,7 @@ internal class AvatarSite(
 
 /** A static factory of the picture preview's data: (TLRPC.User, int, an array of menu items) to its own class. */
 private fun Method.isPreviewFactory() = ignoreStatic(accessFlags) && parameterTypes.size == 3 &&
-    parameterTypes[0].toString() == IGNORE_USER && parameterTypes[1].toString() == "I" &&
+    origParameterTypes[0] == IGNORE_USER && parameterTypes[1].toString() == "I" &&
     parameterTypes[2].toString().startsWith("[") && returnType == definingClass
 
 /**
@@ -514,13 +514,13 @@ internal fun BytecodePatchContext.resolveAvatar(): AvatarSite {
             if (ignoreStatic(m.accessFlags)) continue
             val types = m.parameterTypes.map(CharSequence::toString)
             if (types == listOf(dataType) && m.origReturnType == "V" && cls.fields.any { it.type == POPUP_LAYOUT }) previews += m
-            if (types.size != 2 || !types[0].startsWith("L") || types[1] != IGNORE_USER || m.origReturnType != "Z") continue
+            if (types.size != 2 || !types[0].startsWith("L") || m.origParameterTypes[1] != IGNORE_USER || m.origReturnType != "Z") continue
             val body = m.controlBody()
             if (body.none { it.opcode == Opcode.INVOKE_STATIC && it.ignoreCall()?.definingClass == dataType }) continue
             val outers = body.mapNotNull { i -> i.takeIf { it.opcode == Opcode.IGET_OBJECT }?.controlField()?.takeIf { it.definingClass == cls.type } }
             val pairs = body.mapNotNull { i ->
                 val field = i.takeIf { it.opcode == Opcode.IGET_OBJECT }?.controlField()
-                if (field == null || field.type != IGNORE_CHAT) null
+                if (field == null || field.origType != IGNORE_CHAT) null
                 else outers.firstOrNull { it.type == field.definingClass }?.let { it to field }
             }.distinctBy { "${it.first.ignoreRef()}|${it.second.ignoreRef()}" }
             if (pairs.size == 1) handlers += Handler(m, AccessFlags.PUBLIC.isSet(cls.accessFlags), pairs[0].first, pairs[0].second)

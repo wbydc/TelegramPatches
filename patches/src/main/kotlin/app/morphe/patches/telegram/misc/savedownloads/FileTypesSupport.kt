@@ -11,6 +11,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.localRegisterCount
+import app.morphe.patches.telegram.misc.extension.thisAt
 import app.morphe.patches.telegram.misc.extension.writeStub
 import app.morphe.patches.telegram.misc.localcontrols.controlBody
 import app.morphe.patches.telegram.misc.localcontrols.controlField
@@ -29,7 +30,6 @@ import app.morphe.util.names.addInstructionsWithLabels
 import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
-import app.morphe.util.names.origType
 import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -127,6 +127,8 @@ private fun Instruction.typesWrites(register: Int) = opcode.setsRegister() &&
 
 private fun FieldReference.typesText() = "$definingClass->$name:$type"
 
+private const val SCROLL_AFTER_MANAGER_READ = 9
+
 /** Whether the start of the method is free for lines of our own: a local to work in and nothing jumping back to it. */
 private fun Method.requireFreeStart(what: String, locals: Int = 1) {
     controlShape(controlBody().isNotEmpty() && localRegisterCount() >= locals, "$what has no room at its start")
@@ -181,25 +183,23 @@ private fun BytecodePatchContext.fileTypes(): FileTypesSites {
     val held = TypesFields(this)
 
     // The scroll check, and the count of loaded files it compares the last visible row with.
+    fun List<Instruction>.counts() = (0..size - 5).filter { i ->
+        this[i].opcode == Opcode.IGET && this[i].controlField()?.let { it.definingClass == data && it.type == "I" } == true &&
+            this[i + 1].opcode == Opcode.IGET_OBJECT && this[i + 1].controlField()?.typesText() == lists.messages &&
+            this[i + 2].typesVirtualCall() && this[i + 2].controlRef() == TYPES_LIST_SIZE && this[i + 3].opcode == Opcode.MOVE_RESULT &&
+            this[i + 4].opcode == Opcode.ADD_INT_2ADDR &&
+            this[i + 4].namedRegisters().toSet() == setOf(this[i].namedRegisters()[0], this[i + 3].namedRegisters()[0])
+    }
     val paging = layoutClass.methods.filter { m ->
         m.typesInstance() && m.parameterTypes.size == 3 && m.parameterTypes[0].toString() == page && m.origReturnType == "V" &&
-            m.controlBody().any { it.call()?.let { c -> c.definingClass == data && c.parameterTypes.isEmpty() && c.returnType == "I" } == true }
+            m.controlBody().counts().isNotEmpty()
     }.controlSingle("shared media's scroll check")
     val manager = paging.parameterTypes[2].toString()
     val pagingBody = paging.controlBody()
-    val counted = (0..pagingBody.size - 8).filter { i ->
-        val shape = pagingBody.subList(i, i + 7)
-        shape[0].typesVirtualCall() && shape[0].call()!!.let { it.definingClass == data && it.parameterTypes.isEmpty() && it.returnType == "I" } &&
-            shape[1].opcode == Opcode.MOVE_RESULT && shape[2].opcode == Opcode.AGET_OBJECT &&
-            shape[3].opcode == Opcode.IGET_OBJECT && shape[3].controlField()?.let { it.definingClass == data && it.origType == TYPES_LIST } == true &&
-            shape[4].typesVirtualCall() && shape[4].controlRef() == TYPES_LIST_SIZE && shape[5].opcode == Opcode.MOVE_RESULT &&
-            shape[6].opcode == Opcode.ADD_INT_2ADDR &&
-            shape[6].namedRegisters() == listOf(shape[1].namedRegisters()[0], shape[5].namedRegisters()[0])
-    }.controlSingle("shared media's count of loaded files")
-    val startGetter = pagingBody[counted].call()!!
-    val live = pagingBody[counted + 3].controlField()!!.typesText()
-    val total = pagingBody[counted + 1].namedRegisters()[0]
-    val site = counted + 7
+    val counted = pagingBody.counts().controlSingle("shared media's count of loaded files")
+    val start = held.of(pagingBody[counted].controlField()!!.typesText(), "where a tab's loaded files start")
+    val site = counted + 5
+    val total = pagingBody[site - 1].namedRegisters()[0]
     val pageTabs = pagingBody.filter { it.opcode == Opcode.IGET && it.controlField()?.let { f -> f.definingClass == page && f.type == "I" } == true }
         .map { it.controlField()!!.typesText() }.distinct()
     val pageTab = held.of(pageTabs.controlSingle("a shared media page's tab"), "a shared media page's tab")
@@ -240,9 +240,9 @@ private fun BytecodePatchContext.fileTypes(): FileTypesSites {
         .controlSingle("the file list's row kind")
     val listBind = files.methods.filter { m ->
         m.typesInstance() && m.parameterTypes.size == 2 && m.parameterTypes[0].startsWith("L") && m.origParameterTypes[1] == "I" && m.origReturnType == "V" &&
-            m.controlBody().any { it.controlField()?.typesText() == live }
+            m.controlBody().any { it.controlField()?.typesText() == lists.messages }
     }.controlSingle("the file list's row binding")
-    controlShape(listCount.controlBody().any { it.call()?.toString() == lists.messages }, "the file list no longer counts its tab's messages")
+    controlShape(listCount.controlBody().any { it.controlField()?.typesText() == lists.messages }, "the file list no longer counts its tab's messages")
 
     // The search: its results, what's still out, and the page's loading animation.
     val search = results.searches().controlSingle("shared media's search")
@@ -311,24 +311,27 @@ private fun BytecodePatchContext.fileTypes(): FileTypesSites {
     val room = layoutClass.methods.filter { m ->
         m.typesInstance() && m.origParameterTypes == listOf("I") && m.origReturnType == "I" && m.controlBody().any { it.call()?.origName == "getVisibilityFactor" }
     }.controlSingle("shared media's room over a list")
+    // 13.5's R8 has that inside the update it follows, so it's found by what goes into the scroll: the
+    // page's own layout manager and the room above its rows.
     fun Instruction.scrolls() = typesVirtualCall() && call()!!.let { it.definingClass == manager && it.origParameterTypes == listOf("I", "I") && it.origReturnType == "V" }
-    val restore = layoutClass.methods.filter { m ->
-        m.typesInstance() && m.parameterTypes.isEmpty() && m.origReturnType == "V" && m.controlBody().any { it.scrolls() } &&
-            m.controlBody().any { it.controlField()?.typesText() == lists.dataField } && m.controlBody().any { it.call()?.origName == "getLayoutManager" }
+    val (restore, managerRead) = layoutClass.methods.filter { it.typesInstance() && it.origReturnType == "V" }.flatMap { m ->
+        val body = m.controlBody()
+        body.indices.filter { at ->
+            body[at].call()?.origName == "getLayoutManager" && body.getOrNull(at + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT &&
+                body.getOrNull(at + 2)?.opcode == Opcode.CHECK_CAST && body.getOrNull(at + 3)?.opcode == Opcode.AGET_OBJECT &&
+                body.getOrNull(at + 5)?.call()?.origName == "getPaddingTop" && body.getOrNull(at + SCROLL_AFTER_MANAGER_READ)?.scrolls() == true
+        }.map { m to it }
     }.controlSingle("shared media's scroll restoring")
     val restoreBody = restore.controlBody()
-    val scroll = restoreBody.indexOfFirst { it.scrolls() }
+    val scroll = managerRead + SCROLL_AFTER_MANAGER_READ
     val scrollTo = restoreBody[scroll].call()!!
     val (_, row, _) = restoreBody[scroll].namedRegisters()
-    val managerRead = (scroll - 1 downTo 0).firstOrNull { restoreBody[it].call()?.origName == "getLayoutManager" }
-    controlShape(managerRead != null && restoreBody[managerRead + 1].opcode == Opcode.MOVE_RESULT_OBJECT && restoreBody[managerRead + 2].opcode == Opcode.CHECK_CAST &&
-        restoreBody[managerRead + 3].opcode == Opcode.AGET_OBJECT, "shared media's scroll restoring changed")
-    val getManager = restoreBody[managerRead!!].call()!!
+    val getManager = restoreBody[managerRead].call()!!
     val index = restoreBody[managerRead + 3].namedRegisters()[2]
-    val restoreSelf = restore.localRegisterCount()
     val restoreFlow = restore.typesFlow("shared media's scroll restoring")
+    val restoreSelf = restore.thisAt(restoreFlow, scroll)
     controlShape(restoreFlow.normal.withIndex().none { (from, to) -> from != scroll - 1 && scroll in to } && restoreFlow.exceptional.none { scroll in it } &&
-        (managerRead + 3 until scroll).none { restoreBody[it].typesWrites(index) } && restoreBody.none { it.typesWrites(restoreSelf) } &&
+        (managerRead + 3 until scroll).none { restoreBody[it].typesWrites(index) } && restoreSelf != null &&
         listOf(restoreSelf, index, row).let { it.distinct().size == 3 && it.all { r -> r <= 15 } },
         "shared media's scroll restoring moved its page")
 
@@ -344,7 +347,7 @@ private fun BytecodePatchContext.fileTypes(): FileTypesSites {
         controlShape(method.implementation!!.registerCount <= 16, "${method.name} grew past the registers its hook can name")
     }
     val ended = held.of("$data->${tgClassDefByOrNull(data)!!.typesOwn("[Z").controlSingle("a tab's end marks").name}:[Z", "a tab's end marks")
-    for (reference in listOf<MethodReference>(startGetter, search, animate, switching, getManager, scrollTo)) requireReachable(reference.toString(), false)
+    for (reference in listOf<MethodReference>(search, animate, switching, getManager, scrollTo)) requireReachable(reference.toString(), false)
     for (reference in listOf(GET_DOCUMENT, ICONS_MIME)) requireReachable(reference, false)
     requireReachable(DOCUMENT_NAME, true)
 
@@ -380,7 +383,7 @@ private fun BytecodePatchContext.fileTypes(): FileTypesSites {
         FileTypesEdit(switching) { addInstructions(0, "invoke-static/range { p0 .. p1 }, ${FileTypeHooks.LEAVING}") },
         FileTypesEdit(restore) {
             addInstructions(scroll, """
-                invoke-static { p0, v$index, v$row }, ${FileTypeHooks.RESTORED}
+                invoke-static { v$restoreSelf, v$index, v$row }, ${FileTypeHooks.RESTORED}
                 move-result v$row
             """)
         },
@@ -390,13 +393,11 @@ private fun BytecodePatchContext.fileTypes(): FileTypesSites {
         typesNumber("listTab", files.type, "iget-byte", listTab),
         typesObject("listLayout", files.type, listLayout),
         FileIconStub("messages", 4, typesTab(lists, """
-            invoke-virtual { v0 }, ${lists.messages}
-            move-result-object v0
+            iget-object v0, v0, ${lists.messages}
             return-object v0
         """, "return-object v0")),
         FileIconStub("start", 4, typesTab(lists, """
-            invoke-virtual { v0 }, $startGetter
-            move-result v0
+            iget v0, v0, $start
             return v0
         """, "return v0")),
         FileIconStub("more", 5, typesTab(lists, """

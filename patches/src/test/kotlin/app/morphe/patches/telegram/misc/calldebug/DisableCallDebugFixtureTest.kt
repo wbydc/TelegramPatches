@@ -12,6 +12,8 @@ import app.morphe.util.names.origRef
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patches.telegram.misc.extension.BOOL_FALSE
+import app.morphe.patches.telegram.misc.extension.answerChecks
 import app.morphe.patches.telegram.misc.extension.PatchLogCapture
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.patches.telegram.misc.extension.parameterRegisterNumber
@@ -131,12 +133,10 @@ class DisableCallDebugFixtureTest {
     fun `wrong response empty log path and compression failure keep their exits without upload guards`() {
         for (build in Fixtures.declaredBuilds()) {
             val owner = FixtureDex.classes(build, setOf(VOIP_DEBUG)).getValue(VOIP_DEBUG)
-            val response = owner.methods.single { method -> method.instructions().any {
-                it.opcode == Opcode.INSTANCE_OF && it.reference() == "Lorg/telegram/tgnet/TLRPC\$TL_boolFalse;"
-            } }
+            val response = owner.methods.single { it.instructions().answerChecks(BOOL_FALSE).isNotEmpty() }
             val responseBody = response.instructions()
             val responseFlow = ControlFlow.of(response)
-            val typeCheck = responseBody.indexOfFirst { it.opcode == Opcode.INSTANCE_OF }
+            val typeCheck = responseBody.answerChecks(BOOL_FALSE).first().end
             val wrongResponse = responseFlow.normal[typeCheck + 1].single { it != typeCheck + 2 }
             assertEquals("${build.name}: non-request response returns", Opcode.RETURN_VOID, responseBody[wrongResponse].opcode)
             val emptyCheck = responseBody.indexOfFirst { it.call()?.origName == "isEmpty" }

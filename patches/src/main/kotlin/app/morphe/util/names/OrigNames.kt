@@ -31,6 +31,13 @@ val MethodReference.origReturnType: String get() = TelegramNames.tableOf(this).o
 val MethodReference.origParameterTypes: List<String>
     get() = TelegramNames.tableOf(this).let { t -> parameterTypes.map { t.origType(it.toString()) } }
 
+/**
+ * Whether this call runs a new [type]'s no-argument constructor. 13.5's R8 drops most API classes'
+ * own, and where it builds one it calls TLObject's on it.
+ */
+fun MethodReference.startsNew(type: String): Boolean =
+    name == "<init>" && parameterTypes.isEmpty() && origDefiningClass.let { it == type || it == "Lorg/telegram/tgnet/TLObject;" }
+
 /** A method's `(params)return` descriptor in source names. */
 val MethodReference.origDescriptor: String get() = TelegramNames.tableOf(this).origDescriptor(descriptor())
 

@@ -270,7 +270,7 @@ public final class UltraLite {
             if (wrapped && HostNames.field(wrapper, "isOauthPush").getBoolean(message)) return true;
             Object inner = wrapped ? HostNames.field(wrapper, "messageOwner").get(message) : message;
             Object action = inner == null ? null : HostNames.field(inner.getClass(), "action").get(inner);
-            return action != null && action.getClass().getName().endsWith("ConferenceCall");
+            return action != null && HostNames.apiName(action).endsWith("ConferenceCall");
         } catch (Throwable failure) {
             HookStatus.threw(FAMILY, "notification hold", failure);
             return true;

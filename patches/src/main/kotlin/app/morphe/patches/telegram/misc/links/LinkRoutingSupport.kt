@@ -31,6 +31,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
@@ -83,6 +84,8 @@ private const val URI_BUILDER = "Landroid/net/Uri\$Builder;"
 internal const val INTENT = "Landroid/content/Intent;"
 private const val MC = "Lorg/telegram/messenger/MessagesController;"
 private const val UC = "Lorg/telegram/messenger/UserConfig;"
+private const val SET = "Ljava/util/Set;"
+private const val OBJECT = "Ljava/lang/Object;"
 /** The server's sign-in and autologin site lists, which 13.4 keeps in AppGlobalConfig holders. */
 internal val AUTH_DOMAINS = configSet("authDomains")
 internal val AUTOLOGIN_DOMAINS = configSet("autologinDomains")
@@ -270,10 +273,12 @@ internal fun resolveAutologinGate(plan: LinkPlan): AutologinGate {
     val code = browser.instructions()
     val holder = code.indices.singleOrNull { code[it].opcode == Opcode.IGET_OBJECT && code[it].ref() == AUTOLOGIN_DOMAINS }
         ?: fail("autologin domain check isn't unique")
-    val domains = holder + 1
-    checkShape(code.getOrNull(domains)?.let { it.opcode == Opcode.IGET_OBJECT && it.ref() == CONFIG_SET_VALUE &&
+    checkShape(code.getOrNull(holder + 1)?.let { it.opcode == Opcode.IGET_OBJECT && it.readsConfigSet() &&
         it.namedRegisters().getOrNull(1) == code[holder].namedRegisters()[0] } == true, "autologin domain list is no longer read from its holder")
-    val set = code[domains].namedRegisters()[0]
+    val set = code[holder + 1].namedRegisters()[0]
+    // 13.5's holder is shared with other kinds of value, so the set is cast after it's read.
+    val cast = code.getOrNull(holder + 2)?.let { it.opcode == Opcode.CHECK_CAST && it.ref() == SET && it.namedRegisters() == listOf(set) } == true
+    val domains = if (cast) holder + 2 else holder + 1
     val contains = code.getOrNull(domains + 1) ?: fail("autologin domain check no longer asks the set")
     checkShape(contains.opcode == Opcode.INVOKE_INTERFACE && contains.ref() == "Ljava/util/Set;->contains(Ljava/lang/Object;)Z" &&
         contains.namedRegisters().firstOrNull() == set, "autologin domain check no longer asks the set")
@@ -330,9 +335,9 @@ internal fun BytecodePatchContext.writeProtection(plan: LinkPlan) {
     // 13.4 keeps both lists in AppGlobalConfig holders, reached through the controller's config.
     for ((owner, name, type) in listOf(Triple(MC, "config", APP_GLOBAL_CONFIG),
         Triple(APP_GLOBAL_CONFIG, "authDomains", CONFIG_STRING_SET), Triple(APP_GLOBAL_CONFIG, "autologinDomains", CONFIG_STRING_SET),
-        Triple(CONFIG_STRING_SET, "value", "Ljava/util/Set;"), Triple(UC, "selectedAccount", "I"))) {
+        Triple(CONFIG_STRING_SET, "value", SET), Triple(UC, "selectedAccount", "I"))) {
         val host = tgClassDefByOrNull(owner)
-        val field = host?.fields?.singleOrNull { it.origName == name && it.origType == type }
+        val field = host?.fields?.singleOrNull { it.origName == name && (it.origType == type || type == SET && it.origType == OBJECT) }
         checkShape(host != null && field != null && AccessFlags.PUBLIC.isSet(host.accessFlags) && AccessFlags.PUBLIC.isSet(field.accessFlags) &&
             AccessFlags.STATIC.isSet(field.accessFlags) == (owner == UC), "kept protection field $owner->$name is inaccessible")
     }
@@ -359,11 +364,13 @@ internal fun BytecodePatchContext.writeProtection(plan: LinkPlan) {
         iget-object v4, v4, $CONTROLLER_CONFIG
         iget-object v5, v4, $AUTH_DOMAINS
         iget-object v5, v5, $CONFIG_SET_VALUE
+        check-cast v5, $SET
         invoke-interface {v5, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
         move-result v0
         if-nez v0, :hush_protected
         iget-object v5, v4, $AUTOLOGIN_DOMAINS
         iget-object v5, v5, $CONFIG_SET_VALUE
+        check-cast v5, $SET
         invoke-interface {v5, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
         move-result v0
         return v0
@@ -463,6 +470,10 @@ private val STATIC_CALLS = setOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANG
 private val GOTOS = setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
 private fun Method.instructions(): List<Instruction> = implementation?.instructions?.toList().orEmpty()
 private fun Instruction.ref() = origRef()
+
+/** A read of the set a config holder keeps, typed as any value in 13.5. */
+internal fun Instruction.readsConfigSet() = (this as? ReferenceInstruction)?.reference.let { it as? FieldReference }
+    ?.let { it.origDefiningClass == CONFIG_STRING_SET && it.origName == "value" } == true
 private fun Instruction.string() = ((this as? ReferenceInstruction)?.reference as? StringReference)?.string
 private fun Method.same(other: MethodReference) = name == other.name && parameterTypes == other.parameterTypes && returnType == other.returnType
 internal fun checkShape(ok: Boolean, reason: String) { if (!ok) fail(reason) }

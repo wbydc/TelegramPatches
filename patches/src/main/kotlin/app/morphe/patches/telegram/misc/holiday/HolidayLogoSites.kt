@@ -72,7 +72,8 @@ internal class HolidayLogoSites(
     val span: Int,
     private val overlay: FieldReference,
     private val titleType: String,
-    private val themeType: String,
+    private val offsetX: FieldReference,
+    private val offsetY: FieldReference,
     private val stub: MutableMethod,
 ) {
     private lateinit var bridge: MutableMethod
@@ -95,8 +96,8 @@ internal class HolidayLogoSites(
                 move-result v4
                 invoke-virtual {p1}, $titleType->getTextHeight()I
                 move-result v5
-                sget v6, $themeType->D1:I
-                sget v7, $themeType->E1:I
+                sget v6, $offsetX
+                sget v7, $offsetY
                 const/high16 v8, 0x41000000
                 invoke-static {v8}, Lorg/telegram/messenger/AndroidUtilities;->dp(F)I
                 move-result v8
@@ -294,9 +295,15 @@ internal fun BytecodePatchContext.resolveHolidayLogoSites(holiday: HolidayLookSi
     val (padding, rightInside, offset) = when (heightField.origName) {
         "f0" -> Triple("H", "E", "b0")
         "i0" -> Triple("J", "G", "d0")
+        "l0" -> Triple("M", "J", "g0")
         else -> refuse("the title geometry field layout changed")
     }
-    val (leftDrawable, rightDrawable) = if (heightField.origName == "f0") "w" to "C" else "w" to "E"
+    val leftDrawable = "w"
+    val rightDrawable = when (heightField.origName) {
+        "f0" -> "C"
+        "i0" -> "E"
+        else -> "H"
+    }
     // 13.4's R8 reuses this's register in the getters: the line height reads straight into it (one
     // register, not two), and the horizontal offset and the vertical start land in it. It also types
     // the right drawable as the one Drawable subclass Telegram stores there.
@@ -368,11 +375,11 @@ internal fun BytecodePatchContext.resolveHolidayLogoSites(holiday: HolidayLookSi
         return v$y
         nop
     """.trimIndent(), "title vertical placement")
-    for (offset in listOf("D1", "E1")) {
-        shape(tgClassDefByOrNull(theme)?.fields?.count { it.origName == offset && it.origType == "I" &&
-            AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) } == 1,
-            "the holiday $offset offset is no longer public static")
-    }
+    val offsets = listOf(at + 19, at + 33).mapNotNull { body.getOrNull(it)?.field() }.distinct()
+    shape(offsets.size == 2 && offsets.all { offset -> offset.origDefiningClass == theme &&
+        tgClassDefByOrNull(theme)?.fields?.count { it.name == offset.name && it.origType == "I" &&
+            AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) } == 1 },
+        "the holiday offsets are no longer two public static numbers")
     window(bar, at, """
         if-eqz v8, :no_hat
         invoke-virtual {v8}, $VIEW->getVisibility()I
@@ -393,21 +400,21 @@ internal fun BytecodePatchContext.resolveHolidayLogoSites(holiday: HolidayLookSi
         invoke-virtual {v13, v14, v6, v4, v15}, Landroid/graphics/Paint;->getTextBounds(Ljava/lang/String;IILandroid/graphics/Rect;)V
         invoke-virtual {v8}, $titleType->getTextStartX()I
         move-result v13
-        sget v14, $theme->D1:I
+        sget v14, ${offsets[0]}
         add-int/2addr v13, v14
         iget-object v14, v0, $rect
         invoke-virtual {v14}, Landroid/graphics/Rect;->width()I
         move-result v14
         invoke-virtual {v9}, $DRAWABLE->getIntrinsicWidth()I
         move-result v15
-        sget v16, $theme->D1:I
+        sget v16, ${offsets[0]}
         add-int v15, v15, v16
         sub-int/2addr v14, v15
         div-int/2addr v14, v12
         add-int/2addr v14, v13
         invoke-virtual {v8}, $titleType->getTextStartY()I
         move-result v13
-        sget v15, $theme->E1:I
+        sget v15, ${offsets[1]}
         add-int/2addr v13, v15
         invoke-virtual {v8}, $titleType->getTextHeight()I
         move-result v15
@@ -592,7 +599,7 @@ internal fun BytecodePatchContext.resolveHolidayLogoSites(holiday: HolidayLookSi
         flow.normal[modeRead + 1].toSet() == setOf(modeRead + 2, modeRead + 8) &&
         flow.normal[modeRead + 7] == listOf(support - 3) && flow.dominates(modeRead + 1, start),
         "the logo is no longer confined to chat list mode zero")
-    return HolidayLogoSites(bar, at + 6, at + 79, create, logo + 32, logo + 35, span, overlay, titleType, theme, stub)
+    return HolidayLogoSites(bar, at + 6, at + 79, create, logo + 32, logo + 35, span, overlay, titleType, offsets[0], offsets[1], stub)
 }
 
 /** Every method that tells the top bar [bar] draws in that it may wear the hat. */

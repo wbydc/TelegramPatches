@@ -12,6 +12,10 @@
  */
 package app.morphe.patches.telegram.misc.extension
 
+import app.morphe.util.writesReaching
+import app.morphe.util.namedRegisters
+import app.morphe.util.definitionReaches
+import com.android.tools.smali.dexlib2.Opcode
 import app.morphe.util.names.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -192,6 +196,20 @@ internal fun Method.localRegisterCount(): Int {
         ?: throw PatchException("$definingClass->$name has no body")
     val self = if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1
     return implementation.registerCount - self - parameterTypes.sumOf { it.width() }
+}
+
+/** A register an `invoke` can name, v15 or below, that holds `this` at [use]: a copy the method made, or its own. */
+internal fun Method.thisAt(flow: ControlFlow, use: Int): Int? {
+    val self = localRegisterCount()
+    val body = flow.instructions
+    fun untouched(at: Int) = flow.writesReaching(at, self) == setOf(-1)
+    val copies = (0 until use).mapNotNull { at ->
+        val moved = body[at].opcode in setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16) &&
+            body[at].namedRegisters().getOrNull(1) == self
+        val register = body[at].namedRegisters().firstOrNull()
+        if (moved && (at == 0 || untouched(at)) && register != null && flow.definitionReaches(at, use, register)) register else null
+    }
+    return (copies + listOfNotNull(self.takeIf { untouched(use) })).firstOrNull { it <= 15 }
 }
 
 /**

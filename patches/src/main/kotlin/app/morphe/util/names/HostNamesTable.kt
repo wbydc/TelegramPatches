@@ -18,15 +18,15 @@ const val HOST_NAMES = "Lapp/hushtelegram/extension/telegram/misc/HostNames;"
 
 private const val EXTENSION = "Lapp/hushtelegram/extension/"
 
-/** A class name as `Class.forName` takes it, in the package R8 renames. */
-private val MESSENGER_CLASS = Regex("""org\.telegram\.messenger\.[A-Za-z_$][\w$]*""")
+/** A class name as `Class.forName` takes it, in the packages R8 renames. */
+private val RENAMED_CLASS = Regex("""org\.telegram\.(?:messenger|tgnet(?:\.tl)?)\.[A-Za-z_$][\w$]*""")
 
 /**
  * Hands the extension the build's names for what it reaches by reflection. Each class name the
  * extension spells out ("org.telegram.messenger.UserConfig") becomes the build's, and
- * `HostNames.table()` answers with the build's name of every renamed member and every inlined
- * resource whose source name the extension spells out. A build that kept its names keeps the
- * extension as it is.
+ * `HostNames.table()` answers with the build's name of every renamed API class, and of every renamed
+ * member and every inlined resource whose source name the extension spells out. A build that kept
+ * its names keeps the extension as it is.
  *
  * @return the rows given to `HostNames.table()`, empty for a build that kept its names
  */
@@ -60,6 +60,10 @@ fun BytecodePatchContext.giveExtensionHostNames(): String {
         }
     }
 
+    for (source in table.classFwd.keys) {
+        if (isApiObject(table.type(source)) && apiNames(source).any(strings::contains)) restoreApiConstructor(source)
+    }
+
     val rows = hostRows(table, strings)
     val host = tgMutableClassDefByOrNull(HOST_NAMES)
         ?: throw PatchException("The extension has no $HOST_NAMES to hand Telegram ${table.version}'s names to")
@@ -76,9 +80,15 @@ fun BytecodePatchContext.giveExtensionHostNames(): String {
     return rows
 }
 
-/** The build's rows for every renamed member and inlined resource named by one of [strings]. */
+/** The build's rows for every renamed API class, and every renamed member and inlined resource named by one of [strings]. */
 internal fun hostRows(table: TelegramNames.Table, strings: Set<String>): String {
     val out = StringBuilder()
+    for ((source, build) in table.classFwd.entries.sortedWith(compareBy({ it.value }, { table.selector(it.key) }))) {
+        if (source == build || !source.startsWith(TelegramNames.API_PACKAGE)) continue
+        out.append("c ").append(dotted(build)).append(' ').append(dotted(source).removePrefix(dotted(TelegramNames.API_PACKAGE)))
+        table.selector(source)?.let { out.append(' ').append(it) }
+        out.append('\n')
+    }
     for ((key, overloads) in table.methodsByName.toSortedMap()) {
         val name = key.substringAfter("->")
         if (name !in strings) continue
@@ -102,10 +112,24 @@ internal fun hostRows(table: TelegramNames.Table, strings: Set<String>): String 
     return out.toString()
 }
 
+/** Whether the build's class [type] is one the API sends or answers with; its package has Telegram's connection in it too. */
+private fun BytecodePatchContext.isApiObject(type: String) =
+    generateSequence(type) { classDefByOrNull(it)?.superclass }.contains("${TelegramNames.API_PACKAGE}TLObject;")
+
+/** How the extension can name an API class it makes: in full, or the way `HostNames.newApi` takes one of TLRPC's. */
+private fun apiNames(source: String): List<String> {
+    val outer = "${TelegramNames.API_PACKAGE}TLRPC\$"
+
+    return listOfNotNull(dotted(source), source.takeIf { it.startsWith(outer) }?.removePrefix(outer)?.removeSuffix(";"))
+}
+
 /** The build's name for a source class name the extension spells out, or null when it kept it. */
 private fun renamedClass(table: TelegramNames.Table, text: String): String? {
-    if (!MESSENGER_CLASS.matches(text)) return null
+    if (!RENAMED_CLASS.matches(text)) return null
     val source = "L" + text.replace('.', '/') + ";"
+    if (table.selector(source) != null) throw PatchException(
+        "Telegram ${table.version} merged $text with other classes; the extension has to ask HostNames for it",
+    )
     val build = table.type(source)
     return if (build == source) null else dotted(build)
 }

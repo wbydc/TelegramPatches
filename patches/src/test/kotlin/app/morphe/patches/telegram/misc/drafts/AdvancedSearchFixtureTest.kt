@@ -107,14 +107,15 @@ class AdvancedSearchFixtureTest {
         val made = named.filter { "inputMessagesFilter" in it }.toSet() - "${TL}TL_inputMessagesFilterEmpty;"
         assertEquals("every filter it can ask for is one the patch checks", emptySet<String>(), made - SEARCH_MAKES.toSet())
         for (build in Fixtures.declaredBuilds()) {
-            assertEquals("${build.name}: by those names", named, FixtureDex.classes(build, named).keys)
+            val types = FixtureDex.namedBy(build) { TelegramNames.current().let { names -> named.map(names::type).toSet() } }
+            assertEquals("${build.name}: by those names", types, FixtureDex.classes(build, named).values.map { it.type }.toSet())
         }
     }
 
     @Test fun `a build that lost a part of a search keeps Telegram's own and says why`() {
         for (build in Fixtures.declaredBuilds()) for ((gone, why) in listOf(
             "${TL}TL_messages_search;" to "${TL}TL_messages_search; no longer has",
-            "${TL}TL_inputMessagesFilterVoice;" to "TL_inputMessagesFilterVoice",
+            "${TL}TL_inputMessagesFilterVoice;" to "TL_inputMessagesFilter",
             CONNECTIONS_MANAGER to "$CONNECTIONS_MANAGER no longer has sendRequest",
         )) {
             val where = "${build.name} without $gone"
@@ -148,11 +149,18 @@ class AdvancedSearchFixtureTest {
     }
 
     private fun contextFor(build: File, without: String? = null): BytecodePatchContext =
-        PatchContexts.of((ExtensionDex.classes() + advancedSearchHosts(build).filter { it.origType != without }).distinctBy { it.type })
+        PatchContexts.of((ExtensionDex.classes() + hostsWithout(build, without)).distinctBy { it.type })
 
+    private fun hostsWithout(build: File, source: String?): List<ClassDef> {
+        val type = source?.let { FixtureDex.namedBy(build) { TelegramNames.current().type(it) } }
+
+        return advancedSearchHosts(build).filter { it.type != type }
+    }
+
+    /** The code of every host method but the constructors, which checking an API class can put back. */
     private fun snapshot(context: BytecodePatchContext, build: File, without: String? = null): Map<String, List<String>> =
-        advancedSearchHosts(build).filter { it.origType != without }.map { it.type }
-            .associateWith { type -> context.tgMutableClassDefBy(type).methods.map { stateDigest(it.operations()) } }
+        hostsWithout(build, without).map { it.type }
+            .associateWith { type -> context.tgMutableClassDefBy(type).methods.filter { it.name != "<init>" }.map { stateDigest(it.operations()) } }
 
     private fun send(context: BytecodePatchContext): MutableMethod =
         context.tgMutableClassDefBy(CONNECTIONS_MANAGER).methods.single { it.origName == SEND_REQUEST_INTERNAL }

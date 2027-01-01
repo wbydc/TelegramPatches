@@ -104,7 +104,7 @@ public class MessageReloadTest {
 
         @Implementation protected static boolean apart(Object message) { return ((Message) message).apart; }
         @Implementation protected static long channel(Object message) { return ((Message) message).dialog == SUPERGROUP ? -SUPERGROUP : 0L; }
-        @Implementation protected static Object request(int account, long channel, ArrayList<Integer> ids) { return account + " " + channel + " " + ids; }
+        @Implementation protected static Object request(int account, long channel, ArrayList<Object> inputs) { return account + " " + channel + " " + inputs; }
         @Implementation protected static Class<?> requestDelegate() { return Answer.class; }
         @Implementation protected static boolean sendRequest(int account, Object request, Object callback) {
             asked.add(String.valueOf(request));
@@ -220,14 +220,14 @@ public class MessageReloadTest {
 
     @Test public void aTapAsksOnceAndTheAnswerGoesInAsAnEdit() throws Exception {
         choose(new Message(7, SUPERGROUP));
-        assertEquals("the supergroup's own request", Collections.singletonList("2 300 [7]"), Telegram.asked);
+        assertEquals("the supergroup's own request", Collections.singletonList("2 300 [message 7]"), Telegram.asked);
         assertEquals("nothing is said before the answer", 0, ShadowToast.shownToastCount());
         answer(new TL_messages_messages(new TL_message(7), new TL_message(8)), null);
         assertEquals("only the message asked for, with the people and chats named", Collections.singletonList("2 true 7 [user] [chat]"), Telegram.edits);
         assertEquals("Message reloaded", toast());
 
         choose(new Message(9, PERSON));
-        assertEquals("outside channels there's no channel to name", "2 0 [9]", Telegram.asked.get(1));
+        assertEquals("outside channels there's no channel to name", "2 0 [message 9]", Telegram.asked.get(1));
         answer(new TL_messages_messages(new TL_message(9)), null);
         assertEquals("2 false 9 [user] [chat]", Telegram.edits.get(1));
     }
@@ -237,7 +237,7 @@ public class MessageReloadTest {
         sending.apart = true;
         Menu.album = new ArrayList<>(Arrays.asList(new Message(4, GROUP), new Message(5, GROUP), sending));
         choose((Message) Menu.album.get(0));
-        assertEquals(Collections.singletonList("2 0 [4, 5]"), Telegram.asked);
+        assertEquals(Collections.singletonList("2 0 [message 4, message 5]"), Telegram.asked);
     }
 
     @Test public void aMessageTheServerNoLongerHasStaysAndIsTold() throws Exception {

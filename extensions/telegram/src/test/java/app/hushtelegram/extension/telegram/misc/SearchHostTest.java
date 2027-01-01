@@ -6,14 +6,17 @@ package app.hushtelegram.extension.telegram.misc;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import org.junit.After;
 import org.junit.Test;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
@@ -30,6 +33,10 @@ import app.hushtelegram.extension.telegram.misc.SearchQuery.Kind;
 /** What goes into Telegram's own search request, and what's read out of the messages it brings. */
 public class SearchHostTest {
     private static final long SELF = 5;
+
+    @After public void forgetTheTable() {
+        HostNames.useTable(null);
+    }
 
     /** What Telegram's controllers extend, with the account as the app has it: no other class may read it. */
     public static class Base {
@@ -52,7 +59,7 @@ public class SearchHostTest {
         final List<Integer> flags = new ArrayList<>();
         TLObject answer;
 
-        public int sendRequest(TLObject request, RequestDelegate delegate, int flags) {
+        public int sendRequest(TLMethod request, RequestDelegate delegate, int flags) {
             sent.add(request);
             this.flags.add(flags);
             delegate.run(answer, answer == null ? new TLRPC.TL_error(420, "FLOOD_WAIT_9") : null);
@@ -331,6 +338,30 @@ public class SearchHostTest {
         assertSame(message, slice.messages.get(0));
         assertSame(user, slice.users.get(0));
         assertEquals(9, slice.count);
+    }
+
+    /** 13.5's R8 makes one class of several filters, told apart by a number each object keeps. */
+    public static class MergedFilter extends TLRPC.MessagesFilter {
+        public final byte a;
+
+        public MergedFilter(byte selector) {
+            a = selector;
+        }
+    }
+
+    @Test public void searchesWithFiltersOfOneClassAreNotTheSame() throws Exception {
+        String merged = MergedFilter.class.getName();
+        HostNames.useTable("c " + merged + " TLRPC$TL_filterFile 0\nc " + merged + " TLRPC$TL_filterVoice 1\n");
+        TLRPC.TL_messages_search files = inGroup("cat");
+        files.filter = new MergedFilter((byte) 0);
+        TLRPC.TL_messages_search voice = inGroup("cat");
+        voice.filter = new MergedFilter((byte) 1);
+
+        List<String> kinds = Arrays.asList(host(files).kind(), host(voice).kind());
+        List<String> keys = Arrays.asList(host(files).key(), host(voice).key());
+
+        assertNotEquals(kinds.get(0), kinds.get(1));
+        assertNotEquals(keys.get(0), keys.get(1));
     }
 
     @Test public void aSearchIsToldFromAnotherByEverythingButItsPage() throws Exception {

@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.drafts
 
+import app.morphe.util.names.restoreApiConstructor
 import app.morphe.util.names.origParameterTypes
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -54,6 +55,7 @@ import app.morphe.util.names.origName
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origSuperclass
 import app.morphe.util.names.origType
+import app.morphe.util.names.startsNew
 import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefBy
 
@@ -77,7 +79,7 @@ internal val DRAFT_CONTENT = mapOf(
     "entities" to "Ljava/util/ArrayList;",
     "reply_to" to "Lorg/telegram/tgnet/TLRPC\$InputReplyTo;",
     "suggested_post" to "Lorg/telegram/tgnet/TLRPC\$SuggestedPost;",
-    "rich_message" to "Lorg/telegram/tgnet/tl/TL_iv\$TL_inputRichMessage;",
+    "rich_message" to "Lorg/telegram/tgnet/tl/TL_iv\$InputRichMessage;",
     "media" to "Lorg/telegram/tgnet/TLRPC\$InputMedia;",
 )
 /** The rest: the chat, the flags, the effect they flag, and the link preview and media order switches. */
@@ -612,7 +614,7 @@ private fun requestSite(method: Method): Int {
     val body = method.instructions()
     val index = body.indices.filter { body[it].opcode == Opcode.NEW_INSTANCE && body[it].reference() == WEB_PAGE_PREVIEW }
         .one("${method.definingClass}->${method.name} preview request", ::refuse)
-    shape(body.getOrNull(index + 1)?.call()?.let { it.origDefiningClass == WEB_PAGE_PREVIEW && it.origName == "<init>" && it.parameterTypes.isEmpty() } == true &&
+    shape(body.getOrNull(index + 1)?.call()?.startsNew(WEB_PAGE_PREVIEW) == true &&
         body[index + 1].namedRegisters() == body[index].namedRegisters(), "preview request constructor changed")
     return index
 }
@@ -647,7 +649,7 @@ internal fun BytecodePatchContext.resolveLocalDraftHook(): LocalDraftHook {
     val request = tgClassDefByOrNull(SAVE_DRAFT)
     shape(request != null && AccessFlags.PUBLIC.isSet(request.accessFlags), "no public draft request")
     val fields = request!!.fields.filter { !AccessFlags.STATIC.isSet(it.accessFlags) }
-    shape(fields.associate { it.name to it.type } == DRAFT_CONTENT + DRAFT_FRAME && fields.size == DRAFT_CONTENT.size + DRAFT_FRAME.size &&
+    shape(fields.associate { it.name to it.origType } == DRAFT_CONTENT + DRAFT_FRAME && fields.size == DRAFT_CONTENT.size + DRAFT_FRAME.size &&
         fields.all { AccessFlags.PUBLIC.isSet(it.accessFlags) }, "draft request fields changed")
     // A reply counts as content only when it's to a message, as Telegram's own empty-draft check has it.
     // The other kind is where a draft goes in a channel's direct messages you manage, kept when one is emptied.
@@ -655,6 +657,7 @@ internal fun BytecodePatchContext.resolveLocalDraftHook(): LocalDraftHook {
     shape(reply != null && AccessFlags.PUBLIC.isSet(reply.accessFlags) && listOf("reply_to_msg_id" to "I", "monoforum_peer_id" to INPUT_PEER)
         .all { (name, type) -> reply.fields.any { it.origName == name && it.origType == type && AccessFlags.PUBLIC.isSet(it.accessFlags) &&
             !AccessFlags.STATIC.isSet(it.accessFlags) } }, "draft reply fields changed")
+    restoreApiConstructor(MONO_FORUM_REPLY)
     val direct = tgClassDefByOrNull(MONO_FORUM_REPLY)
     shape(direct != null && AccessFlags.PUBLIC.isSet(direct.accessFlags) && direct.origSuperclass == INPUT_REPLY_TO &&
         direct.methods.any { it.origName == "<init>" && it.parameterTypes.isEmpty() && AccessFlags.PUBLIC.isSet(it.accessFlags) },
@@ -670,7 +673,7 @@ internal fun BytecodePatchContext.resolveLocalDraftHook(): LocalDraftHook {
     val created = body.indices.filter { body[it].opcode == Opcode.NEW_INSTANCE && body[it].reference() == SAVE_DRAFT }
         .one("draft request", ::refuse)
     val held = body[created].namedRegisters().single()
-    shape(body.getOrNull(created + 1)?.call()?.let { it.origDefiningClass == SAVE_DRAFT && it.origName == "<init>" && it.parameterTypes.isEmpty() } == true &&
+    shape(body.getOrNull(created + 1)?.call()?.startsNew(SAVE_DRAFT) == true &&
         body[created + 1].namedRegisters() == listOf(held), "draft request constructor changed")
     val index = body.indices.filter { body[it].reference() == SEND_REQUEST }.one("draft upload send", ::refuse)
     shape(body[index].opcode == Opcode.INVOKE_VIRTUAL && body[index].namedRegisters().getOrNull(1) == held && index > created,

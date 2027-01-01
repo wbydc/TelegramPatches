@@ -479,8 +479,9 @@ class HolidayLookFixtureTest {
                     logo.bar.replaceInstruction(at, "invoke-static {v11, v12}, Ljava/lang/Math;->floor(D)D")
                 },
                 "theme horizontal offset" to { _, sites, logo ->
-                    val at = logo.bar.instructions().indexOfFirst { it.reference() == "${sites.check.definingClass}->D1:I" }
-                    logo.bar.replaceInstruction(at, "sget v14, ${sites.check.definingClass}->E1:I")
+                    val (sideways, _, vertical) = logo.bar.instructions().withIndex().filter { (_, it) ->
+                        it.opcode == Opcode.SGET && it.reference()!!.startsWith("${sites.check.definingClass}->") }
+                    logo.bar.replaceInstruction(sideways.index, "sget v14, ${vertical.value.reference()}")
                 },
                 "scale adjustment" to { _, _, logo ->
                     val at = (logo.gate until logo.afterHat).first { (logo.bar.instructions()[it] as? WideLiteralInstruction)?.wideLiteral == 0x41000000L }
@@ -532,8 +533,9 @@ class HolidayLookFixtureTest {
                     val getter = context.tgMutableClassDefBy(type).methods.single { it.origName == "getTextStartX" }
                     getter.accessFlags = getter.accessFlags and AccessFlags.PUBLIC.value.inv() or AccessFlags.PRIVATE.value
                 },
-                "private theme offset" to { context, sites, _ ->
-                    val field = context.tgMutableClassDefBy(sites.check.definingClass).fields.single { it.origName == "D1" }
+                "private theme offset" to { context, sites, logo ->
+                    val offset = logo.bar.instructions().first { it.opcode == Opcode.SGET && it.reference()!!.startsWith("${sites.check.definingClass}->") }
+                    val field = context.tgMutableClassDefBy(sites.check.definingClass).fields.single { offset.reference() == "${sites.check.definingClass}->${it.name}:I" }
                     field.accessFlags = field.accessFlags and AccessFlags.PUBLIC.value.inv() or AccessFlags.PRIVATE.value
                 },
                 "static overlay field" to { context, _, logo ->

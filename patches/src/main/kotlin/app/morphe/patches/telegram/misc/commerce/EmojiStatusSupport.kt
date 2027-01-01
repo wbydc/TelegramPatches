@@ -27,6 +27,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origType
 import app.morphe.util.names.tgClassDefByOrNull
@@ -146,7 +147,7 @@ internal fun BytecodePatchContext.resolveEmojiStatus(): EmojiStatusPlan {
         keepers += tgMutableClassDefBy(classDef).methods.filter { it.statusReads().isNotEmpty() }
     }
     tgMutableClassDefByOrNull(EMOJI_MESSAGES)?.methods?.filter { method ->
-        method.origName == "<init>" && method.parameterTypes.any { it.toString() == ADMIN_LOG_EVENT } && method.statusReads().isNotEmpty()
+        method.origName == "<init>" && ADMIN_LOG_EVENT in method.origParameterTypes && method.statusReads().isNotEmpty()
     }?.let { keepers += it }
 
     val swaps = listOf(

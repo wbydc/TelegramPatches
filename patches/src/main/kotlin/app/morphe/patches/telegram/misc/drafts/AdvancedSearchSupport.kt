@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.drafts
 
+import app.morphe.util.names.apiConstructor
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -98,7 +99,7 @@ internal val SEARCH_NEEDS: Map<String, List<String>> = mapOf(
     "${TLRPC}TL_username;" to listOf("username:$STRING"),
 )
 
-/** What the extension makes one of, each with a public constructor that takes nothing. */
+/** What the extension makes one of, each through `HostNames.newApi`'s constructor. */
 internal val SEARCH_MAKES: List<String> = listOf(
     "TL_messages_search", "TL_messages_searchGlobal", "TL_messages_messagesSlice", "TL_inputPeerEmpty",
     "TL_inputMessagesFilterPhotos", "TL_inputMessagesFilterVideo", "TL_inputMessagesFilterRoundVideo", "TL_inputMessagesFilterVoice",
@@ -134,7 +135,7 @@ internal fun BytecodePatchContext.resolveAdvancedSearch(): AdvancedSearchPlan {
         for ((owner, members) in SEARCH_NEEDS) for (member in members) requireCallable(owner, member)
         controlShape(tgClassDefByOrNull(SEARCH_BASE)?.fields?.any { it.origName == "currentAccount" && it.type == "I" &&
             !AccessFlags.STATIC.isSet(it.accessFlags) } == true, "$SEARCH_BASE no longer has currentAccount")
-        for (type in SEARCH_MAKES) requireReachable("$type-><init>()V", false)
+        for (type in SEARCH_MAKES) requireReachable("$type->${apiConstructor(type)}", false)
     } catch (missing: PatchException) {
         return AdvancedSearchPlan(null, null, missing.message)
     }

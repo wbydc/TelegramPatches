@@ -17,6 +17,10 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.telegram.misc.extension.BOOL_TRUE
+import app.morphe.patches.telegram.misc.extension.BOOL_FALSE
+import app.morphe.patches.telegram.misc.extension.BOOL_CONSTANTS
+import app.morphe.patches.telegram.misc.extension.answerChecks
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.util.ControlFlow
 import app.morphe.util.RegisterKinds
@@ -46,6 +50,7 @@ import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,7 +76,6 @@ private fun Method.isPushRequest() =
 private val DELEGATE_PARAMETERS = listOf("Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/TLRPC\$TL_error;")
 /** The merged delegate's constructor: the controller, push type, token, then the case number (an int, a byte from 13.4). */
 private val DELEGATE_INITS = listOf("I", "B").map { listOf("Ljava/lang/Object;", "I", "Ljava/lang/Object;", it) }
-private const val BOOL_TRUE = "Lorg/telegram/tgnet/TLRPC\$TL_boolTrue;"
 private val PRE_SWITCH_MOVES = setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16)
 /** What a merged delegate's run does before its switch: copies, field reads and constants. */
 private val PRE_SWITCH = PRE_SWITCH_MOVES + setOf(Opcode.IGET, Opcode.IGET_OBJECT, Opcode.IGET_BYTE, Opcode.CONST_4)
@@ -615,11 +619,12 @@ class RepairFirebasePushFixtureTest {
         val start = address.indexOf(address[switch] + payload.switchElements.single { it.key == case }.offset)
         val oldFlow = ControlFlow.of(original)
         assertEquals("${build.name}: only the switch enters the case", listOf(switch), before.indices.filter { start in oldFlow.normal[it] })
-        val test = (start until before.size).first { before[it].opcode == Opcode.INSTANCE_OF }
-        assertEquals("${build.name}: the case tests the answer for boolTrue first", BOOL_TRUE, before[test].reference())
+        val test = before.answerChecks(BOOL_TRUE).first { it.start > start }
+        assertFalse("${build.name}: the case tests the answer for boolTrue first",
+            before.subList(start, test.start).any { it.opcode == Opcode.INSTANCE_OF })
         // The response or its low copy, or a copy the case makes of it first (13.4).
-        val tested = (before[test] as TwoRegisterInstruction).registerB
-        val copy = (start until test).lastOrNull { before[it].opcode.setsRegister() && before[it].namedRegisters()[0] == tested }
+        val tested = test.answer
+        val copy = (start until test.read).lastOrNull { before[it].opcode.setsRegister() && before[it].namedRegisters()[0] == tested }
         assertEquals("${build.name}: stock test reads the response", low(registers - 2),
             if (copy == null) tested else before[copy].takeIf { it.opcode in PRE_SWITCH_MOVES }?.namedRegisters()?.get(1))
         assertEquals("${build.name}: one accepted-registration write", 1, before.count {
@@ -685,7 +690,7 @@ class RepairFirebasePushFixtureTest {
         val owner = delegate ?: PUSH_CONTROLLER
         fun Method.isAnswer() = if (delegate == null) isAnswerCallback() else isDelegateRun()
         fun callback(context: BytecodePatchContext) = context.tgMutableClassDefBy(owner).methods.single { it.isAnswer() }
-        fun test(method: Method) = if (delegate == null) 0 else method.instructions().indexOfFirst { it.reference() == BOOL_TRUE }
+        fun test(method: Method) = method.instructions().answerChecks(BOOL_TRUE).first()
         val mutations = linkedMapOf<String, (BytecodePatchContext) -> Unit>()
         mutations["missing push answer callback"] = { context ->
             context.tgMutableClassDefBy(owner).methods.removeAll { it.isAnswer() }
@@ -718,20 +723,21 @@ class RepairFirebasePushFixtureTest {
         }
         mutations["push answer tests another type first"] = { context ->
             val method = callback(context)
-            val at = test(method)
-            val test = method.instructions()[at] as TwoRegisterInstruction
-            method.replaceInstruction(at, "instance-of v${test.registerA}, v${test.registerB}, Lorg/telegram/tgnet/TLRPC\$TL_boolFalse;")
+            val test = test(method)
+            method.replaceInstruction(test.start, if (test.read == test.start) "instance-of v${test.result}, v${test.answer}, $BOOL_FALSE"
+                else "sget-object v${method.instructions()[test.start].namedRegisters()[0]}, ${BOOL_CONSTANTS[BOOL_FALSE]}")
         }
         mutations["push answer tests another register first"] = { context ->
             val method = callback(context)
-            val at = test(method)
-            val test = method.instructions()[at] as TwoRegisterInstruction
+            val test = test(method)
             // The error, or the low copy Plus 13.4 makes of it: a four-bit test can't read past v15.
             val error = method.implementation!!.registerCount - 1
             val other = if (error <= 15) error else method.instructions().first {
                 it.opcode in PRE_SWITCH_MOVES && (it as TwoRegisterInstruction).registerB == error
             }.namedRegisters()[0]
-            method.replaceInstruction(at, "instance-of v${test.registerA}, v$other, $BOOL_TRUE")
+            val reading = method.instructions()[test.read]
+            method.replaceInstruction(test.read, if (test.read == test.start) "instance-of v${test.result}, v$other, $BOOL_TRUE"
+                else "invoke-static {v${reading.namedRegisters()[0]}, v$other}, ${(reading as ReferenceInstruction).reference}")
         }
         mutations["push answer no longer records the registration"] = { context ->
             val method = callback(context)

@@ -9,6 +9,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.telegram.misc.blocked.MESSAGE_OBJECT
 import app.morphe.patches.telegram.misc.blocked.TL_MESSAGE
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.writeStub
 import app.morphe.patches.telegram.misc.localcontrols.controlHook
@@ -31,6 +32,7 @@ private const val RL_INPUT_CHANNEL = "Lorg/telegram/tgnet/TLRPC\$InputChannel;"
 internal const val RL_CALLBACK = "Lorg/telegram/tgnet/RequestDelegate;"
 internal const val RL_CHANNEL_REQUEST = "Lorg/telegram/tgnet/TLRPC\$TL_channels_getMessages;"
 internal const val RL_REQUEST = "Lorg/telegram/tgnet/TLRPC\$TL_messages_getMessages;"
+private const val RL_INPUT_MESSAGE = "Lorg/telegram/tgnet/TLRPC\$TL_inputMessageID;"
 internal const val RL_CHANNEL_EDIT = "Lorg/telegram/tgnet/tl/TL_update\$TL_updateEditChannelMessage;"
 internal const val RL_EDIT = "Lorg/telegram/tgnet/tl/TL_update\$TL_updateEditMessage;"
 internal const val RL_PROCESS = "$RL_CONTROLLER->processUpdateArray($RL_LIST$RL_LIST${RL_LIST}ZI)Z"
@@ -38,7 +40,7 @@ private const val RL_SEND = "sendRequest($RL_TL_OBJECT${RL_CALLBACK}I)I"
 
 /** The Telegram classes Reload this message's stubs name. Fixture tests load these beside the message menu. */
 internal val RELOAD_TYPES = setOf(RL_CONTROLLER, RL_CONNECTIONS, RL_TL_OBJECT, RL_ERROR, RL_INPUT_CHANNEL, RL_CALLBACK,
-    RL_CHANNEL_REQUEST, RL_REQUEST, RL_CHANNEL_EDIT, RL_EDIT)
+    RL_CHANNEL_REQUEST, RL_REQUEST, RL_INPUT_MESSAGE, RL_CHANNEL_EDIT, RL_EDIT)
 
 /** Reload this message: the stubs that ask for a message again and hand it over as an edit, or why this build has none. */
 internal class ReloadMessagePlan(val missing: String?) {
@@ -66,6 +68,7 @@ internal fun BytecodePatchContext.resolveReloadMessage(): ReloadMessagePlan = tr
     controlMembers(RL_CONTROLLER, "static getInstance(I)$RL_CONTROLLER", "getInputChannel(J)$RL_INPUT_CHANNEL", RL_PROCESS.substringAfter("->"))
     controlMembers(RL_CHANNEL_REQUEST, "<init>()V", "channel:$RL_INPUT_CHANNEL", "id:$RL_LIST")
     controlMembers(RL_REQUEST, "<init>()V", "id:$RL_LIST")
+    controlMembers(RL_INPUT_MESSAGE, "<init>()V", "id:I")
     for (edit in listOf(RL_CHANNEL_EDIT, RL_EDIT)) controlMembers(edit, "<init>()V", "message:$TL_MESSAGE")
     controlMembers(RL_CONNECTIONS, "static getInstance(I)$RL_CONNECTIONS", RL_SEND)
     controlMembers(RL_DRAWABLES, "static msg_retry:I")
@@ -137,7 +140,7 @@ private fun BytecodePatchContext.writeReloadMessageStubs(install: Boolean = true
     stub("sendRequest", 5, """
         invoke-static {p0}, $RL_CONNECTIONS->getInstance(I)$RL_CONNECTIONS
         move-result-object v0
-        check-cast p1, $RL_TL_OBJECT
+        check-cast p1, $TL_METHOD
         check-cast p2, $RL_CALLBACK
         const/4 v1, 0x0
         invoke-virtual {v0, p1, p2, v1}, $RL_CONNECTIONS->$RL_SEND

@@ -65,7 +65,7 @@ class SelectAllFixtureTest {
                 stub(context, "pages").single { it.opcode == Opcode.IGET_OBJECT }.controlRef())
             assertTrue("$name: the tab getter", stub(context, "tab").single { it.opcode == Opcode.INVOKE_VIRTUAL }.controlRef()!!.endsWith("->getClosestTab()I"))
             val messages = stub(context, "tabMessages")
-            assertTrue("$name: a tab's list", messages.single { it.opcode == Opcode.INVOKE_VIRTUAL }.controlRef()!!.endsWith("()Ljava/util/ArrayList;"))
+            assertTrue("$name: a tab's list", messages.last { it.opcode == Opcode.IGET_OBJECT }.controlRef()!!.endsWith(":Ljava/util/ArrayList;"))
             assertTrue("$name: bounds checked", messages.any { it.opcode == Opcode.ARRAY_LENGTH } && messages.any { it.opcode == Opcode.IF_LTZ })
             val notify = stub(context, "notifyList")
             assertEquals("Landroidx/recyclerview/widget/RecyclerView;", notify.first { it.opcode == Opcode.INSTANCE_OF }.controlRef())

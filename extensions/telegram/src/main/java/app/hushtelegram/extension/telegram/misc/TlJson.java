@@ -135,7 +135,7 @@ final class TlJson {
             } else if (depth >= MAX_DEPTH) {
                 quote(out, "<deeper than " + MAX_DEPTH + " levels>");
             } else if (path.contains(value)) {
-                quote(out, "<" + simpleName(value.getClass()) + " again>");
+                quote(out, "<" + HostNames.apiName(value) + " again>");
             } else if (value.getClass().isArray()) {
                 List<Object> items = new ArrayList<>();
                 for (int i = 0, n = Array.getLength(value); i < n; i++) items.add(Array.get(value, i));
@@ -157,7 +157,7 @@ final class TlJson {
                 object(out, fields(value), depth);
                 path.remove(value);
             } else {
-                quote(out, "<" + simpleName(value.getClass()) + ">");
+                quote(out, "<" + HostNames.apiName(value) + ">");
             }
         }
 
@@ -215,7 +215,7 @@ final class TlJson {
             line.add(0, type);
         }
         Map<String, Object> entries = new LinkedHashMap<>();
-        entries.put("_", simpleName(value.getClass()));
+        entries.put("_", HostNames.apiName(value));
         Integer constructor = constructor(value.getClass());
         if (constructor != null) entries.put("constructor", String.format(Locale.ROOT, "0x%08x", constructor));
         for (Class<?> type : line) {
@@ -251,13 +251,6 @@ final class TlJson {
         } catch (Throwable none) {
             return null;
         }
-    }
-
-    /** The class's own name past its package and outer classes: {@code TL_message} for {@code TLRPC$TL_message}. */
-    static String simpleName(Class<?> type) {
-        String name = type.getName();
-        int cut = Math.max(name.lastIndexOf('.'), name.lastIndexOf('$'));
-        return cut < 0 ? name : name.substring(cut + 1);
     }
 
     private static void indent(StringBuilder out, int depth) {

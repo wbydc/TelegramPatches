@@ -4,6 +4,9 @@
  */
 package app.morphe.patches.telegram.misc.messagemenu
 
+import com.android.tools.smali.dexlib2.iface.Field
+import app.morphe.util.namedRegisters
+import app.morphe.patches.telegram.misc.localcontrols.controlRef
 import app.morphe.util.names.addInstructions
 import app.morphe.util.names.origParameterTypes
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -128,8 +131,7 @@ internal class SharedMediaSelectAllSites(
             if-ge p1, v1, :none
             aget-object v0, v0, p1
             if-eqz v0, :none
-            invoke-virtual {v0}, $dataMessages
-            move-result-object v0
+            iget-object v0, v0, $dataMessages
             return-object v0
             :none
             const/4 v0, 0x0
@@ -171,8 +173,8 @@ internal class SharedMediaSelectAllSites(
  * comparing a flag against its argument, storing it and reading that same LinearLayout. A tap on a
  * row in selection mode is the public (index, view, message, tab) method, which reads the one
  * SparseArray[] the selection lives in. Each tab's messages come from the element class of the
- * one array field whose getter hands back the frozen list or the live one. The pages are the
- * array getClosestTab reads first, and their lists redraw through RecyclerView's adapter.
+ * one array field that removes a message from a list of its own. The pages are the array
+ * getClosestTab reads first, and their lists redraw through RecyclerView's adapter.
  */
 internal fun BytecodePatchContext.resolveSharedMediaSelectAll(): SharedMediaSelectAllSites = try {
     sharedMediaSelectAll().also { it.rehearse() }
@@ -257,7 +259,7 @@ private fun Method.publicInstance() = AccessFlags.PUBLIC.isSet(accessFlags) && !
 
 /**
  * Shared media as this build names it: the [layout], its two [pagesField], each tab's [dataField]
- * with the getter of its [messages], its [closestTab] getter, and RecyclerView's [adapter] base with what
+ * with its list of [messages], its [closestTab] getter, and RecyclerView's [adapter] base with what
  * redraws a list.
  */
 internal class SharedMediaLists(
@@ -307,13 +309,12 @@ internal fun BytecodePatchContext.resolveSharedMediaLists(): SharedMediaLists {
     controlShape(AccessFlags.PUBLIC.isSet(pagesHeld.accessFlags), "shared media's pages is inaccessible")
     val pagesField = "$layout->${pagesHeld.name}:${pagesHeld.type}"
 
-    // Each tab's messages: the getter on the element class of one of the layout's arrays.
+    // Each tab's messages: the list on the element class of one of the layout's arrays.
     val data = layoutClass.fields.filter { !AccessFlags.STATIC.isSet(it.accessFlags) && it.type.startsWith("[L") }.mapNotNull { f ->
         val element = tgClassDefByOrNull(f.type.removePrefix("[")) ?: return@mapNotNull null
-        val getter = element.methods.filter { m -> m.publicInstance() && m.parameterTypes.isEmpty() && m.origReturnType == LIST && m.isFrozenOrLive() }
-        if (getter.size == 1 && AccessFlags.PUBLIC.isSet(element.accessFlags)) f to getter.single() else null
+        element.messageList()?.takeIf { AccessFlags.PUBLIC.isSet(element.accessFlags) }?.let { f to it }
     }
-    val (dataHeld, dataGetter) = data.controlSingle("shared media's messages")
+    val (dataHeld, dataList) = data.controlSingle("shared media's messages")
     val dataField = "$layout->${dataHeld.name}:${dataHeld.type}"
     controlShape(AccessFlags.PUBLIC.isSet(dataHeld.accessFlags), "shared media's messages are inaccessible")
 
@@ -331,14 +332,20 @@ internal fun BytecodePatchContext.resolveSharedMediaLists(): SharedMediaLists {
             b[0].controlField()?.definingClass == adapter.type && b[1].call()?.let { it.parameterTypes.isEmpty() && it.returnType == "V" } == true
     }.controlSingle("the adapter's notifyDataSetChanged")
 
-    for (method in listOf(closest, dataGetter, getAdapter, notify)) requireReachable(method.toString(), false)
-    return SharedMediaLists(layout, pagesField, dataField, dataGetter.toString(), closest.toString(), adapter.type, getAdapter.toString(), notify.toString())
+    for (method in listOf(closest, getAdapter, notify)) requireReachable(method.toString(), false)
+    return SharedMediaLists(layout, pagesField, dataField, "${dataList.definingClass}->${dataList.name}:${dataList.type}", closest.toString(), adapter.type, getAdapter.toString(), notify.toString())
 }
 
-/** Whether this is a tab's message getter: the frozen list while it's frozen, otherwise the live one. */
-private fun Method.isFrozenOrLive(): Boolean {
-    val body = controlBody()
-    return body.map { it.opcode } == listOf(
-        Opcode.IGET_BOOLEAN, Opcode.IF_EQZ, Opcode.IGET_OBJECT, Opcode.RETURN_OBJECT, Opcode.IGET_OBJECT, Opcode.RETURN_OBJECT,
-    ) && body[2].controlField()?.origType == LIST && body[4].controlField()?.origType == LIST
+/** A tab's messages: the one list its removal, (int, int) to the message removed, takes that message out of. */
+private fun ClassDef.messageList(): Field? {
+    val removal = methods.singleOrNull { it.publicInstance() && it.origReturnType == MESSAGE && it.origParameterTypes == listOf("I", "I") } ?: return null
+    val body = removal.controlBody()
+    val removed = body.lastOrNull()?.takeIf { it.opcode == Opcode.RETURN_OBJECT }?.namedRegisters()?.single() ?: return null
+    val lists = body.indices.filter { at ->
+        body[at].opcode == Opcode.IGET_OBJECT && body[at].controlField()?.definingClass == type &&
+            body.getOrNull(at + 1)?.controlRef() == "$LIST->remove(Ljava/lang/Object;)Z" &&
+            body[at + 1].namedRegisters() == listOf(body[at].namedRegisters().first(), removed)
+    }.map { body[it].controlField()!!.name }
+
+    return fields.singleOrNull { it.name in lists && it.type == LIST && AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags) }
 }

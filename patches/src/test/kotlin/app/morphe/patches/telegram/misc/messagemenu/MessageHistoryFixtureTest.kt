@@ -55,12 +55,12 @@ class MessageHistoryFixtureTest {
 
             // The two openers the stub calls: one for a person, one for a channel or group, both the screen's own.
             val opened = calls(stubs.getValue("open")).filter { it.definingClass == chat }
-            assertEquals("$name: the openers", listOf(listOf(USER), listOf(CHAT)), opened.map { call -> call.parameterTypes.map { it.toString() } })
+            assertEquals("$name: the openers", listOf(listOf(USER), listOf(CHAT)), opened.map { it.origParameterTypes })
             val openers = opened.map { call -> screen.methods.single { it.toString() == call.toString() } }
             assertTrue("$name: both open from outside", openers.all { AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags) })
             // Each hands the sender to the same method, which runs Telegram's search in the chat.
             val setters = openers.map { opener ->
-                calls(opener).filter { it.definingClass == chat && it.parameterTypes.map { type -> type.toString() } == listOf(CHAT, USER) }.distinct().single().toString()
+                calls(opener).filter { it.definingClass == chat && it.origParameterTypes == listOf(CHAT, USER) }.distinct().single().toString()
             }.distinct()
             assertEquals("$name: one search from a sender", 1, setters.size)
             val setter = screen.methods.single { it.toString() == setters.single() }

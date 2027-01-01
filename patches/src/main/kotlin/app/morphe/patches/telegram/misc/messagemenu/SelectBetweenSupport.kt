@@ -162,11 +162,14 @@ internal class SelectBetweenSites(
             move-result v0
             return v0
         """)
-        writeStub(SELECT_BETWEEN, "contentType", 2, """
-            check-cast p0, $MESSAGE
-            iget v0, p0, $MESSAGE->contentType:I
-            return v0
-        """)
+        // 13.5 keeps the type as an enum, its constants in the order of the numbers they replaced.
+        val asNumber = tgMutableClassDefBy(MESSAGE).fields.single { it.origName == "contentType" }.type == "I"
+        val readType = if (asNumber) "iget v0, p0, $MESSAGE->contentType:I" else """
+            iget-object v0, p0, $MESSAGE->contentType:I
+            invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+            move-result v0
+        """
+        writeStub(SELECT_BETWEEN, "contentType", 2, "check-cast p0, $MESSAGE\n$readType\nreturn v0")
     }
 }
 

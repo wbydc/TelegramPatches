@@ -47,7 +47,9 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import app.morphe.util.names.addInstructionsWithLabels
 import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origName
+import app.morphe.util.names.origRef
 import app.morphe.util.names.origString
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgFingerprint
 import app.morphe.util.names.tgMutableClassDefBy
 
@@ -70,17 +72,19 @@ internal val GetSponsoredMessagesFingerprint by tgFingerprint {
         definingClass = type(MESSAGES_CONTROLLER),
         returnType = type("Lorg/telegram/messenger/MessagesController\$SponsoredMessagesInfo;"),
         parameters = listOf("J"),
-        filters = listOf(newInstance(GET_SPONSORED_MESSAGES)),
+        filters = listOf(newInstance(type(GET_SPONSORED_MESSAGES))),
     )
 }
 
 /** `VideoAds.load()`: the video player's own sponsored messages request. */
-internal object VideoAdsLoadFingerprint : Fingerprint(
-    definingClass = "Lorg/telegram/messenger/video/VideoAds;",
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(newInstance(GET_SPONSORED_MESSAGES)),
-)
+internal val VideoAdsLoadFingerprint by tgFingerprint {
+    Fingerprint(
+        definingClass = type("Lorg/telegram/messenger/video/VideoAds;"),
+        returnType = "V",
+        parameters = listOf(),
+        filters = listOf(newInstance(type(GET_SPONSORED_MESSAGES))),
+    )
+}
 
 /** Global search's request for the sponsored accounts it puts above the results. */
 internal const val GET_SPONSORED_PEERS = "Lorg/telegram/tgnet/TLRPC\$TL_contacts_getSponsoredPeers;"
@@ -90,11 +94,13 @@ internal const val GET_SPONSORED_PEERS = "Lorg/telegram/tgnet/TLRPC\$TL_contacts
  * for sponsored accounts, unless you have Premium and turned ads off. Its class is renamed in every
  * build, so it's found by the request it builds.
  */
-internal object SearchSponsoredPeersFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("I", "Ljava/lang/String;"),
-    filters = listOf(newInstance(GET_SPONSORED_PEERS)),
-)
+internal val SearchSponsoredPeersFingerprint by tgFingerprint {
+    Fingerprint(
+        returnType = "V",
+        parameters = listOf("I", "Ljava/lang/String;"),
+        filters = listOf(newInstance(type(GET_SPONSORED_PEERS))),
+    )
+}
 
 internal const val SPONSORED_PEER = "Lorg/telegram/tgnet/TLRPC\$TL_sponsoredPeer;"
 
@@ -102,11 +108,13 @@ internal const val SPONSORED_PEER = "Lorg/telegram/tgnet/TLRPC\$TL_sponsoredPeer
  * The search row's `setAd`, which only stores the sponsored account the row shows, null on an
  * ordinary result. The row's class is renamed in every build, but a view's setters aren't.
  */
-internal object SearchRowSetAdFingerprint : Fingerprint(
-    name = "setAd",
-    returnType = "V",
-    parameters = listOf(SPONSORED_PEER),
-)
+internal val SearchRowSetAdFingerprint by tgFingerprint {
+    Fingerprint(
+        name = "setAd",
+        returnType = "V",
+        parameters = listOf(type(SPONSORED_PEER)),
+    )
+}
 
 private const val AD_WORD = "Lorg/telegram/messenger/R\$string;->SearchAd:I"
 private const val TELEGRAM_STRING = "Lorg/telegram/messenger/LocaleController;->getString(I)Ljava/lang/String;"
@@ -199,7 +207,7 @@ private fun BytecodePatchContext.nameSearchAds(): String? {
     val setAd = SearchRowSetAdFingerprint.methodOrNull ?: return "no row has a setAd for a sponsored account"
     val ad = setAd.instructions.mapNotNull { instruction ->
         ((instruction as? ReferenceInstruction)?.reference as? FieldReference)
-            ?.takeIf { instruction.opcode == Opcode.IPUT_OBJECT && it.type == SPONSORED_PEER && it.definingClass == setAd.definingClass }
+            ?.takeIf { instruction.opcode == Opcode.IPUT_OBJECT && it.origType == SPONSORED_PEER && it.definingClass == setAd.definingClass }
     }.singleOrNull() ?: return "the search row's setAd doesn't store the sponsored account in one field of its own"
     val describe = tgMutableClassDefBy(setAd.definingClass).methods.singleOrNull {
         it.name == "onInitializeAccessibilityNodeInfo" && it.returnType == "V" && it.parameterTypes.map(CharSequence::toString) == listOf(NODE_INFO)
@@ -285,7 +293,7 @@ internal enum class PlusAd(val what: String) {
  */
 private fun BytecodePatchContext.hidePlusAds(): Map<PlusAd, String> {
     val loaders = classDefsMentioning(Mention.type(AD_REQUEST)).flatMap { it.methods }.filter { method ->
-        method.code().any { it.opcode == Opcode.NEW_INSTANCE && it.ref() == AD_REQUEST }
+        method.code().any { it.opcode == Opcode.NEW_INSTANCE && it.origRef() == AD_REQUEST }
     }
     if (loaders.isEmpty()) return emptyMap()
     val units = mutableMapOf<String, Boolean>()

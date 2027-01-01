@@ -19,6 +19,7 @@ import app.morphe.patches.telegram.misc.translate.OutsideTranslateFixtureTest
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.origName
 import app.morphe.util.names.origRef
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -81,7 +82,7 @@ class BannedChannelWebFixtureTest {
             for (i in site.ok + 1 until before.size) assertEquals("$name: stock $i", before[i].shape(), after[i + 2].shape())
 
             assertEquals("$name: the screen's account", "getCurrentAccount", site.account.origName)
-            assertEquals("$name: the chat", "Lorg/telegram/tgnet/TLRPC\$Chat;", site.chat.type)
+            assertEquals("$name: the chat", "Lorg/telegram/tgnet/TLRPC\$Chat;", site.chat.origType)
             assertEquals("$name: a second button with the same listener", listOf("Ljava/lang/String;", site.listener),
                 site.button.parameterTypes.map(CharSequence::toString))
             assertNotEquals("$name: not OK itself", before[site.ok].buildRef(), site.button.toString())

@@ -80,7 +80,8 @@ class HideCommerceFixtureTest {
                     (gate.index + 1 until skip).count { it in labelReads })
             }
             val profile = plan.hooks.getValue(CommerceTarget.PROFILE_GIFTS)
-            assertEquals("${build.name}: fresh and cached edit candidates", 2, profile.count { it.replace })
+            // 13.5 adds the fresh candidate before or after the media tabs, by the profile's owner.
+            assertEquals("${build.name}: fresh and cached edit candidates", 3, profile.count { it.replace })
             assertEquals("${build.name}: cached presence comparison", 1, profile.count { !it.replace })
             assertTrue("${build.name}: presence guard runs before either candidate append",
                 profile.single { !it.replace }.index < profile.filter { it.replace }.minOf { it.index })
@@ -844,7 +845,7 @@ class HideCommerceFixtureTest {
                 (refs.contains(PREMIUM_EMOJI_PACK) && refs.contains(FREE_EMOJI)) || refs.contains(STATUSES_EQUAL)
         }
         val title = FixtureDex.classesWhere(build, { true }) { method ->
-            method.parameterTypes.map { it.toString() } == listOf(USER, "Z") && method.instructions().any { it.reference() == LIST_STAR }
+            method.origParameterTypes == listOf(USER, "Z") && method.instructions().any { it.reference() == LIST_STAR }
         }
         // 13.2 merges the walletAvailable flag's class into one other sources share, and the Gram
         // transfer menu still calls its get() there, so the patch reads that getter's body.
@@ -881,7 +882,7 @@ class HideCommerceFixtureTest {
     /** The chat list title's one method that draws the account's status or the Premium star. */
     private fun titleStatus(hosts: List<ClassDef>) = hosts.flatMap { it.methods.toList() }.single { method ->
         val refs = method.instructions().mapNotNull { it.reference() }
-        method.origReturnType == "V" && method.parameterTypes.map { it.toString() } == listOf(USER, "Z") &&
+        method.origReturnType == "V" && method.origParameterTypes == listOf(USER, "Z") &&
             LIST_STAR in refs && USER_STATUS_ID in refs && IS_PREMIUM_USER in refs
     }
 
@@ -914,7 +915,7 @@ class HideCommerceFixtureTest {
             method.instructions().any { it.reference() == DIALOG_STATUS_ID } && (method.origDefiningClass in editors ||
                 method.origDefiningClass == EMOJI_DIALOGS && method.origName == "emojiStatusesEqual" ||
                 method.origDefiningClass == MESSAGE_OBJECT && method.origName == "<init>" &&
-                method.parameterTypes.any { it.toString() == ADMIN_LOG_EVENT })
+                ADMIN_LOG_EVENT in method.origParameterTypes)
         }
     }
 
@@ -980,7 +981,7 @@ class HideCommerceFixtureTest {
         const val IS_PREMIUM_USER = "$STICKER_CONTROLLER->isPremiumUser($USER)Z"
         const val JOIN = "Lorg/telegram/messenger/R\$string;->ChannelJoinNoCaps:I"
         const val UNMUTE = "Lorg/telegram/messenger/R\$string;->ChannelUnmuteNoCaps:I"
-        const val SIDE_MENU = "Lorg/telegram/tgnet/TLRPC\$TL_attachMenuBot;->show_in_side_menu:Z"
+        const val SIDE_MENU = "Lorg/telegram/tgnet/TLRPC\$AttachMenuBot;->show_in_side_menu:Z"
         const val MENU_ADD = "(ILjava/lang/CharSequence;Ljava/lang/Runnable;Z)V"
     }
 }

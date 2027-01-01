@@ -45,6 +45,7 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowToast;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
@@ -418,7 +419,7 @@ public class AssistantUnreadTest {
         final List<TLObject> sent = new ArrayList<>();
         Function<TLObject, TLObject> answers = request -> null;
 
-        public int sendRequest(TLObject request, RequestDelegate delegate, int flags) {
+        public int sendRequest(TLMethod request, RequestDelegate delegate, int flags) {
             sent.add(request);
             TLObject answer = answers.apply(request);
             delegate.run(answer, answer == null ? new TLRPC.TL_error(420, "FLOOD_WAIT_9") : null);

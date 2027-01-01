@@ -114,11 +114,11 @@ class UltraLiteFixtureTest {
         return lists.size * 2
     }
 
-    /** What the runtime tells apart by the end of a type's name, where a renamed one would only show as a picture that waits or a call that doesn't ring. */
-    @Test fun `the types the runtime knows by name keep them`() {
+    /** What the runtime tells apart by the end of a type's name, where one the name table lost would only show as a picture that waits or a call that doesn't ring. */
+    @Test fun `the types the runtime knows by name are in the name table`() {
         val named = listOf("TL_photoStrippedSize", "TL_photoPathSize", "TL_messageActionConferenceCall").map { "Lorg/telegram/tgnet/TLRPC\$$it;" }.toSet()
         for (build in Fixtures.declaredBuilds()) {
-            assertEquals(build.name, named, FixtureDex.classes(build, named).values.map { it.type }.toSet())
+            assertEquals(build.name, named, FixtureDex.classes(build, named).keys)
         }
     }
 

@@ -93,6 +93,7 @@ private val REFERENCE_MEMBERS = mapOf(
     "${TLRPC}TL_inputChannel;" to listOf(INIT),
     "${TLRPC}TL_channels_getMessages;" to listOf(INIT, "channel:${TLRPC}InputChannel;", "id:$LIST"),
     "${TLRPC}TL_messages_getMessages;" to listOf(INIT, "id:$LIST"),
+    "${TLRPC}TL_inputMessageID;" to listOf(INIT, "id:I"),
     "${TLRPC}messages_Messages;" to listOf("messages:$LIST"),
     MESSAGE_MEDIA to listOf("photo:$PHOTO", "document:$DOCUMENT", "spoiler:Z"),
     PHOTO to FILE_POINTER,

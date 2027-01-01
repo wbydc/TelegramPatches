@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.spoilers
 
+import app.morphe.util.readsAfter
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
@@ -109,8 +110,8 @@ internal fun BytecodePatchContext.resolveStackedMarks(): StackedMarksSite {
     }.controlSingle("a caption's emoji")
     val keeps = steps[emoji + 2]
     val text = steps[emoji].namedRegisters()[0]
-    controlShape(steps[emoji + 1].opcode == Opcode.MOVE_RESULT_OBJECT && steps[emoji + 1].namedRegisters() == listOf(text) &&
-        keeps.opcode == Opcode.IPUT_OBJECT && keeps.namedRegisters()[0] == text, "a caption's text is kept another way")
+    controlShape(steps[emoji + 1].opcode == Opcode.MOVE_RESULT_OBJECT && steps[emoji + 1].namedRegisters() == keeps.namedRegisters().take(1) &&
+        keeps.opcode == Opcode.IPUT_OBJECT && captions.readsAfter(emoji, text).isEmpty(), "a caption's text is kept another way")
     controlShape(ControlFlow.of(captions).comesOnlyFrom(emoji, emoji - 1), "something jumps past a caption's text")
     edits += StackedMarksEdit(captions, emoji, keeps.namedRegisters()[1], text)
 

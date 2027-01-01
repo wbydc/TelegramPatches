@@ -58,7 +58,7 @@ final class ReactionAlertsBridge implements ReactionAlerts.Source {
         ClassLoader loader = type.getClassLoader();
         Method peerId = method(Class.forName("org.telegram.messenger.MessageObject", true, loader), "getPeerId",
                 Class.forName("org.telegram.tgnet.TLRPC$Peer", true, loader));
-        if (type.getName().endsWith("$TL_updateEditMessage")) {
+        if (HostNames.apiName(update).equals("TL_updateEditMessage")) {
             Object message = HostNames.field(type, "message").get(update);
             if (message == null) return Collections.emptyList();
             Class<?> kind = message.getClass();
@@ -224,7 +224,7 @@ final class ReactionAlertsBridge implements ReactionAlerts.Source {
     }
 
     private static Object peer(ClassLoader loader, String type, String field, long id) throws Exception {
-        Object peer = Class.forName("org.telegram.tgnet.TLRPC$" + type, true, loader).getConstructor().newInstance();
+        Object peer = HostNames.newApi(loader, type);
         HostNames.field(peer.getClass(), field).setLong(peer, id);
         return peer;
     }

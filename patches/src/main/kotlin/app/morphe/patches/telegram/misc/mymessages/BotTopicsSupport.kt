@@ -58,7 +58,7 @@ private const val TOPICS_USER = "Lorg/telegram/tgnet/TLRPC\$User;"
 private const val TOPICS_CHAT = "Lorg/telegram/tgnet/TLRPC\$Chat;"
 private const val TOPICS_TOPIC = "Lorg/telegram/tgnet/TLRPC\$TL_forumTopic;"
 private const val TOPICS_MESSAGE = "Lorg/telegram/tgnet/TLRPC\$Message;"
-private const val VIEW_AS_MESSAGES = "Lorg/telegram/tgnet/TLRPC\$TL_channels_toggleViewForumAsMessages;-><init>()V"
+private const val VIEW_AS_MESSAGES = "Lorg/telegram/tgnet/TLRPC\$TL_channels_toggleViewForumAsMessages;"
 private const val PUT_LONG = "Landroid/os/BaseBundle;->putLong(Ljava/lang/String;J)V"
 private const val PUT_LONG_BUNDLE = "Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V"
 private const val CHAT_ID = "chat_id"
@@ -121,7 +121,7 @@ internal fun BytecodePatchContext.resolveBotTopics(site: MyMessagesSite): BotTop
     val menus = mutableListOf<Pair<String, Method>>()
     forEachClassMentioning(Mention.reference(VIEW_AS_MESSAGES)) { cls ->
         if (cls.origType.startsWith("Lapp/hushtelegram/") || cls.type == site.header.delegate.definingClass) return@forEachClassMentioning
-        cls.methods.filter { m -> m.controlBody().any { it.controlRef() == VIEW_AS_MESSAGES } }.forEach { menus += cls.type to it }
+        cls.methods.filter { m -> m.controlBody().any { it.asksForMessages() } }.forEach { menus += cls.type to it }
     }
     val (menu, found) = menus.controlSingle("the topic list's menu")
     controlShape(!AccessFlags.STATIC.isSet(found.accessFlags) && found.origReturnType == "V" && found.origParameterTypes == listOf("I"),
@@ -134,7 +134,7 @@ internal fun BytecodePatchContext.resolveBotTopics(site: MyMessagesSite): BotTop
     val listClass = tgMutableClassDefBy(list)
 
     // View as Messages asks the server, marks the list to go, and opens the chat marked as coming from it.
-    val asks = choices.indices.filter { choices[it].controlRef() == VIEW_AS_MESSAGES }.controlSingle("the topic list's View as Messages")
+    val asks = choices.indices.filter { choices[it].asksForMessages() }.controlSingle("the topic list's View as Messages")
     val after = choices.drop(asks + 1).take(30).filter { it.opcode == Opcode.IPUT_BOOLEAN }.mapNotNull { it.controlField() }
     val leaving = after.firstOrNull { it.definingClass == list }
     val marked = after.firstOrNull { it.definingClass == chat }
@@ -214,6 +214,7 @@ internal fun BytecodePatchContext.resolveBotTopics(site: MyMessagesSite): BotTop
 private fun Method.presents(base: String) = origName == "presentFragment" && returnType == "Z" &&
     parameterTypes.map(CharSequence::toString) == listOf(base) && controlBody().isNotEmpty()
 
+private fun Instruction.asksForMessages() = opcode == Opcode.NEW_INSTANCE && controlRef() == VIEW_AS_MESSAGES
 private fun Instruction.setsUserAvatar() = call()?.let { it.name == "setUserAvatar" && it.origParameterTypes == listOf(TOPICS_USER) } == true
 
 /** Whether running on from [from] can get to [to]. */

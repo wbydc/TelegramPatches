@@ -77,7 +77,7 @@ internal val GetChannelRecommendationsFingerprint by tgFingerprint {
         definingClass = type(MESSAGES_CONTROLLER),
         returnType = type(CHANNEL_RECOMMENDATIONS),
         parameters = listOf("J"),
-        filters = listOf(newInstance(GET_BOT_RECOMMENDATIONS), newInstance(GET_CHANNEL_RECOMMENDATIONS)),
+        filters = listOf(newInstance(type(GET_BOT_RECOMMENDATIONS)), newInstance(type(GET_CHANNEL_RECOMMENDATIONS))),
     )
 }
 

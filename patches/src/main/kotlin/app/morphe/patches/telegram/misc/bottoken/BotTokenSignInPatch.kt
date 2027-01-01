@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.bottoken
 
+import app.morphe.util.names.origSuperclass
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
@@ -15,6 +16,7 @@ import app.morphe.patches.telegram.misc.api.DEBUG_TEST_BACKEND
 import app.morphe.patches.telegram.misc.api.IS_TEST_BACKEND
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.SendRequestGate
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.enableStatus
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.requireThisIntact
@@ -37,6 +39,7 @@ import app.morphe.util.names.TelegramNames
 import app.morphe.util.names.addInstructions
 import app.morphe.util.names.origDescriptor
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origString
 import app.morphe.util.names.origType
 import app.morphe.util.names.replaceInstruction
@@ -204,7 +207,7 @@ internal fun BytecodePatchContext.resolveBotSignIn(): BotSignInSites {
     // and sets the account's user id.
     val endings = login.methods.filter { method ->
         !AccessFlags.STATIC.isSet(method.accessFlags) && method.returnType == "V" &&
-            method.parameterTypes.map { it.toString() } == listOf(TelegramNames.of(this).type(AUTHORIZATION), "Z") &&
+            method.origParameterTypes == listOf(AUTHORIZATION, "Z") &&
             method.controlBody().any { it.controlRef() == SET_USER_ID }
     }
     val ending = endings.controlSingle("the login screen's sign-in ending")
@@ -252,12 +255,13 @@ internal fun BytecodePatchContext.resolveBotSignIn(): BotSignInSites {
         tgClassDefByOrNull(ANY_AUTHORIZATION)?.superclass == TelegramNames.of(this).type(TLOBJECT),
         "Telegram's sign-in answer is no longer a request answer")
 
-    // The request is the extension's own class, made a TLObject here so Telegram can send it.
-    val tl = tgClassDefByOrNull(TLOBJECT)
-    controlShape(tl != null && AccessFlags.PUBLIC.isSet(tl.accessFlags) && !AccessFlags.FINAL.isSet(tl.accessFlags) &&
-        !AccessFlags.ABSTRACT.isSet(tl.accessFlags) && !AccessFlags.INTERFACE.isSet(tl.accessFlags) &&
-        tl.methods.none { AccessFlags.ABSTRACT.isSet(it.accessFlags) }, "Telegram's request base class changed")
-    controlMembers(TLOBJECT, "<init>()V", "serializeToStream($OUTPUT_DATA)V", "deserializeResponse(${INPUT_DATA}IZ)$TLOBJECT")
+    // The request is the extension's own class, made a TLMethod here so Telegram can send it.
+    val method = tgClassDefByOrNull(TL_METHOD)
+    controlShape(method != null && method.origSuperclass == TLOBJECT && AccessFlags.PUBLIC.isSet(method.accessFlags) && !AccessFlags.FINAL.isSet(method.accessFlags) &&
+        method.methods.any { it.name == "<init>" && it.parameterTypes.isEmpty() && AccessFlags.PUBLIC.isSet(it.accessFlags) } &&
+        method.methods.filter { AccessFlags.ABSTRACT.isSet(it.accessFlags) }.map { "${it.origName}${it.origDescriptor}" }.toSet() ==
+            setOf("deserializeResponseT(${INPUT_DATA}IZ)$TLOBJECT", "getName()Ljava/lang/String;"), "Telegram's request base class changed")
+    controlMembers(TLOBJECT, "serializeToStream($OUTPUT_DATA)V")
     val output = tgClassDefByOrNull(OUTPUT_DATA)
     controlShape(output != null && AccessFlags.PUBLIC.isSet(output.accessFlags) && AccessFlags.INTERFACE.isSet(output.accessFlags) &&
         listOf("writeInt32(I)V", "writeString(Ljava/lang/String;)V").all { wanted ->
@@ -265,7 +269,7 @@ internal fun BytecodePatchContext.resolveBotSignIn(): BotSignInSites {
         }, "Telegram's request writer changed")
     val request = tgMutableClassDefByOrNull(BOT_TOKEN_REQUEST)
     controlShape(request != null && request.superclass == OBJECT && AccessFlags.PUBLIC.isSet(request.accessFlags) &&
-        request.methods.none { it.name == "serializeToStream" || it.name == "deserializeResponse" } &&
+        request.methods.none { it.name in listOf("serializeToStream", "deserializeResponseT", "getName") } &&
         request.methods.any { it.name == "write" && it.parameterTypes.map(CharSequence::toString) == listOf(OBJECT) &&
             it.returnType == "V" && !AccessFlags.STATIC.isSet(it.accessFlags) }, "the bot token request changed")
     val requestInit = request!!.methods.filter { it.name == "<init>" }.controlSingle("the bot token request's constructor")
@@ -302,8 +306,8 @@ private fun BytecodePatchContext.accountGetter(loginType: String): String {
     throw IllegalStateException()
 }
 
-/** serializeToStream and deserializeResponse for the bot token request, built and checked off the class. */
-internal class RequestGraft(val serialize: MutableMethod, val deserialize: MutableMethod)
+/** The methods Telegram wants of a request, for the bot token one, built and checked off the class. */
+internal class RequestGraft(val methods: List<MutableMethod>)
 
 private fun BytecodePatchContext.requestGraft(sites: BotSignInSites): RequestGraft {
     val names = TelegramNames.of(this)
@@ -321,27 +325,31 @@ private fun BytecodePatchContext.requestGraft(sites: BotSignInSites): RequestGra
         return method
     }
     // Telegram writes a request out through serializeToStream, and reads the answer through the
-    // request's deserializeResponse: auth.importBotAuthorization answers with an auth.Authorization.
+    // request's deserializeResponseT: auth.importBotAuthorization answers with an auth.Authorization.
     val serialize = method("serializeToStream", listOf(OUTPUT_DATA), "V", 2, """
         invoke-virtual { p0, p1 }, $BOT_TOKEN_REQUEST->write(Ljava/lang/Object;)V
         return-void
     """)
-    val deserialize = method("deserializeResponse", listOf(INPUT_DATA, "I", "Z"), TLOBJECT, 5, """
+    val deserialize = method("deserializeResponseT", listOf(INPUT_DATA, "I", "Z"), TLOBJECT, 5, """
         invoke-static { p1, p2, p3 }, $READ_AUTHORIZATION
         move-result-object v0
         return-object v0
     """)
-    return RequestGraft(serialize, deserialize)
+    val name = method("getName", emptyList(), "Ljava/lang/String;", 2, """
+        const-string v0, "auth.importBotAuthorization"
+        return-object v0
+    """)
+
+    return RequestGraft(listOf(serialize, deserialize, name))
 }
 
 private fun BytecodePatchContext.graftRequest(sites: BotSignInSites, graft: RequestGraft) {
     val request = sites.request
     val init = request.methods.single { it.name == "<init>" }
     val self = (init.controlBody()[sites.superCall] as FiveRegisterInstruction).registerC
-    request.setSuperClass(TelegramNames.of(this).type(TLOBJECT))
-    init.replaceInstruction(sites.superCall, "invoke-direct/range { v$self .. v$self }, $TLOBJECT-><init>()V")
-    request.methods.add(graft.serialize)
-    request.methods.add(graft.deserialize)
+    request.setSuperClass(TL_METHOD)
+    init.replaceInstruction(sites.superCall, "invoke-direct/range { v$self .. v$self }, $TL_METHOD-><init>()V")
+    request.methods.addAll(graft.methods)
 }
 
 /** The stubs the extension calls, each a few instructions on the classes found for this build. */
@@ -369,7 +377,7 @@ private fun BytecodePatchContext.writeBotSignInStubs(sites: BotSignInSites) {
     writeStub(BOT_SIGN_IN, "sendRequest", 5, """
         invoke-static { p0 }, $MANAGER_INSTANCE
         move-result-object v0
-        check-cast p1, $TLOBJECT
+        check-cast p1, $TL_METHOD
         check-cast p2, $DELEGATE
         const/16 v1, $SIGN_IN_FLAGS
         invoke-virtual { v0, p1, p2, v1 }, $MANAGER_SEND

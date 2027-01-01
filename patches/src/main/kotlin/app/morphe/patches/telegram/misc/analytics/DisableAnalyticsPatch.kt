@@ -14,6 +14,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
 import app.morphe.patches.telegram.misc.extension.freeLocalsAt
@@ -56,6 +57,7 @@ import app.morphe.util.names.origString
 import app.morphe.util.names.origType
 import app.morphe.util.names.origDescriptor
 import app.morphe.util.names.tgClassDefByOrNull
+import app.morphe.util.names.tgFingerprint
 import app.morphe.util.names.tgMutableClassDefBy
 
 private const val PATCH = "Disable analytics"
@@ -102,11 +104,13 @@ internal const val REPORT_READ_METRICS = "Lorg/telegram/tgnet/TLRPC\$TL_messages
  * them as `messages.reportReadMetrics`. Its class is renamed in every build, so it's found by the
  * request it builds.
  */
-internal object SendReadMetricsFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(newInstance(REPORT_READ_METRICS)),
-)
+internal val SendReadMetricsFingerprint by tgFingerprint {
+    Fingerprint(
+        returnType = "V",
+        parameters = listOf(),
+        filters = listOf(newInstance(type(REPORT_READ_METRICS))),
+    )
+}
 
 /**
  * Keeps Telegram's usage reports on the phone.
@@ -316,7 +320,7 @@ private fun BytecodePatchContext.writeHeldReadSend(): Boolean {
         writeStub(GHOST_MODE, "sendRequest", 5, """
             invoke-static { p0 }, $CONNECTIONS_INSTANCE
             move-result-object v0
-            check-cast p1, Lorg/telegram/tgnet/TLObject;
+            check-cast p1, $TL_METHOD
             check-cast p2, Lorg/telegram/tgnet/RequestDelegate;
             const/4 v1, 0x0
             invoke-virtual { v0, p1, p2, v1 }, $CONNECTIONS_SEND
@@ -384,7 +388,7 @@ private fun BytecodePatchContext.writeDeleteAccount(): Boolean = try {
     writeStub(DELETE_ACCOUNT, "sendRequest", 5, """
         invoke-static { p0 }, $CONNECTIONS_INSTANCE
         move-result-object v0
-        check-cast p1, Lorg/telegram/tgnet/TLObject;
+        check-cast p1, $TL_METHOD
         check-cast p2, $REQUEST_CALLBACK
         const/4 v1, 0x0
         invoke-virtual { v0, p1, p2, v1 }, $CONNECTIONS_SEND
@@ -513,7 +517,7 @@ internal fun BytecodePatchContext.resolveAppLogHooks(): Map<AppLogEvent, AppLogH
             instructions[events.single()].namedRegisters().single() == instructions[type].namedRegisters()[1], "${event.type} event/request batch changed")
         val sends = instructions.indices.filter { instructions[it].appLogCall()?.let { call ->
             call.origDefiningClass == "Lorg/telegram/tgnet/ConnectionsManager;" && call.origName == "sendRequest" &&
-                call.parameterTypes.map { it.toString() } == listOf("Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/RequestDelegate;") && call.origReturnType == "I"
+                call.origParameterTypes == listOf("Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/RequestDelegate;") && call.origReturnType == "I"
         } == true }
         promoShape(sends.size == 1, "${event.type} telemetry send is ambiguous")
         val send = sends.single()

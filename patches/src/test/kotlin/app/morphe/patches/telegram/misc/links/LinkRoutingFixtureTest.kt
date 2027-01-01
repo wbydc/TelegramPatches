@@ -18,7 +18,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMuta
 import app.morphe.patches.telegram.misc.drafts.linkPreviewRulesClasses
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.patches.telegram.misc.localcontrols.APP_GLOBAL_CONFIG
-import app.morphe.patches.telegram.misc.localcontrols.CONFIG_SET_VALUE
 import app.morphe.patches.telegram.misc.localcontrols.CONFIG_STRING_SET
 import app.morphe.patches.telegram.misc.localcontrols.CONTROLLER_CONFIG
 import app.morphe.patches.telegram.misc.localcontrols.controlBody
@@ -85,7 +84,7 @@ class LinkRoutingFixtureTest {
                 assertTrue("the controller's config is read", CONTROLLER_CONFIG in calls)
                 assertTrue("auth domains keep stock routing", AUTH_DOMAINS in calls)
                 assertTrue("autologin domains keep stock routing", AUTOLOGIN_DOMAINS in calls)
-                assertEquals("each list's set is read from its holder", 2, calls.count { it == CONFIG_SET_VALUE })
+                assertEquals("each list's set is read from its holder", 2, protection.instructions().count { it.readsConfigSet() })
                 assertTrue("the selected account is used", "$UC->selectedAccount:I" in calls)
                 assertEquals("one route guard", 1, plan.browser.instructions().count { it.ref()?.startsWith("$LINKS->tryOpenExternal(") == true })
                 assertEquals("one opened-URI cleaner", 1, plan.browser.instructions().count { it.ref()?.startsWith("$LINKS->cleanOpenedUri(") == true })
@@ -163,7 +162,8 @@ class LinkRoutingFixtureTest {
             // The domain check's answer lands somewhere the branch doesn't test.
             Triple("answer moved", "autologin domain answer no longer decides the token") { browser ->
                 val code = browser.instructions()
-                val answer = code.indexOfFirst { it.ref() == AUTOLOGIN_DOMAINS } + 3
+                val asked = code.indexOfFirst { it.ref() == AUTOLOGIN_DOMAINS }
+                val answer = (asked until code.size).first { code[it].opcode == Opcode.MOVE_RESULT }
                 val other = (0..15).first { it != code[answer].namedRegisters().single() }
                 browser.replaceInstruction(answer, "move-result v$other")
             },
@@ -377,9 +377,10 @@ class LinkRoutingFixtureTest {
     private fun assertAutologinGated(where: String, browser: Method) {
         val code = browser.instructions()
         val gate = code.indices.single { code[it].ref() == AUTOLOGIN_GATE }
-        // The list's holder, then the set it holds.
-        val domains = code.indices.single { code[it].ref() == AUTOLOGIN_DOMAINS } + 1
-        assertEquals(CONFIG_SET_VALUE, code[domains].ref())
+        // The list's holder, then the set it holds, cast where the holder keeps any kind of value.
+        val set = code.indices.single { code[it].ref() == AUTOLOGIN_DOMAINS } + 1
+        assertTrue("$where: the holder's set is read", code[set].readsConfigSet())
+        val domains = if (code[set + 1].opcode == Opcode.CHECK_CAST) set + 1 else set
         assertEquals("$where: the gate follows the domain check's answer", domains + 3, gate)
         val answer = code[domains + 2].namedRegisters().single()
         assertEquals(Opcode.INVOKE_STATIC_RANGE, code[gate].opcode)

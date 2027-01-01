@@ -13,7 +13,6 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -343,7 +342,7 @@ public final class LocalNames {
             int account = Integer.MIN_VALUE;
             for (int i = 0; i < list.size(); i++) {
                 Object update = list.get(i);
-                if (update == null || !"TL_updateUserName".equals(tag(update.getClass()))) continue;
+                if (update == null || !"TL_updateUserName".equals(tag(update))) continue;
                 if (account == Integer.MIN_VALUE) account = Accounts.indexOf(controller);
                 if (account < 0) return;
                 Key key = new Key(true, account, number(read(update, "user_id")));
@@ -459,7 +458,7 @@ public final class LocalNames {
     public static boolean outgoing(Object connections, Object request, Object callback) {
         if (connections == null || request == null || KEPT.isEmpty()) return false;
         try {
-            String kind = tag(request.getClass());
+            String kind = tag(request);
             if (!REQUESTS.contains(kind)) return false;
             int account = Accounts.indexOf(connections);
             if (account < 0) return false;
@@ -535,7 +534,7 @@ public final class LocalNames {
      * number matches, or for a shared card ([byPhoneOnly] false) the only renamed user with that name.
      */
     private static void card(int account, @Nullable Object card, String phoneField, boolean byPhoneOnly) throws IllegalAccessException {
-        if (card == null || !"TL_inputMediaContact".equals(tag(card.getClass())) && !"TL_inputPhoneContact".equals(tag(card.getClass()))) return;
+        if (card == null || !"TL_inputMediaContact".equals(tag(card)) && !"TL_inputPhoneContact".equals(tag(card))) return;
         Object first = read(card, "first_name");
         if (!(first instanceof String) || !isEmpty(read(card, "last_name"))) return;
         String phone = digits(read(card, phoneField));
@@ -759,17 +758,17 @@ public final class LocalNames {
 
     // ---- Reflection -------------------------------------------------------------------------
 
-    /** The TL type a class is, without its outer class or a layer suffix. */
-    static String tag(Class<?> type) {
-        String found = TAGS.get(type);
+    /** The TL type an object is, without its outer class or a layer suffix. */
+    static String tag(Object value) {
+        String name = HostNames.apiName(value);
+        String found = TAGS.get(name);
         if (found != null) return found;
-        String name = type.getName();
-        found = name.substring(Math.max(name.lastIndexOf('$'), name.lastIndexOf('.')) + 1).replaceFirst("_layer\\d+$", "");
-        TAGS.put(type, found);
+        found = name.replaceFirst("_layer\\d+$", "");
+        TAGS.put(name, found);
         return found;
     }
 
-    private static final ConcurrentHashMap<Class<?>, String> TAGS = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, String> TAGS = new ConcurrentHashMap<>();
     private static final Object MISSING = new Object();
     private static final ConcurrentHashMap<Class<?>, ConcurrentHashMap<String, Object>> FIELDS = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<Class<?>, Field[]> COPIED = new ConcurrentHashMap<>();
@@ -818,12 +817,16 @@ public final class LocalNames {
         field.set(owner, value);
     }
 
-    /** A new object of [original]'s class with each of its fields, for the database to serialize instead. */
+    /**
+     * A new object of [original]'s class with each of its fields, for the database to serialize instead.
+     * It's made without a constructor: 13.5's R8 dropped most of these classes' own.
+     */
     static Object copy(Object original) throws ReflectiveOperationException {
         Class<?> type = original.getClass();
-        Constructor<?> make = type.getDeclaredConstructor();
-        make.setAccessible(true);
-        Object copy = make.newInstance();
+        Class<?> allocator = Class.forName("sun.misc.Unsafe");
+        Field shared = allocator.getDeclaredField("theUnsafe");
+        shared.setAccessible(true);
+        Object copy = allocator.getMethod("allocateInstance", Class.class).invoke(shared.get(null), type);
         Field[] fields = COPIED.get(type);
         if (fields == null) {
             List<Field> found = new ArrayList<>();

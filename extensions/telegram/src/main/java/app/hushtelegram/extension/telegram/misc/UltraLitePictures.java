@@ -135,8 +135,8 @@ final class UltraLitePictures {
     /** A blurred preview or an outline, which Telegram sends inside the message. */
     private static boolean inline(@Nullable Object size) {
         if (size == null) return false;
-        String type = size.getClass().getName();
-        return type.endsWith("TL_photoStrippedSize") || type.endsWith("TL_photoPathSize");
+        String type = HostNames.apiName(size);
+        return type.equals("TL_photoStrippedSize") || type.equals("TL_photoPathSize");
     }
 
     private static boolean onPhone(Host host, String url) throws ReflectiveOperationException {

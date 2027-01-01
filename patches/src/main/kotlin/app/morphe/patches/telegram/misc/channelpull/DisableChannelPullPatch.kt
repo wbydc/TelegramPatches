@@ -160,7 +160,7 @@ internal fun BytecodePatchContext.resolveChannelPullSites(): ChannelPullSites {
         body[channelCall + 2].opcode == Opcode.IF_EQZ && body[channelCall + 2].namedRegisters() == listOf(value) &&
         body[channelCall + 3].opcode == Opcode.IGET_OBJECT && body[channelCall + 3].field() == currentChat &&
         body[channelCall + 3].namedRegisters() == listOf(value, holder) &&
-        body[channelCall + 4].opcode == Opcode.IGET_BOOLEAN && body[channelCall + 4].field()?.toString() == "$CHAT->megagroup:Z" &&
+        body[channelCall + 4].opcode == Opcode.IGET_BOOLEAN && body[channelCall + 4].field()?.origString() == "$CHAT->megagroup:Z" &&
         body[channelCall + 4].namedRegisters() == listOf(value, value), "channel and megagroup tests no longer share the current chat")
     val groupBranch = channelCall + 5
     shape(body[groupBranch].opcode == Opcode.IF_EQZ && body[groupBranch].namedRegisters() == listOf(value), "megagroup result no longer selects topic fallback")

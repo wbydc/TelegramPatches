@@ -782,10 +782,10 @@ public class ProtectedForwardTest {
         assertTrue(inChannel.channel instanceof TLRPC.TL_inputChannel);
         assertEquals(1234, inChannel.channel.channel_id);
         assertEquals(99, inChannel.channel.access_hash);
-        assertEquals(Arrays.asList(41, 42), inChannel.id);
+        assertEquals("[message 41, message 42]", inChannel.id.toString());
 
         TLRPC.TL_messages_getMessages elsewhere = (TLRPC.TL_messages_getMessages) ProtectedForward.Reference.refreshRequest(null, Arrays.asList(first));
-        assertEquals(Arrays.asList(41), elsewhere.id);
+        assertEquals("[message 41]", elsewhere.id.toString());
     }
 
     @Test public void freshReferencesGoOnTheSameFilesOnly() throws ReflectiveOperationException {

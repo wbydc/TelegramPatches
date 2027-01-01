@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.downloadspeed
 
+import app.morphe.util.call
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -27,6 +28,8 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import app.morphe.util.names.origDefiningClass
+import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.tgMutableClassDefBy
@@ -38,7 +41,13 @@ internal const val STORY_WIDTH_HOOK = "$STORY_QUALITY->photoWidth(I)I"
 internal const val STORY_ITEM = "Lorg/telegram/tgnet/tl/TL_stories\$StoryItem;"
 internal const val STORY_DOCUMENT = "Lorg/telegram/tgnet/TLRPC\$Document;"
 private const val MESSAGE_MEDIA = "Lorg/telegram/tgnet/TLRPC\$MessageMedia;"
-internal const val MEDIA_DOCUMENT = "$MESSAGE_MEDIA->getDocument()$STORY_DOCUMENT"
+
+/** Telegram's `MessageMedia.getDocument()`, which 13.5's R8 moved into a static method of another class. */
+internal fun Instruction.readsMediaDocument() = call()?.let {
+    it.origReturnType == STORY_DOCUMENT && (it.origDefiningClass == MESSAGE_MEDIA && it.origName == "getDocument" && it.parameterTypes.isEmpty() ||
+        opcode == Opcode.INVOKE_STATIC && it.origParameterTypes == listOf(MESSAGE_MEDIA))
+} == true
+
 internal const val MEDIA_COPIES = "$MESSAGE_MEDIA->alt_documents:Ljava/util/ArrayList;"
 internal const val STORY_BITRATE_LOG = "story bitrate, original = "
 internal const val DECODE_FILE =
@@ -84,12 +93,12 @@ private fun BytecodePatchContext.storyMethod(mention: Mention, what: String, wan
 internal fun BytecodePatchContext.resolveStoryCopies(): StorySite {
     requireStatusMethod("bestQualityStories")
     controlHook(STORY_QUALITY, "smallerCopies", listOf("Ljava/util/ArrayList;"), "Ljava/util/ArrayList;")
-    val method = storyMethod(Mention.reference(MEDIA_COPIES) and Mention.reference(MEDIA_DOCUMENT), "the choice of a story's copy") {
+    val method = storyMethod(Mention.reference(MEDIA_COPIES), "the choice of a story's copy") {
         AccessFlags.STATIC.isSet(it.accessFlags) && it.origReturnType == STORY_DOCUMENT && it.origParameterTypes == listOf("I", STORY_ITEM) &&
             it.controlBody().any { instruction -> instruction.controlRef() == MEDIA_COPIES }
     }
     val body = method.controlBody()
-    val asked = body.indices.filter { body[it].controlRef() == MEDIA_DOCUMENT }.controlSingle("the story's own copy")
+    val asked = body.indices.filter { body[it].readsMediaDocument() }.controlSingle("the story's own copy")
     val copies = body.indices.filter { body[it].controlRef() == MEDIA_COPIES }.controlSingle("the story's smaller copies")
     val best = body.getOrNull(asked + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT }?.namedRegisters()?.single()
     val register = body[copies].namedRegisters().first()

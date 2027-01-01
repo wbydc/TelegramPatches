@@ -1283,11 +1283,12 @@ public class OutsideTranslateTest {
         assertEquals("en", OutsideTranslate.tagOf(null));
     }
 
+    /** Telegram's entity for a code block, which no other test needs. */
+    private static class TL_messageEntityPre { }
+
     @Test public void codeBlocksAreLeftAsWritten() {
-        class TL_messageEntityPre {}
-        class TL_messageEntityBold {}
-        assertTrue(OutsideTranslate.keptAsWritten(Arrays.asList(new TL_messageEntityBold(), new TL_messageEntityPre())));
-        assertFalse(OutsideTranslate.keptAsWritten(Collections.singletonList(new TL_messageEntityBold())));
+        assertTrue(OutsideTranslate.keptAsWritten(Arrays.asList(new TranslateMarkupTest.TL_messageEntityBold(), new TL_messageEntityPre())));
+        assertFalse(OutsideTranslate.keptAsWritten(Collections.singletonList(new TranslateMarkupTest.TL_messageEntityBold())));
         assertFalse(OutsideTranslate.keptAsWritten(null));
     }
 

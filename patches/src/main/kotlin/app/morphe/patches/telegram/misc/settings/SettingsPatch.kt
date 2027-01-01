@@ -681,10 +681,10 @@ internal fun BytecodePatchContext.resolveNativeSettings(): NativeSettingsPlan? {
         "click identity or scratch register changed")
     val keys = dispatch!!.routes.keys
     // Telegram 13.0 added identity 25, the Wallet row, the 13.0.2 beta 26, its audio recorder
-    // settings, and 13.2 one more. Plus Messenger keeps Telegram's IDs, sends 4 and 14 (unused)
-    // to the default and adds a block of its own above them.
+    // settings, 13.2 one more, and 13.5 opens a new page on 29. Plus Messenger keeps Telegram's IDs,
+    // sends 4 and 14 (unused) to the default and adds a block of its own above them.
     nativeShape(if (telegramDispatch) clickBody.count { it is SwitchPayload } == 1 && dispatch.switches == 1 &&
-            keys.size in 25..27 && keys.toList() == (1..keys.size).toList()
+            keys.size in 25..29 && keys.toList() == (1..keys.size).toList()
         else keys.containsAll((1..25).toSet() - setOf(4, 14)) && keys.all { it in 1..27 || it in 28..999 },
         "ordinary click identities changed")
     var present: String? = null

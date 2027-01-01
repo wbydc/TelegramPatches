@@ -283,7 +283,8 @@ class HideTranslateBarFixtureTest {
             val stockBody = stock.controlBody()
             val ask = panel.index
             val landing = panelLanding(stock, ask)
-            val answer = stockBody[ask + 3].namedRegisters().single()
+            val yes = panelYes(ControlFlow.of(stock), ask)
+            val answer = stockBody[yes].namedRegisters().single()
             val chat = stockBody[ask - 2].namedRegisters().single()
             assertEquals("$name: Telegram's no", listOf(answer), stockBody[landing - 1].namedRegisters())
 
@@ -295,7 +296,8 @@ class HideTranslateBarFixtureTest {
             assertEquals("$name: the chat screen", listOf(chat), body[landing + 1].namedRegisters())
             assertEquals("$name: the runtime's answer takes its place", listOf(answer), body[landing + 2].namedRegisters())
             val flow = ControlFlow.of(panel.method)
-            assertEquals("$name: Telegram's yes goes to the hook", listOf(landing), flow.normal[ask + 4])
+            val moved = if (yes > landing) 3 else 0
+            assertEquals("$name: Telegram's yes goes to the hook", listOf(landing), flow.normal[yes + moved + 1])
             assertEquals("$name: Telegram's no goes to the hook", listOf(landing), flow.normal[landing - 1])
             assertEquals("$name: a yes skips the question", setOf(landing + 1, landing + 3), flow.normal[landing].toSet())
             assertEquals(listOf(landing + 3), flow.normal[landing + 2])
@@ -383,7 +385,8 @@ class HideTranslateBarFixtureTest {
         for (build in Fixtures.declaredBuilds()) {
             val cases: List<Pair<String, (BytecodePatchContext, List<TranslateBarSite>) -> Unit>> = listOf(
                 "the top bar's yes is built another way" to { _, s -> val p = panel(s)
-                    p.method.replaceInstruction(p.index + 3, "const/16 v${p.method.controlBody()[p.index + 3].namedRegisters().single()}, 0x1") },
+                    val yes = panelYes(ControlFlow.of(p.method), p.index)
+                    p.method.replaceInstruction(yes, "const/16 v${p.method.controlBody()[yes].namedRegisters().single()}, 0x1") },
                 "the tap no longer counts" to { c, _ -> dropCounter(barTap(c, build)) },
                 "the close no longer counts" to { c, _ -> dropCounter(barClose(c, build)) },
                 "the label no longer asks" to { c, _ -> val m = barLabel(c, build)
@@ -418,7 +421,11 @@ class HideTranslateBarFixtureTest {
     private fun panel(sites: List<TranslateBarSite>) = sites.single { it.method.parameterTypes.size == 1 }
     private fun updater(sites: List<TranslateBarSite>) = sites.single { it.method.parameterTypes.isEmpty() }
     /** Where Telegram's yes and no meet: the jump after its yes goes there. */
-    private fun panelLanding(stock: Method, ask: Int) = ControlFlow.of(stock).normal[ask + 4].single()
+    private fun panelLanding(stock: Method, ask: Int) = ControlFlow.of(stock).let { it.normal[panelYes(it, ask) + 1].single() }
+
+    /** Where the top bar's yes is set: right after the question's own test, or a jump away. */
+    private fun panelYes(flow: ControlFlow, ask: Int) =
+        if (flow.instructions[ask + 3].opcode in GOTOS) flow.normal[ask + 3].single() else ask + 3
 
     private fun hostMethods(c: BytecodePatchContext, build: File) = hosts(build).flatMap { c.tgMutableClassDefBy(it.type).methods }
     private fun barClicks(c: BytecodePatchContext, build: File) = hostMethods(c, build).filter { m ->
@@ -541,6 +548,7 @@ class HideTranslateBarFixtureTest {
         private const val PINNED_HOOK = "$TRANSLATE_BAR->pinnedBarHidden()Z"
         private const val CHANGED_HOOK = "$TRANSLATE_BAR->pinnedBarChanged(Ljava/lang/Object;)Z"
         private const val CHAT_FULL = "Lorg/telegram/tgnet/TLRPC\$ChatFull;"
+        private val GOTOS = setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
         private const val USER_FULL = "Lorg/telegram/tgnet/TLRPC\$UserFull;"
         private const val ALWAYS_HOOK = "$TRANSLATE_BAR->alwaysShown(Ljava/lang/Object;)Z"
         private const val OFFERED_HOOK = "$TRANSLATE_BAR->offered(Ljava/lang/Object;J)Z"

@@ -137,7 +137,7 @@ public final class TLRPC {
     public static class TL_userFull extends UserFull { }
 
     /** Asks for a person's profile. */
-    public static class TL_users_getFullUser extends TLObject {
+    public static class TL_users_getFullUser extends TLMethod {
         public InputUser id;
     }
 
@@ -212,6 +212,13 @@ public final class TLRPC {
     public static class TL_channels_getMessages {
         public InputChannel channel;
         public java.util.ArrayList<Object> id = new java.util.ArrayList<>();
+    }
+
+    /** One message a request names by its number. */
+    public static class TL_inputMessageID {
+        public int id;
+
+        @Override public String toString() { return "message " + id; }
     }
 
     /** Asking for messages outside channels again. */
@@ -486,7 +493,7 @@ public final class TLRPC {
     public static class TL_inputPeerEmpty extends InputPeer { }
 
     /** The search inside a chat, and the shared media pages. */
-    public static class TL_messages_search extends TLObject {
+    public static class TL_messages_search extends TLMethod {
         public int flags;
         public InputPeer peer;
         public String q;
@@ -506,7 +513,7 @@ public final class TLRPC {
     }
 
     /** The search in every chat. */
-    public static class TL_messages_searchGlobal extends TLObject {
+    public static class TL_messages_searchGlobal extends TLMethod {
         public int flags;
         public boolean broadcasts_only;
         public boolean groups_only;
@@ -536,14 +543,14 @@ public final class TLRPC {
     public static class TL_messages_messagesSlice extends messages_Messages { }
 
     /** Deleting messages in a private chat or a basic group, which names no chat. */
-    public static class TL_messages_deleteMessages extends TLObject {
+    public static class TL_messages_deleteMessages extends TLMethod {
         public int flags;
         public boolean revoke;
         public java.util.ArrayList<Integer> id = new java.util.ArrayList<>();
     }
 
     /** Deleting messages in a supergroup or channel. */
-    public static class TL_channels_deleteMessages extends TLObject {
+    public static class TL_channels_deleteMessages extends TLMethod {
         public InputChannel channel;
         public java.util.ArrayList<Integer> id = new java.util.ArrayList<>();
     }
@@ -555,7 +562,7 @@ public final class TLRPC {
     }
 
     /** Asking for the list of blocked users. */
-    public static class TL_contacts_getBlocked extends TLObject {
+    public static class TL_contacts_getBlocked extends TLMethod {
         public int flags;
         public boolean my_stories_from;
         public int offset;
@@ -563,7 +570,7 @@ public final class TLRPC {
     }
 
     /** Taking one off that list. */
-    public static class TL_contacts_unblock extends TLObject {
+    public static class TL_contacts_unblock extends TLMethod {
         public int flags;
         public boolean my_stories_from;
         public InputPeer id;
@@ -679,7 +686,7 @@ public final class TLRPC {
     /** Requests a bot can't make, and the empty answers a bot account gets for them on the phone. */
     public static class TL_messages_getDialogs { }
 
-    public static class TL_messages_getHistory extends TLObject {
+    public static class TL_messages_getHistory extends TLMethod {
         public InputPeer peer;
         public int offset_id;
         public int offset_date;

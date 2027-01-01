@@ -56,6 +56,8 @@ internal const val COMMERCE = "$EXTENSION_PACKAGE/misc/Commerce;"
 internal const val PROFILE_GIFTS = "Lorg/telegram/messenger/R\$string;->ProfileGifts:I"
 internal const val GIFT_TAB = "Lorg/telegram/tgnet/TLRPC\$TL_profileTabGifts;"
 internal const val PROFILE_TAB = "Lorg/telegram/tgnet/TLRPC\$ProfileTab;"
+/** [GIFT_TAB] from 13.5 on, where the tabs are constants of one enum. */
+private const val GIFT_TAB_CONSTANT = "$PROFILE_TAB->profileTabGifts:$PROFILE_TAB"
 internal const val GIFT_BUTTON = "Lorg/telegram/messenger/R\$string;->ProfileActionsGift:I"
 internal const val GIFT_ICON = "Lorg/telegram/messenger/R\$drawable;->input_gift_s:I"
 // Telegram 13.0 renamed My TON's label to GramEarnings; the row (ID 13, its colors and factory) is the same.
@@ -265,15 +267,19 @@ internal fun BytecodePatchContext.resolveCommerceHooks(): CommercePlan {
     if (profile != null) {
         val mapper = classes.getValue(profile.definingClass).methods.filter { method ->
             AccessFlags.STATIC.isSet(method.accessFlags) && method.hasShape(listOf(PROFILE_TAB), "I") &&
-                method.instructions().any { it.opcode == Opcode.INSTANCE_OF && it.reference() == GIFT_TAB }
+                method.instructions().any { it.namesGiftTab() }
         }.unique("Gifts tab identity mapper") ?: throw PatchException("$PATCH: no Gifts tab identity mapper (before editing)")
         val body = mapper.instructions()
-        val type = body.indices.single { body[it].opcode == Opcode.INSTANCE_OF && body[it].reference() == GIFT_TAB }
+        val type = body.indices.single { body[it].namesGiftTab() }
         val literal = body.getOrNull(type + 2) as? NarrowLiteralInstruction
-        shape(body.getOrNull(type + 1)?.opcode == Opcode.IF_EQZ && literal != null &&
+        val tab = mapper.parameterRegisterNumber(0)
+        val named = body[type].namedRegisters()
+        val branch = body.getOrNull(type + 1)
+        val asksForGifts = if (body[type].opcode == Opcode.INSTANCE_OF) {
+            branch?.opcode == Opcode.IF_EQZ && named[1] == tab && branch.namedRegisters() == listOf(named[0])
+        } else branch?.opcode == Opcode.IF_NE && branch.namedRegisters().toSet() == setOf(tab, named[0])
+        shape(asksForGifts && literal != null &&
             body[type + 2].opcode in CONSTANTS &&
-            body[type].namedRegisters()[1] == mapper.parameterRegisterNumber(0) &&
-            body[type].namedRegisters().first() == body[type + 1].namedRegisters().single() &&
             body.getOrNull(type + 3)?.opcode == Opcode.RETURN &&
             body[type + 2].namedRegisters() == body[type + 3].namedRegisters() &&
             ControlFlow.of(mapper).normal[type + 1].contains(type + 4), "Gifts tab mapper has changed branches")
@@ -761,18 +767,22 @@ private fun profileEdits(method: MutableMethod, gifts: Int, hasTab: String, clea
         (if (copied) body[read + 2].namedRegisters()[0] else title) == body[cachedPair].namedRegisters()[2] &&
         (settled until jump).none { body[it].writes(body[cachedPair].namedRegisters()[2]) },
         "cached Gifts label no longer supplies the Pair title")
-    val appends = listOf(freshPair, cachedPair).map { pair ->
-        val append = pair + 1
-        shape(body.getOrNull(append)?.reference() == APPEND && body[append].namedRegisters().size == 2 &&
-            body[append].namedRegisters()[1] == body[pair].namedRegisters().first(), "Gifts pair has no distinct candidate append")
-        append
+    // 13.5 keeps the fresh candidate, or a null for a hidden tab, and appends it in one of two places.
+    val freshAppends = body.indices.filter { index ->
+        body[index].reference() == APPEND && body[index].namedRegisters().getOrNull(1) == receiver &&
+            flow.writesReaching(index, receiver).let { writes -> allocation in writes && (writes - allocation).all { write ->
+                write >= 0 && body[write].opcode in CONSTANTS && (body[write] as? NarrowLiteralInstruction)?.narrowLiteral == 0 } }
     }
+    val cachedAppend = cachedPair + 1
+    shape(freshAppends.isNotEmpty() && body.getOrNull(cachedAppend)?.reference() == APPEND && body[cachedAppend].namedRegisters().size == 2 &&
+        body[cachedAppend].namedRegisters()[1] == body[cachedPair].namedRegisters().first(), "Gifts pair has no distinct candidate append")
+    val appends = freshAppends + cachedAppend
     shape(appends.map { body[it].namedRegisters().first() }.distinct().size == 1, "Gifts candidates use different tab lists")
     val freshBox = allocation + 1
     shape(body.getOrNull(freshBox)?.reference() == BOX_INT &&
         constantBefore(body, freshBox, body[freshBox].namedRegisters().single()) == gifts &&
         body.getOrNull(freshBox + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT &&
-        body[freshBox + 1].namedRegisters().single() == body[appends.first() - 1].namedRegisters()[1],
+        body[freshBox + 1].namedRegisters().single() == body[freshPair].namedRegisters()[1],
         "fresh Gifts candidate does not use the discovered tab ID")
     val cachedLabelBranch = (0 until resources.last()).filter { index ->
         body[index].opcode == Opcode.IF_EQ && resources.last() in flow.normal[index]
@@ -782,11 +792,11 @@ private fun profileEdits(method: MutableMethod, gifts: Int, hasTab: String, clea
         .unique("cached Gifts label identity") ?: throw PatchException("$PATCH: no cached Gifts label identity (before editing)")
     val tabIndex = labelOperands.single { it != identityOperand }
     val identitySource = (0 until cachedLabelBranch).last { body[it].writes(identityOperand) }
-    val first = body[appends.last() - 1].namedRegisters()[1]
+    val first = body[cachedPair].namedRegisters()[1]
     val cachedBox = (0 until cachedLabelBranch).lastOrNull { body[it].reference() == BOX_INT &&
         body[it].namedRegisters() == listOf(tabIndex) && body.getOrNull(it + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT &&
         body[it + 1].namedRegisters() == listOf(first) }
-    val cachedReceiver = body[appends.last() - 1].namedRegisters().first()
+    val cachedReceiver = body[cachedPair].namedRegisters().first()
     shape(cachedBox != null && first != tabIndex && cachedReceiver !in listOf(first, tabIndex) &&
         body.getOrNull(cachedBox - 1)?.opcode == Opcode.NEW_INSTANCE &&
         body[cachedBox - 1].reference() == "Landroid/util/Pair;" &&
@@ -808,7 +818,7 @@ private fun profileEdits(method: MutableMethod, gifts: Int, hasTab: String, clea
     shape(operands.size == 2 && operands.count { it == exists } == 1, "cached Gifts comparison aliases its operands")
     val visible = operands.single { it != exists }
     val fresh = allocation - 1
-    shape(body.getOrNull(fresh)?.opcode == Opcode.IF_EQZ && ControlFlow.of(method).normal[fresh].any { it > appends.first() },
+    shape(body.getOrNull(fresh)?.opcode == Opcode.IF_EQZ && flow.normal[fresh].any { it > freshPair },
         "fresh Gifts candidate has no stock way past it")
     val freshVisible = body[fresh].namedRegisters().single()
     val copy = (cached + 3 until fresh).lastOrNull { body[it].opcode in MOVES &&
@@ -999,6 +1009,8 @@ private fun Instruction.writes(register: Int): Boolean {
     return destination == register || opcode.setsWideRegister() && destination + 1 == register
 }
 private fun Instruction.reference() = origRef()
+private fun Instruction.namesGiftTab() = opcode == Opcode.INSTANCE_OF && reference() == GIFT_TAB ||
+    opcode == Opcode.SGET_OBJECT && reference() == GIFT_TAB_CONSTANT
 private fun Instruction.field() = (this as? ReferenceInstruction)?.reference as? FieldReference
 private fun Method.instructions(): List<Instruction> = implementation?.instructions?.toList().orEmpty()
 private fun MethodReference.hasShape(parameters: List<String>, result: String) =

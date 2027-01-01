@@ -16,6 +16,7 @@ import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.util.names.origName
 import app.morphe.util.names.origRef
 import app.morphe.util.names.origString
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -75,7 +76,7 @@ class DeleteAccountFixtureTest {
             assertEquals(where, "$REQUEST_ERROR->text:Ljava/lang/String;", error[1].origRef())
 
             val without = PatchContexts.of(ExtensionDex.classes() +
-                (metrics + ghostModeHosts(build) + hosts.filter { it.type != DELETE_ACCOUNT_REQUEST }).distinctBy { it.type })
+                (metrics + ghostModeHosts(build) + hosts.filter { it.origType != DELETE_ACCOUNT_REQUEST }).distinctBy { it.type })
             val missing = PatchLogCapture.warnings { disableAnalyticsPatch.execute(without) }
             assertTrue("$where: $missing", missing.any { "deleteAccount" in it && "without Delete account" in it })
             assertFlag(without, "deleteAccount", false)

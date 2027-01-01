@@ -4,12 +4,15 @@
  */
 package app.morphe.patches.telegram.misc.bottoken
 
+import app.morphe.util.call
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
 import app.morphe.KeptClasses
 import app.morphe.PatchContexts
 import app.morphe.hostsOf
+import app.morphe.unmakeable
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -33,6 +36,7 @@ import app.morphe.util.names.origName
 import app.morphe.util.names.origRef
 import app.morphe.util.names.origType
 import app.morphe.util.names.replaceInstruction
+import app.morphe.util.names.tgClassDefByOrNull
 import app.morphe.util.names.tgMutableClassDefBy
 import app.morphe.util.numberOfParameterRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -107,9 +111,12 @@ class BotTokenSignInFixtureTest {
             assertEquals("$name: requestDelegate", listOf(listOf(Opcode.CONST_CLASS, DELEGATE), listOf(Opcode.RETURN_OBJECT, null)),
                 shapes("requestDelegate"))
             assertEquals("$name: sendRequest", listOf(listOf(Opcode.INVOKE_STATIC, MANAGER_INSTANCE), listOf(Opcode.MOVE_RESULT_OBJECT, null),
-                listOf(Opcode.CHECK_CAST, TLOBJECT), listOf(Opcode.CHECK_CAST, DELEGATE), listOf(Opcode.CONST_16, null),
+                listOf(Opcode.CHECK_CAST, "Lorg/telegram/tgnet/TLObject;"), listOf(Opcode.CHECK_CAST, DELEGATE), listOf(Opcode.CONST_16, null),
                 listOf(Opcode.INVOKE_VIRTUAL, MANAGER_SEND), listOf(Opcode.RETURN_VOID, null)), shapes("sendRequest"))
-            val flags = stubs.single { it.origName == "sendRequest" }.controlBody().single { it.opcode == Opcode.CONST_16 }
+            val send = stubs.single { it.origName == "sendRequest" }.controlBody()
+            assertEquals("$name: TLMethod, which 13.5's sendRequest takes and the table reads back as its parent", TL_METHOD,
+                (send.first { it.opcode == Opcode.CHECK_CAST } as ReferenceInstruction).reference.toString())
+            val flags = send.single { it.opcode == Opcode.CONST_16 }
             assertEquals("$name: sent the way the phone screen sends its own", 10, (flags as NarrowLiteralInstruction).narrowLiteral)
             assertEquals("$name: signedIn", listOf(listOf(Opcode.CHECK_CAST, sites.loginType), listOf(Opcode.CONST_4, null),
                 listOf(Opcode.IPUT_BOOLEAN, sites.syncField), listOf(Opcode.CHECK_CAST, AUTHORIZATION_TYPE),
@@ -128,10 +135,11 @@ class BotTokenSignInFixtureTest {
             val context = contextFor(build)
             botTokenSignInPatch.execute(context)
             val request = context.tgMutableClassDefBy(BOT_TOKEN_REQUEST)
-            assertEquals("$name: extends TLObject", TLOBJECT, request.superclass)
+            assertEquals("$name: extends TLMethod", TL_METHOD, request.superclass)
             val init = request.methods.single { it.name == "<init>" }.controlBody()
-            assertEquals("$name: builds on TLObject()", listOf(listOf(Opcode.INVOKE_DIRECT_RANGE, "$TLOBJECT-><init>()V")),
-                init.filter { it.opcode == Opcode.INVOKE_DIRECT || it.opcode == Opcode.INVOKE_DIRECT_RANGE }.map { it.shape() })
+            assertEquals("$name: builds on TLMethod()", listOf("$TL_METHOD-><init>()V"),
+                init.filter { it.opcode == Opcode.INVOKE_DIRECT || it.opcode == Opcode.INVOKE_DIRECT_RANGE }
+                    .map { (it as ReferenceInstruction).reference.toString() })
             val call = init.single { it.opcode == Opcode.INVOKE_DIRECT_RANGE } as RegisterRangeInstruction
             val self = request.methods.single { it.name == "<init>" }.let { it.implementation!!.registerCount - it.numberOfParameterRegisters }
             assertEquals("$name: on this", listOf(self, 1), listOf(call.startRegister, call.registerCount))
@@ -139,11 +147,16 @@ class BotTokenSignInFixtureTest {
             assertEquals("$name: overrides TLObject's writer", "($OUTPUT_DATA)V", serialize.origDescriptor)
             assertEquals("$name: writes through the extension", listOf(listOf(Opcode.INVOKE_VIRTUAL, "$BOT_TOKEN_REQUEST->write(Ljava/lang/Object;)V"),
                 listOf(Opcode.RETURN_VOID, null)), serialize.controlBody().map { it.shape() })
-            val deserialize = request.methods.single { it.name == "deserializeResponse" }
-            assertEquals("$name: overrides TLObject's reader", "(${INPUT_DATA}IZ)$TLOBJECT", deserialize.origDescriptor)
+            val deserialize = request.methods.single { it.name == "deserializeResponseT" }
+            assertEquals("$name: overrides TLMethod's reader", "(${INPUT_DATA}IZ)$TLOBJECT", deserialize.origDescriptor)
             assertEquals("$name: reads an auth.Authorization", listOf(listOf(Opcode.INVOKE_STATIC, READ_AUTHORIZATION),
                 listOf(Opcode.MOVE_RESULT_OBJECT, null), listOf(Opcode.RETURN_OBJECT, null)), deserialize.controlBody().map { it.shape() })
-            for (method in listOf(serialize, deserialize)) {
+            val logName = request.methods.single { it.name == "getName" }
+            assertEquals("$name: overrides TLMethod's name", "()Ljava/lang/String;", logName.origDescriptor)
+            val ours = request.methods.map { "${it.origName}${it.origDescriptor}" }.toSet()
+            assertEquals("$name: nothing of TLMethod's stays abstract", emptyList<String>(), context.tgClassDefByOrNull(TL_METHOD)!!.methods
+                .filter { AccessFlags.ABSTRACT.isSet(it.accessFlags) }.map { "${it.origName}${it.origDescriptor}" } - ours)
+            for (method in listOf(serialize, deserialize, logName)) {
                 assertTrue("$name: ${method.name} is public", AccessFlags.PUBLIC.isSet(method.accessFlags))
             }
         }
@@ -173,13 +186,9 @@ class BotTokenSignInFixtureTest {
         for (build in Fixtures.declaredBuilds()) {
             val found = FixtureDex.classes(build, named)
             assertEquals("${build.name}: every named class", named, found.keys)
-            for ((type, classDef) in found) {
-                assertTrue("${build.name}: $type is public", AccessFlags.PUBLIC.isSet(classDef.accessFlags))
-                if (AccessFlags.INTERFACE.isSet(classDef.accessFlags)) continue
-                assertTrue("${build.name}: $type()", classDef.methods.any {
-                    it.name == "<init>" && it.parameterTypes.isEmpty() && AccessFlags.PUBLIC.isSet(it.accessFlags)
-                })
-            }
+            for ((type, classDef) in found) assertTrue("${build.name}: $type is public", AccessFlags.PUBLIC.isSet(classDef.accessFlags))
+            val made = found.filterValues { !AccessFlags.INTERFACE.isSet(it.accessFlags) }.keys
+            assertEquals("${build.name}: made with no arguments", emptyList<String>(), FixtureDex.unmakeable(build, made))
         }
     }
 
@@ -336,7 +345,7 @@ private fun hosts(build: File): List<ClassDef> = (ExtensionDex.classes() + BOT_S
     val fragment = FixtureDex.classes(build, setOf(loginClass.superclass!!)).values
     screens(build) + loginClass + fragment + FixtureDex.classes(build, setOf(CONNECTIONS_MANAGER, "Lorg/telegram/messenger/UserConfig;",
         "Lorg/telegram/tgnet/TLRPC\$User;", "Lorg/telegram/messenger/BuildVars;", "Lorg/telegram/tgnet/RequestDelegate;",
-        "Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/OutputSerializedData;", "Lorg/telegram/tgnet/InputSerializedData;",
+        "Lorg/telegram/tgnet/TLObject;", TL_METHOD, "Lorg/telegram/tgnet/OutputSerializedData;", "Lorg/telegram/tgnet/InputSerializedData;",
         "Lorg/telegram/tgnet/TLRPC\$auth_Authorization;", "Lorg/telegram/tgnet/TLRPC\$TL_auth_authorization;",
         "Lorg/telegram/tgnet/TLRPC\$TL_error;")).values
 }).distinctBy { it.type }

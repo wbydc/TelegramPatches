@@ -174,7 +174,7 @@ public final class InstantViewLinks {
         Object blocks = HostNames.field(article.getClass(), "blocks").get(article);
         if (!(blocks instanceof Iterable)) return false;
         for (Object block : (Iterable<?>) blocks) {
-            if (block != null && block.getClass().getSimpleName().endsWith(PARAGRAPH)) return true;
+            if (block != null && HostNames.apiName(block).endsWith(PARAGRAPH)) return true;
         }
         return false;
     }

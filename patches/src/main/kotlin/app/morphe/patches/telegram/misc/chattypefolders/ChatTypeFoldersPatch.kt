@@ -4,6 +4,8 @@
  */
 package app.morphe.patches.telegram.misc.chattypefolders
 
+import app.morphe.util.names.apiConstructor
+import app.morphe.util.names.makesApi
 import app.morphe.util.names.origString
 import app.morphe.util.names.origDescriptor
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -119,11 +121,10 @@ internal const val FILTER_BROADCASTS = "$SERVER_FILTER->broadcasts:Z"
 internal const val FILTER_BOTS = "$SERVER_FILTER->bots:Z"
 internal const val UPDATE_FLAGS = "$UPDATE_FILTER->flags:I"
 internal const val UPDATE_ID = "$UPDATE_FILTER->id:I"
-internal const val UPDATE_FILTER_FIELD = "$UPDATE_FILTER->filter:$NEW_FILTER"
+internal const val UPDATE_FILTER_FIELD = "$UPDATE_FILTER->filter:$SERVER_FILTER"
 internal const val ORDER_INIT = "$UPDATE_ORDER-><init>()V"
 internal const val ORDER_IDS = "$UPDATE_ORDER->order:$LIST"
 internal const val ERROR_TEXT = "$TL_ERROR->text:$STRING"
-internal const val GET_FILTERS_INIT = "$GET_FILTERS-><init>()V"
 internal const val SERVER_FILTERS_LIST = "$SERVER_FILTERS->filters:$LIST"
 internal const val FILTER_FLAGS = "$SERVER_FILTER->flags:I"
 internal const val FILTER_COLOR = "$SERVER_FILTER->color:I"
@@ -567,8 +568,7 @@ private fun BytecodePatchContext.writeChatTypeFolderStubs(site: ChatTypeFoldersS
     """)
     // The request Telegram sends when it loads folders from the server, for the tag colors it gave the new ones.
     writeStub(CHAT_TYPE_FOLDERS, "fetchFolders", 4, """
-        new-instance v0, $GET_FILTERS
-        invoke-direct {v0}, $GET_FILTERS_INIT
+        ${makesApi(GET_FILTERS, "v0", "v1")}
         invoke-static {p0}, $CONNECTIONS_INSTANCE
         move-result-object v1
         check-cast p1, $REQUEST_DELEGATE
@@ -693,7 +693,7 @@ internal fun BytecodePatchContext.resolveChatTypeFolders(): ChatTypeFoldersSite 
         "$TITLE-><init>()V" to false, FILTER_ID to false, FILTER_TITLE to false, TITLE_TEXT to false,
         FILTER_CONTACTS to false, FILTER_NON_CONTACTS to false, FILTER_GROUPS to false, FILTER_BROADCASTS to false,
         FILTER_BOTS to false, UPDATE_FLAGS to false, UPDATE_ID to false, UPDATE_FILTER_FIELD to false,
-        ORDER_INIT to false, ORDER_IDS to false, ERROR_TEXT to false, GET_FILTERS_INIT to false,
+        ORDER_INIT to false, ORDER_IDS to false, ERROR_TEXT to false, "$GET_FILTERS->${apiConstructor(GET_FILTERS)}" to false,
         SERVER_FILTERS_LIST to false, FILTER_FLAGS to false, FILTER_COLOR to false)) {
         requireReachable(reference, static)
     }

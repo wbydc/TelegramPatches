@@ -106,7 +106,7 @@ public final class PickedFilters {
                         if (set != null) facts.pack = number(set, "id");
                         Object alt = get(attribute, "alt");
                         if (alt instanceof String) facts.emoji = label((String) alt);
-                    } else if (facts.kind == MEDIA && attribute.getClass().getSimpleName().startsWith("TL_documentAttributeAnimated")) {
+                    } else if (facts.kind == MEDIA && HostNames.apiName(attribute).startsWith("TL_documentAttributeAnimated")) {
                         facts.kind = GIF;
                     }
                 }

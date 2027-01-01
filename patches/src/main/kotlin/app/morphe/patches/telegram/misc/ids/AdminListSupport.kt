@@ -7,10 +7,12 @@ package app.morphe.patches.telegram.misc.ids
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.writeStub
 import app.morphe.patches.telegram.misc.localcontrols.controlHook
 import app.morphe.patches.telegram.misc.localcontrols.controlMembers
 import app.morphe.patches.telegram.misc.localcontrols.controlShape
+import app.morphe.util.names.makesApi
 import app.morphe.util.names.origDescriptor
 import app.morphe.util.names.origName
 import app.morphe.util.names.tgClassDefByOrNull
@@ -102,8 +104,7 @@ private fun BytecodePatchContext.writeAdminListStubs(install: Boolean = true) {
         new-instance v1, $AL_REQUEST
         invoke-direct {v1}, $AL_REQUEST-><init>()V
         iput-object v0, v1, $AL_REQUEST->channel:$AL_INPUT_CHANNEL
-        new-instance v2, $AL_ADMINS
-        invoke-direct {v2}, $AL_ADMINS-><init>()V
+        ${makesApi(AL_ADMINS, "v2", "v0")}
         iput-object v2, v1, $AL_REQUEST->filter:$AL_FILTER
         const/4 v2, 0x0
         iput v2, v1, $AL_REQUEST->offset:I
@@ -118,7 +119,7 @@ private fun BytecodePatchContext.writeAdminListStubs(install: Boolean = true) {
     writeStub(ADMIN_LIST, "sendRequest", 5, """
         invoke-static {p0}, $AL_CONNECTIONS->getInstance(I)$AL_CONNECTIONS
         move-result-object v0
-        check-cast p1, $AL_TL_OBJECT
+        check-cast p1, $TL_METHOD
         check-cast p2, $AL_CALLBACK
         const/4 v1, 0x0
         invoke-virtual {v0, p1, p2, v1}, $AL_CONNECTIONS->sendRequest($AL_TL_OBJECT${AL_CALLBACK}I)I

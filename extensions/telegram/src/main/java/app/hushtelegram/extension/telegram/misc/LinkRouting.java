@@ -265,7 +265,7 @@ public final class LinkRouting {
 
     /** The address behind formatted words (Telegram's text URL entity), or null for any other format. */
     private static String hiddenUrl(Object entity) {
-        if (!entity.getClass().getSimpleName().contains("TextUrl")) return null;
+        if (!HostNames.apiName(entity).contains("TextUrl")) return null;
         try {
             Object url = entity.getClass().getField("url").get(entity);
             return url instanceof String ? (String) url : null;

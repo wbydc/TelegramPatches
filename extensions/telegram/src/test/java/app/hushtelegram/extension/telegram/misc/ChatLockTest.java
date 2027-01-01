@@ -6,6 +6,7 @@ package app.hushtelegram.extension.telegram.misc;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
@@ -197,6 +198,23 @@ public class ChatLockTest {
     private ActivityController<Activity> controller;
     private final ChatLock.Screens screens = new ChatLock.Screens();
 
+    /** 13.5's R8 makes one class of several filters, told apart by a number each object keeps. */
+    public static class MergedFilter {
+        public final byte a;
+
+        public MergedFilter(byte selector) {
+            a = selector;
+        }
+    }
+
+    public static class FilteredSearch {
+        public final MergedFilter filter;
+
+        public FilteredSearch(byte selector) {
+            filter = new MergedFilter(selector);
+        }
+    }
+
     @Before public void setUp() {
         ChatLock.forget();
         HookStatus.clear();
@@ -211,6 +229,7 @@ public class ChatLockTest {
     }
 
     @After public void tearDown() {
+        HostNames.useTable(null);
         controller.close();
         ChatLock.telegram = savedTelegram;
         ChatLock.prompt = savedPrompt;
@@ -222,6 +241,16 @@ public class ChatLockTest {
         PauseForTests.resume();
         Settings.CHAT_LOCK.resetToDefault();
         HookStatus.clear();
+    }
+
+    @Test public void searchesWithFiltersOfOneClassAreCountedApart() {
+        String merged = MergedFilter.class.getName();
+        HostNames.useTable("c " + merged + " TLRPC$TL_filterFile 0\nc " + merged + " TLRPC$TL_filterVoice 1\n");
+
+        String files = savedTelegram.searchKey(new FilteredSearch((byte) 0));
+        String voice = savedTelegram.searchKey(new FilteredSearch((byte) 1));
+
+        assertNotEquals(files, voice);
     }
 
     private Object chat(String key, long id) {

@@ -25,7 +25,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -33,14 +32,13 @@ import java.io.File
 
 /** The voice changer in Play voice messages one at a time, on the pinned builds. */
 class VoiceChangerFixtureTest {
-    @Test fun `both voice recorders read the microphone through the extension and nothing else does`() {
+    @Test fun `the voice recorder reads the microphone through the extension and nothing else does`() {
         for (build in Fixtures.declaredBuilds()) {
             val name = build.name
             val context = PatchContexts.of(ExtensionDex.classes() + lockedVoiceHosts(build))
             val sites = context.resolveVoiceChanger()
             assertNull("$name: ${sites.missing}", sites.missing)
-            assertEquals("$name: one read per recorder", 2, sites.reads.size)
-            assertNotEquals("$name: the recorders read in different methods", sites.reads[0], sites.reads[1])
+            assertEquals("$name: one read", 1, sites.reads.size)
 
             val classes = voiceRecorderHosts(build).map { it.origType }
             val before = classes.associateWith { type -> bodies(context.tgMutableClassDefBy(type).methods) }
@@ -62,7 +60,7 @@ class VoiceChangerFixtureTest {
                         listOf(Opcode.INVOKE_STATIC, VOICE_CHANGER_READ, stock[i][2]), now[i])
                 }
             }
-            assertEquals("$name: the two recorders' reads, and no other", sites.reads.map { "${it.type} ${it.method}" }.sorted(), swapped.sorted())
+            assertEquals("$name: the recorder's read, and no other", sites.reads.map { "${it.type} ${it.method}" }.sorted(), swapped.sorted())
             val left = after.values.sumOf { methods -> methods.values.sumOf { body -> body.count { it[1] == AUDIO_READ } } }
             assertTrue("$name: the camera, round videos and calls keep their own reads ($left)", left > 0)
 
@@ -71,26 +69,26 @@ class VoiceChangerFixtureTest {
         }
     }
 
-    @Test fun `a build whose recorders changed keeps the rest of the patch and says why`() {
+    @Test fun `a build whose recorder changed keeps the rest of the patch and says why`() {
         for (build in Fixtures.declaredBuilds()) {
             val name = build.name
-            val old = oldRecorder(build)
-            val newerOnly = lockedVoiceHosts(build).filterNot { host -> host.origType == old }
-            val context = PatchContexts.of(ExtensionDex.classes() + newerOnly)
-            assertEquals(name, listOf("Play voice messages one at a time: Telegram's own voice recorder no longer has one " +
+            val recorder = recorder(build)
+            val others = lockedVoiceHosts(build).filterNot { host -> host.origType == recorder }
+            val context = PatchContexts.of(ExtensionDex.classes() + others)
+            assertEquals(name, listOf("Play voice messages one at a time: Telegram's voice recorder no longer has one " +
                 "microphone read (0). The patch goes on without the voice changer."),
                 PatchLogCapture.warnings { voiceOneAtATimePatch.execute(context) })
             for ((flag, value) in listOf("voiceOneAtATime" to 1L, "lockedVoice" to 1L, "voiceChanger" to 0L)) {
                 val status = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == flag }.controlBody()
                 assertEquals("$name: $flag", value, (status.first() as WideLiteralInstruction).wideLiteral)
             }
-            val reads = newerOnly.flatMap { host -> context.tgMutableClassDefBy(host.origType).methods.flatMap { m ->
+            val reads = others.flatMap { host -> context.tgMutableClassDefBy(host.origType).methods.flatMap { m ->
                 m.implementation?.instructions?.toList() ?: emptyList() } }.count { it.origRef() == VOICE_CHANGER_READ }
             assertEquals("$name: nothing went to the extension", 0, reads)
         }
     }
 
-    private fun oldRecorder(build: File): String {
+    private fun recorder(build: File): String {
         val context = PatchContexts.of(ExtensionDex.classes() + lockedVoiceHosts(build))
         return context.resolveVoiceChanger().reads.first().type
     }

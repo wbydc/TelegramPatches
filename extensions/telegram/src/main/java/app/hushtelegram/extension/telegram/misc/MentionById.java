@@ -157,7 +157,7 @@ public final class MentionById {
         }
         if (input == null) return null;
         Object made = input.invoke(instance, user);
-        return made == null || made.getClass().getSimpleName().equals("TL_inputUserEmpty") ? null : made;
+        return made == null || HostNames.apiName(made).equals("TL_inputUserEmpty") ? null : made;
     }
 
     private static final class TelegramEntities implements Entities {

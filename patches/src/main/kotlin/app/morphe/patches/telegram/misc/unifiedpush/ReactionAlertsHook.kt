@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.unifiedpush
 
+import app.morphe.util.names.restoreApiConstructor
 import app.morphe.util.names.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -29,6 +30,7 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origString
 import app.morphe.util.names.origSuperclass
@@ -107,9 +109,9 @@ private val FIELDS = listOf(
     Triple(REACTIONS_UPDATE, "peer", PEER),
     Triple(REACTIONS_UPDATE, "msg_id", "I"),
     Triple(REACTIONS_UPDATE, "top_msg_id", "I"),
-    Triple(REACTIONS_UPDATE, "reactions", "${TL}TL_messageReactions;"),
+    Triple(REACTIONS_UPDATE, "reactions", "${TL}MessageReactions;"),
     Triple(EDIT_UPDATE, "message", MESSAGE),
-    Triple(MESSAGE, "reactions", "${TL}TL_messageReactions;"),
+    Triple(MESSAGE, "reactions", "${TL}MessageReactions;"),
     Triple("${TL}MessageReactions;", "recent_reactions", "Ljava/util/ArrayList;"),
     Triple("${TL}MessagePeerReaction;", "peer_id", PEER),
     Triple("${TL}MessagePeerReaction;", "reaction", "${TL}Reaction;"),
@@ -192,9 +194,10 @@ internal fun BytecodePatchContext.resolveReactionAlerts(): Pair<ReactionHook?, S
 
 private fun BytecodePatchContext.reactionHook(): ReactionHook {
     for (call in CALLS) {
+        if (call.name == "<init>" && call.parameters.isEmpty()) restoreApiConstructor(call.owner)
         val owner = tgClassDefByOrNull(call.owner)
         needed(owner != null && AccessFlags.PUBLIC.isSet(owner.accessFlags) && owner.methods.any {
-            it.origName == call.name && it.parameterTypes.joinToString("") == call.parameters && it.origReturnType == call.result &&
+            it.origName == call.name && it.origParameterTypes.joinToString("") == call.parameters && it.origReturnType == call.result &&
                 AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) == call.static
         } || owner != null && AccessFlags.PUBLIC.isSet(owner.accessFlags) && call.field != null && owner.fields.any {
             it.origName == call.field && it.origType == call.result && AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags)

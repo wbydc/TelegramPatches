@@ -15,6 +15,7 @@ import app.morphe.patches.telegram.misc.localcontrols.controlRef
 import app.morphe.util.branchTarget
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.origName
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -52,7 +53,7 @@ class DeleteMineFixtureTest {
     @Test fun `the search says there's a sender whenever it holds one and writes it`() {
         for (build in Fixtures.declaredBuilds()) {
             val name = build.name
-            val request = MyMessagesFixtureTest().hosts(build).single { it.type == SEARCH }
+            val request = MyMessagesFixtureTest().hosts(build).single { it.origType == SEARCH }
             val body = request.methods.single { it.name == "serializeToStream" }.controlBody()
             val reads = body.indices.filter { body[it].controlRef() == "$SEARCH->from_id:Lorg/telegram/tgnet/TLRPC\$InputPeer;" }
             assertEquals("$name: once for the flag and once to write it", 2, reads.size)
@@ -72,7 +73,7 @@ class DeleteMineFixtureTest {
         for (build in Fixtures.declaredBuilds()) {
             val name = build.name
             for (gone in listOf(SEARCH, "Lorg/telegram/tgnet/TLRPC\$TL_channels_deleteMessages;")) {
-                val context = PatchContexts.of(ExtensionDex.classes() + MyMessagesFixtureTest().hosts(build).filter { it.type != gone })
+                val context = PatchContexts.of(ExtensionDex.classes() + MyMessagesFixtureTest().hosts(build).filter { it.origType != gone })
                 val before = context.tgMutableClassDefBy(DELETE_MINE).methods.filter { it.origName in stubs }.associate { m -> m.name to m.controlBody().map { it.opcode } }
                 val warnings = PatchLogCapture.warnings { myMessagesPatch.execute(context) }
                 assertTrue("$name without $gone: $warnings", warnings.single().endsWith("The patch goes on without Delete my messages here."))

@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.localcontrols
 
+import app.morphe.util.names.openApiFlags
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.telegram.misc.extension.localRegisterCount
@@ -20,6 +21,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import app.morphe.util.names.TelegramNames
+import app.morphe.util.names.apiConstructor
+import app.morphe.util.names.restoreApiConstructor
 import app.morphe.util.names.origDescriptor
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origRef
@@ -87,6 +90,9 @@ internal fun BytecodePatchContext.controlHook(type: String, name: String, parame
     return method
 }
 
+private const val PLAIN_CONSTRUCTOR = "<init>()V"
+private const val API_FLAGS = "flags:I"
+
 /** Throws unless [reference], a method or a field, is public on a public class, and static or not as [static] says. */
 internal fun BytecodePatchContext.requireReachable(reference: String, static: Boolean) {
     val table = TelegramNames.of(this)
@@ -98,8 +104,10 @@ internal fun BytecodePatchContext.requireReachable(reference: String, static: Bo
         controlShape(table.resourceId(kind, name) != null, "$reference isn't reachable from the extension")
         return
     }
-    val owner = tgMutableClassDefByOrNull(reference.substringBefore("->"))
     val member = reference.substringAfter("->")
+    if (member == PLAIN_CONSTRUCTOR) restoreApiConstructor(reference.substringBefore("->"))
+    if (member == API_FLAGS) openApiFlags(reference.substringBefore("->"))
+    val owner = tgMutableClassDefByOrNull(reference.substringBefore("->"))
     val reachable = owner != null && AccessFlags.PUBLIC.isSet(owner.accessFlags) && if ('(' in member) {
         owner.methods.any {
             // The member a stub's call turns into, whose descriptor R8 may have changed.
@@ -131,11 +139,12 @@ internal fun BytecodePatchContext.controlMembers(type: String, vararg wanted: St
         }
         return
     }
+    val constructor = if (PLAIN_CONSTRUCTOR in wanted) apiConstructor(type) else PLAIN_CONSTRUCTOR
     val owner = tgClassDefByOrNull(type)
     controlShape(owner != null && AccessFlags.PUBLIC.isSet(owner.accessFlags), "$type is missing")
     for (member in wanted) {
         val static = member.startsWith("static ")
-        val name = member.removePrefix("static ")
+        val name = if (member == PLAIN_CONSTRUCTOR) constructor else table.asRead("$type->${member.removePrefix("static ")}").substringAfter("->")
         val ok = if ('(' in name) owner!!.methods.any { "${it.origName}${it.origDescriptor}" == name &&
             AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) == static && !AccessFlags.ABSTRACT.isSet(it.accessFlags) }
         else owner!!.fields.any { "${it.origName}:${it.origType}" == name && AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) == static }

@@ -166,13 +166,16 @@ class HideStoriesFixtureTest {
             assertEquals(Opcode.INSTANCE_OF, scope[0].opcode)
             assertEquals(Opcode.CHECK_CAST, scope[2].opcode)
             assertEquals(Opcode.IGET_OBJECT, scope[3].opcode)
-            assertEquals(Opcode.IGET_BOOLEAN, scope[4].opcode)
-            assertEquals(Opcode.IF_NEZ, scope[5].opcode)
-            assertEquals(1, (scope[6] as NarrowLiteralInstruction).narrowLiteral)
-            assertEquals(0, (scope[8] as NarrowLiteralInstruction).narrowLiteral)
+            // The params may only know their owner as a View, so it's asked for too.
+            assertEquals(Opcode.INSTANCE_OF, scope[4].opcode)
+            assertEquals(Opcode.CHECK_CAST, scope[6].opcode)
+            assertEquals(Opcode.IGET_BOOLEAN, scope[7].opcode)
+            assertEquals(Opcode.IF_NEZ, scope[8].opcode)
+            assertEquals(1, (scope[9] as NarrowLiteralInstruction).narrowLiteral)
+            assertEquals(0, (scope[11] as NarrowLiteralInstruction).narrowLiteral)
             val scopedParams = hosts.single { it.origType == (scope[0] as ReferenceInstruction).reference.origString() }
             val scopeOwner = (scope[3] as ReferenceInstruction).reference as FieldReference
-            val scopeShare = (scope[4] as ReferenceInstruction).reference as FieldReference
+            val scopeShare = (scope[7] as ReferenceInstruction).reference as FieldReference
             val scopedCell = hosts.single { it.origType == scopeShare.origDefiningClass }
             assertTrue("${build.name}: extension can access the avatar params class", AccessFlags.PUBLIC.isSet(scopedParams.accessFlags))
             assertTrue("${build.name}: extension can access the cell class", AccessFlags.PUBLIC.isSet(scopedCell.accessFlags))

@@ -230,16 +230,16 @@ class LocalControlsFixtureTest {
             // channels.getParticipants for the chat's input channel, with the admins filter, from the first, 200 at most.
             val request = stubs.getValue("request").controlBody()
             assertEquals(build.name, listOf(Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT_OBJECT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_OBJECT,
-                Opcode.NEW_INSTANCE, Opcode.INVOKE_DIRECT, Opcode.IPUT_OBJECT, Opcode.NEW_INSTANCE, Opcode.INVOKE_DIRECT, Opcode.IPUT_OBJECT,
+                Opcode.NEW_INSTANCE, Opcode.INVOKE_DIRECT, Opcode.IPUT_OBJECT, Opcode.NEW_INSTANCE, Opcode.CONST_16, Opcode.INVOKE_DIRECT, Opcode.IPUT_OBJECT,
                 Opcode.CONST_4, Opcode.IPUT, Opcode.CONST_16, Opcode.IPUT, Opcode.RETURN_OBJECT), request.map { it.opcode })
             assertEquals("Lorg/telegram/messenger/MessagesController;->getInputChannel(J)$AL_INPUT_CHANNEL", request[2].controlRef())
             assertEquals(AL_REQUEST, request[4].controlRef())
             assertEquals("$AL_REQUEST->channel:$AL_INPUT_CHANNEL", request[6].controlRef())
             assertEquals(AL_ADMINS, request[7].controlRef())
-            assertEquals("$AL_REQUEST->filter:$AL_FILTER", request[9].controlRef())
-            assertEquals("$AL_REQUEST->offset:I", request[11].controlRef())
-            assertEquals(200L, (request[12] as WideLiteralInstruction).wideLiteral)
-            assertEquals("$AL_REQUEST->limit:I", request[13].controlRef())
+            assertEquals("$AL_REQUEST->filter:$AL_FILTER", request[10].controlRef())
+            assertEquals("$AL_REQUEST->offset:I", request[12].controlRef())
+            assertEquals(200L, (request[13] as WideLiteralInstruction).wideLiteral)
+            assertEquals("$AL_REQUEST->limit:I", request[14].controlRef())
             // Sent the way Delete account sends its request, with Telegram's own callback type.
             val send = stubs.getValue("sendRequest").controlBody()
             assertEquals("Lorg/telegram/tgnet/ConnectionsManager;->sendRequest(Lorg/telegram/tgnet/TLObject;${AL_CALLBACK}I)I",
@@ -897,7 +897,10 @@ class LocalControlsFixtureTest {
         listOf(NORMAL_PASTE, LOCAL_IDS, DOUBLE_TAP_REACTIONS, SETTINGS_STATUS)).filter { c.tgClassDefByOrNull(it) != null }
         .associateWith { c.tgMutableClassDefBy(it).state() }
     private fun hostState(build: File, c: BytecodePatchContext, except: Set<Method>) = hosts(build).flatMap { c.tgMutableClassDefBy(it.type).methods }
-        .filter { it !in except }.associate { key(it) to stateDigest(it.state()) }
+        .filter { it !in except && !it.isApiConstructor() }.associate { key(it) to stateDigest(it.state()) }
+
+    /** An API class's constructor, which checking a stub's calls puts back where R8 dropped it. */
+    private fun Method.isApiConstructor() = name == "<init>" && parameterTypes.isEmpty() && origDefiningClass.startsWith("Lorg/telegram/tgnet/")
 
     private fun hosts(build: File): List<ClassDef> {
         val identity = FixtureDex.inputIdentity(build)

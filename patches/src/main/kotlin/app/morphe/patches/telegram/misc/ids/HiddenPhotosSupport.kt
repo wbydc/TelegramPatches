@@ -23,6 +23,7 @@ import app.morphe.util.call
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.addInstructions
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origType
 import app.morphe.util.names.replaceInstruction
@@ -195,7 +196,7 @@ private fun Method.fillsPages() = origName == "didReceivedNotification" && contr
 
 /** ImageLocation.getForUser(account, size, user): what a picture's place on the server is made from. */
 private fun Method.isImageLocation() = AccessFlags.STATIC.isSet(accessFlags) && returnType == definingClass &&
-    parameterTypes.map(CharSequence::toString).let { it.lastOrNull() == HP_USER && it.dropLast(1).all("I"::equals) }
+    origParameterTypes.let { it.lastOrNull() == HP_USER && it.dropLast(1).all("I"::equals) }
 
 /** The pager's update handler, and the build's name for the class that holds the pictures Telegram loaded. */
 private fun pagerOf(method: MutableMethod, body: List<Instruction>): Pair<PhotoPager, String> {

@@ -215,7 +215,7 @@ private fun BytecodePatchContext.resolveViewThreadOpen(choose: MutableMethod, ch
     val chatIndex = (getIdIndex - 1 downTo windowStart).firstOrNull { at ->
         body[at].opcode == Opcode.IGET_OBJECT &&
             (body[at] as TwoRegisterInstruction).registerB == thisReg &&
-            body[at].controlField()?.let { it.definingClass == chat && it.type == VIEW_THREAD_CHAT } == true
+            body[at].controlField()?.let { it.definingClass == chat && it.origType == VIEW_THREAD_CHAT } == true
     } ?: throw PatchException("the thread opener no longer reads the chat from the chat screen")
     val chatFieldRef = body[chatIndex].controlField()!!
     val chatField = "${chatFieldRef.definingClass}->${chatFieldRef.name}:${chatFieldRef.type}"

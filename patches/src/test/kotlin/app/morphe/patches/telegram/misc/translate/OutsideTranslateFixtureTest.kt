@@ -131,10 +131,10 @@ class OutsideTranslateFixtureTest {
             val context = PatchContexts.of(ExtensionDex.classes() + hosts(build))
             val site = context.resolveOutsideTranslate()
             // 13.1's R8 gave both builds v0, x0 and u. 13.4's moves them to the root package: 13.4.6 names them
-            // p7, r7 and A on telegram.org's build and o7, q7 and A on Google Play's, and Plus Messenger's are u8, w8 and C.
+            // p7, r7 and A on telegram.org's build, 13.5.0 m7, o7 and A on Google Play's, and Plus Messenger's are u8, w8 and C.
             val (itemType, menuType, adder) = when {
                 name.contains("-74219") -> Triple("Lp7;", "Lr7;", "A")
-                name.contains("-74211") -> Triple("Lo7;", "Lq7;", "A")
+                name.contains("-74941") -> Triple("Lm7;", "Lo7;", "A")
                 name.startsWith("plus-") -> Triple("Lu8;", "Lw8;", "C")
                 else -> Triple("Lorg/telegram/ui/ActionBar/v0;", "Lorg/telegram/ui/ActionBar/x0;", "u")
             }

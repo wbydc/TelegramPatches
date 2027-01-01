@@ -185,9 +185,11 @@ private fun BytecodePatchContext.panelEdit(panel: TranslateBarSite, screen: Stri
     val answer = body.getOrNull(ask + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT }?.namedRegisters()?.single()
     controlShape(answer != null && body.getOrNull(ask + 2)?.let { it.opcode == Opcode.IF_NEZ && it.namedRegisters() == listOf(answer) } == true,
         "the top panel no longer tests Telegram's answer")
-    controlShape(loads(ask + 3, 1) && body.getOrNull(ask + 4)?.opcode in BAR_GOTOS, "the top panel no longer sets a yes after the test")
-    val flag = body[ask + 3].namedRegisters().single()
-    val landing = flow.normal[ask + 4].single()
+    // 13.5's R8 shares the yes with the panel's other question, a jump away.
+    val yes = if (body.getOrNull(ask + 3)?.opcode in BAR_GOTOS) flow.normal[ask + 3].single() else ask + 3
+    controlShape(loads(yes, 1) && body.getOrNull(yes + 1)?.opcode in BAR_GOTOS, "the top panel no longer sets a yes after the test")
+    val flag = body[yes].namedRegisters().single()
+    val landing = flow.normal[yes + 1].single()
     controlShape(flow.normal[ask + 2].first() == landing - 1 && loads(landing - 1, 0) && body[landing - 1].namedRegisters() == listOf(flag),
         "the top panel no longer sets a no right before the two ways meet")
     val next = body.getOrNull(landing)
@@ -234,11 +236,11 @@ private fun screenRead(method: MutableMethod, screen: String, what: String): Scr
 private fun tapEdit(method: MutableMethod, screen: String): AlwaysBarEdit {
     val read = screenRead(method, screen, "the translate bar's tap")
     val body = method.controlBody()
-    val account = body[read.next]
+    val controller = body[read.next]
     val result = body.getOrNull(read.next + 1)
-    controlShape(account.opcode == Opcode.INVOKE_VIRTUAL && account.namedRegisters() == listOf(read.chat) &&
-        account.controlRef()?.substringAfter("->")?.startsWith("getUserConfig()") == true && result?.opcode == Opcode.MOVE_RESULT_OBJECT,
-        "the translate bar's tap no longer starts with the account")
+    controlShape(controller.opcode == Opcode.INVOKE_VIRTUAL && controller.namedRegisters() == listOf(read.chat) &&
+        controller.controlRef()?.substringAfter("->")?.startsWith("getMessagesController()") == true && result?.opcode == Opcode.MOVE_RESULT_OBJECT,
+        "the translate bar's tap no longer starts with the account's controller")
     // Telegram writes this register right after, so it's free for the answer.
     val scratch = result!!.namedRegisters().single()
     controlShape(scratch != read.chat, "the translate bar's tap overwrites the chat screen")

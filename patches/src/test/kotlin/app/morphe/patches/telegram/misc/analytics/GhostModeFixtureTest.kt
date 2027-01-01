@@ -7,6 +7,7 @@ package app.morphe.patches.telegram.misc.analytics
 import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
+import app.morphe.unmakeable
 import app.morphe.hostsOf
 import app.morphe.KeptClasses
 import app.morphe.PatchContexts
@@ -91,9 +92,7 @@ class GhostModeFixtureTest {
             assertEquals("${build.name}: offline", listOf("offline:Z"),
                 request.fields.filter { it.origName == "offline" }.map { "${it.name}:${it.type}" })
             assertTrue("${build.name}: public", AccessFlags.PUBLIC.isSet(request.fields.single { it.origName == "offline" }.accessFlags))
-            assertTrue("${build.name}: built with no arguments", request.methods.any {
-                it.name == "<init>" && it.parameterTypes.isEmpty() && AccessFlags.PUBLIC.isSet(it.accessFlags)
-            })
+            assertEquals("${build.name}: built with no arguments", emptyList<String>(), FixtureDex.unmakeable(build, listOf(status)))
             // Ghost mode turns a view count request's increment off in place.
             val views = "Lorg/telegram/tgnet/TLRPC\$TL_messages_getMessagesViews;"
             val increment = FixtureDex.classes(build, setOf(views)).getValue(views).fields.filter { it.origName == "increment" }

@@ -48,8 +48,8 @@ private const val FD_STRING = "Ljava/lang/String;"
 private const val FD_CHARS = "Ljava/lang/CharSequence;"
 private const val FD_TL_OBJECT = "Lorg/telegram/tgnet/TLObject;"
 
-/** The compact header row's set(label, peer, name, paint, text, maxWidth). */
-private val FD_ROW_PARAMETERS = listOf(FD_STRING, FD_TL_OBJECT, FD_CHARS, "Landroid/text/TextPaint;", FD_CHARS, "I")
+/** The compact header row's set(label, peer, name, paint, text, maxWidth) with the flag 13.5 added. */
+private val FD_ROW_PARAMETERS = listOf(FD_STRING, FD_TL_OBJECT, FD_CHARS, "Landroid/text/TextPaint;", FD_CHARS, "I", "Z")
 
 /**
  * The two places a message's bubble writes "Forwarded from": [line], the method that answers the
@@ -210,8 +210,8 @@ private fun BytecodePatchContext.forwardDatesPlan(): ForwardDatesPlan {
     forwardNeeded(rows.isNotEmpty(), "the compact Forwarded from row is missing")
     val row = rows.first()
     val arguments = compactBody[row].namedRegisters()
-    // The receiver, then label, peer, name, paint, text and width.
-    forwardNeeded(arguments.size == 7 && arguments[1] == labelText && compactFlow.definitionReaches(label + 2, row, labelText),
+    // The receiver, then label, peer, name, paint, text, width and a flag 13.5 added.
+    forwardNeeded(arguments.size == 8 && arguments[1] == labelText && compactFlow.definitionReaches(label + 2, row, labelText),
         "the compact Forwarded from row takes another label")
     forwardNeeded((label + 1..row).all { compactFlow.onlyFrom(it, it - 1) }, "something jumps into the compact Forwarded from row")
     val snippet = arguments[5]

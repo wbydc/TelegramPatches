@@ -25,7 +25,7 @@ public final class DeleteAccount {
     /** Telegram's answer for an account with a cloud password, followed by the seconds it waits. */
     static final String CONFIRM_WAIT = "2FA_CONFIRM_WAIT_";
     private static final String FLOOD_WAIT = "FLOOD_WAIT_";
-    private static final String DELETED = "org.telegram.tgnet.TLRPC$TL_boolTrue";
+    private static final String DELETED = "TL_boolTrue";
     private static final long DAY_SECONDS = 24 * 60 * 60;
 
     /** Telegram's answer to a sent deletion, on the main thread. */
@@ -73,7 +73,7 @@ public final class DeleteAccount {
         @Override public String errorText(Object error) { return DeleteAccount.errorText(error); }
 
         @Override public boolean deleted(Object response) {
-            return response != null && DELETED.equals(response.getClass().getName());
+            return response != null && DELETED.equals(HostNames.apiName(response));
         }
 
         @Override public void signOut(int account) throws ReflectiveOperationException {

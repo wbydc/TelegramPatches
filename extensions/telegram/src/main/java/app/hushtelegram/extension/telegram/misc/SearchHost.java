@@ -141,7 +141,7 @@ final class SearchHost implements SearchSession.Host {
     /** Which of Telegram's searches this is, so a newer one of the same kind takes its place. */
     String kind() throws Exception {
         Object filter = get(request, "filter");
-        return request.getClass().getName() + '|' + limit() + '|' + (filter == null ? "" : filter.getClass().getName());
+        return request.getClass().getName() + '|' + limit() + '|' + (filter == null ? "" : HostNames.apiClassName(filter));
     }
 
     /** What tells this search from another: everything in the request but where its page starts. */
@@ -154,7 +154,7 @@ final class SearchHost implements SearchSession.Host {
             Object value = each.get(request);
             if (value == null) continue;
             key.append('|').append(name).append('=');
-            String type = value.getClass().getName();
+            String type = HostNames.apiClassName(value);
             if (!type.startsWith(TLRPC)) key.append(value instanceof List ? String.valueOf(((List<?>) value).size()) : value);
             else key.append(type).append(inputPeer(value) ? String.valueOf(inputPeerId(value)) : "");
         }
@@ -185,7 +185,7 @@ final class SearchHost implements SearchSession.Host {
     }
 
     private static boolean noFilter(@Nullable Object filter) {
-        return filter == null || filter.getClass().getName().equals(TLRPC + NO_FILTER);
+        return filter == null || HostNames.apiName(filter).equals(NO_FILTER);
     }
 
     // ---- What goes to the server ---------------------------------------------------------------
@@ -231,7 +231,7 @@ final class SearchHost implements SearchSession.Host {
     }
 
     private Object make(String type) throws Exception {
-        return Class.forName(TLRPC + type, true, loader).getConstructor().newInstance();
+        return HostNames.newApi(loader, type);
     }
 
     @Override public void pass(@Nullable SearchQuery query, @Nullable SearchSession.Who who, Object delegate) throws Exception {
@@ -240,7 +240,7 @@ final class SearchHost implements SearchSession.Host {
 
     private void send(Object request, Object delegate) throws Exception {
         OURS.add(request);
-        manager.getClass().getMethod("sendRequest", type("TLObject"), type("RequestDelegate"), int.class)
+        manager.getClass().getMethod("sendRequest", type("TLMethod"), type("RequestDelegate"), int.class)
                 .invoke(manager, request, delegate, FAIL_ON_ERROR);
     }
 
@@ -345,11 +345,11 @@ final class SearchHost implements SearchSession.Host {
     }
 
     private static void link(SearchQuery.Facts facts, Object entity) throws Exception {
-        String type = entity.getClass().getName();
-        if (type.equals(TLRPC + "TL_messageEntityTextUrl")) {
+        String type = HostNames.apiName(entity);
+        if (type.equals("TL_messageEntityTextUrl")) {
             Object url = get(entity, "url");
             if (url != null) facts.links.add(url.toString());
-        } else if (type.equals(TLRPC + "TL_messageEntityUrl")) {
+        } else if (type.equals("TL_messageEntityUrl")) {
             int from = getInt(entity, "offset");
             int to = from + getInt(entity, "length");
             if (from >= 0 && to > from && to <= facts.text.length()) facts.links.add(facts.text.substring(from, to));
@@ -357,15 +357,15 @@ final class SearchHost implements SearchSession.Host {
     }
 
     private static void media(SearchQuery.Facts facts, Object media) throws Exception {
-        String type = media.getClass().getName();
+        String type = HostNames.apiName(media);
         // An older layer's copy of a class ends in that layer's number.
-        if (type.startsWith(TLRPC + "TL_messageMediaPhoto")) {
+        if (type.startsWith("TL_messageMediaPhoto")) {
             facts.kinds.add(SearchQuery.Kind.PHOTO);
-        } else if (type.startsWith(TLRPC + "TL_messageMediaWebPage")) {
+        } else if (type.startsWith("TL_messageMediaWebPage")) {
             Object page = get(media, "webpage");
             Object url = page == null ? null : get(page, "url");
             if (url != null && !facts.links.contains(url.toString())) facts.links.add(url.toString());
-        } else if (type.startsWith(TLRPC + "TL_messageMediaDocument")) {
+        } else if (type.startsWith("TL_messageMediaDocument")) {
             Object document = get(media, "document");
             if (document != null) document(facts, document);
         }
@@ -376,7 +376,7 @@ final class SearchHost implements SearchSession.Host {
         Object attributes = get(document, "attributes");
         if (attributes instanceof List) for (Object attribute : (List<?>) attributes) {
             if (attribute == null) continue;
-            String type = attribute.getClass().getName().substring(TLRPC.length());
+            String type = HostNames.apiName(attribute);
             if (type.startsWith("TL_documentAttributeVideo")) {
                 video = true;
                 round = field(attribute, "round_message").getBoolean(attribute);

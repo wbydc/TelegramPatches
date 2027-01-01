@@ -18,10 +18,14 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.tgMutableClassDefByOrNull
 
 internal const val CONNECTIONS_MANAGER = "Lorg/telegram/tgnet/ConnectionsManager;"
+
+/** What every request is from 13.5 on. A stub casts to it: ConnectionsManager's sends take nothing wider. */
+internal const val TL_METHOD = "Lorg/telegram/tgnet/TLMethod;"
 internal const val SEND_REQUEST_INTERNAL = "sendRequestInternal"
 internal val SEND_REQUEST_INTERNAL_PARAMETERS = listOf(
     "Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/RequestDelegate;", "Lorg/telegram/tgnet/RequestDelegateTimestamp;",
@@ -85,7 +89,7 @@ internal fun BytecodePatchContext.resolveSendRequestGate(hook: String): SendRequ
     val sends = owner.methods.filter { it.origName == SEND_REQUEST_INTERNAL }
     val method = sends.singleOrNull() ?: return missing("ConnectionsManager has ${sends.size} request sends, not one")
     if (AccessFlags.STATIC.isSet(method.accessFlags) || method.origReturnType != "V" ||
-        method.parameterTypes.map { it.toString() } != SEND_REQUEST_INTERNAL_PARAMETERS || method.implementation == null
+        method.origParameterTypes != SEND_REQUEST_INTERNAL_PARAMETERS || method.implementation == null
     ) return missing("ConnectionsManager's request send changed shape")
     // The gate's answer goes in v0, which holds nothing yet at the start; the request is p1, its callback p2.
     if (method.localRegisterCount() < 1) return missing("ConnectionsManager's request send has no register for the gate")

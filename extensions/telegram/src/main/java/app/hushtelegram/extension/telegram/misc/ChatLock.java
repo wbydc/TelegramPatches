@@ -1070,21 +1070,24 @@ public final class ChatLock {
             return ((Number) field(from, "user_id")).longValue();
         }
 
+        private boolean oneChat(Object request) {
+            return HostNames.apiName(request).equals("TL_messages_search");
+        }
+
         @Override
         public int requestLimit(Object request) {
-            String name = request.getClass().getName();
-            if (!PAGED_SEARCHES.contains(name)) return 0;
-            if (name.endsWith("TL_messages_search")) {
+            if (!PAGED_SEARCHES.contains(request.getClass().getName())) return 0;
+            if (oneChat(request)) {
                 // One chat's search finds only that chat's messages, so there's nothing past a locked one to page to.
                 Object peer = field(request, "peer");
-                if (peer == null || !peer.getClass().getName().endsWith("TL_inputPeerEmpty")) return 0;
+                if (peer == null || !HostNames.apiName(peer).equals("TL_inputPeerEmpty")) return 0;
             }
             return ((Number) field(request, "limit")).intValue();
         }
 
         @Override
         public Offsets offsets(Object request) {
-            boolean global = !request.getClass().getName().endsWith("TL_messages_search");
+            boolean global = !oneChat(request);
             return new Offsets(((Number) field(request, "offset_id")).intValue(),
                 global ? ((Number) field(request, "offset_rate")).intValue() : 0, global ? field(request, "offset_peer") : null);
         }
@@ -1093,7 +1096,7 @@ public final class ChatLock {
         public void setOffsets(Object request, Offsets offsets) {
             try {
                 request.getClass().getField("offset_id").setInt(request, offsets.id);
-                if (request.getClass().getName().endsWith("TL_messages_search")) return;
+                if (oneChat(request)) return;
                 request.getClass().getField("offset_rate").setInt(request, offsets.rate);
                 if (offsets.peer != null) request.getClass().getField("offset_peer").set(request, offsets.peer);
             } catch (ReflectiveOperationException failure) {
@@ -1127,7 +1130,7 @@ public final class ChatLock {
                     Object value = field.get(request);
                     key.append(';').append(field.getName()).append('=');
                     if (value == null || value instanceof Number || value instanceof Boolean || value instanceof CharSequence) key.append(value);
-                    else key.append(value.getClass().getName());
+                    else key.append(HostNames.apiClassName(value));
                 }
             } catch (ReflectiveOperationException failure) {
                 throw new IllegalStateException(failure);

@@ -98,18 +98,16 @@ private val BRANCHES = setOf(
 )
 
 /**
- * Telegram 13.2 records voice messages two ways. Its own recorder keeps the microphone on
- * MediaController and reads it in a loop on the recording thread. The newer one, which Telegram's
- * server can switch an account to, keeps its own in the recorder package. Both read 16-bit chunks
- * into a direct buffer, then draw the waveform from the chunk and encode it, so swapping the read
- * changes the message, its waveform and the uploaded file alike.
+ * Telegram records voice messages with the recorder in its recorder package, the only one left
+ * since 13.5 dropped the older one of MediaController's. It reads 16-bit chunks into a direct buffer,
+ * then draws the waveform from the chunk and encodes it, so swapping the read changes the message,
+ * its waveform and the uploaded file alike.
  *
  * The camera's round videos, calls and anything else reading a microphone keep their own reads.
  */
 internal fun BytecodePatchContext.resolveVoiceChanger(): VoiceChangerSites {
     controlHook(VOICE_CHANGER, "read", listOf(AUDIO_RECORD, "Ljava/nio/ByteBuffer;", "I"), "I")
-    val own = mutableListOf<VoiceRead>()
-    val newer = mutableListOf<VoiceRead>()
+    val reads = mutableListOf<VoiceRead>()
     for (classDef in classDefsMentioning(Mention.reference(AUDIO_READ))) {
         for (method in classDef.methods) {
             val instructions = method.implementation?.instructions?.toList() ?: continue
@@ -118,16 +116,12 @@ internal fun BytecodePatchContext.resolveVoiceChanger(): VoiceChangerSites {
                 if (!instruction.readsMicrophone()) return@forEachIndexed
                 nth++
                 val field = recorderField(instructions, index) ?: return@forEachIndexed
-                if (field.origType != AUDIO_RECORD) return@forEachIndexed
-                val site = VoiceRead(classDef.origType, key(method), nth)
-                when {
-                    field.origDefiningClass == MEDIA_CONTROLLER -> own += site
-                    field.origDefiningClass.startsWith(RECORDER_V2_PACKAGE) -> newer += site
-                }
+                if (field.origType != AUDIO_RECORD || !field.origDefiningClass.startsWith(RECORDER_V2_PACKAGE)) return@forEachIndexed
+                reads += VoiceRead(classDef.origType, key(method), nth)
             }
         }
     }
-    if (own.size != 1) return VoiceChangerSites.missing("Telegram's own voice recorder no longer has one microphone read (${own.size})")
-    if (newer.size != 1) return VoiceChangerSites.missing("Telegram's newer voice recorder no longer has one microphone read (${newer.size})")
-    return VoiceChangerSites(own + newer, null)
+    if (reads.size != 1) return VoiceChangerSites.missing("Telegram's voice recorder no longer has one microphone read (${reads.size})")
+
+    return VoiceChangerSites(reads, null)
 }

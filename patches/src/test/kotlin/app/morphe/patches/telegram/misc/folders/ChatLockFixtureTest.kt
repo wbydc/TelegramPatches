@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.folders
 
+import org.junit.Assert.assertTrue
 import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
@@ -291,8 +292,10 @@ class ChatLockFixtureTest {
                         listOf(Opcode.INVOKE_STATIC, listOf(total.page, total.account, size, count), CHAT_LOCK_FOUND_TOTAL),
                         listOf(Opcode.MOVE_RESULT, listOf(count), null),
                     ))
+                    total.keep?.let { expected.add(it.at, listOf(Opcode.MOVE, listOf(total.account, it.from), null)) }
                 }
-                assertEquals("$name: $method, the add (and a counter or the music player's total) and nothing else", expected, method.code())
+                assertEquals("$name: $method, the add (and a counter or the music player's total) and nothing else",
+                    expected.withoutPadding(), method.code().withoutPadding())
             }
             assertEquals("$name: the verifier's answer", refused, methods.map { context.refusals(it) })
 
@@ -360,12 +363,12 @@ private val FOUND_ADDS = mapOf(
         "hashtag search in a chat" to "Lmb5;->run()V@41", "the music search sheet" to "Lrv9;->run()V@594",
         "the attach menu's music search" to "Lty1;->a(Ljava/lang/Object;Ljava/lang/Object;)V@62",
         "the attach menu's file search" to "Lfd1;->run()V@110", "the music player's next page" to "Lgw0;->run()V@479"),
-    "play" to listOf("the Chats tab's Messages" to "Lvg3;->run()V@138", "the Channels tab" to "Lsf3;->run()V@464", "the Apps tab" to "Lsf3;->run()V@517",
-        "the media tabs" to "Lgc4;->a(Ljava/lang/Object;Ljava/lang/Object;)V@24", "the Posts tab" to "Ltg8;->run()V@46",
-        "the posts a hashtag finds" to "Lbl6;->f()V@56", "the Chats tab's public posts" to "Lbl6;->run()V@114",
-        "hashtag search in a chat" to "Lib5;->run()V@41", "the music search sheet" to "Low9;->run()V@633",
-        "the attach menu's music search" to "Lty1;->a(Ljava/lang/Object;Ljava/lang/Object;)V@62",
-        "the attach menu's file search" to "Led1;->run()V@110", "the music player's next page" to "Liw0;->run()V@479"),
+    "play" to listOf("the Chats tab's Messages" to "Lci3;->run()V@234", "the Channels tab" to "Lbh3;->run()V@464", "the Apps tab" to "Lbh3;->run()V@517",
+        "the media tabs" to "Lae4;->a(Ljava/lang/Object;Ljava/lang/Object;)V@24", "the Posts tab" to "Lpi8;->run()V@46",
+        "the posts a hashtag finds" to "Lym6;->f()V@56", "the Chats tab's public posts" to "Lym6;->run()V@115",
+        "hashtag search in a chat" to "Ltd5;->run()V@41", "the music search sheet" to "Ljk9;->run()V@166",
+        "the attach menu's music search" to "Lpy1;->a(Ljava/lang/Object;Ljava/lang/Object;)V@62",
+        "the attach menu's file search" to "Ljd1;->run()V@110", "the music player's next page" to "Lww0;->run()V@551"),
     "plus" to listOf("the Chats tab's Messages" to "Lg64;->run()V@160", "the Channels tab" to "Ld54;->run()V@428", "the Apps tab" to "Ld54;->run()V@481",
         "the media tabs" to "Lj65;->a(Ljava/lang/Object;Ljava/lang/Object;)V@24", "the Posts tab" to "Lr2a;->run()V@46",
         "the posts a hashtag finds" to "Lra6;->run()V@1244", "the Chats tab's public posts" to "Lhy7;->b()V@54",
@@ -382,21 +385,21 @@ private const val FOUND_PAGE = "Lorg/telegram/tgnet/TLRPC\$messages_Messages;"
  */
 private val FOUND_ENDS = mapOf(
     "web" to listOf("the media tabs' end: Llc4;->run()V@67 Llc4;->n:Ljava/util/ArrayList;"),
-    "play" to listOf("the media tabs' end: Lhc4;->run()V@67 Lhc4;->n:Ljava/util/ArrayList;"),
+    "play" to listOf("the media tabs' end: Lbe4;->run()V@67 Lbe4;->n:Ljava/util/ArrayList;"),
     "plus" to listOf("the media tabs' end: Lk65;->run()V@67 Lk65;->n:Ljava/util/ArrayList;"),
 )
 
 /** Where each pinned build's music player tests a search playlist's size against the total the search found, from the dex. */
 private val FOUND_TOTALS = mapOf(
     "web" to listOf("the music player's end: Lgw0;->run()V@495"),
-    "play" to listOf("the music player's end: Liw0;->run()V@495"),
+    "play" to listOf("the music player's end: Lww0;->run()V@567"),
     "plus" to listOf("the music player's end: Ly71;->run()V@519"),
 )
 
 /** Where each pinned build's hashtag search in a chat counts a page by the larger of its count and size, from the dex. */
 private val FOUND_MAXES = mapOf(
     "web" to listOf("hashtag search in a chat's counter: Lmb5;->run()V@88"),
-    "play" to listOf("hashtag search in a chat's counter: Lib5;->run()V@88"),
+    "play" to listOf("hashtag search in a chat's counter: Ltd5;->run()V@88"),
     "plus" to listOf("hashtag search in a chat's counter: Lna6;->run()V@88"),
 )
 
@@ -408,7 +411,7 @@ private val FOUND_CALLS = mapOf(
 )
 
 /** The field an entry of the attach menu's music search (MediaController.AudioEntry) keeps its message in, from the dex. */
-private val AUDIO_ENTRIES = mapOf("web" to "Lbk6;->e:$MESSAGE_OBJECT", "play" to "Lzj6;->e:$MESSAGE_OBJECT", "plus" to "Lnu7;->e:$MESSAGE_OBJECT")
+private val AUDIO_ENTRIES = mapOf("web" to "Lbk6;->e:$MESSAGE_OBJECT", "play" to "Lvl6;->e:$MESSAGE_OBJECT", "plus" to "Lnu7;->e:$MESSAGE_OBJECT")
 
 /** Throws unless each list search fills with messages found in every chat in [context] hands them to the lock. */
 internal fun assertChatSearchAsks(context: BytecodePatchContext, build: File) {
@@ -430,7 +433,9 @@ internal fun assertChatSearchAsks(context: BytecodePatchContext, build: File) {
     for (total in FOUND_TOTALS.getValue(flavor(build))) {
         val site = total.substringAfter(": ")
         val method = context.tgMutableClassDefBy(site.substringBefore("->")).methods.single { it.toString() == site.substringBefore("@") }
-        assertEquals("${build.name}: ${total.substringBefore(":")}", CHAT_LOCK_FOUND_TOTAL, method.controlBody()[site.substringAfter("@").toInt()].controlRef())
+        // One further on where the account is kept in another register first.
+        val at = site.substringAfter("@").toInt()
+        assertTrue("${build.name}: ${total.substringBefore(":")}", CHAT_LOCK_FOUND_TOTAL in method.controlBody().subList(at, at + 2).map { it.controlRef() })
     }
     val manager = context.tgMutableClassDefBy(CONNECTIONS)
     val send = manager.methods.single { it.origName == "sendRequestInternal" }
@@ -442,18 +447,18 @@ internal fun assertChatSearchAsks(context: BytecodePatchContext, build: File) {
 private const val BASE_FRAGMENT = "Lorg/telegram/ui/ActionBar/e;"
 
 /** Each pinned build's chat screen (ChatActivity) and LaunchActivity's getLastFragment(), from the dex. */
-private val CHAT_SCREENS = mapOf("web" to "Lvr1;", "play" to "Lvr1;", "plus" to "Ll62;")
-private val LAST_FRAGMENT = mapOf("web" to "P", "play" to "O", "plus" to "W")
+private val CHAT_SCREENS = mapOf("web" to "Lvr1;", "play" to "Lor1;", "plus" to "Ll62;")
+private val LAST_FRAGMENT = mapOf("web" to "P", "play" to "P", "plus" to "W")
 
 /** ProfileActivity keeps its name; MediaActivity and TopicsFragment don't. From the dex. */
 private const val PROFILE_SCREEN = "Lorg/telegram/ui/ProfileActivity;"
-private val MEDIA_SCREENS = mapOf("web" to "Lci6;", "play" to "Lzh6;", "plus" to "Lns7;")
-private val TOPICS_SCREENS = mapOf("web" to "Lwvb;", "play" to "Lvub;", "plus" to "Lgyd;")
+private val MEDIA_SCREENS = mapOf("web" to "Lci6;", "play" to "Lik6;", "plus" to "Lns7;")
+private val TOPICS_SCREENS = mapOf("web" to "Lwvb;", "play" to "Lhie;", "plus" to "Lgyd;")
 
 /** DialogsActivity's click handler, which opens a forum in its side panel, and the field it hands the topic list itself in. */
-private val PANELS = mapOf("web" to "Lgf3;->D4(Landroid/view/View;ILg49;)V", "play" to "Lgf3;->C4(Landroid/view/View;ILy39;)V",
+private val PANELS = mapOf("web" to "Lgf3;->D4(Landroid/view/View;ILg49;)V", "play" to "Log3;->K4(Landroid/view/View;ILf59;)V",
     "plus" to "Lr44;->B5(Landroid/view/View;ILrra;)V")
-private val PANEL_PARENTS = mapOf("web" to "Lwvb;->N0:Lgf3;", "play" to "Lvub;->N0:Lgf3;", "plus" to "Lgyd;->f1:Lr44;")
+private val PANEL_PARENTS = mapOf("web" to "Lwvb;->N0:Lgf3;", "play" to "Lhie;->Q0:Log3;", "plus" to "Lgyd;->f1:Lr44;")
 
 /** Which screen's onFragmentCreate takes which gate, on [build]. */
 private fun screenHooks(build: File) = listOf(PROFILE_SCREEN to CHAT_LOCK_PROFILE,
@@ -476,6 +481,9 @@ private fun flavor(build: File) = when {
     build.name.startsWith("telegram-play-") -> "play"
     else -> "web"
 }
+
+/** [this] code without the nop that evens out a switch table's place. */
+private fun List<List<*>>.withoutPadding() = filter { it[0] != Opcode.NOP }
 
 private fun Method.opensChatForTest() = origName == "onFragmentCreate" && parameterTypes.isEmpty() && origReturnType == "Z" &&
     controlBody().mapNotNull { it.controlString() }.toSet().containsAll(CHAT_SCREEN_KEYS)

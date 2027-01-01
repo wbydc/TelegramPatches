@@ -146,7 +146,7 @@ public final class SpecialContacts {
             for (int i = 0; i < list.size(); i++) {
                 Object update = list.get(i);
                 if (update == null) continue;
-                String tag = tag(update.getClass());
+                String tag = tag(update);
                 if (!tag.isEmpty()) update(found, controller, update, tag, account, now);
             }
         } catch (Throwable failure) {
@@ -241,7 +241,7 @@ public final class SpecialContacts {
 
     /** What a TLRPC.User shows, or null for one that carries too little to compare (a min or empty user). */
     static SpecialContactsStore.Seen seen(Object user) throws IllegalAccessException {
-        if (flag(user, "min") || tag(user.getClass()).equals("TL_userEmpty")) return null;
+        if (flag(user, "min") || tag(user).equals("TL_userEmpty")) return null;
         SpecialContactsStore.Seen seen = new SpecialContactsStore.Seen();
         seen.deleted = flag(user, "deleted");
         seen.bot = flag(user, "bot");
@@ -253,7 +253,7 @@ public final class SpecialContacts {
         status(read(user, "status"), seen);
         Object photo = read(user, "photo");
         seen.photoKnown = true;
-        if (photo != null && !tag(photo.getClass()).equals("TL_userProfilePhotoEmpty")) {
+        if (photo != null && !tag(photo).equals("TL_userProfilePhotoEmpty")) {
             seen.photoId = number(read(photo, "photo_id"));
             seen.personalPhoto = flag(photo, "personal");
         }
@@ -269,7 +269,7 @@ public final class SpecialContacts {
             seen.status = SpecialContactsStore.HIDDEN;
             return;
         }
-        switch (tag(status.getClass())) {
+        switch (tag(status)) {
             case "TL_userStatusOnline":
                 seen.status = SpecialContactsStore.ONLINE;
                 seen.lastSeen = number(read(status, "expires"));
@@ -328,7 +328,7 @@ public final class SpecialContacts {
     }
 
     private static boolean typing(Object action) {
-        return action != null && tag(action.getClass()).equals("TL_sendMessageTypingAction");
+        return action != null && tag(action).equals("TL_sendMessageTypingAction");
     }
 
     private static long peerUser(Object peer) throws IllegalAccessException {
@@ -353,21 +353,11 @@ public final class SpecialContacts {
         return instance == null ? null : HostNames.method(controller, "getUser", Long.class).invoke(instance, id);
     }
 
-    /** The TL type a class is or extends, without a layer suffix, among the ones read here; empty for any other. */
-    static String tag(Class<?> type) {
-        String found = TAGS.get(type);
-        if (found != null) return found;
-        found = "";
-        for (Class<?> each = type; each != null && each != Object.class; each = each.getSuperclass()) {
-            String name = each.getName();
-            name = name.substring(Math.max(name.lastIndexOf('$'), name.lastIndexOf('.')) + 1).replaceFirst("_layer\\d+$", "");
-            if (KNOWN.contains(name)) {
-                found = name;
-                break;
-            }
-        }
-        TAGS.put(type, found);
-        return found;
+    /** The TL type an object is, without a layer suffix, among the ones read here; empty for any other. */
+    static String tag(Object value) {
+        String name = HostNames.apiName(value).replaceFirst("_layer\\d+$", "");
+
+        return KNOWN.contains(name) ? name : "";
     }
 
     private static final Set<String> KNOWN = new HashSet<>(Arrays.asList(
@@ -376,7 +366,6 @@ public final class SpecialContacts {
             "TL_userStatusLastMonth", "TL_userStatusEmpty", "TL_userStatusHidden",
             "TL_updateUserStatus", "TL_updateUserName", "TL_updateUserPhone", "TL_updateUserTyping",
             "TL_updateChatUserTyping", "TL_updateChannelUserTyping"));
-    private static final ConcurrentHashMap<Class<?>, String> TAGS = new ConcurrentHashMap<>();
 
     private static final Object MISSING = new Object();
     private static final ConcurrentHashMap<Class<?>, ConcurrentHashMap<String, Object>> FIELDS = new ConcurrentHashMap<>();

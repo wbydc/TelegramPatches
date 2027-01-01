@@ -124,7 +124,7 @@ class FileTypesFixtureTest {
     /** The instruction after the line that adds the loaded files to the ones the list starts after. */
     private fun List<Instruction>.afterCount() = (7..size).first { at ->
         this[at - 1].opcode == Opcode.ADD_INT_2ADDR && this[at - 3].controlRef() == "Ljava/util/ArrayList;->size()I" && this[at - 4].opcode == Opcode.IGET_OBJECT &&
-            this[at - 5].opcode == Opcode.AGET_OBJECT && this[at - 6].opcode == Opcode.MOVE_RESULT
+            this[at - 5].opcode == Opcode.IGET
     }
 
     @Test fun `the Files tab asks the extension about its rows, its room, its paging and its search, and nothing else changes`() {
@@ -197,7 +197,7 @@ class FileTypesFixtureTest {
             }
             val restore = hooked.values.single { m -> m.controlBody().any { it.controlRef() == FileTypeHooks.RESTORED } }
             val scroll = restore.controlBody().indexOfFirst { it.controlRef() == FileTypeHooks.RESTORED }
-            placed(slice.layout, FileTypeHooks.RESTORED, 0, 2, scroll).let { (_, body) ->
+            placed(slice.layout, FileTypeHooks.RESTORED, restore.parameterTypes.size, 2, scroll).let { (_, body) ->
                 val call = body[scroll + 2]
                 assertEquals(name, listOf("I", "I"), call.call()!!.origParameterTypes)
                 assertEquals(name, call.namedRegisters()[1], body[scroll].namedRegisters()[2])

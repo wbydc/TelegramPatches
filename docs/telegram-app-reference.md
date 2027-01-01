@@ -10,14 +10,14 @@ Wherever this page names a Telegram version, it's describing what was seen on th
 
 ### APK identity
 
-The rows below come from the two 13.4.6 fixtures, read on 2026-12-08. Those APKs stay in the local, gitignored `fixtures/` folder.
+The telegram.org column comes from the 13.4.6 fixture, read on 2026-12-08, and the Google Play column from the 13.5.0 fixture, read on 2027-01-01. Those APKs stay in the local, gitignored `fixtures/` folder.
 
 | Field | telegram.org APK | Google Play APK |
 |---|---|---|
 | App label | Telegram | Telegram |
 | Package | `org.telegram.messenger.web` | `org.telegram.messenger` |
-| Version | 13.4.6, code 74219 | 13.4.6, code 74211 |
-| APK SHA-256 | `aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520` | `e0d056103afd58f0566de15037e0c085226fe787b6266d3bc248b20fdc16f382` |
+| Version | 13.4.6, code 74219 | 13.5.0, code 74941 |
+| APK SHA-256 | `aea96bd8cbd9149009215cace1f98665e52b7d46967ca2e1a29e57967a241520` | `b506705ac123d3bf6d3f17aeecf76337a0ee77e196ff9985bba894299b5c372c` |
 | Vendor signer | CN=Nikolay Kudashov, OU=VK, O=VK, L=Saint-Petersburg | the same |
 | Signer SHA-256 | `49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1` | the same |
 | Manifest SDK | minimum 23, target 36, compiled with SDK 36 | minimum 23, target 36, compiled with SDK 36 |
@@ -107,7 +107,7 @@ The closest match in the source is the software rasterizer. `v_ft_raster.cpp` st
 
 Telegram for Android 12.10.0 (commit 4e1a61eca6, 2026-08-22) deleted `TMessagesProj/jni/rlottie` and draws its animations with `tlottie`, a separate library written in Rust. The Java class is still called `RLottieNative`, so its name proves nothing.
 
-What the libraries themselves show, in `libtmessages.49.so` for arm64, armv7, x86 and x86_64 from web 74219, Play 74211 and Plus 13.4.3.0-22790:
+What the libraries themselves show, in `libtmessages.49.so` for arm64, armv7, x86 and x86_64 from web 74219, Play 74211 and 74941, and Plus 13.4.3.0-22790:
 
 - no text naming rlottie, its source files or its rasterizer
 - source paths under `/jni/tlottie/src/`, for example `/jni/tlottie/src/renderer/cpu/cells.rs`

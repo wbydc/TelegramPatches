@@ -19,23 +19,34 @@ import java.util.Set;
  * Telegram's own names for what the extension reaches by reflection.
  *
  * <p>From 13.2, R8 renames most of Telegram's {@code org.telegram.messenger} classes along with
- * their fields and methods, and drops the R classes for literal ids. The patch rewrites each of
- * those class names the extension spells out to the build's, and fills {@link #table()} with the
- * build's name of every renamed member and every resource the extension names. A lookup here takes
- * the source name and finds the build's on the class or the nearest supertype that has one. An
- * unpatched build and the unit tests have no table, so there every name stands for itself.
+ * their fields and methods, and drops the R classes for literal ids. 13.5 renames most of
+ * {@code org.telegram.tgnet} too. The patch rewrites each of those class names the extension spells
+ * out to the build's, and fills {@link #table()} with the build's name of every renamed member,
+ * every resource the extension names and every renamed API class. A lookup here takes the source
+ * name and finds the build's on the class or the nearest supertype that has one. An unpatched build
+ * and the unit tests have no table, so there every name stands for itself.
  */
 public final class HostNames {
     private HostNames() {}
 
     private static final String MESSENGER_R = "org.telegram.messenger.R$";
+    private static final String API_PACKAGE = "org.telegram.tgnet.";
+    private static final String TLRPC = "TLRPC$";
+
+    /** The TLObject 13.5 hands over where an answer is one of its enums, which yes and no now are. */
+    private static final String ENUM_OBJECT = "org.telegram.tgnet.TLEnumObject";
+
+    /** The field in which a class R8 merged from several says which of them an object is. */
+    private static final String SELECTOR = "a";
 
     private static volatile Names names;
 
     /**
      * The build's names, one per line: {@code m <owner> <name> (<parameters>) <build name>},
-     * {@code f <owner> <name> <build name>} and {@code r <type> <name> <hex id>}, owners as
-     * {@link Class#getName()} gives them. The patch replaces this body; unpatched it is empty.
+     * {@code f <owner> <name> <build name>}, {@code r <type> <name> <hex id>} and
+     * {@code c <build class> <API class> [selector]}, owners as {@link Class#getName()} gives them
+     * and API classes by their source names past {@code org.telegram.tgnet.}. The patch replaces
+     * this body; unpatched it is empty.
      */
     static String table() {
         return "";
@@ -99,6 +110,63 @@ public final class HostNames {
         Integer id = names().resources.get(type + '/' + name);
         if (id != null) return id;
         return Class.forName(MESSENGER_R + type, true, loader).getField(name).getInt(null);
+    }
+
+    /**
+     * What {@code Class#getName()} gave for the API object {@code value} before R8 renamed its class:
+     * {@code org.telegram.tgnet.TLRPC$TL_message}. A class the build adds without a source name, an
+     * older layer's say, answers with the nearest superclass that has one.
+     */
+    public static String apiClassName(Object value) {
+        Object constant = enumConstant(value);
+        if (constant instanceof Enum) return API_PACKAGE + TLRPC + "TL_" + ((Enum<?>) constant).name();
+        Names table = names();
+        for (Class<?> type = value.getClass(); type != null; type = type.getSuperclass()) {
+            if (type.getName().startsWith(API_PACKAGE)) return type.getName();
+            List<String> sources = table.apiSources.get(type.getName());
+            if (sources != null) return API_PACKAGE + sources.get(sources.size() == 1 ? 0 : selector(type, value));
+        }
+        return value.getClass().getName();
+    }
+
+    /** {@link #apiClassName} past its outer class: {@code TL_message}. */
+    public static String apiName(Object value) {
+        String name = apiClassName(value);
+        return name.substring(Math.max(name.lastIndexOf('.'), name.lastIndexOf('$')) + 1);
+    }
+
+    /** The API class {@code TLRPC$<name>}, for a name put together at run time. */
+    public static Class<?> apiClass(ClassLoader loader, String name) throws ClassNotFoundException {
+        ApiClass built = names().apiClasses.get(TLRPC + name);
+        return Class.forName(built == null ? API_PACKAGE + TLRPC + name : built.name, true, loader);
+    }
+
+    public static Object newApi(ClassLoader loader, String name) throws ReflectiveOperationException {
+        ApiClass built = names().apiClasses.get(TLRPC + name);
+        Class<?> type = apiClass(loader, name);
+        if (built == null || built.selector == null) return type.getConstructor().newInstance();
+        return type.getConstructor(byte.class).newInstance(built.selector);
+    }
+
+    /** The enum constant an API object is or stands for, or null. */
+    private static Object enumConstant(Object value) {
+        if (value instanceof Enum) return value;
+        if (!ENUM_OBJECT.equals(value.getClass().getName())) return null;
+        try {
+            return value.getClass().getField("value").get(value);
+        } catch (ReflectiveOperationException changed) {
+            return null;
+        }
+    }
+
+    private static int selector(Class<?> type, Object value) {
+        try {
+            Field field = type.getDeclaredField(SELECTOR);
+            field.setAccessible(true);
+            return field.getByte(value);
+        } catch (ReflectiveOperationException changed) {
+            return 0;
+        }
     }
 
     /** Whether {@code method} is the one the source calls {@code name}, for a scan over a class's methods. */
@@ -186,18 +254,40 @@ public final class HostNames {
         }
     }
 
+    private static final class ApiClass {
+        final String name;
+        final Byte selector;
+
+        ApiClass(String name, Byte selector) {
+            this.name = name;
+            this.selector = selector;
+        }
+    }
+
     private static final class Names {
         final Map<String, List<String[]>> methods = new HashMap<>();
         final Map<String, String> fields = new HashMap<>();
         final Map<String, Integer> resources = new HashMap<>();
+
+        /** The build's class for each API class it renamed. */
+        final Map<String, ApiClass> apiClasses = new HashMap<>();
+
+        /** The API class, or each in the order of its selector, that a class of the build stands for. */
+        final Map<String, List<String>> apiSources = new HashMap<>();
 
         static Names parse(String table) {
             Names out = new Names();
             if (table == null) return out;
             for (String line : table.split("\n")) {
                 String[] p = line.split(" ");
-                if (p.length < 4) continue;
+                if (p.length < 3) continue;
                 switch (p[0]) {
+                    case "c":
+                        out.apiClasses.put(p[2], new ApiClass(p[1], p.length > 3 ? Byte.valueOf(p[3]) : null));
+                        List<String> sources = out.apiSources.get(p[1]);
+                        if (sources == null) out.apiSources.put(p[1], sources = new ArrayList<>(1));
+                        sources.add(p[2]);
+                        break;
                     case "m":
                         if (p.length < 5) break;
                         List<String[]> overloads = out.methods.get(p[1] + ' ' + p[2]);
@@ -205,9 +295,11 @@ public final class HostNames {
                         overloads.add(new String[] {p[3], p[4]});
                         break;
                     case "f":
+                        if (p.length < 4) break;
                         out.fields.put(p[1] + ' ' + p[2], p[3]);
                         break;
                     case "r":
+                        if (p.length < 4) break;
                         try {
                             out.resources.put(p[1] + '/' + p[2], (int) Long.parseLong(p[3], 16));
                         } catch (NumberFormatException ignored) {

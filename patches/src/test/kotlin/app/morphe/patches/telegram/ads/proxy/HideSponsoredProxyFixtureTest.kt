@@ -9,6 +9,7 @@ import app.morphe.FixtureDex
 import app.morphe.Fixtures
 import app.morphe.PatchContexts
 import app.morphe.PlusPending
+import app.morphe.util.names.TelegramNames
 import app.morphe.util.names.origRef
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -163,19 +164,25 @@ class HideSponsoredProxyFixtureTest {
                 (context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == flag }.instructions()[0] as WideLiteralInstruction).wideLiteral)
 
             val controller = hosts.single { it.origType == MESSAGES_CONTROLLER }
-            val sharedRequest = controller.methods.single { method -> method.instructions().any {
-                it.opcode == Opcode.NEW_INSTANCE && it.reference() == SHARED_PROMO_REQUEST
-            } }
-            assertTrue(sharedRequest.instructions().any { it.reference() == "proxy_enabled" })
+            val names = TelegramNames.of(context)
+            val requestType = names.type(SHARED_PROMO_REQUEST)
+            assertEquals("${build.name}: one promo request, made where the proxy setting is read", 1, controller.methods.count { method ->
+                method.instructions().any { it.opcode == Opcode.NEW_INSTANCE && (it as ReferenceInstruction).reference.toString() == requestType } &&
+                    method.instructions().any { it.reference() == "proxy_enabled" }
+            })
             for (host in hosts) for (method in host.methods) {
                 if (host.origType == MESSAGES_CONTROLLER && method.signature() == original.signature()) continue
                 val current = context.tgMutableClassDefBy(host.type).methods.single { it.signature() == method.signature() }
                 assertEquals("${build.name}: unchanged $method", method.instructions().map(::operation), current.instructions().map(::operation))
             }
-            val protocol = hosts.single { it.origType == SHARED_PROMO_REQUEST }
-            assertTrue("${build.name}: request has no sponsor-only parameter", protocol.fields.all { AccessFlags.STATIC.isSet(it.accessFlags) })
+            // 13.5's R8 merged the requests without parameters into one class, whose only field says which it is.
+            val protocol = hosts.single { it.type == requestType }
+            val parameters = protocol.fields.filter { !AccessFlags.STATIC.isSet(it.accessFlags) }
+            assertEquals("${build.name}: request has no sponsor-only parameter", if (names.selector(SHARED_PROMO_REQUEST) == null) emptyList() else listOf("B"),
+                parameters.map { it.type })
             assertEquals(listOf(Opcode.CONST, Opcode.INVOKE_INTERFACE, Opcode.RETURN_VOID),
-                protocol.methods.single { it.origName == "serializeToStream" }.instructions().map { it.opcode })
+                protocol.methods.single { it.origName == "serializeToStream" }.instructions().map { it.opcode }
+                    .filter { it !in setOf(Opcode.IGET_BYTE, Opcode.PACKED_SWITCH, Opcode.PACKED_SWITCH_PAYLOAD, Opcode.NOP) }.distinct())
         }
     }
 

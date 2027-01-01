@@ -20,6 +20,7 @@ import app.morphe.patches.telegram.misc.localcontrols.forEachClassMentioning
 import app.morphe.patches.telegram.misc.localcontrols.requireReachable
 import app.morphe.util.call
 import app.morphe.util.namedRegisters
+import app.morphe.util.names.origDefiningClass
 import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
@@ -138,7 +139,7 @@ internal fun BytecodePatchContext.resolveAdminTools(site: MyMessagesSite): Admin
     controlShape(roles.count { it == "id" } == 1 && roles.count { it == "zero" } == parameters.size - 1,
         "Invite Links no longer opens with the chat's ID and zeros: $roles")
     val after = body.drop(at + 1).take(6)
-    val invite = after.firstOrNull { it.opcode == Opcode.IGET_OBJECT && it.controlField()?.let { f -> f.definingClass == ADMIN_FULL && f.origName == INVITE_FIELD } == true }
+    val invite = after.firstOrNull { it.opcode == Opcode.IGET_OBJECT && it.controlField()?.let { f -> f.origDefiningClass == ADMIN_FULL && f.origName == INVITE_FIELD } == true }
         ?.controlField()
     val linksInfo = after.mapNotNull { it.call() }.firstOrNull { call ->
         call.definingClass == links && call.origReturnType == "V" && call.origParameterTypes.size == 2 && call.origParameterTypes[0] == ADMIN_FULL

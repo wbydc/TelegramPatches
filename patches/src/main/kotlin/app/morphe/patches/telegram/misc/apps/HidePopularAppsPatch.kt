@@ -42,6 +42,7 @@ import app.morphe.util.names.origName
 import app.morphe.util.names.origRef
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
+import app.morphe.util.names.origString
 import app.morphe.util.names.origType
 import app.morphe.util.names.tgClassDefBy
 import app.morphe.util.names.tgClassDefByOrNull
@@ -241,6 +242,6 @@ private fun shape(valid: Boolean, reason: String) {
 }
 private fun Method.instructions(): List<Instruction> = implementation?.instructions?.toList().orEmpty()
 private fun Instruction.field(): FieldReference? = (this as? ReferenceInstruction)?.reference as? FieldReference
-private fun Instruction.type(): String? = ((this as? ReferenceInstruction)?.reference as? TypeReference)?.type
+private fun Instruction.type(): String? = ((this as? ReferenceInstruction)?.reference as? TypeReference)?.origString()
 @Suppress("unused")
 private fun Instruction.string(): String? = ((this as? ReferenceInstruction)?.reference as? StringReference)?.string

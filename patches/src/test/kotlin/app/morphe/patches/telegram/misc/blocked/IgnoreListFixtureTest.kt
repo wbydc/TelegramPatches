@@ -20,7 +20,9 @@ import app.morphe.util.namedRegisters
 import app.morphe.util.names.TelegramNames
 import app.morphe.util.names.inTelegramPackage
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origRef
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -320,7 +322,7 @@ class IgnoreListFixtureTest {
         /** A press handler's shape: (a cell, a user) to a boolean. */
         private fun Method.isPress(): Boolean {
             val types = parameterTypes.map(CharSequence::toString)
-            return !AccessFlags.STATIC.isSet(accessFlags) && types.size == 2 && types[0].startsWith("L") && types[1] == USER && returnType == "Z"
+            return !AccessFlags.STATIC.isSet(accessFlags) && types.size == 2 && types[0].startsWith("L") && origParameterTypes[1] == USER && returnType == "Z"
         }
 
         /** A fill-in's shape: one object in, nothing out. */
@@ -332,7 +334,7 @@ class IgnoreListFixtureTest {
         /** A superset of what each place's search looks at, so a second fit anywhere in the app shows. */
         private fun Method.mayHoldIgnorePlace(): Boolean {
             val types = parameterTypes.map(CharSequence::toString)
-            if (AccessFlags.STATIC.isSet(accessFlags) && types.size == 3 && types[0] == USER && types[1] == "I" &&
+            if (AccessFlags.STATIC.isSet(accessFlags) && types.size == 3 && origParameterTypes[0] == USER && types[1] == "I" &&
                 types[2].startsWith("[") && returnType == definingClass) return true
             if (isPress() || name == LAYS_OUT) return true
             if (isFillIn() && (this as? DexBackedMethod)?.classDef?.fields?.any { it.type == POPUP } == true) return true

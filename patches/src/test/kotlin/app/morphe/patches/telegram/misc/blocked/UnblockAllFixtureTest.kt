@@ -18,6 +18,7 @@ import app.morphe.util.namedRegisters
 import app.morphe.util.names.inTelegramPackage
 import app.morphe.util.names.origName
 import app.morphe.util.names.origRef
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -74,7 +75,7 @@ class UnblockAllFixtureTest {
     @Test fun `the two requests say whose list they mean by the field the extension sets`() {
         for (build in Fixtures.declaredBuilds()) {
             for (type in listOf(GET_BLOCKED, UNBLOCK)) {
-                val request = hosts(build).single { it.type == type }
+                val request = hosts(build).single { it.origType == type }
                 val write = request.methods.single { it.name == "serializeToStream" }.controlBody().mapNotNull { it.controlRef() }
                 val asked = write.indexOf("$type->my_stories_from:Z")
                 assertTrue("${build.name}: $type sets its flags from the field, then writes them", asked >= 0 && asked < write.lastIndexOf("$type->flags:I"))
@@ -87,7 +88,7 @@ class UnblockAllFixtureTest {
             val name = build.name
             val list = hosts(build).single { it.isBlockedList() }.type
             for ((what, gone) in mapOf("the list" to list, "the request" to UNBLOCK)) {
-                val context = PatchContexts.of(ExtensionDex.classes() + hosts(build).filter { it.type != gone })
+                val context = PatchContexts.of(ExtensionDex.classes() + hosts(build).filter { it.type != gone && it.origType != gone })
                 val before = context.tgMutableClassDefBy(UNBLOCK_ALL).methods.filter { it.origName in stubs }.associate { m -> m.name to m.controlBody().map { it.opcode } }
                 val warnings = PatchLogCapture.warnings { hideBlockedInGroupsPatch.execute(context) }
                 assertTrue("$name without $what: $warnings", warnings.single().endsWith("The patch goes on without Unblock all."))

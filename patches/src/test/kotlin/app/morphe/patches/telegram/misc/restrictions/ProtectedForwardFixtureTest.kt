@@ -19,6 +19,7 @@ import app.morphe.util.names.origDescriptor
 import app.morphe.util.names.origName
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origRef
+import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -132,7 +133,7 @@ class ProtectedForwardFixtureTest {
             if (build != builds.last()) continue
             // The refusal path: a build without part of it still sends protected media again, downloading it first.
             val single = "Lorg/telegram/tgnet/TLRPC\$TL_inputSingleMedia;"
-            val without = PatchContexts.of((ExtensionDex.classes() + hosts.filter { it.type != single } + storyOwners +
+            val without = PatchContexts.of((ExtensionDex.classes() + hosts.filter { it.origType != single } + storyOwners +
                 bannedAlertHosts(build) + forwardGateOwners(build)).distinctBy { it.type })
             val warnings = PatchLogCapture.warnings { bypassChannelRestrictionsPatch.execute(without) }
             assertEquals("$name: $warnings", 1, warnings.size)

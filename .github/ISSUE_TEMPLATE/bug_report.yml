@@ -26,7 +26,7 @@ body:
     attributes:
       label: Which Telegram file did you patch?
       description: Where it came from and its version code, if you know it. Different builds of the same Telegram version may not work.
-      placeholder: Google Play, 13.4.6 (74211)
+      placeholder: Google Play, 13.5.0 (74941)
   - type: dropdown
     id: manager
     attributes:

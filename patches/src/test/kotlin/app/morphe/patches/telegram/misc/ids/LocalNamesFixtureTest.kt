@@ -175,7 +175,7 @@ class LocalNamesFixtureTest {
             "Lorg/telegram/tgnet/TLRPC\$TL_inputPhoneContact;" to listOf("phone", "first_name", "last_name"),
             "Lorg/telegram/tgnet/tl/TL_bots\$setBotInfo;" to listOf("bot", "name"),
         )
-        // The database is handed a copy of the user or chat, made with no arguments.
+        // The database is handed a copy of the user or chat.
         val copied = listOf("Lorg/telegram/tgnet/TLRPC\$TL_user;", "Lorg/telegram/tgnet/TLRPC\$TL_channel;", "Lorg/telegram/tgnet/TLRPC\$TL_chat;")
         for (build in Fixtures.declaredBuilds()) {
             val classes = HashMap<String, ClassDef>()
@@ -194,10 +194,7 @@ class LocalNamesFixtureTest {
                     })
                 }
             }
-            for (type in copied) {
-                assertNotNull("${build.name}: $type", classes[type])
-                assertTrue("${build.name}: $type()", classes[type]!!.methods.any { it.name == "<init>" && it.parameterTypes.isEmpty() })
-            }
+            for (type in copied) assertNotNull("${build.name}: $type", classes[type])
         }
     }
 

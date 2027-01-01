@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.unifiedpush
 
+import app.morphe.util.names.origParameterTypes
 import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
@@ -111,7 +112,7 @@ class UnifiedPushFixtureTest {
      * build: AnimatedEmojiDrawable among them, whose name R8 changes from build to build.
      */
     private fun emojiLookupClasses(build: File) = FixtureDex.classesWhere(build, EMOJI_CENSUS, { true }) {
-        it.origReturnType == "Lorg/telegram/tgnet/TLRPC\$Document;" && it.parameterTypes.joinToString("") == "IJ"
+        it.origReturnType == "Lorg/telegram/tgnet/TLRPC\$Document;" && it.origParameterTypes.joinToString("") == "IJ"
     }
 
     private fun context(build: File, withEmojiLookup: Boolean = true, more: List<ClassDef> = emptyList()): BytecodePatchContext {

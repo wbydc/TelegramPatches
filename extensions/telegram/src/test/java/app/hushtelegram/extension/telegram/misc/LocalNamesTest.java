@@ -80,8 +80,7 @@ public class LocalNamesTest {
         public boolean mutual_contact;
         public int flags;
 
-        TL_user() {}
-
+        // No constructor without arguments, like most of these classes in 13.5.
         TL_user(long id, String first, String last) {
             this.id = id;
             this.first_name = first;
@@ -93,8 +92,6 @@ public class LocalNamesTest {
         public long id;
         public String title;
         public boolean min;
-
-        TL_channel() {}
 
         TL_channel(long id, String title) {
             this.id = id;

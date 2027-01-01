@@ -47,9 +47,12 @@ private const val USER = "Lorg/telegram/tgnet/TLRPC\$User;"
 private const val CHAT = "Lorg/telegram/tgnet/TLRPC\$Chat;"
 private val BOX = listOf("imageX", "imageY", "imageW", "imageH")
 
-/** The image's drawing, which every photo in a message row goes through. */
-internal fun Method.isImageDraw() = origName == "draw" && origReturnType == "Z" &&
-    origParameterTypes == listOf(CANVAS, "Lorg/telegram/messenger/ImageReceiver\$BackgroundThreadDrawHolder;")
+/**
+ * The image's drawing, which every photo in a message row goes through: the draw that doesn't hand
+ * over to another one. 13.5 dropped drawing on a background thread, and with it the second draw.
+ */
+internal fun Method.isImageDraw() = origName == "draw" && origReturnType == "Z" && origParameterTypes.firstOrNull() == CANVAS &&
+    implementation != null && controlBody().none { it.controlRef()?.startsWith("$IMAGE_RECEIVER->draw(") == true }
 
 /**
  * What hiding names in the Screenshot button's pictures reaches, or [missing], why this build's
@@ -68,7 +71,7 @@ internal class SelectionRedactionSites(
 
     /** Telegram draws an image itself unless the extension drew something in its place, which it only does into its own picture. */
     private fun insertPhotoHook(target: MutableMethod) {
-        val self = target.implementation!!.registerCount - 3
+        val self = target.localRegisterCount()
         target.addInstructionsWithLabels(0, """
             invoke-static/range {v$self .. v${self + 1}}, $REDACTION_PHOTO
             move-result v0
@@ -200,7 +203,7 @@ private fun BytecodePatchContext.selectionRedaction(chat: String, cell: String):
     controlShape(!AccessFlags.STATIC.isSet(draw.accessFlags) && draw.localRegisterCount() >= 1, "Telegram's image drawing has no room for the photo check")
     controlShape(ControlFlow.of(draw).normal.none { 0 in it }, "Telegram's image drawing starts in a loop")
     val plain = images.methods.filter { it.origName == "draw" && it.origParameterTypes == listOf(CANVAS) }.controlSingle("Telegram's plain image drawing")
-    controlShape(plain.controlBody().any { it.controlRef() == "$IMAGE_RECEIVER->draw(${draw.origParameterTypes.joinToString("")})Z" },
+    controlShape(plain == draw || plain.controlBody().any { it.controlRef() == "$IMAGE_RECEIVER->draw(${draw.origParameterTypes.joinToString("")})Z" },
         "Telegram's plain image drawing doesn't go through the full one")
     return SelectionRedactionSites(null, cell, service, draw)
 }

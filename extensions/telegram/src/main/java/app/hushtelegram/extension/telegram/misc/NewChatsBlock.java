@@ -73,7 +73,7 @@ public final class NewChatsBlock {
         return refuse("chats not opened");
     }
 
-    /** Whether a request class, by the name Telegram's builds keep, joins a chat or leads to one. */
+    /** Whether a request class, by its name, joins a chat or leads to one. */
     static boolean joins(String className) {
         return JOINS.contains(className);
     }

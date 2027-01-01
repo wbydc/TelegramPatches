@@ -204,7 +204,8 @@ internal fun BytecodePatchContext.resolveStoryHooks(): StoryPlan {
         interceptFlow.normal[touchAt - 2].any { it > touchAt }, "dialog avatar has no Share to Story exclusion")
     val params = classes[paramsField!!.type] ?: throw PatchException("$PATCH: no dialog avatar params class")
     shape(params.origSuperclass == touchCall.origDefiningClass, "dialog avatar touch does not use its params base")
-    val owner = params.fields.filter { it.origType == cell.origType }.unique("dialog params owner")
+    // 13.5's R8 merges other rows' params into the same class, so the owner is any view there.
+    val owner = params.fields.filter { it.origType == cell.origType || it.origType == "Landroid/view/View;" }.unique("dialog params owner")
         ?: throw PatchException("$PATCH: no dialog params owner")
     val shareMember = cell.fields.single { it.origName == share!!.origName && it.origType == share.origType }
     shape(listOf(params.accessFlags, cell.accessFlags, owner.accessFlags, shareMember.accessFlags)
@@ -213,8 +214,11 @@ internal fun BytecodePatchContext.resolveStoryHooks(): StoryPlan {
         instance-of v0, p0, ${params.type}
         if-eqz v0, :hush_other
         check-cast p0, ${params.type}
-        iget-object v0, p0, $owner
-        iget-boolean v0, v0, $share
+        iget-object p0, p0, $owner
+        instance-of v0, p0, ${cell.type}
+        if-eqz v0, :hush_other
+        check-cast p0, ${cell.type}
+        iget-boolean v0, p0, $share
         if-nez v0, :hush_other
         const/4 v0, 0x1
         return v0
@@ -249,6 +253,11 @@ internal fun BytecodePatchContext.resolveStoryHooks(): StoryPlan {
     val community = params.methods.filter { it.hasShape(COMMUNITY_PARAMETERS, "Z") &&
         it.instructions().mapNotNull { i -> i.field() }.count { field -> field.origName == "linked_community_id" } == 2
     }.unique("dialog community avatar predicate") ?: throw PatchException("$PATCH: no community avatar predicate")
+    val reading = community.instructions()
+    val ownerAt = reading.indices.filter { reading[it].field()?.toString() == owner.toString() }.unique("community avatar owner read")
+    shape(ownerAt != null && (owner.origType == cell.origType ||
+        reading[ownerAt + 1].opcode == Opcode.CHECK_CAST && reading[ownerAt + 1].reference() == cell.origType),
+        "the community avatar predicate no longer reads the dialog through the params owner")
     hooks[StoryTarget.TOUCHES] = touchHook(mutable(body(touchCall)), community.name, params.superclass!!)
     return StoryPlan(hooks, scope)
 }

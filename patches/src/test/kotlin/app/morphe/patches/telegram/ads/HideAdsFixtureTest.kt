@@ -34,7 +34,7 @@ import app.morphe.util.names.origString
 import app.morphe.util.names.tgMutableClassDefBy
 
 /** The search row's `setAd`, which keeps the sponsored account the row's text for a screen reader asks about. */
-internal fun storesASponsoredPeer(method: Method) = method.name == "setAd" && method.parameterTypes.map { it.toString() } == listOf(SPONSORED_PEER)
+internal fun storesASponsoredPeer(method: Method) = method.name == "setAd" && method.origParameterTypes == listOf(SPONSORED_PEER)
 
 /**
  * Hide ads on each declared build: the messages controller's `getSponsoredMessages(long)`,

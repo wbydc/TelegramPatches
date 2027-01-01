@@ -20,6 +20,7 @@ import app.morphe.patches.telegram.misc.localcontrols.controlRef
 import app.morphe.patches.telegram.misc.proxymenu.NOTIFICATIONS_CONTROLLER
 import app.morphe.util.namedRegisters
 import app.morphe.util.names.origName
+import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origString
 import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
@@ -55,7 +56,7 @@ internal fun decoyAccountsHosts(build: File): List<ClassDef> = DECOY_HOST_CACHE.
     val named = FixtureDex.classes(build, setOf(USER_CONFIG, NOTIFICATIONS_CONTROLLER, DECOY_MESSAGES_CONTROLLER,
         DECOY_LAUNCH_ACTIVITY, DECOY_CALL)).values
     val lists = FixtureDex.classesWhere(build, { true }) { method ->
-        val takes = method.parameterTypes.map(CharSequence::toString)
+        val takes = method.origParameterTypes
         SIGN_IN_REQUEST in takes && CLIENT_ACTIVATED in method.refs() ||
             takes.size == 2 && takes[0] == "Landroid/app/Activity;" && method.refs().let { COUNT in it && USER in it }
     }

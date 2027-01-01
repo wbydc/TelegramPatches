@@ -89,14 +89,15 @@ class ExactNumbersFixtureTest {
         }
     }
 
-    @Test fun `the callers are the thirteen reviewed count displays`() {
+    @Test fun `the callers are the fourteen reviewed count displays`() {
         // Reviewed 2026-10-06: member, subscriber and bot-user counts, views, replies, reactions and
         // Premium limit previews. Reviewed 2026-11-07: 13.2 adds the view count an embedded page block
         // measures. Reviewed 2026-12-05: 13.4 adds a channel post row's view count, shown beside the
-        // post's short age, in its own text view. A new caller fails here so it gets the same review.
+        // post's short age, in its own text view. Reviewed 2027-01-01: 13.5 adds how many of a gift are
+        // on resale, in the title over its list. A new caller fails here so it gets the same review.
         for (build in Fixtures.declaredBuilds()) {
             val callers = hosts(build).flatMap { it.methods }.filter { m -> m.controlBody().any { it.callsShortNumber() } }
-            assertEquals("${build.name}: calling methods", 13, callers.size)
+            assertEquals("${build.name}: calling methods", 14, callers.size)
         }
     }
 

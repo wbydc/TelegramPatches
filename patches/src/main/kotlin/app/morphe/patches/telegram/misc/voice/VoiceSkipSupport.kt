@@ -4,6 +4,8 @@
  */
 package app.morphe.patches.telegram.misc.voice
 
+import app.morphe.util.writesReaching
+import com.android.tools.smali.dexlib2.iface.Method
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -228,7 +230,7 @@ internal fun BytecodePatchContext.resolveVoiceSkip(): VoiceSkipSites {
             if (cls.origType.startsWith("Lapp/hushtelegram/")) return@forEachClassMentioning
             cls.methods.forEach { m ->
                 val body = m.controlBody()
-                val indices = body.indices.filter { i -> body[i].opcode in SKIP_CALLS && body[i].controlRef() == IS_MUSIC && skipsAfter(body, i, skip, isNext) }
+                val indices = body.indices.filter { i -> body[i].opcode in SKIP_CALLS && body[i].controlRef() == IS_MUSIC && m.skipsAfter(i, skip, isNext) }
                 if (indices.isEmpty()) return@forEach
                 val key = m.origString()
                 gates += tgMutableClassDefBy(cls.type).methods.single { it.origString() == key } to indices
@@ -261,16 +263,19 @@ internal fun BytecodePatchContext.resolveVoiceSkip(): VoiceSkipSites {
  * Whether a skip of [skip] follows the music check at [index] within a few instructions, and for
  * next, one asked for by a button (false), never the one a song ending asks for.
  */
-private fun skipsAfter(body: List<Instruction>, index: Int, skip: String, isNext: Boolean): Boolean {
+private fun Method.skipsAfter(index: Int, skip: String, isNext: Boolean): Boolean {
+    val body = controlBody()
     val until = minOf(body.size, index + 8)
     for (at in index + 1 until until) {
         val insn = body[at]
         if (insn.opcode !in SKIP_CALLS || insn.controlRef() != skip) continue
         if (!isNext) return true
         val byStop = (insn as? Instruction35c)?.registerD ?: return false
-        return (index + 1 until at).any { load ->
-            body[load].opcode == Opcode.CONST_4 && body[load].namedRegisters().single() == byStop &&
-                (body[load] as NarrowLiteralInstruction).narrowLiteral == 0
+        // 13.5's R8 loads the no once for both of the sessions it merged, ahead of their switch.
+        return ControlFlow.of(this).writesReaching(at, byStop).let { loads ->
+            loads.isNotEmpty() && loads.all { load ->
+                load >= 0 && body[load].opcode == Opcode.CONST_4 && (body[load] as NarrowLiteralInstruction).narrowLiteral == 0
+            }
         }
     }
     return false
@@ -285,7 +290,8 @@ private fun BytecodePatchContext.storesActions(body: List<Instruction>, index: I
     val setState = body[index - 1]
     if (setState.opcode != Opcode.INVOKE_VIRTUAL && setState.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return false
     val call = setState.call() ?: return false
-    if (call.definingClass != field.definingClass || call.parameterTypes.map { it.toString() } != listOf("I", "J", "F") || call.returnType != "V") return false
+    // setState(int, long, float), in whichever order R8 put them.
+    if (call.definingClass != field.definingClass || call.parameterTypes.map { it.toString() }.sorted() != listOf("F", "I", "J") || call.returnType != "V") return false
     val builder = tgClassDefByOrNull(call.definingClass) ?: return false
     return builder.methods.any { it.returnType == PLAYBACK_STATE && it.parameterTypes.isEmpty() && !AccessFlags.STATIC.isSet(it.accessFlags) }
 }

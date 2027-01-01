@@ -11,7 +11,6 @@ import app.morphe.PatchContexts
 import app.morphe.util.names.inTelegramPackage
 import app.morphe.util.names.origRef
 import app.morphe.util.names.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.telegram.misc.extension.PatchLogCapture
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
@@ -19,7 +18,6 @@ import app.morphe.patches.telegram.misc.localcontrols.controlBody
 import app.morphe.patches.telegram.misc.localcontrols.controlRef
 import app.morphe.patches.telegram.misc.localcontrols.controlString
 import app.morphe.util.ControlFlow
-import app.morphe.util.branchTarget
 import app.morphe.util.call
 import app.morphe.util.namedRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -139,82 +137,7 @@ class SendConfirmFixtureTest {
         // The screen a voice chat is joined from, which the join's stub casts to.
         val screens = found.flatMap { it.methods }.filter(::isJoin).map { it.origParameterTypes[5] }
         val named = FixtureDex.classes(build, fixed + screens + found.flatMap { it.interfaces }).values
-        // The work the end of a recording queues, which the older recorder's paused clip is held for.
-        val queued = named.filter { it.type == media }.flatMap { it.methods }.filter { it.origName == "stopRecording" }
-            .flatMap { it.controlBody() }.filter { it.opcode == Opcode.NEW_INSTANCE }.map { it.controlRef()!! }.toSet()
-        return (named + FixtureDex.classes(build, queued).values + found).distinctBy { it.type }.map(ImmutableClassDef::of)
-    }
-
-    @Test fun `the older recorder's paused clip is held for sending right before its recording ends`() {
-        for (build in Fixtures.declaredBuilds()) {
-            val name = build.name
-            val context = PatchContexts.of(ExtensionDex.classes() + hostsOf(build))
-            val controller = context.tgMutableClassDefBy(media)
-            val stop = ImmutableMethod.of(controller.methods.single { it.origName == "stopRecording" }).controlBody()
-            assertEquals(emptyList<String>(), PatchLogCapture.warnings { sendConfirmPatch.execute(context) })
-            val stub = { n: String -> context.tgMutableClassDefBy(SEND_CONFIRM).methods.single { it.origName == n }.controlBody() }
-
-            // Onto the queue the end of a recording goes onto, by the same call.
-            val onQueue = stub("onVoiceQueue")
-            assertEquals("$name onVoiceQueue: the recorder's queue", "$media->recordQueue:Lorg/telegram/messenger/DispatchQueue;",
-                onQueue.single { it.opcode == Opcode.IGET_OBJECT }.controlRef())
-            val post = onQueue.single { it.opcode == Opcode.INVOKE_VIRTUAL }
-            assertEquals("$name onVoiceQueue: as the end itself is queued", stop.last { it.opcode == Opcode.INVOKE_VIRTUAL }.controlRef(), post.controlRef())
-            assertEquals("$name onVoiceQueue: the work it was handed", listOf(0, 2), post.namedRegisters())
-
-            // Only the older recorder, paused, its microphone closed, its clip still there.
-            val hold = stub("holdPausedVoice")
-            val reads = setOf(Opcode.IGET_BOOLEAN, Opcode.IGET_OBJECT)
-            assertEquals("$name holdPausedVoice", listOf(
-                "audioRecorderV2Active" to Opcode.IF_NEZ, "audioRecorderPaused" to Opcode.IF_EQZ, "audioRecorder" to Opcode.IF_NEZ,
-                "recordingAudio" to Opcode.IF_EQZ, "recordingAudioFile" to Opcode.IF_EQZ,
-            ), hold.zipWithNext().filter { (read, _) -> read.opcode in reads }
-                .map { (read, test) -> read.controlRef()!!.substringAfter("->").substringBefore(':') to test.opcode })
-            val no = hold.indices.last { hold[it].opcode == Opcode.CONST_4 }
-            assertEquals("$name holdPausedVoice: anything else is left alone and answered no", listOf(0, Opcode.RETURN),
-                listOf((hold[no] as NarrowLiteralInstruction).narrowLiteral, hold[no + 1].opcode))
-            assertEquals("$name holdPausedVoice: every no goes there", List(5) { no }, hold.indices.filter { hold[it].opcode in listOf(Opcode.IF_NEZ, Opcode.IF_EQZ) }
-                .map { hold.branchTarget(it) { why -> error(why) } })
-            val state = hold.single { it.opcode == Opcode.IPUT_BYTE }
-            assertEquals("$name holdPausedVoice: held for sending", 3, (hold[hold.indexOf(state) - 1] as NarrowLiteralInstruction).narrowLiteral)
-
-            // What Telegram's queued end does with that state: it sends, and gives up on a closed microphone only after.
-            val end = context.tgMutableClassDefBy(stop.last { it.opcode == Opcode.NEW_INSTANCE }.controlRef()!!).methods.single { it.origName == "run" }.controlBody()
-            val asked = end.indexOfFirst { it.opcode == Opcode.IF_NE }
-            assertEquals("$name: the end asks for the same state", state.controlRef(), end.take(asked).first { it.opcode == Opcode.IGET_BYTE &&
-                it.controlRef()!!.startsWith(media) }.controlRef())
-            val send = end.drop(asked).first { it.opcode == Opcode.INVOKE_VIRTUAL }
-            assertTrue("$name: before it looks for a microphone", end.indexOf(send) < end.indexOfFirst { it.controlRef() == "$media->audioRecorder:$microphone" })
-            val sends = controller.methods.single { signature(it) == (send as ReferenceInstruction).reference.toString() }.controlBody()
-            assertTrue("$name: the send of a finished clip", sends.any { it.controlString() == "stop recording internal filename " })
-            assertEquals("$name: which only closes the microphone", listOf("release"), sends.mapNotNull { it.call() }.filter { it.definingClass == microphone }.map { it.name })
-        }
-    }
-
-    @Test fun `a build whose older recorder changed keeps every question and leaves its paused clip alone`() {
-        val build = Fixtures.declaredBuilds().first()
-        val stock = hostsOf(build)
-        val work = stock.single { it.type == media }.methods.single { it.origName == "stopRecording" }.controlBody()
-            .last { it.opcode == Opcode.NEW_INSTANCE }.controlRef()!!
-        val noPause = stock.map { host -> if (host.type != media) host else host.with(host.fields.filter { it.origName != "audioRecorderPaused" }, host.methods) }
-        val otherState = stock.map { host -> if (host.type != work) host else host.with(host.fields, host.methods.map { m ->
-            if (m.origName != "run") m else ImmutableMethod.of(MutableMethod(m).apply {
-                val three = controlBody().indices.single { (controlBody()[it] as? NarrowLiteralInstruction)?.narrowLiteral == 3 }
-                replaceInstruction(three, "const/4 v${controlBody()[three].namedRegisters().single()}, 0x5")
-            })
-        }) }
-        for ((why, hosts) in listOf("$media no longer has audioRecorderPaused:Z" to noPause,
-                "the older recorder no longer asks whether a clip is held for sending" to otherState)) {
-            val context = PatchContexts.of(ExtensionDex.classes() + hosts)
-            assertEquals(why, listOf("Ask before sending a sticker: Local controls: $why (before editing). The patch goes on without " +
-                "the older recorder's last try at a paused clip."), PatchLogCapture.warnings { sendConfirmPatch.execute(context) })
-            for (n in listOf("onVoiceQueue", "holdPausedVoice")) {
-                val left = context.tgMutableClassDefBy(SEND_CONFIRM).methods.single { it.origName == n }.controlBody()
-                assertEquals("$why: $n answers no", listOf(0, Opcode.RETURN), listOf((left[0] as NarrowLiteralInstruction).narrowLiteral, left[1].opcode))
-            }
-            val asks = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "askBeforeSending" }.controlBody()
-            assertEquals(why, 1L, (asks.first() as WideLiteralInstruction).wideLiteral)
-        }
+        return (named + found).distinctBy { it.type }.map(ImmutableClassDef::of)
     }
 
     private fun ImmutableClassDef.with(fields: Iterable<Field>, methods: Iterable<Method>) =
@@ -290,7 +213,8 @@ class SendConfirmFixtureTest {
 
             // A question: the extension's call first, then Telegram's own code, which is everything the method held.
             val gates = mapOf(
-                "sticker" to Triple(site.sticker, "sticker", 9), "gif" to Triple(site.gif, "gif", 10), "voice" to Triple(site.voice, "voice", 7),
+                "sticker" to Triple(site.sticker, "sticker", 9), "gif" to Triple(site.gif, "gif", 10), 
+                "voice" to if (reordered) Triple(site.voice, VOICE_R8_HOOK, 5) else Triple(site.voice, "voice", 7),
                 "video" to Triple(site.video, site.shape.hook, 9),
             )
             for ((key, gate) in gates) {
@@ -298,25 +222,15 @@ class SendConfirmFixtureTest {
                 val stock = before.getValue(key).controlBody().filter { it.opcode != Opcode.NOP }
                 val gated = method.controlBody().filter { it.opcode != Opcode.NOP }
                 val top = method.implementation!!.registerCount
-                // The reordered end first puts this, send, notify, scheduleDate, once and no stars in v0 to v6.
-                val lead = if (key == "voice" && reordered) 6 else 0
-                if (lead > 0) {
-                    val p = top - 5
-                    assertEquals("$name $key: 13.1.1's order", listOf(Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_FROM16, Opcode.MOVE_FROM16,
-                        Opcode.MOVE_FROM16, Opcode.MOVE_FROM16, Opcode.CONST_WIDE_16), gated.take(6).map { it.opcode })
-                    assertEquals("$name $key: this, send, notify, scheduleDate and once", listOf(listOf(0, p), listOf(1, p + 1),
-                        listOf(2, p + 3), listOf(3, p + 2), listOf(4, p + 4)), gated.take(5).map { it.namedRegisters() })
-                    assertEquals("$name $key: no stars", 5 to 0L, gated[5].namedRegisters().first() to (gated[5] as WideLiteralInstruction).wideLiteral)
-                }
-                assertEquals("$name $key: four instructions", stock.size + 4 + lead, gated.size)
-                assertEquals(Opcode.INVOKE_STATIC_RANGE, gated[lead].opcode)
-                assertTrue("$name $key: the extension's $hook", gated[lead].controlRef()!!.startsWith("Lapp/hushtelegram/extension/telegram/misc/SendConfirm;->$hook("))
-                assertTrue("$name $key: the answer comes back as a boolean", gated[lead].controlRef()!!.endsWith(")Z"))
-                assertEquals("$name $key: this and every parameter", if (lead > 0) (0 until words).toList() else (top - words until top).toList(),
-                    gated[lead].namedRegisters())
-                assertEquals(listOf(Opcode.MOVE_RESULT, Opcode.IF_NEZ, Opcode.RETURN_VOID), gated.subList(lead + 1, lead + 4).map { it.opcode })
-                assertEquals("$name $key: the answer lands in a local", listOf(0), gated[lead + 1].namedRegisters())
-                for (i in stock.indices) assertEquals("$name $key: stock $i", stock[i].shape(), gated[i + 4 + lead].shape())
+                assertEquals("$name $key: four instructions", stock.size + 4, gated.size)
+                assertEquals(Opcode.INVOKE_STATIC_RANGE, gated[0].opcode)
+                assertTrue("$name $key: the extension's $hook", gated[0].controlRef()!!.startsWith("Lapp/hushtelegram/extension/telegram/misc/SendConfirm;->$hook("))
+                assertTrue("$name $key: the answer comes back as a boolean", gated[0].controlRef()!!.endsWith(")Z"))
+                assertEquals("$name $key: this and every parameter", (top - words until top).toList(),
+                    gated[0].namedRegisters())
+                assertEquals(listOf(Opcode.MOVE_RESULT, Opcode.IF_NEZ, Opcode.RETURN_VOID), gated.subList(1, 4).map { it.opcode })
+                assertEquals("$name $key: the answer lands in a local", listOf(0), gated[1].namedRegisters())
+                for (i in stock.indices) assertEquals("$name $key: stock $i", stock[i].shape(), gated[i + 4].shape())
             }
 
             // The strip: the question at the send itself, the rest of the callback as it was.

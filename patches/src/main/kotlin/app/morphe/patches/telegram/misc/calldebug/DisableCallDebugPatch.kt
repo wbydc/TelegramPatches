@@ -11,6 +11,8 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.telegram.misc.extension.BOOL_FALSE
+import app.morphe.patches.telegram.misc.extension.answerChecks
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
@@ -41,6 +43,7 @@ import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.origReturnType
 import app.morphe.util.names.origString
 import app.morphe.util.names.origType
+import app.morphe.util.names.startsNew
 import app.morphe.util.names.tgMutableClassDefBy
 
 private const val PATCH = "Disable call debug upload"
@@ -50,7 +53,6 @@ internal const val SAVE_CALL_LOG = "Lorg/telegram/tgnet/tl/TL_phone\$saveCallLog
 internal const val CALL_DEBUG = "$EXTENSION_PACKAGE/misc/CallDebug;"
 private const val INPUT_FILE = "Lorg/telegram/tgnet/TLRPC\$InputFile;"
 private const val FILE = "Ljava/io/File;"
-private const val BOOL_FALSE = "Lorg/telegram/tgnet/TLRPC\$TL_boolFalse;"
 private const val CONNECTIONS = "Lorg/telegram/tgnet/ConnectionsManager;"
 
 @Suppress("unused")
@@ -201,26 +203,25 @@ internal fun BytecodePatchContext.resolveCallDebugHooks(): Map<CallDebugTarget, 
     // Validate the asynchronous opt-in chain, including its wrong-response and compression-failure exits.
     val response = methods.filter { it.hasShape(listOf(dataType, SAVE_CALL_DEBUG,
         "Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/TLRPC\$TL_error;"), "V") &&
-        it.instructions().any { instruction -> instruction.opcode == Opcode.INSTANCE_OF && instruction.reference() == BOOL_FALSE }
+        it.instructions().answerChecks(BOOL_FALSE).isNotEmpty()
     }.one("server log-file request callback", ::refuse)
     val responding = response.instructions()
     val responseFlow = ControlFlow.of(response)
-    val typeCheck = responding.indices.filter { responding[it].opcode == Opcode.INSTANCE_OF && responding[it].reference() == BOOL_FALSE }
-        .one("log-file opt-in response check", ::refuse)
-    val responseBranch = typeCheck + 1
+    val typeCheck = responding.answerChecks(BOOL_FALSE).one("log-file opt-in response check", ::refuse)
+    val responseBranch = typeCheck.end + 1
     val empty = responding.indices.filter { responding[it].call()?.let { call ->
         call.origDefiningClass == "Landroid/text/TextUtils;" && call.origName == "isEmpty"
     } == true }.one("log path empty check", ::refuse)
     val emptyBranch = empty + 2
     shape(responding.getOrNull(responseBranch)?.opcode == Opcode.IF_EQZ &&
-        responding[responseBranch].namedRegisters() == listOf(responding[typeCheck].namedRegisters()[0]) &&
-        responding[typeCheck].namedRegisters()[1] == response.parameterRegisterNumber(2) &&
+        responding[responseBranch].namedRegisters() == listOf(typeCheck.result) &&
+        typeCheck.answer == response.parameterRegisterNumber(2) &&
         responding.getOrNull(empty + 1)?.opcode == Opcode.MOVE_RESULT && responding.getOrNull(emptyBranch)?.opcode == Opcode.IF_NEZ &&
         responding[emptyBranch].namedRegisters() == responding[empty + 1].namedRegisters(), "log-file opt-in checks changed")
-    response.requireParameterIntact(PATCH, 2, listOf(typeCheck))
+    response.requireParameterIntact(PATCH, 2, listOf(typeCheck.read))
     val responseFinish = responseFlow.normal[responseBranch].single { it != responseBranch + 1 }
     shape(responding[responseFinish].opcode == Opcode.RETURN_VOID &&
-        responseFinish in responseFlow.normal[emptyBranch] && typeCheck < empty &&
+        responseFinish in responseFlow.normal[emptyBranch] && typeCheck.end < empty &&
         responding.take(empty).any { it.field()?.let { field -> field.origDefiningClass == dataType && field.origType == "Ljava/lang/String;" } == true } &&
         responding.drop(emptyBranch + 1).any { it.call()?.let { call ->
             call.origDefiningClass == "Lorg/telegram/messenger/DispatchQueue;" && call.origName == "postRunnable"
@@ -269,7 +270,7 @@ private fun requestSite(method: Method, type: String): Int {
     val index = instructions.indices.filter { instructions[it].opcode == Opcode.NEW_INSTANCE && instructions[it].reference() == type }
         .one("$type construction", ::refuse)
     val initialize = instructions.getOrNull(index + 1)
-    shape(initialize?.call()?.let { it.origDefiningClass == type && it.origName == "<init>" && it.parameterTypes.isEmpty() } == true &&
+    shape(initialize?.call()?.startsNew(type) == true &&
         initialize.namedRegisters() == instructions[index].namedRegisters(), "call diagnostic request constructor changed")
     val send = instructions.filter { it.call()?.let { call -> call.origDefiningClass == CONNECTIONS && call.origName == "sendRequest" &&
         call.hasShape(listOf("Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/RequestDelegate;"), "I") } == true }.one("$type sendRequest", ::refuse)

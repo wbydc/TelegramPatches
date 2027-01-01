@@ -186,7 +186,7 @@ class DisableDraftPreviewsFixtureTest {
             flow.normal[drafts.index + 2].toSet())
         assertFalse("$build: the send is reached without the gate", drafts.index + 3 in reachable(flow, 0, drafts.index))
         val local = old.indices.filter { old[it].call()?.let { call -> call.origDefiningClass == upload.origDefiningClass && call.origName == "saveDraft" &&
-            call.parameterTypes.map(CharSequence::toString).contains("Lorg/telegram/tgnet/TLRPC\$DraftMessage;") } == true }
+            call.origParameterTypes.contains("Lorg/telegram/tgnet/TLRPC\$DraftMessage;") } == true }
         assertEquals("$build: one save on the phone", 1, local.size)
         assertFalse("$build: the gate is reached without the save on the phone", drafts.index in reachable(ControlFlow.of(upload), 0, local.single()))
         val reader = context.tgMutableClassDefBy(LOCAL_DRAFTS).methods.single { it.origName == "carries" }

@@ -39,6 +39,7 @@ import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowToast;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
@@ -228,7 +229,7 @@ public class UnblockAllTest {
         final List<TLObject> sent = new ArrayList<>();
         TLObject answer;
 
-        public int sendRequest(TLObject request, RequestDelegate delegate, int flags) {
+        public int sendRequest(TLMethod request, RequestDelegate delegate, int flags) {
             sent.add(request);
             delegate.run(answer, null);
             return 1;

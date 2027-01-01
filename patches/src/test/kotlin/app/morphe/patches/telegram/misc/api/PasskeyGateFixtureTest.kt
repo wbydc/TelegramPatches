@@ -135,7 +135,7 @@ class PasskeyGateFixtureTest {
             val answers = found.flatMap { it.methods }.flatMap { method ->
                 val body = method.controlBody()
                 body.indices.filter { body[it].opcode == Opcode.IPUT_OBJECT && body[it].controlRef() == list && body[it - 1].controlRef() == SERVER_LIST }
-                    .map { (body[it + 1] as ReferenceInstruction).reference.toString() }
+                    .map { at -> body.drop(at + 1).first { it is ReferenceInstruction }.let { (it as ReferenceInstruction).reference.toString() } }
             }
             assertEquals("$name: the answer rebuilds the rows", listOf(row.toString()), answers)
 
@@ -266,10 +266,10 @@ class PasskeyGateFixtureTest {
         const val PASSKEYS_PAGE = "Lorg/telegram/ui/PasskeysActivity;"
         const val OPEN_PASSKEYS = "$PASSKEYS_PAGE-><init>(Ljava/util/ArrayList;)V"
         const val SERVER_LIST = "Lorg/telegram/tgnet/tl/TL_account\$Passkeys;->passkeys:Ljava/util/ArrayList;"
-        const val DELETE_PASSKEY = "Lorg/telegram/tgnet/tl/TL_account\$deletePasskey;-><init>()V"
+        const val DELETE_PASSKEY = "Lorg/telegram/tgnet/tl/TL_account\$deletePasskey;"
         val LIST_USES = setOf(SERVER_LIST, DELETE_PASSKEY)
         const val PASSKEY_LOGIN = "Lorg/telegram/messenger/PasskeysController;->login"
-        const val INIT_PASSKEY_LOGIN = "Lorg/telegram/tgnet/tl/TL_account\$initPasskeyLogin;-><init>()V"
+        const val INIT_PASSKEY_LOGIN = "Lorg/telegram/tgnet/tl/TL_account\$initPasskeyLogin;"
         val TESTS = setOf(Opcode.IF_EQZ, Opcode.IF_NEZ)
         val STORES = setOf(Opcode.IPUT_BOOLEAN, Opcode.SPUT_BOOLEAN, Opcode.IPUT, Opcode.SPUT, Opcode.APUT_BOOLEAN)
     }

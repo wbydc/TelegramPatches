@@ -186,7 +186,7 @@ internal fun BytecodePatchContext.resolveReactionEffect(): ReactionPlan {
     }
 }
 
-internal const val STORED_REACTIONS = "Lorg/telegram/tgnet/TLRPC\$Message;->reactions:Lorg/telegram/tgnet/TLRPC\$TL_messageReactions;"
+internal const val STORED_REACTIONS = "Lorg/telegram/tgnet/TLRPC\$Message;->reactions:Lorg/telegram/tgnet/TLRPC\$MessageReactions;"
 internal const val REACTED_WITH = "AccDescrReactedWith"
 private const val SPOKEN_REACTIONS = "Lorg/telegram/tgnet/TLRPC\$TL_messageReactions;"
 

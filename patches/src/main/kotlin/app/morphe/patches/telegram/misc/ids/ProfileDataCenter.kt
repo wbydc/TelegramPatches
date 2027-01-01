@@ -4,6 +4,7 @@
  */
 package app.morphe.patches.telegram.misc.ids
 
+import app.morphe.util.names.origParameterTypes
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.writeStub
@@ -40,7 +41,7 @@ internal fun BytecodePatchContext.resolveProfileDc() {
         it.origName == name && it.origType == type && AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) == static
     }
     fun lookup(name: String, parameter: String, result: String, static: Boolean) = tgClassDefByOrNull(DC_PEERS)!!.methods.any {
-        it.origName == name && it.parameterTypes.joinToString("") == parameter && it.origReturnType == result &&
+        it.origName == name && it.origParameterTypes.joinToString("") == parameter && it.origReturnType == result &&
             AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags) == static
     }
     controlShape(field(DC_ACCOUNTS, "selectedAccount", "I", true), "Telegram's selected account changed")

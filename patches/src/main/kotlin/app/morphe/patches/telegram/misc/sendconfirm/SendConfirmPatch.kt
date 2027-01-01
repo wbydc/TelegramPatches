@@ -11,7 +11,6 @@ import app.morphe.util.names.inTelegramPackage
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -112,6 +111,8 @@ private val VOICE_TARGET = listOf("I", "Z", "I", "Z", "J")
  */
 internal val VOICE_TARGET_R8 = listOf("I", "I", "Z", "Z")
 private val VOICE_HOOK = listOf(OBJECT, "I", "Z", "I", "Z", "J")
+private val VOICE_HOOK_R8 = listOf(OBJECT) + VOICE_TARGET_R8
+internal const val VOICE_R8_HOOK = "voiceIntsFirst"
 private val CALL_TARGET = listOf(USER, "Z", "Z", ACTIVITY, USER_FULL, ACCOUNT_INSTANCE)
 private val CALL_HOOK = listOf(OBJECT, "Z", "Z", OBJECT, OBJECT, OBJECT)
 /** Telegram's join of a voice chat: the chat, its invite hash, whether it starts one, a join-as flag, the window, the screen and the account. */
@@ -153,13 +154,6 @@ val sendConfirmPatch = bytecodePatch(
         val record = resolveRecordButton(site.videoTouch)
         val silent = resolveSilentSend()
         val command = resolveCommand()
-        // The older recorder's paused clip with no preview: without it the questions stay as they are.
-        val held = try {
-            resolveHeldVoice(site.voice)
-        } catch (unfit: PatchException) {
-            patchLog.warning("$NAME: ${unfit.message}. The patch goes on without the older recorder's last try at a paused clip.")
-            null
-        }
         // Assembled on copies first, so a refusal leaves the app untouched.
         site.insert { target, apply -> apply(MutableMethod(ImmutableMethod.of(target))) }
         record.hide?.rehearse()
@@ -170,7 +164,6 @@ val sendConfirmPatch = bytecodePatch(
         command.writeStubs(this, install = false)
         writeSendConfirmStubs(site)
         command.writeStubs(this, install = true)
-        held?.let { writeHeldVoiceStubs(it) }
         // The questions go in at the indices they were found at, before the record button's own hooks move anything.
         site.insert { target, apply -> apply(target) }
         record.voiceOnly?.apply()
@@ -207,14 +200,15 @@ internal class SendConfirmSite(
     /** The extension's round video question, which takes the recorder's entry's own arguments after the chat. */
     val videoHook get() = "$SEND_CONFIRM->${shape.hook}(${listOf(OBJECT).plus(shape.target).joinToString("")})Z"
 
+    /** The extension's voice question, which takes the end of a recording's own arguments after the controller. */
+    val voiceHook get() = if (voice.origParameterTypes == VOICE_TARGET_R8) "$SEND_CONFIRM->$VOICE_R8_HOOK(${VOICE_HOOK_R8.joinToString("")})Z"
+        else "$SEND_CONFIRM->voice(${VOICE_HOOK.joinToString("")})Z"
+
     /** Hands each place that gets code to [change] with the edit that does it, copy or real. */
     fun insert(change: (MutableMethod, (MutableMethod) -> Unit) -> Unit) {
         change(sticker) { gate(it, "$SEND_CONFIRM->sticker(${STICKER_HOOK.joinToString("")})Z") }
         change(gif) { gate(it, "$SEND_CONFIRM->gif(${GIF_HOOK.joinToString("")})Z") }
-        change(voice) {
-            val hook = "$SEND_CONFIRM->voice(${VOICE_HOOK.joinToString("")})Z"
-            if (voice.origParameterTypes == VOICE_TARGET_R8) reorderedVoiceGate(it, hook) else gate(it, hook)
-        }
+        change(voice) { gate(it, voiceHook) }
         change(video) { gate(it, videoHook) }
         // The later one first, so the earlier one's index still holds.
         change(videoTouch) { method -> videoTaps.sortedByDescending { it.at }.forEach { tapGate(method, it, videoHook) } }
@@ -351,30 +345,6 @@ private fun staticGate(target: MutableMethod, hook: String) {
     )
 }
 
-/**
- * [gate] for 13.2's end of a recording: this, send, notify, scheduleDate and once go to the
- * extension in 13.1.1's order through the first seven locals, with no stars, which 13.2 never passes.
- */
-private fun reorderedVoiceGate(target: MutableMethod, hook: String) {
-    val p = target.implementation!!.registerCount - 5
-    target.addInstructionsWithLabels(
-        0,
-        """
-            move-object/from16 v0, v$p
-            move/from16 v1, v${p + 1}
-            move/from16 v2, v${p + 3}
-            move/from16 v3, v${p + 2}
-            move/from16 v4, v${p + 4}
-            const-wide/16 v5, 0x0
-            invoke-static/range {v0 .. v6}, $hook
-            move-result v0
-            if-nez v0, :hush_stock
-            return-void
-        """,
-        ExternalLabel("hush_stock", target.getInstruction(0)),
-    )
-}
-
 /** The chat header's menu: where it calls from itself, and the classes it makes, one of them Plus Messenger's call chooser. */
 private class CallMenu(val type: String, val wanted: String, val calls: List<Int>, val made: Set<String>)
 
@@ -404,6 +374,7 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
     controlHook(SEND_CONFIRM, "sticker", STICKER_HOOK, "Z")
     controlHook(SEND_CONFIRM, "gif", GIF_HOOK, "Z")
     controlHook(SEND_CONFIRM, "voice", VOICE_HOOK, "Z")
+    controlHook(SEND_CONFIRM, VOICE_R8_HOOK, VOICE_HOOK_R8, "Z")
     controlHook(SEND_CONFIRM, "call", CALL_HOOK, "V")
     controlHook(SEND_CONFIRM, "resumeSticker", STICKER_HOOK, "V")
     controlHook(SEND_CONFIRM, "resumeGif", GIF_HOOK, "V")
@@ -528,9 +499,6 @@ internal fun BytecodePatchContext.resolveSendConfirm(): SendConfirmSite {
             (m.origParameterTypes == VOICE_TARGET || m.origParameterTypes == VOICE_TARGET_R8)
     }.controlSingle("Telegram's end of a recording")
     requireGateable(voice, "Telegram's end of a recording")
-    // The reordered end puts 13.1.1's order together in seven locals before anything else runs.
-    controlShape(voice.origParameterTypes == VOICE_TARGET || voice.implementation!!.registerCount - 5 >= 7,
-        "Telegram's end of a recording has no room to put its arguments in order")
 
     // The chat's handling of the round video recorder: the one that opens the camera and names the activity.
     val (videoType, videoWanted, shape) = videos.controlSingle("the chat's handling of the round video recorder")

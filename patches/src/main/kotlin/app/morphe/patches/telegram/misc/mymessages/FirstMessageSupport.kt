@@ -7,6 +7,7 @@ package app.morphe.patches.telegram.misc.mymessages
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
+import app.morphe.patches.telegram.misc.extension.TL_METHOD
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.writeStub
 import app.morphe.patches.telegram.misc.localcontrols.controlBody
@@ -245,7 +246,7 @@ internal fun BytecodePatchContext.writeFirstMessageStubs(site: MyMessagesSite, f
     stub("sendRequest", 5, """
         invoke-static {p0}, $FIRST_CONNECTIONS->getInstance(I)$FIRST_CONNECTIONS
         move-result-object v0
-        check-cast p1, $FIRST_TL_OBJECT
+        check-cast p1, $TL_METHOD
         check-cast p2, $FIRST_CALLBACK
         const/4 v1, 0x0
         invoke-virtual {v0, p1, p2, v1}, $FIRST_CONNECTIONS->$FIRST_SEND

@@ -410,9 +410,9 @@ public final class DeleteMine {
         private static void remove(Object controller, long dialog, ArrayList<Integer> ids) throws Exception {
             ClassLoader loader = controller.getClass().getClassLoader();
             Class<?> secret = Class.forName(ServerCall.TLRPC + "EncryptedChat", true, loader);
-            Class<?> object = Class.forName("org.telegram.tgnet.TLObject", true, loader);
+            Class<?> requestType = Class.forName("org.telegram.tgnet.TLMethod", true, loader);
             Method delete = HostNames.method(controller.getClass(), "deleteMessages", ArrayList.class, ArrayList.class, secret, long.class,
-                    boolean.class, int.class, boolean.class, long.class, object, int.class);
+                    boolean.class, int.class, boolean.class, long.class, requestType, int.class);
             delete.invoke(controller, new ArrayList<>(ids), null, null, dialog, true, 0, true, 0L, null, 0);
         }
     }
