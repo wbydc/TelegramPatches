@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.0-7CE6C4" alt="Version 0.4.0">
+  <img src="https://img.shields.io/badge/version-0.5.0-7CE6C4" alt="Version 0.5.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
   <img src="https://img.shields.io/badge/Telegram-13.5.0%20Play-2AABEE" alt="Telegram 13.5.0 from Google Play">
@@ -29,11 +29,11 @@ wbydc's Telegram patches is a set of [Morphe](https://morphe.software) patches f
 
 ## Install
 
-[v0.4.0](https://github.com/wbydc/TelegramPatches/releases/tag/v0.4.0) supports Telegram 13.4.6 from Google Play (version code 74211).
+[v0.5.0](https://github.com/wbydc/TelegramPatches/releases/tag/v0.5.0) supports Telegram 13.5.0 from Google Play (version code 74941).
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.13.0 or newer.
 2. Open the [add-source link](https://morphe.software/add-source?github=wbydc%2FTelegramPatches) to add wbydc patches to Morphe Manager.
-3. [Download Telegram 13.4.6 from APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/telegram-13-4-6-release/telegram-13-4-6-4-android-apk-download/) and check the [APK checksum](#supported-telegram-builds).
+3. [Download Telegram 13.5.0 from APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/telegram-13-5-0-release/). That page has several files, so get the one with version code 74941 and check the [APK checksum](#supported-telegram-builds).
 4. Pick the file in Morphe Manager, keep the default selection and patch. It has every patch that comes with a switch.
 5. Six patches start unselected: Use registered Telegram API credentials, Use registered Maps API key, Custom icon and name, More app icons, Black and white launch logo, and Install as a separate app. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
 
@@ -210,13 +210,12 @@ The About and Licenses screens link to `github.com`, `gitlab.com` and `www.gnu.o
 
 ## Supported Telegram builds
 
-The source targets only Telegram 13.5.0 from Google Play (`org.telegram.messenger`, version code 74941), which [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/telegram-13-5-0-release/) also has. The v0.4.0 bundle targets 13.4.6 (version code 74211). The patched app requires Android 9 or newer.
+This release targets only Telegram 13.5.0 from Google Play (`org.telegram.messenger`, version code 74941). The patched app requires Android 9 or newer.
 
-The stock Google Play APKs have these SHA-256 checksums.
+The stock Google Play APK has this SHA-256 checksum.
 
 ```text
-13.5.0   b506705ac123d3bf6d3f17aeecf76337a0ee77e196ff9985bba894299b5c372c
-13.4.6   e0d056103afd58f0566de15037e0c085226fe787b6266d3bc248b20fdc16f382
+play   b506705ac123d3bf6d3f17aeecf76337a0ee77e196ff9985bba894299b5c372c
 ```
 
 On Windows, check yours with `Get-FileHash -Algorithm SHA256 .\Telegram.apk`. Each [release](https://github.com/wbydc/TelegramPatches/releases) also ships `SHA256SUMS.txt` for its `.mpp` bundle, which is a patch bundle and not a Telegram APK.

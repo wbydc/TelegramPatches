@@ -2,7 +2,23 @@
 
 Every HushTelegram release, newest first.
 
-## Unreleased
+## 0.5.0 (2027-01-01)
+
+### Added
+
+* **Telegram:** New **Dynamic colors** patch gives Telegram's built-in themes the colors your phone takes from its wallpaper, on Android 12 and up. Starts off, on the **Look and feel** page.
+* **Telegram:** New **More app icons** and **Install as a separate app** patches. Neither is selected by default. Turn on **Expert mode** in Morphe Manager to pick them.
+* **Telegram:** **Lock picked chats** asks for your Telegram passcode before the chats you choose open.
+* **Telegram:** More switches for writing and reading: **Text replacements**, **Undo and redo in the text menu**, **Send without sound**, **Tell me when my message is read**, **Jump to the first message**, and **Open links in Instant View**.
+* **Telegram:** More switches for media: **Sleep timer in the music player**, **Play video files in Telegram**, **Mute button for videos**, **Pause videos when you leave Telegram**, a download speed limit, and a cache size limit.
+* **Telegram:** More switches for looks and privacy: **Use system emoji**, **Centered titles**, **Hide AI buttons**, **Hide Telegram from screenshots**, **Clean photos sent as files**, and **Decoy accounts**. Every new switch starts off.
+
+### Changed
+
+* **Telegram:** The fork now targets only Telegram 13.5.0 from Google Play (`org.telegram.messenger`, version code 74941). Use Morphe Manager 2.13.0 or newer.
+* **Telegram:** The patches now include everything in HushTelegram up to `de441c37`. The next section lists those changes.
+
+## Changes from HushTelegram in 0.5.0
 
 * **Tooling:** A fixture check now covers **Suppress screenshot notification** on all three builds. Only the two screenshot notices change, and Telegram's other secret chat service actions and the windows that keep themselves out of screenshots stay exactly as Telegram has them.
 * **Tooling:** `:patches:writeProbeClasspath` writes the classpath a dex probe needs (the dexlib2, smali and Guava the patches build with) as one line, so a probe no longer depends on hand-written Gradle cache paths.
